@@ -2,21 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { highlight, ResultOpen, RESULT_LIST, RESULT_ROW, RESULT_META, RESULT_TAG, RESULT_TITLE, RESULT_TEXT } from '@/components/SearchResultRow';
 import { embedQueryClient, modelLoaded } from '@/lib/embed-client';
 
 interface Res { slug: string; title: string; source: string; text: string; score: number; }
 
-const SOURCE_COLORS: Record<string, string> = {
-  substack: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-  gablog: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-  book: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-  pdf: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-  reddit: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-  twitter: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-  // Reference tier — muted; color is reserved for Katz sources
-  chronicle: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-  ap: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-};
 const SOURCE_LABELS: Record<string, string> = {
   substack: 'Substack', gablog: 'GABlog', book: 'Anthropomorphics', pdf: 'Essay',
   reddit: 'Reddit', twitter: 'X', chronicle: 'Chronicle · Gans', ap: 'Anthropoetics · ref',
@@ -136,24 +126,24 @@ export default function SemanticResults({
       <p className="text-xs text-gray-400 dark:text-gray-500 mb-4">
         {results.length} passages by meaning — closest first
       </p>
-      <div className="flex flex-col gap-2.5">
+      <div className={RESULT_LIST}>
         {results.map((r, i) => (
           <Link
             key={`${r.slug}-${i}`}
             // Carry the passage's opening words so the in-post highlighter
             // lands the reader ON the found passage, not at the top.
             href={`/post/${r.slug}?q=${encodeURIComponent(r.text.split(/\s+/).slice(0, 6).join(' '))}`}
-            className="group block rounded-xl border border-gray-100 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-600 bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-all px-4 py-3"
+            prefetch={false}
+            className={RESULT_ROW}
           >
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${SOURCE_COLORS[r.source] || 'bg-gray-100 text-gray-600'}`}>
-                {SOURCE_LABELS[r.source] || r.source}
-              </span>
-              <span className="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
-                {r.title}
-              </span>
+            <div className={RESULT_META}>
+              <span className={RESULT_TAG}>{SOURCE_LABELS[r.source] || r.source}</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed line-clamp-3">{r.text}</p>
+            <p className={RESULT_TITLE}>{r.title}</p>
+            <p className={RESULT_TEXT}>{highlight(r.text, query, { prefix: true })}</p>
+            <div className="flex justify-end">
+              <ResultOpen />
+            </div>
           </Link>
         ))}
       </div>

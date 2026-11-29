@@ -3,11 +3,11 @@
 import { logAccountEvent } from '@/lib/account-client';
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import Link, { useLinkStatus } from 'next/link';
+import Link from 'next/link';
+import { highlight, ResultOpen, RESULT_LIST, RESULT_ROW, RESULT_TAG, RESULT_TITLE, RESULT_TEXT } from '@/components/SearchResultRow';
 import { ContentSource } from '@/lib/types';
 import { logSearch } from '@/lib/log-search';
 import { logStay } from '@/lib/log-stay';
-import { HIGHLIGHT_STOPWORDS } from '@/lib/stopwords';
 import {
   SearchEntry,
   SearchResult,
@@ -117,29 +117,6 @@ function suggestTerms(q: string, limit = 5): string[] {
   return scored.sort((a, b) => b.score - a.score).slice(0, limit).map((x) => x.term);
 }
 
-function highlight(text: string, query: string) {
-  const clean = query.replace(/"/g, '').replace(/\b(AND|OR|NOT)\b/gi, '').trim();
-  if (!clean) return text;
-  const esc = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const words = clean.split(/\s+/).filter(Boolean);
-  const alts: string[] = [];
-  // Whole phrase first (ordered alternation → matches "cloud of unknowing" as one
-  // unit before any single word does), allowing flexible whitespace between words.
-  if (words.length > 1) alts.push(words.map(esc).join('\\s+'));
-  // Then individual meaningful terms — skip lone stopwords so a bare "of" or "the"
-  // isn't highlighted on its own.
-  for (const w of words) if (!HIGHLIGHT_STOPWORDS.has(w.toLowerCase())) alts.push(esc(w));
-  // All-stopword query (e.g. a title) → fall back to highlighting every word.
-  if (alts.length === 0) alts.push(...words.map(esc));
-  const regex = new RegExp(`\\b(${alts.join('|')})\\b`, 'gi');
-  const parts = text.split(regex);
-  return parts.map((part, i) =>
-    i % 2 === 1
-      ? <mark key={i} className="bg-yellow-200 text-yellow-900 dark:bg-yellow-500/30 dark:text-yellow-200 rounded-sm px-0.5 font-semibold">{part}</mark>
-      : part
-  );
-}
-
 // ── Query commit ─────────────────────────────────────────────────────────────
 // A plain query is an AND of its terms (broad, forgiving). Wrapping a query in
 // "quotes" makes it a strict exact-phrase search — the contiguous phrase must
@@ -188,36 +165,6 @@ function findClosestTerm(term: string, vocab: string[]): string | null {
     if (d === 1) break; // can't improve on edit-distance 1
   }
   return best;
-}
-
-// Open affordance shown inside each result Link. useLinkStatus reports the
-// pending state of the enclosing Link, so a tap gives immediate feedback even
-// when the destination (a dynamic post page) takes a moment to load — instead
-// of looking like a frozen page on mobile.
-function ResultOpen() {
-  const { pending } = useLinkStatus();
-  return (
-    // On phones this is drawn as a button (owner direction, 2026-11-17): as
-    // quiet grey text in the corner it did not read as tappable. Desktop keeps
-    // the quiet text, where the whole row already shows a hover state.
-    <span className={`inline-flex items-center justify-center gap-1.5 flex-shrink-0 transition-colors min-h-10 px-4 text-sm font-semibold rounded-sm border sm:min-h-0 sm:px-0 sm:text-xs sm:font-medium sm:border-0 ${
-      pending
-        ? 'border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400'
-        : 'border-gray-900 dark:border-gray-200 text-gray-900 dark:text-gray-100 sm:text-gray-400 sm:dark:text-gray-500 group-hover:text-blue-600 dark:group-hover:text-blue-400'
-    }`}>
-      {pending ? (
-        <>
-          <svg className="w-3.5 h-3.5 animate-spin" viewBox="0 0 24 24" fill="none">
-            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />
-            <path className="opacity-90" fill="currentColor" d="M12 2a10 10 0 0110 10h-3a7 7 0 00-7-7V2z" />
-          </svg>
-          Opening…
-        </>
-      ) : (
-        <>Open<span aria-hidden> →</span></>
-      )}
-    </span>
-  );
 }
 
 export default function SearchPageClient({
@@ -832,7 +779,7 @@ export default function SearchPageClient({
           {/* Result list — the whole card is the tap target (mobile-friendly),
               with a pending state so a tap never looks like a frozen page. */}
           {hasResults && (
-            <div className="border-t border-gray-900 dark:border-gray-200">
+            <div className={RESULT_LIST}>
               {pageItems.map(({ entry, contextSnippet, occurrences }: SearchResult) => (
                 <Link
                   key={entry.slug}
@@ -916,13 +863,13 @@ export default function SearchPageClient({
                   <p className="text-[11px] font-mono uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3">
                     {hasResults ? 'Deeper matches — full-text scan' : 'Found by full-text scan'}
                   </p>
-                  <div className="space-y-3">
+                  <div className={RESULT_LIST}>
                     {deepKatz.map((p) => (
                       <Link
                         key={p.slug}
                         href={`/post/${p.slug}?q=${encodeURIComponent(grepPhrase)}`}
                         prefetch={false}
-                        className="group block bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl p-4 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-sm active:bg-gray-50 dark:active:bg-gray-800/60 transition-all"
+                        className={RESULT_ROW}
                       >
                         <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                           <span className={`text-[11px] px-2 py-0.5 rounded-full whitespace-nowrap ${SOURCE_COLORS[p.source as ContentSource] ?? 'bg-gray-100 text-gray-600'}`}>
@@ -931,12 +878,15 @@ export default function SearchPageClient({
                           {p.date && <span className="text-xs text-gray-400">{p.date}</span>}
                           <span className="text-xs text-gray-400">{p.count} mention{p.count === 1 ? '' : 's'}</span>
                         </div>
-                        <h3 className="text-sm sm:text-base font-medium text-gray-900 dark:text-gray-100 group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors mb-1">
-                          {p.title}
-                        </h3>
-                        <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed line-clamp-2">
-                          {p.snippet}
+                        <p className={RESULT_TITLE}>
+                          {highlight(p.title, committed)}
                         </p>
+                        <p className={RESULT_TEXT}>
+                          {highlight(p.snippet, committed)}
+                        </p>
+                        <div className="flex justify-end">
+                          <ResultOpen />
+                        </div>
                       </Link>
                     ))}
                   </div>
@@ -949,27 +899,30 @@ export default function SearchPageClient({
                   <p className="text-[11px] font-mono uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3">
                     Reference — Eric Gans (Chronicles · Anthropoetics)
                   </p>
-                  <div className="space-y-3">
+                  <div className={RESULT_LIST}>
                     {deepRef.map((p) => (
                       <Link
                         key={p.slug}
                         href={`/post/${p.slug}?q=${encodeURIComponent(grepPhrase)}`}
                         prefetch={false}
-                        className="group block bg-gray-50/60 dark:bg-gray-900/40 border border-gray-100 dark:border-gray-800 rounded-xl p-4 hover:border-gray-300 dark:hover:border-gray-600 transition-all"
+                        className={RESULT_ROW}
                       >
                         <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                          <span className="text-[11px] px-2 py-0.5 rounded-full whitespace-nowrap bg-gray-100 text-gray-500 dark:bg-gray-800/60 dark:text-gray-400">
+                          <span className={RESULT_TAG}>
                             {p.source === 'chronicle' ? 'Chronicle · Gans' : 'Anthropoetics · ref'}
                           </span>
                           {p.date && <span className="text-xs text-gray-400">{p.date}</span>}
                           <span className="text-xs text-gray-400">{p.count} mention{p.count === 1 ? '' : 's'}</span>
                         </div>
-                        <h3 className="text-sm sm:text-base font-medium text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white transition-colors mb-1">
-                          {p.title}
-                        </h3>
-                        <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed line-clamp-2">
-                          {p.snippet}
+                        <p className={RESULT_TITLE}>
+                          {highlight(p.title, committed)}
                         </p>
+                        <p className={RESULT_TEXT}>
+                          {highlight(p.snippet, committed)}
+                        </p>
+                        <div className="flex justify-end">
+                          <ResultOpen />
+                        </div>
                       </Link>
                     ))}
                   </div>

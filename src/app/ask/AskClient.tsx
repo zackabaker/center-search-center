@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { RESULT_LIST, RESULT_META, RESULT_TAG, RESULT_TITLE, RESULT_TEXT, MARK } from '@/components/SearchResultRow';
 import { CS_TERMS_SORTED, extractFollowUps, TERM_TO_CONCEPT_SLUG } from '@/lib/cs-terms';
 import SearchViews from '@/components/SearchViews';
 import ConceptCard from '@/components/ConceptCard';
@@ -96,7 +97,7 @@ function highlightQuery(text: string, query: string): React.ReactNode {
   if (parts.length === 1) return text;
   return parts.map((part, i) =>
     i % 2 === 1 ? (
-      <mark key={i} className="bg-yellow-200 dark:bg-yellow-500/30 text-inherit rounded-sm px-0.5 -mx-0.5">
+      <mark key={i} className={MARK}>
         {part}
       </mark>
     ) : (
@@ -1415,7 +1416,7 @@ export default function AskClient() {
                       {excerpts.length} {excerpts.length === 1 ? 'passage' : 'passages'} from the archive{' '}
                       <span className="font-normal normal-case tracking-normal text-gray-500 dark:text-gray-400">· verbatim excerpts</span>
                     </p>
-                    <div className="flex flex-col gap-4">
+                    <div className={RESULT_LIST}>
                     {excerpts.map((x, i) => {
                       // One door (owner direction, 2026-11-15): open the post at
                       // its TOP with this quotation lightly highlighted further
@@ -1427,18 +1428,19 @@ export default function AskClient() {
                           // A window into the post (owner direction, 2026-11-15):
                           // a hairline card headed by the post it comes from, the
                           // quote in situ between its real neighboring text, dimmed.
-                          className="min-w-0 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 overflow-hidden"
+                          // Same row as keyword search (owner direction, 2026-11-29):
+                          // ruled, source tag, the title large in the serif.
+                          className="min-w-0 py-5 border-b border-gray-200 dark:border-gray-700"
                         >
-                          <div className="flex items-baseline gap-x-3 gap-y-0.5 flex-wrap px-4 sm:px-5 pt-3 pb-2.5 border-b border-gray-100 dark:border-gray-800">
-                            <span className="font-mono text-[10px] uppercase tracking-wider text-gray-400 dark:text-gray-500 flex-shrink-0">
+                          <div className={RESULT_META}>
+                            <span className={RESULT_TAG}>
                               {SOURCE_LABELS[x.source] || x.source || sourceFromSlug(x.slug)}
                             </span>
-                            <span className="min-w-0 text-[13px] font-medium text-gray-700 dark:text-gray-300 leading-snug">
-                              {/* Full title, wrapping — never truncated */}
-                              From &ldquo;{x.title}&rdquo;
-                            </span>
                           </div>
-                          <div className="px-4 sm:px-5 py-4">
+                          <Link href={postHref} onClick={() => rememberPassage(x.slug, x.text)} className={`group block ${RESULT_TITLE}`}>
+                            {x.title}
+                          </Link>
+                          <div className="py-1">
                             {x.before && (
                               <p
                                 aria-hidden
@@ -1465,7 +1467,7 @@ export default function AskClient() {
                               </p>
                             )}
                           </div>
-                          <div className="flex items-center gap-2 flex-wrap px-4 sm:px-5 pb-4">
+                          <div className="flex items-center gap-2 flex-wrap pt-2">
                             <Link
                               href={postHref}
                               onClick={() => rememberPassage(x.slug, x.text)}
@@ -1531,17 +1533,14 @@ export default function AskClient() {
                   <p className="text-xs font-mono text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">
                     Passages from the archive
                   </p>
-                  <div className="space-y-3">
+                  <div className={RESULT_LIST}>
                     {answer.passages.map((p, i) => (
                       <div
                         key={i}
-                        className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-4"
+                        className="py-5 border-b border-gray-200 dark:border-gray-700"
                       >
-                        <blockquote
-                          className="text-gray-800 dark:text-gray-200 italic leading-relaxed mb-3"
-                          style={{ fontFamily: 'var(--font-lora, Georgia, serif)' }}
-                        >
-                          &ldquo;{p.quote}&rdquo;
+                        <blockquote className={RESULT_TEXT}>
+                          &ldquo;{highlightQuery(p.quote, currentQuestion)}&rdquo;
                         </blockquote>
                         <div className="flex items-center justify-between gap-3 flex-wrap">
                           <Link href={p.href} className="group inline-flex items-center gap-2 min-w-0">
