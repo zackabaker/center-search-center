@@ -13,13 +13,15 @@ export default async function JourneysPage() {
   const data = await loadConsole();
   if (!data) return <Unavailable />;
   const gsc = await readGscSnapshot().catch(() => null);
-  const journeys = topJourneys(data, 12);
+  // The week's 12 most engaged visits, shown newest first (owner direction,
+  // 2026-11-29: ranked by engagement, the order read as random).
+  const journeys = topJourneys(data, 12).sort((a, b) => b.start - a.start);
   const f = data.beginFunnel;
 
   return (
     <>
       <RoomHead title="Journeys">
-        The week’s most engaged visits, each as one card: who they are (what they typed on /begin), where they came from, and what they actually did. “Read” is strict: at least halfway down the text and 90+ seconds on it.
+        The week’s most engaged visits, newest first, each as one card: who they are (what they typed on /begin), where they came from, and what they actually did. “Read” is strict: at least halfway down the text and 90+ seconds on it.
       </RoomHead>
       {f.generated > 0 && (
         <p className="mt-3 text-sm text-gray-700 dark:text-gray-300">
