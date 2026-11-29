@@ -11,8 +11,7 @@ import { ASK_MODEL_LABEL } from '@/lib/ask-model';
 import { GLOSSARY_LINK_TERMS } from '@/data/guide/glossary-link-terms';
 import { logSearch } from '@/lib/log-search';
 import SceneMark from '@/components/SceneMark';
-import SaveIdiomButton from '@/components/SaveIdiomButton';
-import { passageHref, rememberPassage } from '@/lib/idioms';
+import { passageHref, rememberPassage, saveIdiom } from '@/lib/idioms';
 import { logAccountEvent, signInUrl } from '@/lib/account-client';
 import { ASK_HIGHLIGHT_STOPWORDS } from '@/lib/stopwords';
 
@@ -1295,13 +1294,6 @@ export default function AskClient() {
                         for a complete one.
                       </p>
                     )}
-                    {answer.inlineUnverified && answer.inlineUnverified.failed > 0 && (
-                      <p className="mt-4 text-xs text-gray-500 dark:text-gray-400">
-                        {answer.inlineUnverified.failed} of {answer.inlineUnverified.checked} quotes in this
-                        answer couldn&rsquo;t be matched word-for-word against the archive — open the
-                        sources to verify before citing.
-                      </p>
-                    )}
                   </div>
                 ) : (
                   <div className={signInWall ? 'pb-2' : 'h-[10.5rem] sm:h-[7rem] overflow-hidden'}>
@@ -1422,6 +1414,8 @@ export default function AskClient() {
                       // its TOP with this quotation lightly highlighted further
                       // down — not a jump into the middle of the text.
                       const postHref = passageHref(x.slug, x.anchor ?? null, x.text);
+                      // Straight to the quotation, not the top of the post.
+                      const quoteHref = x.anchor ? `${postHref}#${x.anchor}` : postHref;
                       return (
                         <div
                           key={`${x.slug}-${x.anchor ?? i}`}
@@ -1468,55 +1462,33 @@ export default function AskClient() {
                             )}
                           </div>
                           <div className="flex items-center gap-2 flex-wrap pt-2">
+                            {/* Two buttons (owner direction, 2026-11-29): go
+                                straight to the quotation in its post, and copy
+                                it with its citation — copying also files it in
+                                the reader's Idiom Archive. */}
                             <Link
-                              href={postHref}
+                              href={quoteHref}
                               onClick={() => rememberPassage(x.slug, x.text)}
-                              title="Opens the post with this quotation highlighted"
                               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-sm font-medium hover:bg-gray-700 dark:hover:bg-gray-200 transition-colors flex-shrink-0"
                             >
-                              Go to post <span aria-hidden>→</span>
+                              Go to quote in post <span aria-hidden>→</span>
                             </Link>
-                            <SaveIdiomButton
-                              text={x.text}
-                              slug={x.slug}
-                              title={x.title}
-                              source={x.source}
-                              anchor={x.anchor ?? null}
-                              className="flex-1 sm:flex-none"
-                            />
                             <button
                               onClick={() => {
                                 const url = `https://center.study/post/${x.slug}${x.anchor ? `#${x.anchor}` : ''}`;
+                                saveIdiom({ text: x.text, slug: x.slug, title: x.title, source: x.source, anchor: x.anchor ?? null });
                                 navigator.clipboard
                                   .writeText(`“${x.text}” — ${x.title}\n${url}`)
                                   .then(() => {
                                     setCopiedExcerpt(i);
-                                    setTimeout(() => setCopiedExcerpt((c) => (c === i ? null : c)), 1500);
+                                    setTimeout(() => setCopiedExcerpt((c) => (c === i ? null : c)), 2500);
                                   })
                                   .catch(() => {});
                               }}
-                              className="text-xs px-3 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-gray-400 dark:hover:border-gray-500 hover:text-gray-700 dark:hover:text-gray-200 transition-colors flex-shrink-0"
-                              title="Copy the excerpt with its source link"
+                              className="text-sm px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:border-gray-500 dark:hover:border-gray-400 transition-colors flex-shrink-0"
+                              title="Copy the quotation with its citation; it is also saved to your Idiom Archive"
                             >
-                              {copiedExcerpt === i ? '✓' : 'Copy'}
-                            </button>
-                            <button
-                              onClick={() => {
-                                const url = `https://center.study/post/${x.slug}${x.anchor ? `#${x.anchor}` : ''}`;
-                                const payload = { title: `${x.title} — Center Study`, text: `“${x.text}” — ${x.title}`, url };
-                                if (navigator.share) {
-                                  navigator.share(payload).catch(() => {});
-                                } else {
-                                  navigator.clipboard.writeText(`${payload.text}\n${url}`).then(() => {
-                                    setCopiedExcerpt(i);
-                                    setTimeout(() => setCopiedExcerpt((c) => (c === i ? null : c)), 1500);
-                                  }).catch(() => {});
-                                }
-                              }}
-                              className="text-xs px-3 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-gray-400 dark:hover:border-gray-500 hover:text-gray-700 dark:hover:text-gray-200 transition-colors flex-shrink-0"
-                              title="Share the excerpt (native share sheet on mobile)"
-                            >
-                              Share
+                              {copiedExcerpt === i ? 'Copied · saved to your idioms' : 'Copy'}
                             </button>
                           </div>
                         </div>

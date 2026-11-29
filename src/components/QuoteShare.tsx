@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import { parsePostDate } from '@/lib/dates';
 import { saveIdiom } from '@/lib/idioms';
 
@@ -42,7 +41,6 @@ export default function QuoteShare({ title, author, date, url, slug, source }: Q
   const [copied, setCopied] = useState(false);
   // After a save the pill is replaced by a short-lived confirmation that
   // links to the archive, independent of the (now cleared) selection.
-  const [savedAt, setSavedAt] = useState<{ x: number; y: number } | null>(null);
   // Ref, not the copied state — the selectionchange effect closes over
   // [refresh] and would capture `copied` stale. Guards the pill through the
   // selection collapse a touch-tap causes, so the feedback stays visible.
@@ -89,19 +87,6 @@ export default function QuoteShare({ title, author, date, url, slug, source }: Q
     };
   }, [refresh]);
 
-  if (!sel && savedAt) {
-    const l = Math.min(Math.max(savedAt.x, 110), window.innerWidth - 110);
-    return (
-      <div style={{ position: 'fixed', left: l, top: Math.max(savedAt.y - 46, 8), transform: 'translateX(-50%)', zIndex: 60 }} className="print:hidden">
-        <Link
-          href="/idioms"
-          className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg text-xs font-medium shadow-lg bg-amber-600 text-white hover:bg-amber-700 transition-colors whitespace-nowrap"
-        >
-          Saved — open your Idiom Archive →
-        </Link>
-      </div>
-    );
-  }
   if (!sel) return null;
 
   const year = (() => {
@@ -117,6 +102,9 @@ export default function QuoteShare({ title, author, date, url, slug, source }: Q
     const citeUrl = sel.anchorId ? `${url}#${sel.anchorId}` : url;
     const citation = `— ${author}, "${title}"${year ? ` (${year})` : ''}\n${citeUrl}`;
     const payload = `"${sel.text}"\n\n${citation}`;
+    // Every copied quotation is also filed in the Idiom Archive
+    // (owner direction, 2026-11-29).
+    if (slug) saveIdiom({ text: sel.text, slug, title, source: source ?? '', anchor: sel.anchorId });
     navigator.clipboard.writeText(payload).then(() => {
       copiedRef.current = true;
       setCopied(true);
@@ -125,21 +113,14 @@ export default function QuoteShare({ title, author, date, url, slug, source }: Q
         setCopied(false);
         setSel(null);
         window.getSelection()?.removeAllRanges();
-      }, 1300);
+      }, 1800);
     }).catch(() => { /* clipboard blocked — leave the button up */ });
   };
 
-  const save = () => {
-    if (!slug) return;
-    saveIdiom({ text: sel.text, slug, title, source: source ?? '', anchor: sel.anchorId });
-    setSavedAt({ x: sel.x, y: sel.y });
-    setSel(null);
-    window.getSelection()?.removeAllRanges();
-    setTimeout(() => setSavedAt(null), 4000);
-  };
+
 
   // Keep the buttons on-screen near the selection's top edge.
-  const half = slug ? 150 : 90;
+  const half = 110;
   const left = Math.min(Math.max(sel.x, half), Math.max(half, window.innerWidth - half));
   const top = Math.max(sel.y - 46, 8);
 
@@ -161,7 +142,7 @@ export default function QuoteShare({ title, author, date, url, slug, source }: Q
         {copied ? (
           <>
             <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-            Copied with citation
+            {slug ? 'Copied · saved to your idioms' : 'Copied with citation'}
           </>
         ) : (
           <>
@@ -170,16 +151,6 @@ export default function QuoteShare({ title, author, date, url, slug, source }: Q
           </>
         )}
       </button>
-      {slug && !copied && (
-        <button
-          onClick={save}
-          onTouchEnd={(e) => { e.preventDefault(); save(); }}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg text-xs font-medium shadow-lg bg-amber-600 text-white hover:bg-amber-700 transition-colors whitespace-nowrap"
-        >
-          <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M12 5v14m-7-7h14" /></svg>
-          Save idiom
-        </button>
-      )}
     </div>
   );
 }
