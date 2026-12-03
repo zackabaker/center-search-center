@@ -60,3 +60,15 @@ export function activeExpansions(rawQuery: string): { term: string; aliases: str
   }
   return out;
 }
+
+/** Run-together spellings a reader types for a two-word phrase the texts
+ *  write apart: "anglomodernity" → "anglo modernity". Applied to the whole
+ *  query before keyword search parses it. */
+const COMPOUNDS: [RegExp, string][] = [
+  [/\banglo-?modern(ity|ities)\b/gi, 'anglo modernity'],
+];
+export function splitCompounds(query: string): string {
+  let q = query;
+  for (const [re, to] of COMPOUNDS) q = q.replace(re, to);
+  return q;
+}

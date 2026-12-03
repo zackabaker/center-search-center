@@ -1,5 +1,5 @@
 import { Post } from './types';
-import { aliasesFor } from './vocab';
+import { aliasesFor, splitCompounds } from './vocab';
 import { STOPWORDS } from './stopwords';
 
 export interface SearchEntry {
@@ -471,6 +471,7 @@ export function searchEntries(
   query: string,
   wordIndex?: WordIndex,
 ): SearchResult[] {
+  query = splitCompounds(query);
   const { phrases, mustTerms, notTerms, orTerms, orMode, raw } = parseQuery(query);
   if (phrases.length === 0 && mustTerms.length === 0 && orTerms.length === 0) return [];
 

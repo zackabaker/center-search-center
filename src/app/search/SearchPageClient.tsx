@@ -37,6 +37,7 @@ import SemanticResults from './SemanticResults';
 import SearchViews from '@/components/SearchViews';
 import ConceptCard from '@/components/ConceptCard';
 import SearchAnswer from '@/components/SearchAnswer';
+import TopicResults from '@/components/TopicResults';
 import { queryShape, searchHref } from '@/lib/query-shape';
 import { activeExpansions } from '@/lib/vocab';
 
@@ -644,6 +645,8 @@ export default function SearchPageClient({
         <ConceptCard query={query.trim() || committed} className="mt-4" />
         {/* The same search as an AI answer: shown in full for a concept, linked otherwise. */}
         <SearchAnswer query={committed} className="mt-4" />
+        {/* Curated texts for a topic whose name the texts themselves don't use */}
+        <TopicResults query={committed} className="mt-6" />
 
       </div>
 
