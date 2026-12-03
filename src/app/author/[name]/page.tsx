@@ -22,6 +22,12 @@ interface AuthorProfile {
   elsewhere?: { label: string; href: string; /** false = a site about the work, not the person (kept out of sameAs) */ sameAs?: boolean }[];
   /** Title for search engines when the bare name says too little. */
   seoTitle?: string;
+  /** A verbatim defining sentence of the author's own, shown under the name. */
+  lead?: { text: string; slug: string };
+  /** Texts to read first, in order (slugs). */
+  startHere?: string[];
+  /** Verbatim passages by another author about this one. */
+  onThem?: { heading: string; passages: { text: string; slug: string }[] };
   /** Books, newest last: title (with subtitle), first-publication year. */
   books?: { title: string; year: number }[];
   /** On-site pages authored by this person that live outside the post corpus
@@ -94,6 +100,21 @@ const GANS: AuthorProfile = {
   // Owner direction, 2026-12-03: say what the page holds in the title Google
   // shows (it ranked ~6 for "eric gans" with no clicks under the bare name).
   seoTitle: 'Eric Gans: Chronicles of Love and Resentment',
+  // Owner-approved 2026-12-03 (verbatim; a stray space before the period,
+  // left by the source's italics, is dropped).
+  lead: {
+    text: 'The originary hypothesis states that the origin of representation, including language, ritual, and “culture” in general, takes place as an event.',
+    slug: 'clr-314',
+  },
+  startHere: ['clr-1', 'clr-37', 'clr-215', 'clr-312', 'clr-353', 'clr-863'],
+  onThem: {
+    heading: 'Adam Katz on Eric Gans',
+    passages: [
+      { slug: 'composition-pedagogy', text: 'According to Gans’ hypothesis, the origin of human language lies in an event in which (borrowing from the mimetic theory of Rene Girard) the threat of a catastrophic mimetic crisis is warded off by what Gans calls the “aborted gesture of appropriation” of the central object which has triggered the mimetic rivalry.' },
+      { slug: 'virality-and-sovereignty', text: 'Rather, as Gans has shown, the first sign must have been an ostensive sign, designating a desired object and signifying the community’s deferral of appropriation of that object.' },
+      { slug: 'tradition-conserved-is-sovereignty-conserved', text: 'As Eric Gans has shown, first of all in The Origin of Language, there is a tension between the ritual and signifying dimensions, respectively, on the originary scene and onward.' },
+    ],
+  },
   // English-language books on Generative Anthropology, as listed in the
   // bibliography of Gans's Wikipedia article (checked 2026-12-03).
   books: [
@@ -235,6 +256,16 @@ export default async function AuthorPage({
   // Dates come in several shapes ("Saturday, November 8th, 2025" for the
   // Chronicles), which new Date() can't read — parse them properly.
   const yearOf = (p: Post) => parsePostDate(p.date)?.getFullYear() ?? null;
+  const bySlug = new Map(allPosts.map((p) => [p.slug, p]));
+  const lead = profile.lead && bySlug.get(profile.lead.slug)
+    ? { slug: profile.lead.slug, title: bySlug.get(profile.lead.slug)!.title, year: yearOf(bySlug.get(profile.lead.slug)!) }
+    : null;
+  const startHere = (profile.startHere ?? []).map((sl) => bySlug.get(sl)).filter((p): p is Post => !!p);
+  const onThem = profile.onThem
+    ? profile.onThem.passages
+        .map((q) => ({ ...q, post: bySlug.get(q.slug) }))
+        .filter((q): q is typeof q & { post: Post } => !!q.post)
+    : [];
 
   return (
     <main className="max-w-4xl w-full mx-auto px-4 pt-8 pb-24 sm:py-12">
@@ -257,6 +288,18 @@ export default async function AuthorPage({
           <p className="text-sm text-gray-400 dark:text-gray-500 mb-3">
             also writes as <span className="text-gray-600 dark:text-gray-300 font-medium">{profile.altName}</span>
           </p>
+        )}
+        {lead && (
+          <figure className="max-w-2xl mb-5 border-l-2 border-gray-900 dark:border-gray-200 pl-4">
+            <blockquote className="font-serif text-[1.25rem] leading-[1.45] text-gray-900 dark:text-gray-100">
+              &ldquo;{profile.lead!.text}&rdquo;
+            </blockquote>
+            <figcaption className="mt-1.5 text-sm text-gray-500 dark:text-gray-400">
+              {'— '}{profile.name}{', '}
+              <Link href={`/post/${lead.slug}`} className="underline underline-offset-2 hover:text-gray-900 dark:hover:text-white">{lead.title}</Link>
+              {lead.year ? ` (${lead.year})` : ''}
+            </figcaption>
+          </figure>
         )}
         <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed max-w-2xl mb-5">
           {profile.bio}
@@ -333,6 +376,53 @@ export default async function AuthorPage({
                   {item.label}
                 </span>
               </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Start here — texts to read first */}
+      {startHere.length > 0 && (
+        <section className="mb-10">
+          <div className="flex items-baseline gap-3 mb-4">
+            <h2 className="text-base font-semibold text-gray-900 dark:text-white">Start here</h2>
+          </div>
+          <div className="border-t border-gray-900 dark:border-gray-200">
+            {startHere.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/post/${post.slug}`}
+                className="group flex items-baseline gap-3 py-3 min-h-[44px] border-b border-gray-200 dark:border-gray-700"
+              >
+                <span className="text-xs text-gray-400 dark:text-gray-500 w-12 flex-shrink-0 tabular-nums">{yearOf(post) ?? ''}</span>
+                <span className="font-serif text-[1.125rem] leading-snug text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                  {post.title}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Verbatim passages about this author by another */}
+      {onThem.length > 0 && (
+        <section className="mb-10">
+          <div className="flex items-baseline gap-3 mb-4">
+            <h2 className="text-base font-semibold text-gray-900 dark:text-white">{profile.onThem!.heading}</h2>
+          </div>
+          <div className="border-t border-gray-900 dark:border-gray-200">
+            {onThem.map((q) => (
+              <figure key={q.slug} className="py-4 border-b border-gray-200 dark:border-gray-700">
+                <blockquote className="font-serif text-[1.0625rem] leading-[1.5] text-gray-800 dark:text-gray-200">
+                  &ldquo;{q.text}&rdquo;
+                </blockquote>
+                <figcaption className="mt-1.5 text-sm text-gray-500 dark:text-gray-400">
+                  <Link href={`/post/${q.slug}?q=${encodeURIComponent(q.text.split(/\s+/).slice(0, 8).join(' '))}`} className="underline underline-offset-2 hover:text-gray-900 dark:hover:text-white">
+                    {q.post.title}
+                  </Link>
+                  {yearOf(q.post) ? ` (${yearOf(q.post)})` : ''}
+                </figcaption>
+              </figure>
             ))}
           </div>
         </section>
