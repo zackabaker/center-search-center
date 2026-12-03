@@ -6,6 +6,7 @@ import GoBack from '@/components/GoBack';
 import type { ContentSource } from '@/lib/types';
 
 import type { Post } from '@/lib/types';
+import { parsePostDate } from '@/lib/dates';
 
 interface AuthorProfile {
   name: string;
@@ -18,7 +19,11 @@ interface AuthorProfile {
   links: { label: string; href: string }[];
   /** Off-site identity links (X, Substack, publisher). External URLs also feed
    *  the Person JSON-LD's sameAs, tying the identity together for crawlers. */
-  elsewhere?: { label: string; href: string }[];
+  elsewhere?: { label: string; href: string; /** false = a site about the work, not the person (kept out of sameAs) */ sameAs?: boolean }[];
+  /** Title for search engines when the bare name says too little. */
+  seoTitle?: string;
+  /** Books, newest last: title (with subtitle), first-publication year. */
+  books?: { title: string; year: number }[];
   /** On-site pages authored by this person that live outside the post corpus
    *  (talks, standalone essays) — listed in their own section above the posts. */
   featured?: { label: string; href: string; date?: string; tag?: string }[];
@@ -86,6 +91,31 @@ const GANS: AuthorProfile = {
     { label: 'Chronicles of Love and Resentment', href: '/browse/chronicle' },
     { label: 'Anthropoetics Journal', href: '/browse/ap' },
   ],
+  // Owner direction, 2026-12-03: say what the page holds in the title Google
+  // shows (it ranked ~6 for "eric gans" with no clicks under the bare name).
+  seoTitle: 'Eric Gans: Chronicles of Love and Resentment',
+  // English-language books on Generative Anthropology, as listed in the
+  // bibliography of Gans's Wikipedia article (checked 2026-12-03).
+  books: [
+    { title: 'The Origin of Language: A Formal Theory of Representation', year: 1981 },
+    { title: 'The End of Culture: Toward a Generative Anthropology', year: 1985 },
+    { title: 'Science and Faith: The Anthropology of Revelation', year: 1990 },
+    { title: 'Originary Thinking: Elements of Generative Anthropology', year: 1993 },
+    { title: 'Signs of Paradox: Irony, Resentment, and Other Mimetic Structures', year: 1997 },
+    { title: 'The Scenic Imagination: Originary Thinking from Hobbes to the Present Day', year: 2007 },
+    { title: 'A New Way of Thinking: Generative Anthropology in Religion, Philosophy, Art', year: 2011 },
+    { title: 'The Girardian Origins of Generative Anthropology', year: 2012 },
+    { title: 'The First Shall Be the Last: Rethinking Antisemitism (with Adam Katz)', year: 2015 },
+    { title: 'The Origin of Language: A New Edition', year: 2019 },
+  ],
+  // Anthropoetics moved from anthropoetics.ucla.edu (no longer resolves) to
+  // anthropoetics.org in late 2026.
+  elsewhere: [
+    { label: 'Chronicles at Anthropoetics', href: 'https://anthropoetics.org/chronicles-home/', sameAs: false },
+    { label: 'Anthropoetics', href: 'https://anthropoetics.org/', sameAs: false },
+    { label: 'Wikipedia', href: 'https://en.wikipedia.org/wiki/Eric_Gans' },
+    { label: 'Wikidata', href: 'https://www.wikidata.org/wiki/Q5386556' },
+  ],
   tier: 'reference',
 };
 
@@ -142,7 +172,7 @@ export async function generateMetadata({
   const profile = PROFILES[name];
   if (!profile) return { title: 'Author not found' };
   return {
-    title: profile.name,
+    title: profile.seoTitle ?? profile.name,
     description: profile.bio,
     alternates: { canonical: `https://center.study/author/${name}` },
   };
@@ -170,9 +200,11 @@ export default async function AuthorPage({
   const posts = profile
     .selectPosts(allPosts)
     .sort((a, b) => {
-      if (a.date && b.date) return new Date(b.date).getTime() - new Date(a.date).getTime();
-      if (a.date) return -1;
-      if (b.date) return 1;
+      const ta = parsePostDate(a.date)?.getTime() ?? null;
+      const tb = parsePostDate(b.date)?.getTime() ?? null;
+      if (ta !== null && tb !== null) return tb - ta;
+      if (ta !== null) return -1;
+      if (tb !== null) return 1;
       return a.title.localeCompare(b.title);
     });
 
@@ -186,8 +218,8 @@ export default async function AuthorPage({
   // Off-site profile URLs tie the identity together for crawlers (sameAs);
   // on-site paths in `elsewhere` are navigation, not identity — leave them out.
   const sameAs = (profile.elsewhere ?? [])
-    .map((l) => l.href)
-    .filter((href) => href.startsWith('https://'));
+    .filter((l) => l.href.startsWith('https://') && l.sameAs !== false)
+    .map((l) => l.href);
 
   const personJsonLd = {
     '@context': 'https://schema.org',
@@ -199,6 +231,10 @@ export default async function AuthorPage({
     url: `https://center.study/author/${name}`,
     ...(sameAs.length > 0 ? { sameAs } : {}),
   };
+
+  // Dates come in several shapes ("Saturday, November 8th, 2025" for the
+  // Chronicles), which new Date() can't read — parse them properly.
+  const yearOf = (p: Post) => parsePostDate(p.date)?.getFullYear() ?? null;
 
   return (
     <main className="max-w-4xl w-full mx-auto px-4 pt-8 pb-24 sm:py-12">
@@ -302,6 +338,24 @@ export default async function AuthorPage({
         </section>
       )}
 
+      {/* Books (facts: title and year) */}
+      {profile.books && profile.books.length > 0 && (
+        <section className="mb-10">
+          <div className="flex items-baseline gap-3 mb-4">
+            <h2 className="text-base font-semibold text-gray-900 dark:text-white">Books</h2>
+            <span className="text-xs text-gray-400 dark:text-gray-500">{profile.books.length}</span>
+          </div>
+          <ul>
+            {profile.books.map((b) => (
+              <li key={b.title} className="flex items-start gap-3 py-2.5 border-b border-gray-100 dark:border-gray-800/60 last:border-b-0">
+                <span className="text-xs text-gray-400 dark:text-gray-500 w-20 flex-shrink-0 tabular-nums pt-0.5">{b.year}</span>
+                <span className="text-sm text-gray-800 dark:text-gray-200 italic leading-snug">{b.title}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {/* Posts grouped by source */}
       {bySource.map(([source, sourcePosts]) => (
         <section key={source} className="mb-10">
@@ -314,6 +368,39 @@ export default async function AuthorPage({
             )}
             <span className="text-xs text-gray-400 dark:text-gray-500">{sourcePosts.length}</span>
           </div>
+          {source === 'chronicle' ? (
+            // All the Chronicles, a year at a time (owner direction,
+            // 2026-12-03) — 864 titles in one list was unreadable.
+            <div>
+              {[...new Set(sourcePosts.map((p) => yearOf(p)))].map((year, i) => {
+                const inYear = sourcePosts.filter((p) => yearOf(p) === year);
+                return (
+                  <details key={String(year)} open={i === 0} className="border-b border-gray-100 dark:border-gray-800/60">
+                    <summary className="cursor-pointer py-2.5 min-h-[44px] flex items-baseline gap-3 text-sm text-gray-900 dark:text-gray-100">
+                      <span className="font-semibold tabular-nums">{year ?? 'Undated'}</span>
+                      <span className="text-xs text-gray-400 dark:text-gray-500">{inYear.length}</span>
+                    </summary>
+                    <div className="pb-3">
+                      {inYear.map((post) => (
+                        <Link
+                          key={post.slug}
+                          href={`/post/${post.slug}`}
+                          className="group flex items-start gap-3 py-2 min-h-[44px] hover:bg-gray-50 dark:hover:bg-gray-900/40 -mx-2 px-2 rounded transition-colors"
+                        >
+                          <span className="text-xs text-gray-400 dark:text-gray-500 w-20 flex-shrink-0 tabular-nums pt-0.5">
+                            {parsePostDate(post.date)?.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) ?? ''}
+                          </span>
+                          <span className="text-sm text-gray-800 dark:text-gray-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug flex-1 min-w-0">
+                            {post.title}
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  </details>
+                );
+              })}
+            </div>
+          ) : (
           <div className="space-y-px">
             {sourcePosts.slice(0, 100).map((post) => (
               <Link
@@ -321,9 +408,9 @@ export default async function AuthorPage({
                 href={`/post/${post.slug}`}
                 className="group flex items-start gap-3 py-2.5 min-h-[44px] border-b border-gray-50 dark:border-gray-800/60 last:border-b-0 hover:bg-gray-50 dark:hover:bg-gray-900/40 -mx-2 px-2 rounded transition-colors"
               >
-                {post.date && (
+                {parsePostDate(post.date) && (
                   <span className="text-xs text-gray-400 dark:text-gray-500 w-20 flex-shrink-0 tabular-nums pt-0.5">
-                    {new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short' })}
+                    {parsePostDate(post.date)!.toLocaleDateString('en-US', { year: 'numeric', month: 'short' })}
                   </span>
                 )}
                 <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium flex-shrink-0 mt-0.5 ${SOURCE_COLORS[post.source]}`}>
@@ -343,6 +430,7 @@ export default async function AuthorPage({
               </Link>
             )}
           </div>
+          )}
         </section>
       ))}
     </main>
