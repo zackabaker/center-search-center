@@ -183,7 +183,8 @@ function parseChronicle(html, vwSlug) {
     .replace(/Share\s*\|\s*/gi, '')
     .trim();
 
-  const url = `https://anthropoetics.ucla.edu/views/${vwSlug}/`;
+  // Anthropoetics moved to anthropoetics.org (late 2026); link the new home.
+  const url = `https://anthropoetics.org/chronicles/chronicle${Number(String(vwSlug).replace(/\D/g, ''))}/`;
   return { num, vwSlug, title, date, content, url };
 }
 

@@ -9,6 +9,7 @@
 import fs from 'fs';
 import path from 'path';
 import { Post, HIDDEN_SOURCES } from './types';
+import { modernizeAnthropoeticsUrl } from './anthropoetics';
 
 // Module-level cache — populated on first call and reused for the lifetime
 // of the Node.js process. JSON.parse of the prebuilt cache is ~50x faster than
@@ -18,6 +19,10 @@ let _postsCache: Post[] | null = null;
 // Gans's first two Chronicles carry no title at the source, which reached the
 // site as the literal "[None]". Name them by the column and their number.
 function nameUntitled(p: Post): Post {
+  if (p.url) {
+    const url = modernizeAnthropoeticsUrl(p.url);
+    if (url !== p.url) p = { ...p, url };
+  }
   if (p.title && p.title !== '[None]') return p;
   const n = /^clr-(\d+)$/.exec(p.slug)?.[1];
   return { ...p, title: n ? `Chronicles of Love and Resentment, No. ${n}` : 'Untitled' };

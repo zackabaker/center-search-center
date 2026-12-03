@@ -5,6 +5,7 @@ import TermLink from '@/components/TermLink';
 import { CS_TERMS_SORTED, TERM_TO_CONCEPT_SLUG } from '@/lib/cs-terms';
 import { GLOSSARY_LINK_TERMS } from '@/data/guide/glossary-link-terms';
 import { splitPostParagraphs } from '@/lib/post-paragraphs';
+import { modernizeAnthropoeticsUrl } from '@/lib/anthropoetics';
 
 interface PostContentProps {
   content: string;
@@ -186,14 +187,14 @@ function renderInline(
   while ((m = LINK_RE.exec(text)) !== null) {
     if (m.index > last) out.push(...renderEmphasis(text.slice(last, m.index), linkedAlready, paraIdx, allowTerms, `e${paraIdx}-${k}`));
     if (m[2]) {
-      out.push(<a key={`ml${paraIdx}-${k++}`} href={m[2]} target="_blank" rel="noopener noreferrer" className={INLINE_LINK_CLASS}>{m[1]}</a>);
+      out.push(<a key={`ml${paraIdx}-${k++}`} href={modernizeAnthropoeticsUrl(m[2])} target="_blank" rel="noopener noreferrer" className={INLINE_LINK_CLASS}>{m[1]}</a>);
     } else if (m[3]) {
       // Trim trailing sentence punctuation so it isn't swallowed into the href.
       let url = m[3];
       let trail = '';
       const tm = url.match(/[.,;:!?]+$/);
       if (tm) { trail = tm[0]; url = url.slice(0, -trail.length); }
-      out.push(<a key={`bu${paraIdx}-${k++}`} href={url} target="_blank" rel="noopener noreferrer" className={`${INLINE_LINK_CLASS} break-all`}>{url}</a>);
+      out.push(<a key={`bu${paraIdx}-${k++}`} href={modernizeAnthropoeticsUrl(url)} target="_blank" rel="noopener noreferrer" className={`${INLINE_LINK_CLASS} break-all`}>{url}</a>);
       if (trail) out.push(<span key={`tr${paraIdx}-${k++}`}>{trail}</span>);
     }
     last = LINK_RE.lastIndex;

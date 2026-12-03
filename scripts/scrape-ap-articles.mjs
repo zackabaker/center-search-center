@@ -371,7 +371,8 @@ async function scrapeIssue(issueCode, existingSlugs) {
       title: info.title,
       date,
       content,
-      url: `https://anthropoetics.ucla.edu/${issueCode}/${info.articleSlug}/`,
+      // Anthropoetics moved to anthropoetics.org (late 2026); link the new home.
+      url: `https://anthropoetics.org/journal/ap-vol-${Number(issueCode.slice(2, 4))}/${issueCode}/${info.articleSlug}/`,
     });
 
     console.log(`      ✓ ${content.length} chars`);

@@ -34,7 +34,7 @@ export default function Home() {
         hasPart: {
           '@type': 'Collection',
           name: 'Reference: Chronicles of Love & Resentment and Anthropoetics',
-          creator: { '@type': 'Person', name: 'Eric Gans', url: 'https://center.study/author/gans', sameAs: 'http://anthropoetics.ucla.edu/' },
+          creator: { '@type': 'Person', name: 'Eric Gans', url: 'https://center.study/author/gans', sameAs: ['https://en.wikipedia.org/wiki/Eric_Gans', 'https://www.wikidata.org/wiki/Q5386556'] },
         },
         inLanguage: 'en',
         about: {
