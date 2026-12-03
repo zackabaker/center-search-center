@@ -52,6 +52,10 @@ export default async function TutorRoom() {
       <RoomHead title="Tutor">
         The tutor at <Link href="/oracle" className="underline">/oracle</Link>: what it has cost, what people ask it, and what its search finds. A question after a quiet hour costs about $6.75 because the whole canon is loaded again; within the hour each costs about 30¢. Answers served from the archive or kept by you cost nothing.
       </RoomHead>
+      <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+        {'Questions asked from a concept page, or while the tutor is paused, still go to the older answer path: '}
+        <Link href="/analytics/answers" className="underline">its answers and switch →</Link>
+      </p>
 
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className={tile}>

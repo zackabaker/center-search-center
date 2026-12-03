@@ -783,6 +783,26 @@ async function loadStudyData(): Promise<StudyData | null> {
   // Searches-per-day fallback before search:day existed, computed from the
   // retained raw log.
   const logByDay = new Map<string, { n: number; mine: number }>();
+  // Scripted bursts: one client firing searches from many fresh tabs at once
+  // (2026-12-02: 171 searches, 171 "searchers", all in the same minute). No
+  // reader does that, so any minute with 8+ different searchers is left out
+  // of the reader counts and the day lists.
+  const minuteSids = new Map<number, Set<string>>();
+  for (const s of searchLog) {
+    if (s.mine) continue;
+    const m = Math.floor(s.t / 60_000);
+    const set = minuteSids.get(m) ?? new Set<string>();
+    set.add(s.sid ?? `t${s.t}`);
+    minuteSids.set(m, set);
+  }
+  const burstMinutes = new Set([...minuteSids].filter(([, v]) => v.size >= 8).map(([m]) => m));
+  const isBurst = (s: RawSearch) => !s.mine && burstMinutes.has(Math.floor(s.t / 60_000));
+  const burstByDay = new Map<string, number>();
+  for (const s of searchLog) {
+    if (!isBurst(s)) continue;
+    const d = new Date(s.t).toISOString().slice(0, 10);
+    burstByDay.set(d, (burstByDay.get(d) ?? 0) + 1);
+  }
   for (const s of searchLog) {
     const d = new Date(s.t).toISOString().slice(0, 10);
     const row = logByDay.get(d) ?? { n: 0, mine: 0 };
@@ -826,7 +846,7 @@ async function loadStudyData(): Promise<StudyData | null> {
       // max() rather than prefer-aggregate: on the deploy day the aggregate
       // only counts post-deploy searches while the retained log has the
       // whole day; the two sources count the same events, never summed.
-      searches: Math.max(num(sday.n), fromLog?.n ?? 0),
+      searches: Math.max(0, Math.max(num(sday.n), fromLog?.n ?? 0) - (burstByDay.get(day) ?? 0)),
       searchesMine: Math.max(num(sday.mine), fromLog?.mine ?? 0),
       opens: num(conv.open),
       reads: num(conv.read),
@@ -893,7 +913,7 @@ async function loadStudyData(): Promise<StudyData | null> {
   const byDay = new Map<string, SearchDay>();
   const sidsByDay = new Map<string, Set<string>>();
   for (const s of searchLog) {
-    if (s.mine) continue;
+    if (s.mine || isBurst(s)) continue;
     const day = etDay.format(s.t);
     let row = byDay.get(day);
     if (!row) {

@@ -127,9 +127,12 @@ export default function TrendsPanel({
     const dReads = delta(days, readerReads);
     const dClicks = delta([...google].reverse(), (g) => g.clicks);
 
-    // All-time headline = the whole series' total, not the delta window.
+    // The headline is an average per unit the chart is titled in ("/ day",
+    // "/ week"), so it reads on the same scale as the line under it. It used to
+    // be the 7-day total under a "/ day" title (owner confusion, 2026-12-03).
     const total = (pts: TrendPoint[]) => pts.reduce((a, p) => a + p.value, 0);
-    const head = (pts: TrendPoint[], d: { cur: number }) => (range === 'all' ? total(pts) : d.cur);
+    const head = (pts: TrendPoint[], d: { cur: number }) =>
+      Math.round(range === 'all' ? total(pts) / Math.max(1, pts.length) : d.cur / span);
     // With no earlier period to set the number against (the site's own
     // counting began in late October), say so instead of showing nothing.
     const since = (pts: TrendPoint[]) =>
@@ -209,9 +212,9 @@ export default function TrendsPanel({
         )}
       </div>
       <p className="mt-2 text-xs text-gray-400 dark:text-gray-600">
-        {range === '30d' && <>{'Headline = last 7 days; change is against the 7 before. '}</>}
-        {range === '90d' && <>{'Headline = last 30 days; change is against the 30 before. '}</>}
-        {range === 'all' && <>{'Headline = total. Searches cover the full retained log; the rest begins with the site’s own instrumentation (late Oct). '}</>}
+        {range === '30d' && <>{'Big number = average per day over the last 7 days; change is against the 7 before. '}</>}
+        {range === '90d' && <>{'Big number = average per day over the last 30 days; change is against the 30 before. '}</>}
+        {range === 'all' && <>{'Big number = average per week. Searches cover the full retained log; the rest begins with the site’s own instrumentation (late Oct). '}</>}
         {'Readers are people, not tabs: visits with a real tap, key or mouse move from Nov 18; before that, visits that came from somewhere or opened more than one page. Yours are excluded throughout. A read = at least half the text and 90+ seconds.'}
         {withGoogle && ' Google’s numbers run about two days behind.'}
       </p>

@@ -19,7 +19,7 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
   if (!s) {
     return (
       <>
-        <p className="text-sm"><Link href="/analytics/sessions" className="text-gray-500 underline">← Visits</Link></p>
+        <p className="text-sm"><Link href="/analytics/journeys" className="text-gray-500 underline">← Journeys</Link></p>
         <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">
           That visit is no longer in the retained log — the raw trail only reaches back about three weeks.
         </p>
@@ -32,7 +32,7 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
 
   return (
     <>
-      <p className="text-sm"><Link href="/analytics/sessions" className="text-gray-500 underline">← Visits</Link></p>
+      <p className="text-sm"><Link href="/analytics/journeys" className="text-gray-500 underline">← Journeys</Link></p>
       <div className="mt-4">
         <SessionCard s={s} />
       </div>

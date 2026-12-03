@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { loadConsole } from '../load';
-import { JourneyCard, RoomHead, Unavailable, fold, sessionHref, timeET, topJourneys } from '../ui';
+import { JourneyCard, RoomHead, Unavailable, fold, sessionHref, timeET } from '../ui';
+import { HUMAN_EPOCH } from '../data';
 import { readGscSnapshot } from '@/lib/gsc';
 
 // /analytics/journeys — the week's most engaged visits as readable cards
@@ -13,16 +14,34 @@ export default async function JourneysPage() {
   const data = await loadConsole();
   if (!data) return <Unavailable />;
   const gsc = await readGscSnapshot().catch(() => null);
-  // The week's 12 most engaged visits, shown newest first (owner direction,
-  // 2026-11-29: ranked by engagement, the order read as random).
-  const journeys = topJourneys(data, 12).sort((a, b) => b.start - a.start);
+  // Every reader visit of the last 7 days, newest first (owner direction,
+  // 2026-12-03: Journeys replaces the Visits list). A reader is a person —
+  // a real tap, key or mouse move — never a crawler or the owner. Visits that
+  // opened one page and did nothing else are counted, not drawn as cards.
+  const weekAgo = data.generatedAt - 7 * 86_400_000;
+  const readers = data.allSessions.filter(
+    (s) => s.kind === 'live' && !s.mine && !s.crawler && s.end >= weekAgo && (s.start < HUMAN_EPOCH || s.human),
+  );
+  const fuller = readers.filter((s) => s.pages > 1 || s.searches > 0 || s.texts > 0);
+  const onePage = readers.length - fuller.length;
+  const journeys = fuller.sort((a, b) => b.start - a.start).slice(0, 150);
+  const oldest = data.allSessions.reduce((m, s) => (s.kind === 'live' ? Math.min(m, s.start) : m), Infinity);
   const f = data.beginFunnel;
 
   return (
     <>
       <RoomHead title="Journeys">
-        The week’s most engaged visits, newest first, each as one card: who they are (what they typed on /begin), where they came from, and what they actually did. “Read” is strict: at least halfway down the text and 90+ seconds on it.
+        Every reader visit of the last 7 days, newest first, each as one card: who they are (what they typed on /begin), where they came from, and what they actually did. “Read” is strict: at least halfway down the text and 90+ seconds on it.
       </RoomHead>
+      <p className="mt-3 text-sm text-gray-700 dark:text-gray-300">
+        <span className="font-medium tabular-nums">{readers.length}</span>{' reader visits in the last 7 days: '}
+        <span className="font-medium tabular-nums">{fuller.length}</span>{' went past the first page (below), '}
+        <span className="font-medium tabular-nums">{onePage}</span>{' looked at one page and left.'}
+        {journeys.length < fuller.length && <>{` Showing the newest ${journeys.length}.`}</>}
+        {Number.isFinite(oldest) && oldest > weekAgo && (
+          <span className="ml-1.5 text-xs text-gray-400">{`(the retained log only reaches back to ${timeET.format(oldest)})`}</span>
+        )}
+      </p>
       {f.generated > 0 && (
         <p className="mt-3 text-sm text-gray-700 dark:text-gray-300">
           {'Reading paths lately: '}
@@ -35,7 +54,7 @@ export default async function JourneysPage() {
       )}
       <ol className="mt-4 space-y-3">
         {journeys.map((s) => <JourneyCard key={s.id} s={s} gsc={gsc} />)}
-        {journeys.length === 0 && <li className="text-sm text-gray-400">No engaged visits in the last 7 days.</li>}
+        {journeys.length === 0 && <li className="text-sm text-gray-400">No reader visits beyond one page in the last 7 days.</li>}
       </ol>
 
       <details className="mt-8">

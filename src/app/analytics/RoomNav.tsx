@@ -14,10 +14,8 @@ const ROOMS: [href: string, label: string, alsoUnder?: string][] = [
   ['/analytics/x', 'X'],
   ['/analytics/growth', 'Growth'],
   ['/analytics/reading', 'Reading', '/analytics/post/'],
-  ['/analytics/journeys', 'Journeys'],
-  ['/analytics/answers', 'Answers'],
+  ['/analytics/journeys', 'Journeys', '/analytics/session/'],
   ['/analytics/ai', 'AI'],
-  ['/analytics/sessions', 'Visits', '/analytics/session/'],
   ['/analytics/people', 'People'],
   ['/analytics/tutor', 'Tutor'],
 ];
