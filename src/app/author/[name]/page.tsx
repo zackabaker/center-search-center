@@ -79,7 +79,7 @@ const BAKER: AuthorProfile = {
 // Resentment" (the chronicle source) anchor the field center.study extends.
 const GANS: AuthorProfile = {
   name: 'Eric Gans',
-  bio: 'Eric Gans introduced the originary hypothesis in The Origin of Language (1981), founded the journal Anthropoetics in 1995, and wrote the "Chronicles of Love and Resentment" from 1996 to 2019.',
+  bio: 'Eric Gans introduced the originary hypothesis in The Origin of Language (1981), founded the journal Anthropoetics in 1995, and has written the "Chronicles of Love and Resentment" since 1995.',
   sources: ['chronicle', 'ap'] as ContentSource[],
   selectPosts: (all) => all.filter((p) => p.source === 'chronicle' || /\beric gans\b/i.test(p.author ?? '')),
   links: [
