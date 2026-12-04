@@ -12,7 +12,10 @@
 // Every mapped address in the archive was checked to load on 2026-12-03.
 
 // Articles the new site re-slugged.
-const RENAMED: Record<string, string> = { 'ap0102/bench102': 'ap0102/bench0102' };
+const RENAMED: Record<string, string> = {
+  'ap2801/benchmarks': 'ap2801/bench2801',
+  'ap3001/kawahara3001': 'ap3001/3001kawahara',
+};
 // Old pages that have no counterpart on the new site.
 const GONE = /^\/(?:apsearch|copyrigh|cl)(?:[/.]|$)/i;
 
@@ -23,17 +26,21 @@ export function modernizeAnthropoeticsUrl(url: string): string;
 export function modernizeAnthropoeticsUrl(url: string | undefined): string | undefined;
 export function modernizeAnthropoeticsUrl(url: string | undefined): string | undefined {
   if (!url || !OLD.test(url)) return url;
-  const p = url.replace(OLD, '');
-  const vw = /^\/views\/vw(\d+)/i.exec(p);
+  // Some archived links run into citation junk ("…/&rft.language=…").
+  const p = url.replace(OLD, '').replace(/&.*$/, '');
+  const vw = /^\/views\/(?:vw|view)(\d+)/i.exec(p);
   if (vw) return `${NEW}/chronicles/chronicle${Number(vw[1])}/`;
-  if (/^\/(?:category\/)?views\/?$/i.test(p)) return `${NEW}/chronicles-home/`;
+  if (/^\/(?:category\/)?views(?:\/(?:home\.html?|html|index\.html?)?)?$/i.test(p)) return `${NEW}/chronicles-home/`;
   const ap = /^\/(?:category\/)?ap(\d\d)(\d\d)\/?(.*)$/i.exec(p);
   if (ap) {
     const issue = `ap${ap[1]}${ap[2]}`;
     let rest = ap[3].replace(/(^|\/)index\.html?$/i, '$1').replace(/\.html?$/i, '/').replace(/#.*$/, '');
     if (!rest || rest === '/') return `${NEW}/category/journal/ap-vol-${Number(ap[1])}/${issue}/`;
     const slug = rest.replace(/\/$/, '');
-    rest = (RENAMED[`${issue}/${slug}`]?.split('/')[1] ?? slug) + '/';
+    // An issue's editor's note: "1601bench" became "bench1601", and "bench302"
+    // became "bench0302" (all but the very first, bench101).
+    const bench = /^(\d{4})bench$/i.exec(slug)?.[1] ?? (slug !== 'bench101' ? /^bench(\d{3})$/i.exec(slug)?.[1]?.padStart(4, '0') : undefined);
+    rest = (RENAMED[`${issue}/${slug}`]?.split('/')[1] ?? (bench ? `bench${bench}` : slug)) + '/';
     return `${NEW}/journal/ap-vol-${Number(ap[1])}/${issue}/${rest}`;
   }
   if (p === '' || p === '/' || p.startsWith('/?') || GONE.test(p)) return `${NEW}/`;
