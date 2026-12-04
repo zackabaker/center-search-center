@@ -1,3 +1,4 @@
+import { after } from 'next/server';
 import { getKV } from '@/lib/kv';
 import { getPostBySlug, getPublicPosts } from '@/lib/parser';
 import { aiAgentKind, aiReferrer, isAiProduct, type AiAgentKind } from '@/lib/ai-agents';
@@ -655,16 +656,40 @@ export async function fetchPostData(slug: string): Promise<PostData | null> {
   };
 }
 
-// The console is several pages over one dataset; a warm instance reuses a
-// fetch for half a minute so moving between rooms is quick.
+// The console is several pages over one dataset, and building it means
+// pulling ~25k raw log rows from the store. A warm instance keeps the result:
+// fresh for 5 minutes; after that the stale copy is served at once while a
+// rebuild runs behind it (up to an hour old — then it waits). Concurrent
+// requests share one in-flight build instead of each starting their own.
 let memo: { at: number; data: StudyData } | null = null;
-const MEMO_MS = 30_000;
+let inflight: Promise<StudyData | null> | null = null;
+const FRESH_MS = 5 * 60_000;
+const STALE_MS = 60 * 60_000;
+
+function rebuild(): Promise<StudyData | null> {
+  inflight ??= loadStudyData()
+    .then((data) => {
+      if (data) memo = { at: Date.now(), data };
+      return data;
+    })
+    .finally(() => {
+      inflight = null;
+    });
+  return inflight;
+}
 
 export async function fetchStudyData(): Promise<StudyData | null> {
-  if (memo && Date.now() - memo.at < MEMO_MS) return memo.data;
-  const data = await loadStudyData();
-  if (data) memo = { at: Date.now(), data };
-  return data;
+  const age = memo ? Date.now() - memo.at : Infinity;
+  if (memo && age < FRESH_MS) return memo.data;
+  if (memo && age < STALE_MS) {
+    try {
+      after(() => rebuild().catch(() => {}));
+    } catch {
+      void rebuild().catch(() => {});
+    }
+    return memo.data;
+  }
+  return rebuild();
 }
 
 async function loadStudyData(): Promise<StudyData | null> {
@@ -718,6 +743,7 @@ async function loadStudyData(): Promise<StudyData | null> {
   }
   for (let i = 0; i < FOF_DAYS; i++) pc.hgetall(`fof:${dayKeys[i]}`);
 
+  const t0 = Date.now();
   let ra: unknown[];
   let rb: unknown[];
   let rc: unknown[];
@@ -727,6 +753,7 @@ async function loadStudyData(): Promise<StudyData | null> {
     return null;
   }
 
+  const tFetch = Date.now();
   // --- raw logs ---
   const searchLog = parseSearchLog(rb[6]);
   const activityLog = parseActivityLog(rb[7]);
@@ -976,6 +1003,7 @@ async function loadStudyData(): Promise<StudyData | null> {
   const topAll = toTop(rb[3], 15);
 
   // --- sessions ---
+  const tSess0 = Date.now();
   const live = buildSessions(activityLog, searchLog, beginPaths);
   const legacy = buildLegacySessions(searchLog);
   const allSessions = [...live, ...legacy];
@@ -984,6 +1012,7 @@ async function loadStudyData(): Promise<StudyData | null> {
   for (const s of live) {
     if (s.sid) (episodes[s.sid] ??= []).push({ id: s.id, start: s.start, end: s.end });
   }
+  const tSess1 = Date.now();
 
   // --- what's working / what isn't -------------------------------------
   // From the durable day-hashes: who sends visits (ref:<host>) and which of
@@ -1196,6 +1225,10 @@ async function loadStudyData(): Promise<StudyData | null> {
     }
   }
 
+  console.log(
+    `[analytics] build fetch=${tFetch - t0}ms pre-sessions=${tSess0 - tFetch}ms sessions=${tSess1 - tSess0}ms rest=${Date.now() - tSess1}ms` +
+      ` rows: activity=${activityLog.length} search=${searchLog.length} sessions=${allSessions.length}`,
+  );
   return {
     generatedAt: Date.now(),
     days,

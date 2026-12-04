@@ -33,6 +33,7 @@ export default function RoomNav() {
           <Link
             key={href}
             href={href}
+            prefetch={false}
             aria-current={active ? 'page' : undefined}
             className={
               active
