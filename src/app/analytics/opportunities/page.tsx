@@ -2,7 +2,7 @@ import { loadConsole } from '../load';
 import OppList from '../OppList';
 import { RoomHead, Unavailable, fold } from '../ui';
 import { readGscSnapshot } from '@/lib/gsc';
-import { KIND_LABEL, buildOpportunities, oppStatuses } from '@/lib/opportunities';
+import { KIND_LABEL, autoStatuses, buildOpportunities, oppStatuses } from '@/lib/opportunities';
 
 // /analytics/opportunities — findings turned into to-dos. Every unmet-demand
 // signal the console collects, in one list, strongest first, each with its
@@ -14,8 +14,9 @@ export const dynamic = 'force-dynamic';
 export default async function OpportunitiesPage() {
   const data = await loadConsole();
   if (!data) return <Unavailable />;
-  const [gsc, statuses] = await Promise.all([readGscSnapshot(), oppStatuses()]);
+  const [gsc, stored] = await Promise.all([readGscSnapshot(), oppStatuses()]);
   const all = buildOpportunities(data, gsc);
+  const statuses = { ...autoStatuses(all), ...stored };
   const item = (o: (typeof all)[number]) => ({
     id: o.id, kindLabel: KIND_LABEL[o.kind], title: o.title, evidence: o.evidence, fix: o.fix, links: o.links,
     status: statuses[o.id],

@@ -93,7 +93,9 @@ export type SearchDay = {
   n: number;
   nAsk: number;
   sids: number;  // distinct searcher tabs that day (0 = none carried an id)
-  items: SearchHit[]; // chronological within the day
+  nOpened: number; // searches followed by opening a text or concept page
+  nRead: number;   // searches followed by finishing a text (the "read" bar)
+  items: (SearchHit & { out?: 'opened' | 'read' })[]; // chronological within the day
 };
 
 export type SessionView = {
@@ -156,6 +158,9 @@ export type StudyData = {
   completion: { n: number; reach75: number }; // all texts, 30d
   missing: { path: string; n: number }[]; // 404s, 14d
   devices: { m: number; d: number };
+  // The same mix among readers only (sessions with a real tap, key or mouse
+  // move), from the retained trail; languages logged from 2026-12-03.
+  readerMix: { since: number; sessions: number; m: number; d: number; langs: { l: string; n: number }[] };
   langs: { l: string; n: number }[];
   weakAsks: number;
 };
@@ -215,7 +220,7 @@ const CLEAN_PATH = /^\/(?![/\\])/;
 export const HUMAN_DAY = '2026-11-18';
 export const HUMAN_EPOCH = Date.parse(`${HUMAN_DAY}T00:00:00Z`);
 
-type RawActivity = { sid: string; path: string; mine?: boolean; ref?: string; ev?: string; d?: string; h?: boolean; t: number };
+type RawActivity = { sid: string; path: string; mine?: boolean; ref?: string; ev?: string; d?: string; l?: string; h?: boolean; t: number };
 type RawSearch = { q: string; mode: string; mine: boolean; n?: number; sid?: string; t: number };
 
 function buildSessions(activity: RawActivity[], searches: RawSearch[], begins: BeginHit[]): SessionView[] {
@@ -454,6 +459,7 @@ function parseActivityLog(raw: unknown): RawActivity[] {
       ref: typeof e.ref === 'string' ? e.ref : undefined,
       ev: typeof e.ev === 'string' ? e.ev : undefined,
       d: typeof e.d === 'string' ? e.d : undefined,
+      l: typeof e.l === 'string' ? e.l : undefined,
       h: e.h === 1 || e.h === true || undefined,
       t: e.t as number,
     })) as RawActivity[];
@@ -823,7 +829,24 @@ async function loadStudyData(): Promise<StudyData | null> {
     minuteSids.set(m, set);
   }
   const burstMinutes = new Set([...minuteSids].filter(([, v]) => v.size >= 8).map(([m]) => m));
-  const isBurst = (s: RawSearch) => !s.mine && burstMinutes.has(Math.floor(s.t / 60_000));
+  // The same script, slower (2026-12-02 2:12–2:20 PM: 38 searches, 38 tabs;
+  // 2026-11-24: 14 and 14): each search from a tab that never searched again
+  // and never showed a real tap, key or mouse move, with 6+ others like it
+  // inside 10 minutes. A reader's fresh-tab search almost never has company.
+  const humanSids = new Set<string>();
+  for (const a of activityLog) if (a.h || a.ev === 'human') humanSids.add(a.sid);
+  const perSid = new Map<string, number>();
+  for (const s of searchLog) if (s.sid) perSid.set(s.sid, (perSid.get(s.sid) ?? 0) + 1);
+  const lone = searchLog
+    .filter((s) => !s.mine && s.sid && perSid.get(s.sid) === 1 && !humanSids.has(s.sid))
+    .sort((a, b) => a.t - b.t);
+  const loneBurst = new Set<RawSearch>();
+  const WIN_MS = 10 * 60_000;
+  for (let i = 0, j = 0; i < lone.length; i++) {
+    while (lone[i].t - lone[j].t > WIN_MS) j++;
+    if (i - j + 1 >= 7) for (let k = j; k <= i; k++) loneBurst.add(lone[k]);
+  }
+  const isBurst = (s: RawSearch) => !s.mine && (burstMinutes.has(Math.floor(s.t / 60_000)) || loneBurst.has(s));
   const burstByDay = new Map<string, number>();
   for (const s of searchLog) {
     if (!isBurst(s)) continue;
@@ -936,6 +959,30 @@ async function loadStudyData(): Promise<StudyData | null> {
   // Readers' searches, grouped by ET day — the owner reads this console in ET,
   // so "yesterday" should mean his yesterday, not UTC's. His own searches are
   // left out entirely (they're noise in "what are readers looking for").
+  // What each search led to, from the same tab's trail: a text finished
+  // within two hours ("read"), else a text or concept page opened within ten
+  // minutes ("opened").
+  const trailBySid = new Map<string, { t: number; read: boolean }[]>();
+  for (const a of activityLog) {
+    if (a.mine) continue;
+    const read = a.ev === 'read';
+    const opened = !a.ev && /^\/(post|concepts|glossary|begin\/p)\//.test(a.path);
+    const picked = !!a.ev && a.ev.startsWith('pick');
+    if (!read && !opened && !picked) continue;
+    (trailBySid.get(a.sid) ?? trailBySid.set(a.sid, []).get(a.sid)!).push({ t: a.t, read });
+  }
+  const outcomeOf = (s: RawSearch): 'read' | 'opened' | undefined => {
+    const trail = s.sid ? trailBySid.get(s.sid) : undefined;
+    if (!trail) return undefined;
+    let out: 'read' | 'opened' | undefined;
+    for (const x of trail) {
+      const dt = x.t - s.t;
+      if (dt <= 0) continue;
+      if (x.read && dt <= 2 * 3_600_000) return 'read';
+      if (!x.read && dt <= 10 * 60_000) out = 'opened';
+    }
+    return out;
+  };
   const etDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }); // YYYY-MM-DD
   const byDay = new Map<string, SearchDay>();
   const sidsByDay = new Map<string, Set<string>>();
@@ -945,14 +992,17 @@ async function loadStudyData(): Promise<StudyData | null> {
     let row = byDay.get(day);
     if (!row) {
       if (byDay.size >= 14) continue; // newest-first log → first 14 distinct days
-      row = { day, n: 0, nAsk: 0, sids: 0, items: [] };
+      row = { day, n: 0, nAsk: 0, sids: 0, nOpened: 0, nRead: 0, items: [] };
       byDay.set(day, row);
       sidsByDay.set(day, new Set());
     }
     row.n += 1;
     if (s.mode === 'ask') row.nAsk += 1;
     if (s.sid) sidsByDay.get(day)?.add(s.sid);
-    if (row.items.length < 120) row.items.push(s);
+    const out = outcomeOf(s);
+    if (out === 'read') row.nRead += 1;
+    if (out) row.nOpened += 1;
+    if (row.items.length < 120) row.items.push(out ? { ...s, out } : s);
   }
   const searchDays = [...byDay.values()];
   for (const d of searchDays) {
@@ -1095,6 +1145,30 @@ async function loadStudyData(): Promise<StudyData | null> {
       return post ? [{ slug, label: post.title, cur, prev: Math.max(0, mvPrev.get(slug) ?? 0) }] : [];
     })
     .slice(0, 8);
+  const readerMix = (() => {
+    const bySid = new Map<string, { d?: string; l?: string; human: boolean }>();
+    let since = Date.now();
+    for (const a of activityLog) {
+      if (a.mine) continue;
+      if (a.t < since) since = a.t;
+      const r = bySid.get(a.sid) ?? { human: false };
+      if (a.d && !r.d) r.d = a.d;
+      if (a.l && !r.l) r.l = a.l;
+      if (a.h || a.ev === 'human') r.human = true;
+      bySid.set(a.sid, r);
+    }
+    const mix = { since, sessions: 0, m: 0, d: 0, langs: [] as { l: string; n: number }[] };
+    const lc = new Map<string, number>();
+    for (const r of bySid.values()) {
+      if (!r.human) continue;
+      mix.sessions += 1;
+      if (r.d === 'm') mix.m += 1;
+      else if (r.d === 'd') mix.d += 1;
+      if (r.l) lc.set(r.l, (lc.get(r.l) ?? 0) + 1);
+    }
+    mix.langs = [...lc.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([l, n]) => ({ l, n }));
+    return mix;
+  })();
   const langs = [...langCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([l, n]) => ({ l, n }));
 
   const quality = deriveSourceQuality(readers);
@@ -1262,6 +1336,7 @@ async function loadStudyData(): Promise<StudyData | null> {
     missing,
     devices,
     langs,
+    readerMix,
     weakAsks,
   };
 }

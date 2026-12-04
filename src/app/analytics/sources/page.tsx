@@ -12,8 +12,6 @@ export default async function SourcesPage() {
   const data = await loadConsole();
   if (!data) return <Unavailable />;
   const gsc = await readGscSnapshot();
-  const deviceTotal = data.devices.m + data.devices.d;
-  const langTotal = data.langs.reduce((a, l) => a + l.n, 0);
 
   return (
     <>
@@ -57,13 +55,21 @@ export default async function SourcesPage() {
           </table>
         </div>
       )}
-      {deviceTotal > 0 && (
-        <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
-          {'Of '}{deviceTotal.toLocaleString('en-US')}{' new sessions since Nov 17: phones '}{share(data.devices.m, deviceTotal)}{', larger screens '}{share(data.devices.d, deviceTotal)}
-          {langTotal > 0 && <>{' · browser languages: '}{data.langs.map((l) => `${l.l} ${share(l.n, langTotal)}`).join(', ')}</>}
-          {'. This mix counts every tab, bots included — a language far out of line with your readership is a bot signature.'}
-        </p>
-      )}
+      {data.readerMix.sessions > 0 && (() => {
+        const rm = data.readerMix;
+        const devTotal = rm.m + rm.d;
+        const langTotal = rm.langs.reduce((a, l) => a + l.n, 0);
+        return (
+          <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+            {'Of '}{rm.sessions.toLocaleString('en-US')}{' reader visits since '}{dayLabel(new Date(rm.since).toISOString().slice(0, 10))}
+            {devTotal > 0 && <>{': phones '}{share(rm.m, devTotal)}{', larger screens '}{share(rm.d, devTotal)}</>}
+            {langTotal >= 10
+              ? <>{' · browser languages: '}{rm.langs.map((l) => `${l.l} ${share(l.n, langTotal)}`).join(', ')}</>
+              : <>{' · browser languages are recorded for readers from Dec 3 and show here once there are enough'}</>}
+            {'. Bots are left out.'}
+          </p>
+        );
+      })()}
 
       <h2 id="google" className={sub}>Google Search</h2>
       {gsc ? (

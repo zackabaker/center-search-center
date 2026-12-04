@@ -100,7 +100,7 @@ export async function POST(request: Request) {
 
   const mine = body.mine === true || (await isOwnerRequest(kv, request)) ? true : undefined;
   const now = Date.now();
-  const entry = JSON.stringify({ sid, path, mine, ref, ev, d: dev, h: human && !ev ? 1 : undefined, t: now });
+  const entry = JSON.stringify({ sid, path, mine, ref, ev, d: dev, l: lang, h: human && !ev ? 1 : undefined, t: now });
   const day = new Date(now).toISOString().slice(0, 10);
   const dayKey = `activity:day:${day}`;
   const uniqKey = `activity:uniq:${day}`;

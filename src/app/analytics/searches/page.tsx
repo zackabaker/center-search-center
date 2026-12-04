@@ -16,7 +16,7 @@ export default async function SearchesPage() {
   return (
     <>
       <RoomHead title="What readers search">
-        Every reader search, day by day (your own excluded). Open a day to read it in order. Letters tell searchers apart within a day: same letter, same visitor.
+        Every reader search, day by day (your own excluded). Open a day to read it in order. Letters tell searchers apart within a day: same letter, same visitor. “Opened” = a text or concept page within ten minutes; “read” = a text finished within two hours.
       </RoomHead>
       <div className="mt-4 space-y-2">
         {data.searchDays.map((d, i) => {
@@ -33,6 +33,7 @@ export default async function SearchesPage() {
                   {d.n}{' search'}{d.n === 1 ? '' : 'es'}
                   {d.nAsk > 0 && <>{' · '}{d.nAsk}{' AI'}</>}
                   {d.sids > 0 && <>{' · '}{d.sids}{' searcher'}{d.sids === 1 ? '' : 's'}</>}
+                  {d.n > 0 && <>{' · '}{d.nOpened}{' opened something · '}{d.nRead}{' led to a read'}</>}
                 </span>
                 {/* line-clamp (not truncate): nowrap text poisons every ancestor's
                     min-content width and forces the page wide on phones. */}
@@ -55,6 +56,8 @@ export default async function SearchesPage() {
                       <span className="text-xs uppercase tracking-wide text-gray-400">{s.mode === 'ask' ? 'ai' : 'kw'}</span>
                       <span className="min-w-0 break-words text-gray-800 dark:text-gray-200">“{s.q}”</span>
                       {typeof s.n === 'number' && s.n === 0 && <span className="text-xs text-rose-600 dark:text-rose-300">0 results</span>}
+                      {s.out === 'read' && <span className="text-xs font-medium text-emerald-700 dark:text-emerald-300">→ read a text</span>}
+                      {s.out === 'opened' && <span className="text-xs text-gray-500 dark:text-gray-400">→ opened a result</span>}
                       {href && <Link href={href} className="text-xs text-gray-500 underline">visit →</Link>}
                     </li>
                   );

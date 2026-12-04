@@ -13,6 +13,8 @@ import type { GscSnapshot } from './gsc';
 import type { StudyData } from '@/app/analytics/data';
 import { getPublicPosts } from './parser';
 import { contentWordsOf } from './search-index';
+import { findTopic } from './search-topics';
+import { splitCompounds } from './vocab';
 
 // A "0 results" search log is only true of the moment it happened — the
 // corpus or the search code may have moved on since (a page added, a search
@@ -24,6 +26,8 @@ import { contentWordsOf } from './search-index';
 let _lowerContents: string[] | null = null;
 function stillEmpty(query: string): boolean {
   if (!_lowerContents) _lowerContents = getPublicPosts().map((p) => p.content.toLowerCase());
+  if (findTopic(query)) return false; // a curated topic answers it now
+  query = splitCompounds(query);
   const phrase = query.toLowerCase().trim();
   const words = contentWordsOf(query);
   if (words.length === 0) return false;
@@ -157,6 +161,27 @@ export function buildOpportunities(data: StudyData, gsc: GscSnapshot | null): Op
   }
 
   return out.sort((a, b) => b.weight - a.weight);
+}
+
+// Fixes made in the code, so the list can file them as handled on its own.
+// A Google query's 28-day window still holds the impressions from before the
+// fix, so it is held as handled for 28 days; if it is still getting no clicks
+// after that, it comes back on its own.
+const FIXED_GOOGLE: Record<string, { on: string; what: string }> = {
+  'eric gans': { on: '2026-12-03', what: 'author page rebuilt for this name' },
+};
+const GOOGLE_HOLD_MS = 28 * 86_400_000;
+
+/** Items the code itself has answered: on-site searches a curated topic now
+ *  covers, and Google queries with a recorded fix still inside its window. */
+export function autoStatuses(all: Opp[]): Record<string, OppStatus> {
+  const out: Record<string, OppStatus> = {};
+  for (const o of all) {
+    if (o.kind === 'search' && findTopic(o.title)) out[o.id] = 'done';
+    const fix = o.kind === 'google' ? FIXED_GOOGLE[o.title.toLowerCase().trim()] : undefined;
+    if (fix && Date.now() - Date.parse(fix.on) < GOOGLE_HOLD_MS) out[o.id] = 'done';
+  }
+  return out;
 }
 
 export async function oppStatuses(): Promise<Record<string, OppStatus>> {

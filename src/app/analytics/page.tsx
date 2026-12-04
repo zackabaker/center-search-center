@@ -17,7 +17,7 @@ import { listDigests } from '@/lib/analytics-digest';
 import { readGscSnapshot } from '@/lib/gsc';
 import { readX } from '@/lib/x-analytics';
 import { readAllGrowth } from '@/lib/growth';
-import { KIND_LABEL, buildOpportunities, oppStatuses } from '@/lib/opportunities';
+import { KIND_LABEL, autoStatuses, buildOpportunities, oppStatuses } from '@/lib/opportunities';
 
 // /analytics — the overview. One screen: how the lines are moving, what the
 // week amounted to in sentences, the few things most worth doing, and the
@@ -67,7 +67,9 @@ export default async function AnalyticsPage() {
   // look right now.
   const freshJourney = topJourneys(data, 1, 36 * 3_600_000)[0] ?? null;
 
-  const openOpps = buildOpportunities(data, gsc).filter((o) => !statuses[o.id]);
+  const allOpps = buildOpportunities(data, gsc);
+  const auto = autoStatuses(allOpps);
+  const openOpps = allOpps.filter((o) => !statuses[o.id] && !auto[o.id]);
   const journeys = topJourneys(data, 3);
   const latestDay = data.searchDays[0];
   // The owner's notes, the corpus's own events (a new essay published), and
