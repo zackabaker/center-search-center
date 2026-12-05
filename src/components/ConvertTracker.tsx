@@ -76,7 +76,10 @@ export default function ConvertTracker() {
           send({ event: 'return', gap, ...(src ? { src } : {}) });
           // Mirror into the session trail so a visit card can say
           // "returning · Nd" (badge-only; same anonymous day-gap signal).
-          sendTrailEvent(`return:${Math.min(gap, 30)}`);
+          // The source rides along as a slug ("t.co" → "t-co") so the console
+          // can count returns by source among readers only.
+          const slug = src ? src.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 20).replace(/^-|-$/g, '') : '';
+          sendTrailEvent(`return:${Math.min(gap, 30)}${slug ? `:${slug}` : ''}`);
         }
       }
       if (!seen) {

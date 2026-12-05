@@ -29,7 +29,7 @@ export type DayRow = {
   reads: number;
   readsMine: number; // owner's own reads (":mine" shadow counter)
   follows: number;
-  returns: number;
+  returns: number | null; // returning readers; null before reader-only counting reaches the day
 };
 
 export type TermRow = { q: string; n: number };
@@ -98,6 +98,9 @@ export type DaySummary = {
   srch: number;   // reader searches
   opened: number; // …that opened a result or text
   read: number;   // …that led to a finished text
+  ret: number;    // reader visits from a browser back after 1–30 days
+  retAll: number; // every return ping that day, bots included
+  retSrc: Record<string, number>; // reader returns by first-visit source slug
   saved: boolean; // from the saved summary rather than the live trail
 };
 
@@ -181,6 +184,8 @@ export type StudyData = {
   // them; recorded from 2026-12-05, earlier returns count as "unknown".
   returnSources: { src: string; n: number }[];
   returns30: number;
+  returnPings30: number;
+  returnsSince: string; // first day the reader-only return count covers
   langs: { l: string; n: number }[];
   weakAsks: number;
 };
@@ -341,7 +346,7 @@ function buildSessions(activity: RawActivity[], searches: RawSearch[], begins: B
             } else if (e.ev === 'new') {
               firstVisit = true;
             } else if (e.ev.startsWith('return:')) {
-              const gap = Number(e.ev.slice('return:'.length));
+              const gap = Number(e.ev.split(':')[1]);
               if (Number.isFinite(gap)) returnGap = gap;
             }
             continue;
@@ -1173,26 +1178,41 @@ async function loadStudyData(): Promise<StudyData | null> {
   // summary:day:<day>; older days are read back from there.
   const today = dayKeys[0];
   const fromTrail = new Map<string, DaySummary>();
-  const blank = (day: string): DaySummary => ({ day, rv: 0, full: 0, m: 0, d: 0, langs: {}, srch: 0, opened: 0, read: 0, saved: false });
+  const blank = (day: string): DaySummary => ({ day, rv: 0, full: 0, m: 0, d: 0, langs: {}, srch: 0, opened: 0, read: 0, ret: 0, retAll: 0, retSrc: {}, saved: false });
   {
-    const bySid = new Map<string, { day: string; t: number; d?: string; l?: string; human: boolean; pages: number; deep: boolean }>();
+    const bySid = new Map<string, { day: string; t: number; d?: string; l?: string; human: boolean; pages: number; deep: boolean; ret: boolean; rsrc?: string }>();
     for (const a of activityLog) {
       if (a.mine) continue;
       // newest-first log → the last row seen for a sid is its earliest
-      const r = bySid.get(a.sid) ?? { day: dayOf(a.t), t: a.t, human: false, pages: 0, deep: false };
+      const r = bySid.get(a.sid) ?? { day: dayOf(a.t), t: a.t, human: false, pages: 0, deep: false, ret: false };
       if (a.t <= r.t) { r.t = a.t; r.day = dayOf(a.t); }
       if (a.d && !r.d) r.d = a.d;
       if (a.l && !r.l) r.l = a.l;
       if (a.h || a.ev === 'human') r.human = true;
       if (!a.ev) r.pages += 1;
       if (a.ev === 'read' || a.ev?.startsWith('pick')) r.deep = true;
+      if (a.ev?.startsWith('return')) {
+        r.ret = true;
+        const slug = a.ev.split(':')[2];
+        if (slug) r.rsrc = slug;
+      }
       bySid.set(a.sid, r);
     }
     const searched = new Set(searchLog.filter((x) => !x.mine && x.sid).map((x) => x.sid as string));
     for (const [sid, r] of bySid) {
+      if (r.ret) {
+        const row = fromTrail.get(r.day) ?? blank(r.day);
+        row.retAll += 1;
+        fromTrail.set(r.day, row);
+      }
       if (!r.human) continue;
       const row = fromTrail.get(r.day) ?? blank(r.day);
       row.rv += 1;
+      if (r.ret) {
+        row.ret += 1;
+        const k = r.rsrc ?? 'before';
+        row.retSrc[k] = (row.retSrc[k] ?? 0) + 1;
+      }
       if (r.pages > 1 || r.deep || searched.has(sid)) row.full += 1;
       if (r.d === 'm') row.m += 1;
       else if (r.d === 'd') row.d += 1;
@@ -1221,10 +1241,14 @@ async function loadStudyData(): Promise<StudyData | null> {
       if (day !== today && stored.v === undefined && (live.rv > 0 || live.srch > 0)) toSave.push(live);
     } else if (stored.v !== undefined) {
       const langsStored: Record<string, number> = {};
-      for (const [k, v] of Object.entries(stored)) if (k.startsWith('lang:')) langsStored[k.slice(5)] = num(v);
+      const retSrcStored: Record<string, number> = {};
+      for (const [k, v] of Object.entries(stored)) {
+        if (k.startsWith('lang:')) langsStored[k.slice(5)] = num(v);
+        else if (k.startsWith('rs:')) retSrcStored[k.slice(3)] = num(v);
+      }
       daySummaries.push({
         day, rv: num(stored.rv), full: num(stored.full), m: num(stored.m), d: num(stored.d), langs: langsStored,
-        srch: num(stored.srch), opened: num(stored.opened), read: num(stored.read), saved: true,
+        srch: num(stored.srch), opened: num(stored.opened), read: num(stored.read), ret: num(stored.ret), retAll: num(stored.retAll), retSrc: retSrcStored, saved: true,
       });
     }
   });
@@ -1233,8 +1257,9 @@ async function loadStudyData(): Promise<StudyData | null> {
       const ps = kv.pipeline();
       for (const r of toSave) {
         const key = `summary:day:${r.day}`;
-        const fields: Record<string, number> = { v: 1, rv: r.rv, full: r.full, m: r.m, d: r.d, srch: r.srch, opened: r.opened, read: r.read };
+        const fields: Record<string, number> = { v: 1, rv: r.rv, full: r.full, m: r.m, d: r.d, srch: r.srch, opened: r.opened, read: r.read, ret: r.ret, retAll: r.retAll };
         for (const [l, n] of Object.entries(r.langs)) fields[`lang:${l}`] = n;
+        for (const [k, n] of Object.entries(r.retSrc)) fields[`rs:${k}`] = n;
         ps.hset(key, fields);
         ps.expire(key, 60 * 60 * 24 * 400);
       }
@@ -1243,6 +1268,12 @@ async function loadStudyData(): Promise<StudyData | null> {
       /* saved on a later load */
     }
   }
+
+  // Returning readers per day: readers only where a summary exists.
+  // Days the trail no longer holds and no summary was saved for only have the
+  // bare pings (bots included), so they are left unknown rather than mixed in.
+  const retByDay = new Map(daySummaries.map((r) => [r.day, r.ret]));
+  for (const row of days) row.returns = retByDay.get(row.day) ?? null;
 
   // Device and language mix among readers, last 30 days.
   const readerMix = (() => {
@@ -1261,23 +1292,23 @@ async function loadStudyData(): Promise<StudyData | null> {
     return mix;
   })();
 
-  // Returning readers by the site that first sent them, 30 days.
+  // Returning readers by the site that first sent them, 30 days — readers
+  // only (a real tap, key or mouse move), from the day summaries. The bare
+  // return pings (/api/convert) count every browser, bots that keep storage
+  // included, and are shown beside it for scale.
+  const slugName = (slug: string) =>
+    slug === 'before' ? 'First visit before Dec 5' : slug === 'direct' ? 'Direct (no referrer)' : sourceName(slug.replace(/-/g, '.'));
   const retSrc = new Map<string, number>();
   let returns30 = 0;
+  let returnPings30 = 0;
+  for (const r of daySummaries) {
+    if (r.day < dayKeys[29]) continue;
+    returns30 += r.ret;
+    for (const [k, n] of Object.entries(r.retSrc)) retSrc.set(slugName(k), (retSrc.get(slugName(k)) ?? 0) + n);
+  }
   for (let i = 0; i < 30; i++) {
     const conv = (ra[i * STRIDE] as Record<string, unknown> | null) ?? {};
-    const total = Math.max(0, num(conv.return) - num(conv['return:mine']));
-    returns30 += total;
-    let named = 0;
-    for (const [k, v] of Object.entries(conv)) {
-      const m = /^return-src:(.+?)(:mine)?$/.exec(k);
-      if (!m) continue;
-      const n = m[2] ? -num(v) : num(v);
-      const name = m[1] === 'direct' ? 'Direct (no referrer)' : sourceName(m[1]);
-      retSrc.set(name, (retSrc.get(name) ?? 0) + n);
-      named += n;
-    }
-    if (total - named > 0) retSrc.set('First visit before Dec 5', (retSrc.get('First visit before Dec 5') ?? 0) + total - named);
+    returnPings30 += Math.max(0, num(conv.return) - num(conv['return:mine']));
   }
   const returnSources = [...retSrc.entries()].filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).map(([src, n]) => ({ src, n }));
   const langs = [...langCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([l, n]) => ({ l, n }));
@@ -1451,6 +1482,8 @@ async function loadStudyData(): Promise<StudyData | null> {
     daySummaries,
     returnSources,
     returns30,
+    returnPings30,
+    returnsSince: [...daySummaries].reverse().find((r) => r.day >= dayKeys[29])?.day ?? dayKeys[29],
     weakAsks,
   };
 }

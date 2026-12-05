@@ -57,7 +57,8 @@ export default async function SourcesPage() {
       )}
       <h2 id="returning" className={sub}>Who comes back</h2>
       <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-        {data.returns30.toLocaleString('en-US')}{' returning readers in 30 days (a browser back after 1–30 days, counted once a day; yours excluded), by the site that first sent them. Sources are remembered from Dec 5, so earlier first visits show as such.'}
+        {data.returns30.toLocaleString('en-US')}{' returning readers since '}{dayLabel(data.returnsSince)}{' — people back after 1–30 days, counted once a day, yours excluded — by the site that first sent them. Sources are remembered from Dec 5, so earlier first visits show as such. ('}
+        {data.returnPings30.toLocaleString('en-US')}{' return pings in 30 days counting every browser, bots included.)'}
       </p>
       {data.returnSources.length > 0 && (
         <ol className="mt-2 max-w-md space-y-1 text-sm">
