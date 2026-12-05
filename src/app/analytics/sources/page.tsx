@@ -55,6 +55,21 @@ export default async function SourcesPage() {
           </table>
         </div>
       )}
+      <h2 id="returning" className={sub}>Who comes back</h2>
+      <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+        {data.returns30.toLocaleString('en-US')}{' returning readers in 30 days (a browser back after 1–30 days, counted once a day; yours excluded), by the site that first sent them. Sources are remembered from Dec 5, so earlier first visits show as such.'}
+      </p>
+      {data.returnSources.length > 0 && (
+        <ol className="mt-2 max-w-md space-y-1 text-sm">
+          {data.returnSources.map((r) => (
+            <li key={r.src} className="flex justify-between gap-3 border-b border-gray-100 dark:border-gray-900 py-1">
+              <span className="text-gray-900 dark:text-gray-100">{r.src}</span>
+              <span className="tabular-nums text-gray-700 dark:text-gray-300">{r.n}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+
       {data.readerMix.sessions > 0 && (() => {
         const rm = data.readerMix;
         const devTotal = rm.m + rm.d;

@@ -60,6 +60,9 @@ export async function POST(request: Request) {
   } else if (event === 'return') {
     const gap = typeof body.gap === 'number' && body.gap >= 1 && body.gap <= 30 ? Math.round(body.gap) : null;
     if (gap !== null) fields.push(gap <= 7 ? 'return:7d' : 'return:30d');
+    // The site that first sent this browser (saved on its first visit).
+    const src = typeof body.src === 'string' && /^[a-z0-9.-]{1,80}$/i.test(body.src) ? body.src.toLowerCase() : null;
+    if (src) fields.push(`return-src:${src}`);
   }
 
   const kv = getKV();
@@ -89,7 +92,7 @@ export async function POST(request: Request) {
 }
 
 type Body = {
-  event?: unknown; dest?: unknown; where?: unknown; gap?: unknown; mine?: unknown;
+  event?: unknown; dest?: unknown; where?: unknown; gap?: unknown; src?: unknown; mine?: unknown;
   slug?: unknown; d?: unknown; t?: unknown; pd?: unknown; pt?: unknown;
   path?: unknown; probe?: unknown;
 };

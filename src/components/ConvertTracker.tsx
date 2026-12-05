@@ -68,7 +68,12 @@ export default function ConvertTracker() {
         const gap = Math.round((Date.parse(today) - Date.parse(seen)) / 86_400_000);
         if (gap >= 1 && gap <= 30) {
           localStorage.setItem('csc-return-fired', today);
-          send({ event: 'return', gap });
+          // Where this browser first came from (site name only, saved on its
+          // first visit), so the console can say which sources bring people
+          // back. Browsers first seen before 2026-12-05 have none.
+          let src: string | undefined;
+          try { src = localStorage.getItem('csc-src') ?? undefined; } catch { /* ignore */ }
+          send({ event: 'return', gap, ...(src ? { src } : {}) });
           // Mirror into the session trail so a visit card can say
           // "returning · Nd" (badge-only; same anonymous day-gap signal).
           sendTrailEvent(`return:${Math.min(gap, 30)}`);
@@ -78,6 +83,16 @@ export default function ConvertTracker() {
         // Brand-new browser (no prior-day stamp): the trail's "first visit"
         // signal. localStorage only — same posture as the return stamp.
         sendTrailEvent('new');
+        // Remember the arrival source for a later return: the referring
+        // site's name, or "direct". Nothing else about the visit is kept.
+        let src = 'direct';
+        try {
+          if (document.referrer) {
+            const host = new URL(document.referrer).hostname.replace(/^www\./, '');
+            if (host && host !== location.hostname) src = host.slice(0, 80);
+          }
+        } catch { /* not a URL */ }
+        localStorage.setItem('csc-src', src);
       }
       localStorage.setItem('csc-seen', today);
     } catch {

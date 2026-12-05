@@ -25,6 +25,7 @@ export type TrendDay = {
   searchesMine: number;
   reads: number;
   readsMine: number;
+  returns: number; // returning readers (yours excluded)
 };
 export type TrendWeek = { week: string; n: number; mine: number };
 export type TrendNote = { day: string; label: string };
@@ -99,6 +100,7 @@ export default function TrendsPanel({
     let searches: TrendPoint[];
     let reads: TrendPoint[];
     let clicks: TrendPoint[];
+    let returns: TrendPoint[];
     if (range === 'all') {
       readers = weekly(counted, (r) => r.readers ?? 0, weekMarks);
       reads = weekly(era, readerReads, weekMarks);
@@ -106,11 +108,13 @@ export default function TrendsPanel({
         label: `wk of ${dayLabel(w.week)}`, value: Math.max(0, w.n - w.mine), mark: weekMarks.get(w.week),
       }));
       clicks = weekly(google, (g) => g.clicks, weekMarks);
+      returns = weekly(era, (r) => r.returns, weekMarks);
     } else {
       readers = counted.slice(-win).map((r) => pt(r.day, r.readers ?? 0));
       searches = oldestFirst.slice(-win).map((r) => pt(r.day, readerSearches(r)));
       reads = era.slice(-win).map((r) => pt(r.day, readerReads(r)));
       clicks = google.slice(-win).map((g) => pt(g.day, g.clicks));
+      returns = era.slice(-win).map((r) => pt(r.day, r.returns));
     }
 
     // Deltas: the current period against the one before it.
@@ -126,6 +130,7 @@ export default function TrendsPanel({
     const dSearches = delta(days, readerSearches);
     const dReads = delta(days, readerReads);
     const dClicks = delta([...google].reverse(), (g) => g.clicks);
+    const dReturns = delta(days.filter((r) => r.views !== null), (r) => r.returns);
 
     // The headline is an average per unit the chart is titled in ("/ day",
     // "/ week"), so it reads on the same scale as the line under it. It used to
@@ -138,8 +143,9 @@ export default function TrendsPanel({
     const since = (pts: TrendPoint[]) =>
       pts.length > 0 ? `no earlier period yet · since ${pts[0].label.replace(/^wk of /, '')}` : undefined;
     return {
-      fReaders: since(readers), fSearches: since(searches), fReads: since(reads), fClicks: since(clicks),
-      readers, searches, reads, clicks, vs,
+      fReaders: since(readers), fSearches: since(searches), fReads: since(reads), fClicks: since(clicks), fReturns: since(returns),
+      readers, searches, reads, clicks, returns, vs,
+      hReturns: head(returns, dReturns), pReturns: dReturns.pct,
       hReaders: head(readers, dReaders), pReaders: dReaders.pct,
       hSearches: head(searches, dSearches), pSearches: dSearches.pct,
       hReads: head(reads, dReads), pReads: dReads.pct,
@@ -170,7 +176,7 @@ export default function TrendsPanel({
         ))}
       </div>
 
-      <div className={`mt-4 grid gap-x-8 gap-y-6 ${withGoogle ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}>
+      <div className={`mt-4 grid gap-x-8 gap-y-6 sm:grid-cols-2`}>
         <TrendChart
           title={`Readers / ${per}`}
           points={view.readers}
@@ -189,6 +195,15 @@ export default function TrendsPanel({
           deltaFallback={view.fSearches}
           deltaVs={view.vs}
           note={range === 'all' ? 'current week (partial)' : undefined}
+        />
+        <TrendChart
+          title={`Returning readers / ${per}`}
+          points={view.returns}
+          colorClass="text-[#b5487e] dark:text-[#d0679a]"
+          headline={fmt(view.hReturns)}
+          deltaPct={view.pReturns}
+          deltaFallback={view.fReturns}
+          deltaVs={view.vs}
         />
         <TrendChart
           title={`Texts read / ${per}`}
@@ -215,7 +230,7 @@ export default function TrendsPanel({
         {range === '30d' && <>{'Big number = average per day over the last 7 days; change is against the 7 before. '}</>}
         {range === '90d' && <>{'Big number = average per day over the last 30 days; change is against the 30 before. '}</>}
         {range === 'all' && <>{'Big number = average per week. Searches cover the full retained log; the rest begins with the site’s own instrumentation (late Oct). '}</>}
-        {'Readers are people, not tabs: visits with a real tap, key or mouse move from Nov 18; before that, visits that came from somewhere or opened more than one page. Yours are excluded throughout. A read = at least half the text and 90+ seconds.'}
+        {'Readers are people, not tabs: visits with a real tap, key or mouse move from Nov 18; before that, visits that came from somewhere or opened more than one page. Yours are excluded throughout. A read = at least half the text and 90+ seconds. Returning = a browser back after 1–30 days, counted once a day.'}
         {withGoogle && ' Google’s numbers run about two days behind.'}
       </p>
     </div>
