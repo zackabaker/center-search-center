@@ -48,7 +48,7 @@ export default async function TopicPage({ params }: { params: Promise<{ id: stri
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <div className="mb-8">
         <GoBack label="← Back" />
-        <p className="text-xs font-mono text-gray-400 dark:text-gray-500 uppercase tracking-widest mt-4 mb-1">Topic</p>
+        <Link href="/topics" prefetch={false} className="block text-xs font-mono text-gray-400 dark:text-gray-500 uppercase tracking-widest mt-4 mb-1 hover:text-blue-600">Topic</Link>
         <h1 className="font-serif text-3xl sm:text-4xl font-bold leading-tight mb-2 text-gray-900 dark:text-white">{name}</h1>
         {topicScope(t) && <p className="text-base text-gray-500 dark:text-gray-400">{topicScope(t)}</p>}
         <p className="mt-3 text-sm text-gray-400">{t.texts.length} texts</p>

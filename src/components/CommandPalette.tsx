@@ -14,6 +14,7 @@ const PAGES: Item[] = [
   { label: 'Getting Started', href: '/begin', group: 'Pages' },
   { label: 'Guide', href: '/guide', group: 'Pages' },
   { label: 'Concepts & Glossary', href: '/concepts', group: 'Pages' },
+  { label: 'Topics', href: '/topics', group: 'Pages' },
   { label: 'Search', href: '/search', group: 'Pages' },
   { label: 'Ask AI', href: '/ask', group: 'Pages' },
   { label: 'Archive', href: '/browse', group: 'Pages' },

@@ -47,11 +47,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   // Curated topic reading lists (verbatim passages; drafts are left out in production).
-  const topicRoutes: MetadataRoute.Sitemap = SEARCH_TOPICS.map((t) => ({
-    url: `${BASE_URL}/topics/${t.id}`,
-    changeFrequency: 'monthly',
-    priority: 0.7,
-  }));
+  const topicRoutes: MetadataRoute.Sitemap = [
+    { url: `${BASE_URL}/topics`, changeFrequency: 'monthly', priority: 0.7 },
+    ...SEARCH_TOPICS.map((t) => ({
+      url: `${BASE_URL}/topics/${t.id}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
+  ];
 
   const conceptRoutes: MetadataRoute.Sitemap = CONCEPTS.map((c) => ({
     url: `${BASE_URL}/concepts/${c.slug}`,
