@@ -51,7 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const droppedTopics = await droppedTopicIds();
   const topicRoutes: MetadataRoute.Sitemap = [
     { url: `${BASE_URL}/topics`, changeFrequency: 'monthly', priority: 0.7 },
-    ...SEARCH_TOPICS.filter((t) => !droppedTopics.has(t.id)).map((t) => ({
+    ...SEARCH_TOPICS.filter((t) => !t.thin && !droppedTopics.has(t.id)).map((t) => ({
       url: `${BASE_URL}/topics/${t.id}`,
       changeFrequency: 'monthly' as const,
       priority: 0.7,

@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     title: topicName(t),
     description: `${topicScope(t)}. ${t.texts.length} texts from the Center Study archive, each with a passage in the author’s words.`,
     alternates: { canonical: `https://center.study/topics/${t.id}` },
+    ...(t.thin ? { robots: { index: false, follow: true } } : {}),
   };
 }
 

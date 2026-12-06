@@ -12,6 +12,8 @@ export type SearchTopic = {
   texts: TopicText[];
   /** Awaiting the owner's approval: shown only on a local dev server. */
   draft?: true;
+  /** Few texts centre on it: kept for search, left out of the sitemap and not indexed. */
+  thin?: true;
 };
 
 const norm = (q: string) => q.toLowerCase().replace(/[^a-z]/g, '');
@@ -1425,6 +1427,7 @@ const ALL_TOPICS: SearchTopic[] = [
 {
   "id": "purity",
   "label": "Purity: defilement and pollution, purification rituals, originary mistakenness",
+  "thin": true,
   "spellings": [
     "defilement",
     "impure",
@@ -1557,6 +1560,2130 @@ const ALL_TOPICS: SearchTopic[] = [
   ]
 },
 
+{
+  "id": "law-and-rights",
+  "label": "Law and rights: the juridical, rule of law, courts, rights talk, property rights, legislatures, jewish law",
+  "spellings": [
+    "courts",
+    "humanrights",
+    "juridical",
+    "law",
+    "laws",
+    "lawsuits",
+    "legal",
+    "rights",
+    "ruleoflaw"
+  ],
+  "texts": [
+    {
+      "slug": "the-right-of-the-idiom-continued",
+      "title": "The Right of the Idiom, continued",
+      "source": "gablog",
+      "date": "Apr 2010",
+      "text": "Rights, in originary terms, are a modern mode of sacrality: some possible encroachment upon the existence, movement, well-being or freedom of others from which we forbear."
+    },
+    {
+      "slug": "on-the-juridical-disciplinary-line",
+      "title": "On the Juridical/Disciplinary Line",
+      "source": "substack",
+      "date": "Feb 10, 2023",
+      "text": "Part of what the juridical does is sacralize the individual in relation to the state: the individual is protected against a rapid and totalizing convergence upon his person which would destroy any attempt to simply provide his own account and have it checked."
+    },
+    {
+      "slug": "sovereignty-heisenbergian-and-godelian",
+      "title": "Sovereignty Heisenbergian and Godelian",
+      "source": "gablog",
+      "date": "Mar 2017",
+      "text": "Liberalism is utopian because it wants to transform the law from a means of settling disputes to a means of abolishing them."
+    },
+    {
+      "slug": "war-art-bureaucracy-and-other-miscellanies",
+      "title": "War, Art, Bureaucracy and other Miscellanies",
+      "source": "substack",
+      "date": "Jul 29, 2022",
+      "text": "The juridical presupposes an uninfringable distribution of property and responsibilities that requires the protection of arbitration by those who refrain from making any claims on those properties and responsibilities themselves—which already presupposes considerable levels of deferral."
+    },
+    {
+      "slug": "political-syntax-i-mythical-and-legal-declaratives",
+      "title": "Political Syntax I: Mythical and Legal Declaratives",
+      "source": "gablog",
+      "date": "Dec 2007",
+      "text": "The law doesn’t create the world of imperatives, even if it adds to it, prodigiously–it takes a prior world of imperative-ostensive articulations as given."
+    },
+    {
+      "slug": "deactivating-the-legislature",
+      "title": "Deactivating the Legislature",
+      "source": "substack",
+      "date": "Feb 18, 2025",
+      "text": "All law was originally royal decrees and common law developed through precedent based on judgments made in terms of the founding nomos (whose land is whose?)."
+    },
+    {
+      "slug": "ve-ortexicality-post-axial-age-morality",
+      "title": "Ve/ortexicality: Post-Axial Age Morality",
+      "source": "substack",
+      "date": "Oct 28, 2025",
+      "text": "At the heart of the Axial Age are the antinomies of the juridical, which take the form of the possibility of an injustice beyond remedy within the justice system."
+    },
+    {
+      "slug": "distribution-from-the-center",
+      "title": "Distribution from the Center",
+      "source": "gablog",
+      "date": "Dec 2018",
+      "text": "If some minority is to have its rights guaranteed, then whoever is deemed a threat to those rights must have their own curtailed."
+    },
+    {
+      "slug": "the-right-of-the-idiom-2",
+      "title": "The Right of the Idiom, 2",
+      "source": "gablog",
+      "date": "Jul 2010",
+      "text": "Whatever can be presented as an object within a discipline can be a subject of rights: “nature” (or some portion thereof), things and technologies, the dead and the yet to be born, and more."
+    },
+    {
+      "slug": "why-the-law-is-enough",
+      "title": "Why the Law is Enough",
+      "source": "gablog",
+      "date": "Aug 2009",
+      "text": "The Judaic revelation, then, insists that once the law is revealed, no further revelations are necessary—the working out of the law is the realization and further perfection of the revelation."
+    },
+    {
+      "slug": "nomos-class-action",
+      "title": "Nomos/Class Action",
+      "source": "substack",
+      "date": "Sep 12, 2024",
+      "text": "Studies in the history of fraud, incitement, slander, negligence and so on, as both legal categories and modes of human interaction, would lead to inquiries into the anthropological roots and implications of these categories—ultimately, these categories are the best evidence we have of the history of resentment."
+    }
+  ]
+},
+{
+  "id": "democracy-and-elections",
+  "label": "Democracy and elections: liberal democracy, voting, legitimacy of elections, legislatures, democratization, transfer of power",
+  "spellings": [
+    "democracy",
+    "democratic",
+    "election",
+    "elections",
+    "liberaldemocracy",
+    "suffrage",
+    "voters",
+    "voting"
+  ],
+  "texts": [
+    {
+      "slug": "anthropomorphics-maintaining-the-present-of-the-center",
+      "title": "Maintaining the Present of the Center",
+      "source": "book",
+      "date": "2020",
+      "text": "One plausible account of the origins of elections is the concession of one side in an imminent war to another upon seeing the numbers on the other side—eventually, it becomes customary and convenient to count heads without all the trouble of actually preparing for war."
+    },
+    {
+      "slug": "the-mistake-of-liberal-democracy",
+      "title": "The Mistake of Liberal Democracy",
+      "source": "gablog",
+      "date": "Feb 2010",
+      "text": "Liberal democracy is constituted by the severing of equality and freedom, which become incommensurable “values” which need to be balanced and one of which must be given priority at any instant."
+    },
+    {
+      "slug": "liberal-democracy-is-the-concealment-of-power",
+      "title": "“Liberal Democracy” is the Concealment of Power",
+      "source": "gablog",
+      "date": "Dec 2016",
+      "text": "Hence the title of this post: you can only imagine yourself ensconced within a liberal democratic order to the extent that you don’t think about power."
+    },
+    {
+      "slug": "the-bearer-of-sovereignty",
+      "title": "The Bearer of Sovereignty",
+      "source": "substack",
+      "date": "Nov 29, 2020",
+      "text": "The building pressure on liberal democracy will come from both sides increasingly totalizing the struggle and implicating all institutions, including electoral ones, in it."
+    },
+    {
+      "slug": "some-hidden-infrastructures-of-civilization",
+      "title": "Some Hidden Infrastructures of Civilization",
+      "source": "gablog",
+      "date": "Dec 2015",
+      "text": "Almost all political discussion today focuses on the official categories of liberal democracy—freedom, equality, consent— and, in particular, violations of these principles, which makes all such discussion all but worthless."
+    },
+    {
+      "slug": "nemesis-jouvenelian-liberal-model",
+      "title": "Book Review: Nemesis — The Jouvenelian vs. the Liberal Model of Human Orders (Adam Katz)",
+      "source": "pdf",
+      "date": "",
+      "text": "Needless to say, the “belief” in “consent” is one of many articles of faith of liberal democracy, rather than a hypothetical proposition to be empirically tested."
+    },
+    {
+      "slug": "towards-permanence",
+      "title": "Towards Permanence",
+      "source": "gablog",
+      "date": "Jul 2018",
+      "text": "Not only is there no point to worrying about things we have no power over, but we must eliminate our own bad democratic habits, one of which is to imagine that our elected officials are at our beck and call and must take all of our anger and resentment and fantasizing seriously."
+    },
+    {
+      "slug": "after-democracy",
+      "title": "After Democracy",
+      "source": "gablog",
+      "date": "Nov 2012",
+      "text": "The problem with democratese is that it cuts off the pathways from desires and resentments, which, cumulatively, are habits and idioms, to the shared public discourse."
+    },
+    {
+      "slug": "crowding-out-the-political-gablog",
+      "title": "Crowding Out the Political",
+      "source": "gablog",
+      "date": "Nov 2018",
+      "text": "The point is to determine how the democratic system undermines authority, chains of command, competence, discipline and tradition, and to interfere with that process, to make it a less promising (more compromised) vehicle for those who benefit from, empower themselves through, higher levels of anarchy and chaos."
+    },
+    {
+      "slug": "from-consultative-stand-off-to-slush-funded-grants-of-bureaucratic-authority-mod",
+      "title": "From Consultative Stand-Off to Slush Funded Grants of Bureaucratic Authority: Modern Legislatures",
+      "source": "substack",
+      "date": "May 15, 2023",
+      "text": "The need for a justice system and a commander-in-chief are anthropologically intelligible, while it’s very hard to say why, exactly, a “legislature” is necessary, other than for contingent historical reasons."
+    },
+    {
+      "slug": "the-bush-doctrine-r-i-p",
+      "title": "The Bush Doctrine, R.I.P.",
+      "source": "gablog",
+      "date": "Nov 2006",
+      "text": "Indeed, could the origins of freedom and democracy lie anywhere else than in some pact made by antagonistic tribes which found themselves unable to conquer but capable of destroying each other; or found themselves facing a more formidable foe who could be defeated only with their combined powers?"
+    }
+  ]
+},
+{
+  "id": "left-and-right",
+  "label": "The Left and the Right: definitions of left and right, progressivism, conservatism, reaction, left-right model",
+  "spellings": [
+    "conservatism",
+    "conservative",
+    "leftandright",
+    "leftism",
+    "leftist",
+    "leftwing",
+    "progressive",
+    "progressivism",
+    "reactionary",
+    "rightwing"
+  ],
+  "texts": [
+    {
+      "slug": "downstream-of-the-imperative",
+      "title": "Downstream of the Imperative",
+      "source": "substack",
+      "date": "Jul 7, 2024",
+      "text": "Most minimally, the Right places order and authority first, before (or instead of) such imperatives as equality, justice, rights, and so on."
+    },
+    {
+      "slug": "toward-a-unified-field-theory-of-the-left",
+      "title": "Toward a Unified Field Theory of the Left",
+      "source": "gablog",
+      "date": "Jun 2015",
+      "text": "The right exists only because of the left—the left is what set “modernity” in motion; the right has always been reactive."
+    },
+    {
+      "slug": "originary-leftism-revisited",
+      "title": "Originary Leftism, revisited",
+      "source": "gablog",
+      "date": "Jul 2016",
+      "text": "A while back, in a post entitled “A Unified Field Theory of the Left” I concluded with the following definition of the Left: The Left is obedience to the imperative to expose the products of discipline as stolen centrality."
+    },
+    {
+      "slug": "some-further-inquiry-into-hlvm-gablog",
+      "title": "Some further inquiry into HLvM",
+      "source": "gablog",
+      "date": "Apr 2019",
+      "text": "In formalist terms, the left is the cadres of militants levied by those elites interested in furthering the power directly exercised by the state over the individual, by undermining intermediate power centers."
+    },
+    {
+      "slug": "the-left-classical-and-contemporary-and-sovereignty",
+      "title": "The Left, Classical and Contemporary, and Sovereignty",
+      "source": "gablog",
+      "date": "Jul 2016",
+      "text": "Even the 19th century liberals, the original “leftists,” represented disorder politically, and that is where the continuity from the free marketers of the late 18th-early 19th centuries, to the socialists and communists and anarchists, to the SJWs of today lies."
+    },
+    {
+      "slug": "constitutionalism-political-thinking-center",
+      "title": "Constitutionalism: A Political Thinking of the Center (Adam Katz)",
+      "source": "pdf",
+      "date": "Jan 2007",
+      "text": "Let's name conservatives those who believe that example provides the only reliable guide for acting in history."
+    },
+    {
+      "slug": "competence",
+      "title": "Competence",
+      "source": "gablog",
+      "date": "May 2009",
+      "text": "We could usefully trace at least one central strand of Progressivism to John Dewey’s argument that the scientific method should be applied to public and social life."
+    },
+    {
+      "slug": "on-the-use-of-the-center-margin-model-to-displace-the-left-right-model",
+      "title": "On the Use of the Center-Margin Model to Displace the Left-Right Model",
+      "source": "gablog",
+      "date": "Jun 2018",
+      "text": "So, the Left is the major key of the HL v M accelerated turnover of the officer class; the Right is the minor key, trying to decelerate or, in extremely rare cases (I can’t think of one off-hand), reverse the turnover."
+    },
+    {
+      "slug": "threading-through-history",
+      "title": "Threading through History",
+      "source": "substack",
+      "date": "Mar 02, 2023",
+      "text": "One is reactionary (that is, outside of liberalism) insofar as one hypothetically narrates the occupation of the center “emically,” that is, sharing the perspective and entering the terms of decision making confronting the successive occupants of the center."
+    },
+    {
+      "slug": "the-originary-hypothesis-and-reactionary-thinking",
+      "title": "The Originary Hypothesis and Reactionary Thinking",
+      "source": "gablog",
+      "date": "Aug 2016",
+      "text": "The reactionary thinking I propose involves paring down a model of sovereignty to its most minimal, and fighting against everything that is in the way of seeing and presenting that model."
+    },
+    {
+      "slug": "conservative-rule-as-exceptionally-normal-and-normally-exceptional",
+      "title": "Conservative Rule as Exceptionally Normal and Normally Exceptional",
+      "source": "gablog",
+      "date": "Nov 2008",
+      "text": "Conservatives, then, should work to reform the Republican party as the party of deferral, renunciation and normalcy and prepare itself for the exceptional situations in which an argument for these qualities can be heard."
+    }
+  ]
+},
+{
+  "id": "war",
+  "label": "War: conquest, civil war, war of position, fourth and fifth generation warfare, hostages, declarations of war",
+  "spellings": [
+    "civilwar",
+    "conquest",
+    "military",
+    "war",
+    "warfare",
+    "wars"
+  ],
+  "texts": [
+    {
+      "slug": "war-art-bureaucracy-and-other-miscellanies",
+      "title": "War, Art, Bureaucracy and other Miscellanies",
+      "source": "substack",
+      "date": "Jul 29, 2022",
+      "text": "It's obviously critically important to account for war, which it would be easy enough to consider, from certain anthropological standpoints, as the central or defining human institution—and about which, incidentally, GA has so far had very little to say."
+    },
+    {
+      "slug": "global-dominion",
+      "title": "Global Dominion",
+      "source": "substack",
+      "date": "Mar 31, 2021",
+      "text": "Every sovereign title can be traced back to a conquest, wherein the leader of the conquerors divided the land amongst his subordinates, in accord with the contribution each made to the conquest and will make in preserving its fruits."
+    },
+    {
+      "slug": "sovereignty-as-conquest",
+      "title": "Sovereignty as Conquest",
+      "source": "gablog",
+      "date": "Nov 2016",
+      "text": "Once we jettison the consent of the governed as a means of determining the legitimacy of government it seems to me that we really have no alternative other than the right of conquest as the basis for the legitimacy of rule."
+    },
+    {
+      "slug": "making-a-difference-meta-politics-anti-politics-and-political-ontology",
+      "title": "Making a Difference: Meta-politics, Anti-politics and Political Ontology",
+      "source": "gablog",
+      "date": "Dec 2015",
+      "text": "If war is no longer restricted to relations between states, then politics is no longer only, or, eventually, even primarily, a relation between citizens focused on the same state, as the proliferation of NGOs and elite powwows like Davos and other globalist fora makes obvious."
+    },
+    {
+      "slug": "the-global-civil-war-of-position",
+      "title": "The Global Civil War of Position",
+      "source": "gablog",
+      "date": "Dec 2007",
+      "text": "Of course, a war of position is simultaneously a deferral of war, but a deferral that creates an interim during which preparations proceed; and, from another angle, war is almost completely preparation–as the saying goes, amateurs talk strategy, professionals talk logistics."
+    },
+    {
+      "slug": "anthropoetics-redemption-of-hostages",
+      "title": "The Redemption of Hostages (Adam Katz)",
+      "source": "pdf",
+      "date": "Sep 2012",
+      "text": "We can see how hostage taking might have dramatically humanized war at a particular stage in human history, by creating safe spaces for discussion through the replacement of a part for the whole."
+    },
+    {
+      "slug": "calculus-of-covenants-fifth-generation-warfare",
+      "title": "A Calculus of Covenants; or, Fifth Generation Warfare (Adam Katz)",
+      "source": "pdf",
+      "date": "May 2007",
+      "text": "So, our problem is in fighting a global, holy, civil war over the constitution of reality."
+    },
+    {
+      "slug": "the-bush-doctrine-r-i-p",
+      "title": "The Bush Doctrine, R.I.P.",
+      "source": "gablog",
+      "date": "Nov 2006",
+      "text": "We are inevitably withholding some of our power: but the problem here is, it is impossible to prevent this restraint from being interpreted as hesitancy and even fear of the consequences, and hence as a victory for whoever simply manages to survive our assaults."
+    },
+    {
+      "slug": "deactivating-the-legislature",
+      "title": "Deactivating the Legislature",
+      "source": "substack",
+      "date": "Feb 18, 2025",
+      "text": "War can be waged without declaring it, simply from the president’s power as commander-in-chief, and military action can be approved in verbal forms other than a “declaration of war” (“approval to take necessary actions…”)."
+    }
+  ]
+},
+{
+  "id": "nationalism-and-the-nation",
+  "label": "Nationalism and the nation: nation and state, national rivalry, nationalism and globalism, nations and empire, minorities",
+  "spellings": [
+    "nation",
+    "nationalism",
+    "nationalist",
+    "nations",
+    "nationstate"
+  ],
+  "texts": [
+    {
+      "slug": "the-dialectics-of-nationalism",
+      "title": "The Dialectics of Nationalism",
+      "source": "gablog",
+      "date": "Nov 2015",
+      "text": "To be a nationalist is to define your nation in comparison to and competition with other nations."
+    },
+    {
+      "slug": "rivalrous-order",
+      "title": "Rivalrous Order",
+      "source": "gablog",
+      "date": "Oct 2015",
+      "text": "Nationalism is where rivalries internal to a social order meet rivalries between social orders—where the internal rivalries are converted to and transcended by (originally through some more or less explicit, more or less imposed, pact between tribes or smaller kingdoms) the external rivalries, and the external rivalries shape and limit the internal ones."
+    },
+    {
+      "slug": "a-cybernetics-of-judaism",
+      "title": "A Cybernetics of Judaism",
+      "source": "substack",
+      "date": "Jan 12, 2024",
+      "text": "Nations are in the first instance little empires, composed of a centralized government—first of all a monarch—who has suppressed tribes and the honor system governing their relations and replaced them with a system of justice, however rudimentary."
+    },
+    {
+      "slug": "nation-state",
+      "title": "Nation/State",
+      "source": "gablog",
+      "date": "Jun 2016",
+      "text": "There is always a tension between nation and state—nations were brought into being through monarchies that transcended all the tribes preceding national formation, but were properly “born” through the “patriation” of or revolt against those monarchies."
+    },
+    {
+      "slug": "nationalist-cybernetics",
+      "title": "Nationalist Cybernetics",
+      "source": "gablog",
+      "date": "Sep 2015",
+      "text": "Nationalism cannot be defined other than by othering, which is why it so horrifies the victimocracy; indeed, nationalism is perhaps the original sin against which the victimary defines itself."
+    },
+    {
+      "slug": "nationalism-globalism-empire",
+      "title": "Nationalism, Globalism, Empire",
+      "source": "gablog",
+      "date": "Apr 2016",
+      "text": "Just as any nation has a kind of “core,” a particular group or set of groups with which the national impetus originated and which still holds most tightly to strictly national loyalties and values, any nation will have a kind of “epidermis,” an outer layer mediating its relations to the rest of the world."
+    },
+    {
+      "slug": "nationalism-and-biopolitics",
+      "title": "Nationalism and Biopolitics",
+      "source": "gablog",
+      "date": "Feb 2016",
+      "text": "At the very least, nationalism entails the free movement of all nationals through the national territory, and the free adoption of any profession by all."
+    },
+    {
+      "slug": "global-dominion",
+      "title": "Global Dominion",
+      "source": "substack",
+      "date": "Mar 31, 2021",
+      "text": "Unless we imagine that all nations remain equally powerful or equally principled in their anti-imperialism forever, and that all nations are certain of this symmetry, nationalism gives way to empire sooner or later."
+    },
+    {
+      "slug": "the-alt-right-nationalism-and-absolute-reaction",
+      "title": "The Alt-Right, Nationalism and Absolute Reaction",
+      "source": "gablog",
+      "date": "Aug 2016",
+      "text": "There is probably about as much reality in the idea of a nation ruling itself (being sovereign) as there is in the idea of equality."
+    },
+    {
+      "slug": "sovereign-shifts",
+      "title": "Sovereign Shifts",
+      "source": "gablog",
+      "date": "Sep 2016",
+      "text": "Contemporary nationalist identity politics is an attempt, as yet groping, to retrench to a more compressed form of sovereignty to replace the one based on “citizenship” and which has been evacuated."
+    }
+  ]
+},
+{
+  "id": "equality",
+  "label": "Equality: equality and inequality, moral equality, equality before a center, equality and liberty, hierarchy, egalitarianism",
+  "spellings": [
+    "egalitarian",
+    "egalitarianism",
+    "equality",
+    "inequality",
+    "unequal"
+  ],
+  "texts": [
+    {
+      "slug": "im-morality-and-in-equality-gablog",
+      "title": "(Im)morality and (In)equality",
+      "source": "gablog",
+      "date": "Jun 2017",
+      "text": "We should reverse the entire frame here and say there is no equality, except as designated for very specific circumstances using very specific measuring implements."
+    },
+    {
+      "slug": "notes-on-equality",
+      "title": "Notes on Equality",
+      "source": "gablog",
+      "date": "Jan 2013",
+      "text": "Anyone can embrace a democratic spirit and seek to expand the circles of equality in which one participates, and the intensity of the equalities one already enjoys, but to pretend to equality beyond those circles, where there is no shared center, is utopian, savage, or both."
+    },
+    {
+      "slug": "primus-and-skunkworker",
+      "title": "Primus and Skunkworker",
+      "source": "gablog",
+      "date": "May 2018",
+      "text": "If you see equality as a value in itself, there’s no reason not to make people equal in more and more respects."
+    },
+    {
+      "slug": "ve-ortexicality-post-axial-age-morality",
+      "title": "Ve/ortexicality: Post-Axial Age Morality",
+      "source": "substack",
+      "date": "Oct 28, 2025",
+      "text": "I have always seen the “equality” established by Judaism, Christianity and Greek philosophy as the equality created within a discipline, rather than social equality: the early Christian communities organized as disciples of Christ, the peripatetic Socratic dialogue among free questioners, the Rabbinic pedagogical institutions, and so on."
+    },
+    {
+      "slug": "moral-modeling-and-ideology",
+      "title": "Moral Modeling and Ideology",
+      "source": "gablog",
+      "date": "Sep 2018",
+      "text": "The concept of “moral equality” is very similar to the concept of “social justice” insofar as both manage to be tautological and oxymoronic at the same time."
+    },
+    {
+      "slug": "dedifferentiation",
+      "title": "Dedifferentiation",
+      "source": "gablog",
+      "date": "Oct 2019",
+      "text": "When someone speaks of “equality” it’s always possible to say: any way of filling in the blank in the sentence “equality means_______” is going to be just as meaningless as any other way."
+    },
+    {
+      "slug": "frame-symmetry-equality",
+      "title": "Frame, Symmetry, Equality",
+      "source": "gablog",
+      "date": "Aug 2016",
+      "text": "The most productive form the feeling for equality takes is that of play, which is a completely framed event: everyone in the act of playing knows that who they are in the act is completely defined by the act and everyone’s participation in it."
+    },
+    {
+      "slug": "exodus-from-the-dead-end-of-history",
+      "title": "Exodus from the Dead End of History",
+      "source": "gablog",
+      "date": "Sep 2011",
+      "text": "For liberty and equality to be sustainable, they must be reciprocally defining and supporting: I can only be free together with my equals; I can only be equal with others within a reciprocal respect for each other’s freedom."
+    },
+    {
+      "slug": "anthropoetics-marginalist-politics",
+      "title": "Marginalist Politics, Political Grammar (Adam Katz)",
+      "source": "pdf",
+      "date": "Jun 2008",
+      "text": "No one could be free by themselves, no more than anyone could trade by themselves, and one must at least be equal with those with whom one shares one's freedom."
+    },
+    {
+      "slug": "equality-and-morality-gablog",
+      "title": "Equality and Morality",
+      "source": "gablog",
+      "date": "Jun 2017",
+      "text": "Has anyone actually made the argument that increasing wealth, developing technology and improving living conditions requires liberal democracy and ever expanding forms of formal equality?"
+    }
+  ]
+},
+{
+  "id": "judaism-and-antisemitism",
+  "label": "Judaism and antisemitism: covenant and law, empire and governance, the title deed, scribes, Jewish firstness, antisemitism in democratic and victimary discourse",
+  "spellings": [
+    "antisemite",
+    "antisemitic",
+    "antisemitism",
+    "jew",
+    "jewish",
+    "jews",
+    "judaic",
+    "judaism",
+    "talmud",
+    "torah"
+  ],
+  "texts": [
+    {
+      "slug": "a-cybernetics-of-judaism",
+      "title": "A Cybernetics of Judaism",
+      "source": "substack",
+      "date": "Jan 12, 2024",
+      "text": "Judaism is intrinsically and ambivalently tied to governance, and since there are already countless books on the Jewish relation to God, to man, to law, to morality, etc., I will offer a rethinking of Judaism along governance and cybernetic lines—which is already implicit in the centrality of law and covenant to Judaism."
+    },
+    {
+      "slug": "jewish-social-theory-and-anti-semitism",
+      "title": "(Jewish) Social Theory and Anti-Semitism",
+      "source": "gablog",
+      "date": "Aug 2012",
+      "text": "If someone is telling a story and Israel or the Jews is the only actor, with all other figures represented as passive victims or dupes, then we have an anti-semitic discourse."
+    },
+    {
+      "slug": "the-political-infrastructure-of-judaism-the-inscription-of-the-reality-and-vanit",
+      "title": "The Political Infrastructure of Judaism: The Inscription of the Reality and Vanity of Empire",
+      "source": "substack",
+      "date": "Jul 19, 2024",
+      "text": "Judaism is not so much a claim or theory regarding the reality and vanity of empire as it deeply mimics that dynamic."
+    },
+    {
+      "slug": "why-the-law-is-enough",
+      "title": "Why the Law is Enough",
+      "source": "gablog",
+      "date": "Aug 2009",
+      "text": "The Judaic revelation, then, insists that once the law is revealed, no further revelations are necessary—the working out of the law is the realization and further perfection of the revelation."
+    },
+    {
+      "slug": "the-longest-most-convoluted-revised-and-thickly-imagined-title-deed-possible-substack",
+      "title": "The Longest, Most Convoluted, Revised and Thickly Imagined Title Deed Possible",
+      "source": "substack",
+      "date": "Jul 13, 2023",
+      "text": "Torah study is the ongoing work on the terms of the deed or bailment, conducted through the constant retracing of all the crisscrossing lines of descent and transference and ensuring they are all at least consistent enough with each other."
+    },
+    {
+      "slug": "judaism-as-civilizational-blockchain",
+      "title": "Judaism as Civilizational Blockchain",
+      "source": "substack",
+      "date": "Jan 17, 2025",
+      "text": "Jews are better thought of as a nation of scribes than a nation of priests, and a nation of scribes is mostly concerned with keeping the records clear, sorting out the provenance of variants of sacred writings, and there’s no better preparation for being a civilizational blockchain."
+    },
+    {
+      "slug": "anti-semitism",
+      "title": "Anti-Semitism",
+      "source": "gablog",
+      "date": "Aug 2010",
+      "text": "What Gans calls Jewish “narrative monotheism” lays the groundwork for the eventual emergence of the modern market not only by de-fetishizing local totems but by separating faith in God and the obligation to follow the law from the national power and success of the Jewish people."
+    },
+    {
+      "slug": "antisemitism-and-power",
+      "title": "Antisemitism and Power",
+      "source": "substack",
+      "date": "Mar 19, 2025",
+      "text": "If we wish to reduce and even eventually eliminate antisemitism, it would be better to avoid the temptation of taking the path of the other “social justice” movements, of trying to rouse outrage at ever more finely perceived modes of antisemitism."
+    },
+    {
+      "slug": "anthropoetics-redemption-of-hostages",
+      "title": "The Redemption of Hostages (Adam Katz)",
+      "source": "pdf",
+      "date": "Sep 2012",
+      "text": "The Jews, and then Jesus, offered themselves as hostages to God, presenting themselves in his stead for the sake of the good, or at least decent, behavior of humankind."
+    },
+    {
+      "slug": "immigration-and-resentment-of-jewish-firstness",
+      "title": "Immigration and Resentment of Jewish Firstness",
+      "source": "gablog",
+      "date": "Jan 2016",
+      "text": "The mimetic structure of this resentment is very obvious—the Jews are both model and rival, admired and hated."
+    }
+  ]
+},
+{
+  "id": "israel",
+  "label": "Israel: Zionism, Gaza wars, hostages, Palestine and international law, the Jewish state in Israeli law, Israel as model",
+  "spellings": [
+    "gaza",
+    "hamas",
+    "israel",
+    "israeli",
+    "israelis",
+    "palestine",
+    "palestinian",
+    "palestinians",
+    "zionism",
+    "zionist"
+  ],
+  "texts": [
+    {
+      "slug": "originary-zionism",
+      "title": "Originary Zionism",
+      "source": "gablog",
+      "date": "Mar 2015",
+      "text": "You are a Zionist insofar as you support the efforts of those Jews operating under the assumption that Jews can rely on no safe haven other than what they can create for and defend by themselves."
+    },
+    {
+      "slug": "israel-as-model",
+      "title": "Israel as Model",
+      "source": "gablog",
+      "date": "Apr 2016",
+      "text": "What Israel is most fundamentally a model of is the confrontation on the borderline between civilization and its others."
+    },
+    {
+      "slug": "hostage-taking",
+      "title": "Hostage Taking",
+      "source": "substack",
+      "date": "Oct 10, 2023",
+      "text": "The greatest, and no doubt most thankless, service the Israelis could provide for humanity in responding to the Hamas massacres would be to set a precedent for abolishing the politics of hostage taking."
+    },
+    {
+      "slug": "the-palestine-war",
+      "title": "The Palestine War",
+      "source": "substack",
+      "date": "Nov 11, 2024",
+      "text": "There is not a single thing Israel could do or refrain from doing that would not in some way be covered by some Security Council or General Assembly resolution, some ongoing or threatened international prosecution, and some boycott or sanctions legitimated by one of the above."
+    },
+    {
+      "slug": "distilling-sovereignty-gablog",
+      "title": "Distilling Sovereignty",
+      "source": "gablog",
+      "date": "Oct 2017",
+      "text": "Israel is defined as a “Jewish State,” but it’s never been very clear exactly what that means, especially in law, beyond the right granted to all Jews worldwide to immigrate there."
+    },
+    {
+      "slug": "a-bit-more-granularity-for-a-cybernetics-of-judaism-and-thirdness",
+      "title": "A Bit More Granularity for a Cybernetics of Judaism and Thirdness",
+      "source": "substack",
+      "date": "Apr 14, 2024",
+      "text": "Israel can present only a very limited victimary narrative, and therefore cannot possibly compete with the absolute victimary narrative produced for the Palestinians."
+    },
+    {
+      "slug": "a-few-thoughts-on-gaza",
+      "title": "A Few Thoughts on Gaza",
+      "source": "gablog",
+      "date": "Jul 2014",
+      "text": "Those critical of Israel’s response to Hamas’s rockets and tunnels might be asked what kind of response they would find legitimate."
+    },
+    {
+      "slug": "political-syntax-ii-generative-declaratives",
+      "title": "Political Syntax II: Generative Declaratives",
+      "source": "gablog",
+      "date": "Jan 2008",
+      "text": "At the start of the Israeli incursion into Gaza following the kidnapping of Israeli soldier Gilad Shalit I proposed the following: the Israeli government should offer Israeli citizenship to any Palestinian who offers useful intelligence on the location of Shalit or the identity of those holding him."
+    },
+    {
+      "slug": "hostages",
+      "title": "Hostages",
+      "source": "gablog",
+      "date": "Jul 2006",
+      "text": "What it looks like to me is that Israel is using its vastly superior military might to intimidate the Hamas government into forcing the kidnappers to return Shalit unconditionally."
+    }
+  ]
+},
+{
+  "id": "islam",
+  "label": "Islam: the Cairo speech, conversion, the war on terror, the Bush Doctrine, Charlie Hebdo, Islam and the market",
+  "spellings": [
+    "islam",
+    "islamic",
+    "islamism",
+    "islamist",
+    "islamophobia",
+    "jihad",
+    "muslim",
+    "muslims",
+    "sharia"
+  ],
+  "texts": [
+    {
+      "slug": "obama-s-symmetries",
+      "title": "Obama’s Symmetries",
+      "source": "gablog",
+      "date": "Jun 2009",
+      "text": "The weakness here may lie in the opposition of “America” to “Islam”–America is a nation and can do good or evil; Islam is a religion which doesn’t “do” anything, so Muslims agreeing to see the US in more complex terms doesn’t really line up with us not saying anything “offensive” about Islam."
+    },
+    {
+      "slug": "on-conversion",
+      "title": "On Conversion",
+      "source": "gablog",
+      "date": "Oct 2006",
+      "text": "Islam has been making steady headway in increasing its numbers in the West not only through a higher birthrate but through conversion, which has apparently accelerated since 9/11."
+    },
+    {
+      "slug": "the-bush-doctrine-r-i-p",
+      "title": "The Bush Doctrine, R.I.P.",
+      "source": "gablog",
+      "date": "Nov 2006",
+      "text": "The Bush Doctrine would introduce symmetry, accountability, even a structure of causality into our relations with the Arab and Muslim worlds."
+    },
+    {
+      "slug": "anti-semitism",
+      "title": "Anti-Semitism",
+      "source": "gablog",
+      "date": "Aug 2010",
+      "text": "With the most politically influential currents of contemporary Islam, meanwhile, we do most emphatically see a rejection of the market."
+    },
+    {
+      "slug": "the-future-must-not-belong-to-those-who-slander-the-prophet-of-islam-president-b",
+      "title": "The Future Must Not Belong to Those Who Slander the Prophet of Islam (President Barack Obama)",
+      "source": "gablog",
+      "date": "Jan 2015",
+      "text": "Eric Gans and I engaged in a dialogue a few years ago over the relative weight of physical fear and white guilt in the cringing attitude of Western elites to Islam."
+    },
+    {
+      "slug": "for-a-jew-crusader-alliance",
+      "title": "For a Jew-Crusader Alliance",
+      "source": "gablog",
+      "date": "Dec 2006",
+      "text": "Christianity is reviving elsewhere–evangelical forms of Christianity (even Mormonism, I understand) are spreading in Latin America, and a continent-wide struggle between Christianity and Islam is underway in Africa."
+    },
+    {
+      "slug": "calculus-of-covenants-fifth-generation-warfare",
+      "title": "A Calculus of Covenants; or, Fifth Generation Warfare (Adam Katz)",
+      "source": "pdf",
+      "date": "May 2007",
+      "text": "We should, for example, be opening cracks in the increasingly monolithic Muslim world, by asserting Christian and liberal interests wherever we find them and introducing them where we don't."
+    }
+  ],
+  "draft": true
+},
+{
+  "id": "god-and-monotheism",
+  "label": "God and monotheism: the name of God, the declarative sentence, the Israelite God, sacral kingship, idols, Eden, the voice of God",
+  "spellings": [
+    "divinity",
+    "god",
+    "monotheism",
+    "monotheist",
+    "monotheistic",
+    "theology"
+  ],
+  "texts": [
+    {
+      "slug": "the-name-of-god-technomedia-and-the-model-of-the-work-of-art",
+      "title": "The Name of God, Technomedia, and the Model of the Work of Art",
+      "source": "gablog",
+      "date": "Dec 2018",
+      "text": "A simple way of settling, or at least minimizing, theological disputes, and especially the tiresome atheist vs. theist one, is by replacing the question of whether God exists with the question of whether the word “God” means anything."
+    },
+    {
+      "slug": "the-sovereign-remembering-of-names",
+      "title": "The Sovereign Remembering of Names",
+      "source": "gablog",
+      "date": "Dec 2016",
+      "text": "The God whose name is the declarative sentence breaks the imperative exchange and the sacrificial economy not by demanding less of His devotees but by demanding more: by demanding all of you, all the time."
+    },
+    {
+      "slug": "sacral-kingship-and-after-preliminary-reflections",
+      "title": "Sacral Kingship and After: Preliminary Reflections",
+      "source": "gablog",
+      "date": "Jun 2017",
+      "text": "On the simplest level, if God is king, then no human can be put in that role; insofar as we are to have a human king, he must be no more than a mere functionary of God’s word (which itself is relayed more reliably by priests, judges and prophets)."
+    },
+    {
+      "slug": "anthropomorphics-and-reaction",
+      "title": "Anthropomorphics and Reaction",
+      "source": "gablog",
+      "date": "Sep 2016",
+      "text": "The discovery/invention by the ancient Israelites of the God whose name is the declarative sentence (I Will Be That I Will Be) must have been possible because the emperor-king ceased, shockingly, to give life, at least to some, thereby releasing resentment on an unprecedented scale."
+    },
+    {
+      "slug": "jewish-ga",
+      "title": "Jewish GA",
+      "source": "gablog",
+      "date": "Oct 2012",
+      "text": "The Jewish revelation establishes the principle that all humans are created equal because and insofar as they are created in God’s image."
+    },
+    {
+      "slug": "in-the-image-towards-an-emulation-economy",
+      "title": "In the Image: Towards an Emulation Economy",
+      "source": "substack",
+      "date": "Jul 13, 2021",
+      "text": "The God of the ancient Israelites prohibited the creation of idols that would “resemble” God because God has already created the being who resembles Him: humans themselves, who would therefore be arrogating God’s creativity for themselves by creating idols."
+    },
+    {
+      "slug": "writing-as-the-programming-of-scenes-the-affordances-of-god",
+      "title": "Writing as the Programming of Scenes: The Affordances of God",
+      "source": "substack",
+      "date": "Jun 16, 2022",
+      "text": "The voice of God breaks in on us, interrupting our participation in some scene, claiming our attention; but any voice does that, meaning that any voice might be the voice of God."
+    },
+    {
+      "slug": "the-affordances-of-god-continued",
+      "title": "The Affordances of God, Continued",
+      "source": "substack",
+      "date": "May 02, 2023",
+      "text": "The voice of God is, in fact, in every human voice, including our own interior monologues, even if it is far from identical with any human voice."
+    },
+    {
+      "slug": "originary-reflections-on-eden",
+      "title": "Originary Reflections on Eden",
+      "source": "substack",
+      "date": "Feb 22, 2022",
+      "text": "I’m also going to keep things resolutely anthropological regarding God, treating Him as an effect of the problem I’m positing as the root of the story: the unacceptable desire for immortality that is constitutive of kingship, at least once it reaches a certain point of continuity, security and grandeur."
+    },
+    {
+      "slug": "questioning-god",
+      "title": "Questioning God",
+      "source": "substack",
+      "date": "Aug 05, 2022",
+      "text": "The direct relationship between the individual and God we have inherited through layers of translation and interpretation from the Bible is in this case revealed to be the relationship between a surviving remnant who must stand in for the whole people and the God who is in a sense holding them hostage as a warranty for the future of that people."
+    }
+  ]
+},
+{
+  "id": "america",
+  "label": "America: the informal empire, constitutionalism, the founding, American freedom, nationalism, immigration, America First",
+  "spellings": [
+    "america",
+    "americafirst",
+    "american",
+    "americans",
+    "gae",
+    "unitedstates",
+    "usa"
+  ],
+  "texts": [
+    {
+      "slug": "nationalism-globalism-empire",
+      "title": "Nationalism, Globalism, Empire",
+      "source": "gablog",
+      "date": "Apr 2016",
+      "text": "The crisis of the world today is the crisis of the informal U.S. empire, whose fall would have devastating, if also liberating, but above all incalculable effects throughout the world."
+    },
+    {
+      "slug": "successful-succession",
+      "title": "Successful Succession",
+      "source": "gablog",
+      "date": "Aug 2020",
+      "text": "I am very favorably and generously inclined toward American freedom because what American freedom really means is a very strong prejudice in favor of an executive culture—freedom means that people in charge of something should be allowed to actually be in charge of it."
+    },
+    {
+      "slug": "constitutionalism-political-thinking-center",
+      "title": "Constitutionalism: A Political Thinking of the Center (Adam Katz)",
+      "source": "pdf",
+      "date": "Jan 2007",
+      "text": "In 20th century America, progressivism has displaced constitutionalism and simulated a political center once provided by constitutionalist faith."
+    },
+    {
+      "slug": "immigration-and-then-some-other-things",
+      "title": "Immigration (and then some other things)",
+      "source": "gablog",
+      "date": "Jan 2016",
+      "text": "From the standpoint of an American nationalism, it’s remarkable to note that of all the items on the conservative checklist (small government, limited powers, free markets, anti-abortion, traditional morality, even gun rights and hawkish foreign policy), none of them intrinsically, necessarily, make the conservation of the American nation a priority."
+    },
+    {
+      "slug": "the-model-of-data",
+      "title": "The Model of Data",
+      "source": "gablog",
+      "date": "Aug 2020",
+      "text": "Washington was elected unanimously in the electoral college; perhaps the framers of the constitution hoped every president would be elected unanimously, through sheer and undisputed recognition of the superior quality of the man."
+    },
+    {
+      "slug": "america-first-but-there-s-no-american-people",
+      "title": "America First, but there’s no “American People”",
+      "source": "gablog",
+      "date": "Jul 2016",
+      "text": "Most commentators and, I assume, most citizens, are still in the habit of referring to the “American people” as the protagonist in the election drama: will the American people go along with this, will the American people support that, will this alienate the American people, etc."
+    },
+    {
+      "slug": "gae-unironically",
+      "title": "GAE, Unironically",
+      "source": "substack",
+      "date": "Aug 02, 2021",
+      "text": "The righting of imperial power, then, is the most promising approach for America First political action, because it is most likely to leave the levers of American power to Americans."
+    },
+    {
+      "slug": "the-dialectics-of-nationalism",
+      "title": "The Dialectics of Nationalism",
+      "source": "gablog",
+      "date": "Nov 2015",
+      "text": "One thing that all the American nationalists I have come across recently have in common is their insistence on non-intervention abroad."
+    },
+    {
+      "slug": "sarah-palin-anyown-and-the-constitutional-reformation",
+      "title": "Sarah Palin, Anyown, and the Constitutional Reformation",
+      "source": "gablog",
+      "date": "Dec 2010",
+      "text": "The liberal judiciary, like the Catholic Church, has been, for the past 80 years, interpreting the holy text for the rest of us, and according to arcane and esoteric methods that ordinary citizens can’t penetrate."
+    }
+  ]
+},
+{
+  "id": "the-presidency",
+  "label": "The presidency: Trump, Obama, the 2008 and 2016 elections, sovereignty, the media, the scapegoating of Bush",
+  "spellings": [
+    "barackobama",
+    "donaldtrump",
+    "obama",
+    "potus",
+    "presidency",
+    "president",
+    "trump",
+    "trumpism"
+  ],
+  "texts": [
+    {
+      "slug": "towards-permanence",
+      "title": "Towards Permanence",
+      "source": "gablog",
+      "date": "Jul 2018",
+      "text": "Trump’s idea seems to be the simple one that governments should govern, i.e., oversee the interactions of a particular people located on a particular territory, which means those with responsibility should issue commands that should in turn be fulfilled; that is, there should be a commensurability between power and responsibility."
+    },
+    {
+      "slug": "assignments-for-president-obama",
+      "title": "Assignments for President Obama",
+      "source": "gablog",
+      "date": "Jan 2009",
+      "text": "In my view, Obama is a transcendent figure, a political celebrity/demi-god, whose quasi-divinity, for his believers (right now commanding a sizable majority of American public opinion), consists in his completion of the public ritual of scapegoating George Bush."
+    },
+    {
+      "slug": "trump-s-process-of-inquiry-gablog",
+      "title": "Trump’s Process of Inquiry",
+      "source": "gablog",
+      "date": "Aug 2017",
+      "text": "Trump’s form of learning or probing seems to be to make innocuous statements and introduce unexceptional initiatives (generally in favor of law and order, public safety, our unity as Americans, etc.), see who attacks them, and then polarize discourse around that enmity."
+    },
+    {
+      "slug": "obama-and-palin-opposing-anthropologies",
+      "title": "Obama and Palin: Opposing Anthropologies",
+      "source": "gablog",
+      "date": "Jan 2011",
+      "text": "Obama wants more speech rules, more guardrails; Palin wants more arguments, more debates, more primaries."
+    },
+    {
+      "slug": "the-prospects-of-sovereignty",
+      "title": "The Prospects of Sovereignty",
+      "source": "gablog",
+      "date": "Oct 2016",
+      "text": "All of the issues Trump really cares about—immigration, trade, wars focused on the fortunes of other countries—summed up in his “America First” slogan center on the question, in his words of whether we are going to have a country or not."
+    },
+    {
+      "slug": "one-originary-thinker-s-account-of-the-u-s-election",
+      "title": "One Originary Thinker’s Account of the U.S. Election",
+      "source": "gablog",
+      "date": "Nov 2008",
+      "text": "A whole system of taboos have been established protecting Obama from serious questions, and they are all taboos deeply rooted in both victimary politics and Bush hatred (which are really two sides of the same coin)."
+    },
+    {
+      "slug": "liberal-democracy-is-the-concealment-of-power",
+      "title": "“Liberal Democracy” is the Concealment of Power",
+      "source": "gablog",
+      "date": "Dec 2016",
+      "text": "The central theme of this election will be the central theme of Trump’s presidency: sovereignty."
+    },
+    {
+      "slug": "trumpism",
+      "title": "Trumpism",
+      "source": "gablog",
+      "date": "Mar 2016",
+      "text": "The broader, meta-conservative effect of this honor system is to suggest powerfully to supporters that Trump will defend the interests of those supporters the same way he defends his own interests, and will defend the United States in that way as well—if someone screws us, we screw them right back."
+    },
+    {
+      "slug": "barack-obama-the-greatest-president-ever",
+      "title": "Barack Obama, the Greatest President Ever!",
+      "source": "gablog",
+      "date": "Nov 2008",
+      "text": "In a sense, some of the immediate decisions confronting Obama are very favorable towards any attempt to distance himself from the Left, should he wish to do so."
+    },
+    {
+      "slug": "states-temporary-and-permanent-gablog",
+      "title": "States Temporary and Permanent",
+      "source": "gablog",
+      "date": "Feb 2017",
+      "text": "Outing the fundamental power relations of the United States is one of the many things we can be grateful to Donald Trump for."
+    },
+    {
+      "slug": "speaking-your-mind-minding-your-speech",
+      "title": "Speaking Your Mind, Minding Your Speech",
+      "source": "gablog",
+      "date": "Dec 2015",
+      "text": "If you see the media outlets as the more persistent, systematic and dangerous liars, then Trump’s sin is venial, or even no sin at all, because there would have been no other way to expose the dishonesty of those media outlets other than by baiting them as Trump did."
+    },
+    {
+      "slug": "hypothesizing-the-present",
+      "title": "Hypothesizing the Present",
+      "source": "gablog",
+      "date": "Aug 2020",
+      "text": "“Trump is saving the world,” a hypothesis he himself put forth in a recent press conference, is a perfectly viable and even operationalizable hypothesis."
+    }
+  ]
+},
+{
+  "id": "writing-and-literacy",
+  "label": "Writing and literacy: orality, david olson, metalanguage of literacy, classic prose, alphabet, logic, manuscript culture, disciplines",
+  "spellings": [
+    "alphabet",
+    "classicprose",
+    "davidolson",
+    "literacy",
+    "literate",
+    "metalanguage",
+    "olson",
+    "oralculture",
+    "orality",
+    "writing"
+  ],
+  "texts": [
+    {
+      "slug": "the-discourse-of-the-center",
+      "title": "The Discourse of the Center",
+      "source": "gablog",
+      "date": "Apr 2018",
+      "text": "I have been focusing on writing as a metalanguage, the first fully explicit metalanguage, as in representing speech writing must inquire into what, exactly, constitutes speech."
+    },
+    {
+      "slug": "the-meaning-of-meaning-and-metalanguage",
+      "title": "The Meaning of Meaning, and Metalanguage",
+      "source": "gablog",
+      "date": "Mar 2018",
+      "text": "I have recourse here again to David Olson, who points out that since the invention of the alphabet to record utterances required a study of language in order to determine what, exactly, had to be recorded, writing is essentially an inquiry into language."
+    },
+    {
+      "slug": "prolegomena-to-the-study-of-the-origins-of-the-disciplines-gablog",
+      "title": "Prolegomena to the Study of the Origins of the Disciplines",
+      "source": "gablog",
+      "date": "Jul 2018",
+      "text": "The metalanguage of literacy is developed so as to assess writing, distinguishing between correct and incorrect spellings and pronunciations, proper and improper uses of words (as judged by dictionaries), and grammatical and ungrammatical sentences."
+    },
+    {
+      "slug": "declarative-culture-and-imperium-in-imperio-gablog",
+      "title": "Declarative Culture and Imperium in Imperio",
+      "source": "gablog",
+      "date": "Mar 2018",
+      "text": "To return to David Olson, the scholar of the history and consequences of literacy I have been referring to in recent posts, writing is itself a metalanguage identifying elements of and relations within (but invisible to) previously existing oral language."
+    },
+    {
+      "slug": "gasc-2019-paper",
+      "title": "GASC 2019 Paper",
+      "source": "gablog",
+      "date": "Jun 2019",
+      "text": "Olson points out that the metalanguage of literacy serves the purpose of “supplementing” the presumed scene of recorded speech with verbs referring implicitly to mental acts that would have been performed in a speech situation."
+    },
+    {
+      "slug": "center-and-centrality",
+      "title": "Center and Centrality",
+      "source": "gablog",
+      "date": "May 2018",
+      "text": "The metalanguage of literacy installs a new imagined possibility, one which would be inconceivable prior to writing: that everyone could, eventually, be led to agree—potentially, on everything."
+    },
+    {
+      "slug": "anthropomorphics-declarative-order-and-the-center",
+      "title": "Declarative Order and the Center",
+      "source": "book",
+      "date": "2020",
+      "text": "Classic prose solves a problem that the invention of writing creates, but which is really just the expansion of a field upon which a problem constitutive of language itself is displayed and played out."
+    },
+    {
+      "slug": "anthropomorphics-metalanguage-and-metapolitics",
+      "title": "Metalanguage and Metapolitics",
+      "source": "book",
+      "date": "2020",
+      "text": "In hypostatizing the declarative sentence, metaphysics merely treats the metalanguage of literacy as referring to an actual, if ideal, order."
+    },
+    {
+      "slug": "within-language",
+      "title": "Within Language",
+      "source": "gablog",
+      "date": "Mar 2018",
+      "text": "In a more literate society, the distinction between metalanguage and language is constantly shifting, so the institutions housing the accredited metalanguages have to keep finding new ways of fortifying the distinction, often leading to various demonizations and anathematizations that would be completely unintelligible to those not within that particular metalanguage."
+    },
+    {
+      "slug": "toward-a-media-moral-synthesis",
+      "title": "Toward a Media-Moral Synthesis",
+      "source": "gablog",
+      "date": "Jun 2020",
+      "text": "The earliest form of literacy is manuscript culture, where a written text serves to aid the memory in oral performances."
+    },
+    {
+      "slug": "the-sentence-as-metric",
+      "title": "The Sentence as Metric",
+      "source": "substack",
+      "date": "Apr 02, 2024",
+      "text": "The declarative would become isolatable and analyzable as a speech form in the wake of writing, where an observation and clarification of its syntax become necessary and can be modeled on accounting records."
+    },
+    {
+      "slug": "techno-grammar",
+      "title": "Techno-Grammar",
+      "source": "substack",
+      "date": "Jun 04, 2023",
+      "text": "The metalanguage of literacy produces a fabricated present contrived out of various match-ups between categories deposited in the mind and categories deposited in reality—the purpose of originary grammar is to deconstruct such a present into the stacked scenes presented with the problem of succession."
+    }
+  ]
+},
+{
+  "id": "translation",
+  "label": "Translation: transfer translation, marcel jousse, translating infrastructure, source and target, machine translation, idioms, sameness across media",
+  "spellings": [
+    "jousse",
+    "machinetranslation",
+    "transfertranslation",
+    "translate",
+    "translating",
+    "translation",
+    "translator"
+  ],
+  "texts": [
+    {
+      "slug": "translating-infrastructure",
+      "title": "Translating Infrastructure",
+      "source": "substack",
+      "date": "Aug 23, 2021",
+      "text": "To translate is to carve out within one body of language an approximation to a selected portion of another body of language."
+    },
+    {
+      "slug": "design-imitation-and-the-transfer-translation",
+      "title": "Design, Imitation, and the Transfer Translation",
+      "source": "gablog",
+      "date": "Jan 2020",
+      "text": "A translation produces something in one medium that is the same as some original in another medium."
+    },
+    {
+      "slug": "scenic-design-practices-the-transfer-translation-of-events-into-scenes",
+      "title": "Scenic Design Practices: The Transfer Translation of Events into Scenes",
+      "source": "substack",
+      "date": "Dec 16, 2020",
+      "text": "Marcel Jousse’s concept of the “transfer translation” refers to the translation of sacred books into currently used languages, which inevitably led to discrepancies in scripture simply due to differences in idioms across languages."
+    },
+    {
+      "slug": "jousse-review-double-helix",
+      "title": "Book Review: Memory, Memorization and Memorizers — Marcel Jousse (Adam Katz)",
+      "source": "pdf",
+      "date": "Jan 2019",
+      "text": "Every text is to be read as a transfer-translation of another text, real or hypothetical, singular or plural."
+    },
+    {
+      "slug": "languaging-practices",
+      "title": "Languaging Practices",
+      "source": "gablog",
+      "date": "Nov 2019",
+      "text": "In a development analogous to the supplementation of imperative ritual “failure,” the process of creating and employing transfer translations, for ritual and legal purposes (which covers all of life), generates a declarative culture concerned with demonstrating that the two versions, original and translation, are the same."
+    },
+    {
+      "slug": "toward-a-generative-logic-of-translation",
+      "title": "Toward a Generative Logic of Translation",
+      "source": "gablog",
+      "date": "Mar 2020",
+      "text": "Wierzbicka’s purpose in developing the primes is to develop a logic of translation—first, she demonstrates the untranslatability of the “key words” in any language, and then she introduces the primes as a means of translating them."
+    },
+    {
+      "slug": "language-as-model-for-technics-literature-between-translation-and-transposition",
+      "title": "Language as Model for Technics: Literature Between Translation and Transposition",
+      "source": "substack",
+      "date": "May 19, 2021",
+      "text": "There are just uses of language, each of which continues and translates an earlier use."
+    },
+    {
+      "slug": "originary-hypothesis-as-shared-source-and-target",
+      "title": "Originary Hypothesis as Shared Source and Target",
+      "source": "substack",
+      "date": "Dec 29, 2021",
+      "text": "For infrastructural translation, the source text is any piece of language in the entirety of any context whatsoever—any sample; the target language is the originary hypothesis."
+    },
+    {
+      "slug": "the-transfer-idiom",
+      "title": "The Transfer Idiom",
+      "source": "substack",
+      "date": "Jan 11, 2023",
+      "text": "I want to use the term “transfer idiom” because if we extract all the metalanguage from our exchanges, even the minimal metalanguage of the originary hypothesis, all we have are translations across idioms and transpositions across media."
+    },
+    {
+      "slug": "universal-translation-machine",
+      "title": "Universal Translation Machine",
+      "source": "substack",
+      "date": "Nov 24, 2024",
+      "text": "The earliest computer translations were comically bad, because they tried to translate texts word by word—at first, it seemed, without any grammar check, but even if they added that in they would be comically bad because languages are idiomatic and as we speak, listen, read and write we don’t check the dictionary definition of every word we use."
+    },
+    {
+      "slug": "nomos-and-transfer-translation",
+      "title": "Nomos and Transfer Translation",
+      "source": "substack",
+      "date": "Jun 17, 2025",
+      "text": "One could certainly say that the entire financial, ritual, monarchical, technological and juridical vocabularies I’ve been taking over and remixing (sampling) for years now are just so many transfer translations—more deliberately formed, but never with complete foreknowledge of further permutations and combinations."
+    }
+  ]
+},
+{
+  "id": "art-and-the-esthetic",
+  "label": "Art and the esthetic: esthetic oscillation, art and the sacred, beauty, kitsch, modern and conceptual art, artist and audience",
+  "spellings": [
+    "aesthetic",
+    "aesthetics",
+    "art",
+    "artist",
+    "artwork",
+    "beauty",
+    "esthetic",
+    "esthetics",
+    "modernart"
+  ],
+  "texts": [
+    {
+      "slug": "as-who-does-one-speak",
+      "title": "As Who Does One Speak?",
+      "source": "gablog",
+      "date": "Dec 2019",
+      "text": "The aesthetic takes up space ceded by the sacred, and aesthetic representations are representations of the unsacralizable and of a world needing new powers of deferral."
+    },
+    {
+      "slug": "war-art-bureaucracy-and-other-miscellanies",
+      "title": "War, Art, Bureaucracy and other Miscellanies",
+      "source": "substack",
+      "date": "Jul 29, 2022",
+      "text": "Gans places the aesthetic (but not necessarily “art”) on the originary scene itself, in the form of the oscillation of the attention of participants on the scene between the central object and the sign/gesture put forth by other participants."
+    },
+    {
+      "slug": "puppets-and-probes",
+      "title": "Puppets and Probes",
+      "source": "gablog",
+      "date": "Oct 2018",
+      "text": "Aesthetic history is determined by the ways in which the scene of aesthetic representation is represented within the art work or event itself; or, we could say, the way the potential or virtual scene within the scene is represented."
+    },
+    {
+      "slug": "esthetic-oscillations",
+      "title": "Esthetic Oscillations",
+      "source": "gablog",
+      "date": "Dec 2018",
+      "text": "What is beautiful is seeing warring, i.e., potentially violent, elements, brought together in a whole that eliminates the possibility of violence while allowing for the expression of all of those elements in relation to each other."
+    },
+    {
+      "slug": "the-aesthetic-as-liminally-scenic",
+      "title": "The Aesthetic as Liminally Scenic",
+      "source": "gablog",
+      "date": "Oct 2020",
+      "text": "The resistance to figural art and straightforward representations of beauty—the reason such representations get denounced as “kitsch”—is that they are cynical attempts to simulate the sacral scene, which is precisely what art does not and cannot do."
+    },
+    {
+      "slug": "anthropomorphics-the-aesthetics-of-the-center",
+      "title": "The Aesthetics of the Center",
+      "source": "book",
+      "date": "2020",
+      "text": "A broader desacralization is necessary before “art” can take on some kind of independence relative to the sacred, but until that point aesthetic considerations would be critical to representations of the sacred."
+    },
+    {
+      "slug": "the-paradoxical-telos-of-the-aesthetic-gablog",
+      "title": "The Paradoxical Telos of the Aesthetic",
+      "source": "gablog",
+      "date": "May 2019",
+      "text": "Any scene becomes an artistic scene insofar as it includes another scene as audience and co-creator, and which turns the artist into a sometime spectator as well—in the end, maybe we can’t tell the difference between one and the other, leaving us with pure oscillation."
+    },
+    {
+      "slug": "relevance",
+      "title": "Relevance",
+      "source": "gablog",
+      "date": "Feb 2019",
+      "text": "Modern art and its theoretical defenders were right to defend art against its social utility, which in practice means kitsch, but were mistaken in thinking that rigorous artistic practices meant eliciting desires concealed or suppressed by the civilized social order."
+    },
+    {
+      "slug": "on-the-necessity-and-modes-of-desecration",
+      "title": "On the Necessity and Modes of Desecration",
+      "source": "gablog",
+      "date": "Jul 2015",
+      "text": "The kind of conceptual art Place and Goldsmith does is very much in the tradition of Duchamp’s “Fountain,” aimed at transgressing and confusing the boundary between what is art and what is not art."
+    }
+  ]
+},
+{
+  "id": "literature-and-the-novel",
+  "label": "Literature and the novel: literature and scripture, poetry, fiction, avant-garde, oulipo and constraint-based writing, keats, modern literature",
+  "spellings": [
+    "avantgarde",
+    "fiction",
+    "keats",
+    "literary",
+    "literature",
+    "novel",
+    "novels",
+    "oulipo",
+    "poem",
+    "poetry"
+  ],
+  "texts": [
+    {
+      "slug": "fict-tech-tion-archae-tecture",
+      "title": "Fict-tech-tion;  Archae-tecture",
+      "source": "substack",
+      "date": "Apr 29, 2021",
+      "text": "Poetry is the cry of abandonment and assurance that it will end; fictional narrative is the continual playing and testing out of the sacrificial practices renounced in scripture."
+    },
+    {
+      "slug": "literature-as-para-data-and-intelligence-exchange-with-the-center",
+      "title": "Literature as Para-Data and Intelligence Exchange with the Center",
+      "source": "substack",
+      "date": "Aug 24, 2022",
+      "text": "Only through the literary can we sustain the kind of openness that resists the temptation to found scenes on expulsion, and some form of advanced literary training will be required for the new officer class, the programmers of programmers, the ultra-literate scribes."
+    },
+    {
+      "slug": "language-as-model-for-technics-literature-between-translation-and-transposition",
+      "title": "Language as Model for Technics: Literature Between Translation and Transposition",
+      "source": "substack",
+      "date": "May 19, 2021",
+      "text": "Let the question be turned into an issue of technics: my bet is that the literary can reveal the props holding up and effaced by sacrificial narratives and program the design of scenes that recode the mythic as the replenishment of the center through singular succession in perpetuity."
+    },
+    {
+      "slug": "signing-up",
+      "title": "Signing Up",
+      "source": "gablog",
+      "date": "Sep 2018",
+      "text": "There is a good reason that pretty much all good modern literature is in one way or another a satire of disciplinary or, more broadly, “hyper-declarative,” thinking."
+    },
+    {
+      "slug": "negative-capability",
+      "title": "Negative Capability",
+      "source": "substack",
+      "date": "Feb 13, 2022",
+      "text": "Keats’s reading of Shakespeare already put him on the way toward Girard, who also singled out Shakespeare for his remarkable insight into the mimetic nature of the human."
+    },
+    {
+      "slug": "the-rights-of-the-anyown-2-the-idioms-of-the-anyown",
+      "title": "The Rights of the Anyown 2: The Idioms of the Anyown",
+      "source": "gablog",
+      "date": "Nov 2010",
+      "text": "In looking at (“reading” might not be the right word) Kostelanetz’s poems one learns to see words within words and sounds and meanings overlapping with each other, and the minimal element of the letter sending possible discourses in one direction or another."
+    },
+    {
+      "slug": "double-helix-v3-bury-review",
+      "title": "Book Review: Exercises in Criticism — Louis Bury (Adam Katz)",
+      "source": "pdf",
+      "date": "Jan 2015",
+      "text": "The playful nature of constraint-based writing is evident, and an important point in its favor."
+    },
+    {
+      "slug": "rendering-is-the-stay-of-frenzy-ou-ga-po",
+      "title": "Rendering is the Stay of Frenzy: Ou-GA-po",
+      "source": "gablog",
+      "date": "Jan 2010",
+      "text": "I’ve mentioned a couple of times in the past few posts the literary group Oulipo (the Workshop for Potential Literature), which devises rules and procedures for composing literary texts."
+    }
+  ]
+},
+{
+  "id": "satire-and-comedy",
+  "label": "Satire and comedy: originary satire, non-moral satire, parody, repetition, the satirist, laughter, tv comedy, satire of the disciplines",
+  "spellings": [
+    "comedy",
+    "humor",
+    "originarysatire",
+    "parody",
+    "satire",
+    "satiric",
+    "satirical",
+    "satirist"
+  ],
+  "texts": [
+    {
+      "slug": "anthropomorphics-the-aesthetics-of-the-center",
+      "title": "The Aesthetics of the Center",
+      "source": "book",
+      "date": "2020",
+      "text": "Satire sees everyone as aspirants for some center who fail to see the inessentiality of that aspiration, which is to say, its roots in mimetic desire and resentment."
+    },
+    {
+      "slug": "logocentrism-media-and-originary-satire",
+      "title": "Logocentrism, Media, and Originary Satire",
+      "source": "gablog",
+      "date": "Nov 2018",
+      "text": "Satire doesn’t rely on or desire fake experiences of presence, communion, or F2F encounters—it revels in the distances and alienations that make it possible to carve the caricature, defamiliarize the comforting illusion, de-activate the automatized gesture."
+    },
+    {
+      "slug": "signing-up",
+      "title": "Signing Up",
+      "source": "gablog",
+      "date": "Sep 2018",
+      "text": "Satire, more than other literary forms, is based on repetition—it purports, unlike “realism,” to represent actual and not merely possible actions (for satire, even when fictionalized, to work we need to have specific targets in mind), and to do so in a way that is “distorted” from the standpoint of the target but truer for the satirist."
+    },
+    {
+      "slug": "esthetic-oscillations",
+      "title": "Esthetic Oscillations",
+      "source": "gablog",
+      "date": "Dec 2018",
+      "text": "The idea that there must always be some “standard” that the satirist is holding up in examining “transgressions” from it is dubious, even if satire can be used in such a way."
+    },
+    {
+      "slug": "idiom-and-the-differend",
+      "title": "Idiom and the differend",
+      "source": "substack",
+      "date": "Mar 01, 2026",
+      "text": "Originary satire is “over the top”—it’s “too much,” showing everyone in the most exposed, compromised, humiliating posture imaginable but this very “style” leaves the satirist in the same condition."
+    },
+    {
+      "slug": "crowding-out-the-political-gablog",
+      "title": "Crowding Out the Political",
+      "source": "gablog",
+      "date": "Nov 2018",
+      "text": "The beautiful and sublime are, of course, immensely valuable human acquisitions, but if we want to see when and where we are at our worst in thinking we’re at our best, or where our desires and resentments are cloaked in the most beautiful and sublime forms, we need originary satire."
+    },
+    {
+      "slug": "the-paradoxical-telos-of-the-aesthetic-gablog",
+      "title": "The Paradoxical Telos of the Aesthetic",
+      "source": "gablog",
+      "date": "May 2019",
+      "text": "The practice of non-moral satire, which aims at an elemental humanness, not simply to hurt and ridicule the other (because, if done right, the practitioner doesn’t escape either), but to represent the most basic materials of any moral order, would be an extremely important thing to teach children at an early age."
+    },
+    {
+      "slug": "staged-succession-marginalizing-the-victimary-and-scapegoating-in-a-single-move",
+      "title": "Staged Succession: Marginalizing the Victimary and Scapegoating in a Single Move",
+      "source": "substack",
+      "date": "Apr 20, 2021",
+      "text": "Originary satire can only work in a posture of prostration, a disclaiming of all power and responsibility beyond that which has been delegated and disabled, initiating the satiric gesture."
+    },
+    {
+      "slug": "paradoxicality",
+      "title": "Paradoxicality",
+      "source": "gablog",
+      "date": "Jan 2019",
+      "text": "I will propose, hypothetically (hypotheticalism being part of the declarative form of paradoxicality), that if paradoxicality is to replace, because it is the real essence of, the transcendent, then the stage set by the ruler will have to be a satirical one."
+    },
+    {
+      "slug": "the-name-of-god-technomedia-and-the-model-of-the-work-of-art",
+      "title": "The Name of God, Technomedia, and the Model of the Work of Art",
+      "source": "gablog",
+      "date": "Dec 2018",
+      "text": "We can train ourselves to become absurdist satirists, which is going to be the only way to intellectually penetrate a liberal order that metastasizes as it decomposes."
+    },
+    {
+      "slug": "mimetic-culture-liminal-culture",
+      "title": "Mimetic Culture, Liminal Culture",
+      "source": "gablog",
+      "date": "Apr 2014",
+      "text": "The point of a TV comedy is to make you laugh—it should be judged according to some measure of quality laughs per 23 minutes, not the “lessons” it teaches."
+    }
+  ]
+},
+{
+  "id": "wierzbicka-and-the-primes",
+  "label": "Anna Wierzbicka and the primes: natural semantic metalanguage, semantic primes, paraphrase, translation into the primes, prime verbs, tokenizing the primes",
+  "spellings": [
+    "annawierzbicka",
+    "naturalsemanticmetalanguage",
+    "nsm",
+    "primes",
+    "semanticprimes",
+    "semanticprimitives",
+    "wierzbicka"
+  ],
+  "texts": [
+    {
+      "slug": "anthropomorphics-talk-of-the-center",
+      "title": "Talk of the Center",
+      "source": "book",
+      "date": "2020",
+      "text": "Wierzbicka has discovered a set of what she calls “Natural Semantic Primes”—that is, words, exact translations of which exist in every language."
+    },
+    {
+      "slug": "power-and-digital-order",
+      "title": "Power and Digital Order",
+      "source": "gablog",
+      "date": "Oct 2017",
+      "text": "The linguist Anna Wierzbicka has developed what she calls a “Natural Semantic Metalanguage” comprised of all the words that are common to all the languages in the world."
+    },
+    {
+      "slug": "moral-thresholds",
+      "title": "Moral Thresholds",
+      "source": "gablog",
+      "date": "Dec 2017",
+      "text": "Wierzbicka categorizes these words as “primitives” because they cannot be defined in terms of other words that wouldn’t in turn depend upon these words for their definition."
+    },
+    {
+      "slug": "language-the-deepest-and-most-reliable-tradition",
+      "title": "Language, the Deepest and Most Reliable Tradition",
+      "source": "gablog",
+      "date": "Jan 2017",
+      "text": "Wierzbicka’s Natural Semantic Metalanguage, which should be seen as genuinely philosophical, provides a means, for the patient, of translating between all languages and identifying where such translations are needed."
+    },
+    {
+      "slug": "stacked-presencing",
+      "title": "Stacked Presencing",
+      "source": "substack",
+      "date": "Sep 24, 2024",
+      "text": "Wierzbicka’s NSM primes provide us with elementary building blocks out of which language is composed—any word or statement or discourse or, for that matter, gesture, can be explicated using the primes."
+    },
+    {
+      "slug": "toward-a-generative-logic-of-translation",
+      "title": "Toward a Generative Logic of Translation",
+      "source": "gablog",
+      "date": "Mar 2020",
+      "text": "I think that Anna Wierzbicka’s natural semantic metalanguage (her “primes”) can provide us with the basis of a generative, “anthropomorphic” logic."
+    },
+    {
+      "slug": "hunger-artistry-of-the-word",
+      "title": "Hunger Artistry of the Word",
+      "source": "gablog",
+      "date": "Feb 2020",
+      "text": "The centrality of Anna Wierzbicka’s work to my thinking also comes into play here—I find her contention that any theory should be articulable in the primes, and therefore universally intelligible, compelling—especially for a mode of thinking with the kind of universalist and “absolutist” pretensions GA claims."
+    },
+    {
+      "slug": "nominalization-imperativity-and-reading-quick-or-patient",
+      "title": "Nominalization, Imperativity and Reading, Quick or Patient",
+      "source": "gablog",
+      "date": "Apr 2020",
+      "text": "Wierzbicka’s primes are very verb heavy: we have say, want, do, happen, feel, happen, see, hear, know, and touch."
+    },
+    {
+      "slug": "anthropomorphics-skewing-toward-the-center",
+      "title": "Skewing Toward the Center",
+      "source": "book",
+      "date": "2020",
+      "text": "Wierzbicka, at any rate, never claims that the prime words are the earliest words, even if they are all certainly pre-literate."
+    },
+    {
+      "slug": "algorithmizing-sampling-practices",
+      "title": "Algorithmizing Sampling Practices",
+      "source": "substack",
+      "date": "Mar 5, 2021",
+      "text": "The core of the project would be turning Wierzbicka’s primes into a kind of elementary moral idiom, with enough sentences of various types (imperatives, interrogatives, and exclamations—which would function as ostensives) so that unlimited recombinations would be possible."
+    },
+    {
+      "slug": "tokenizing-the-primes",
+      "title": "Tokenizing the Primes",
+      "source": "substack",
+      "date": "Sep 2, 2024",
+      "text": "We can treat the primes as an idiom of its own in which we can describe the meaning of each word in its relation to other primes—that is, the primes exhaustively cover the possible semantic space and the boundaries on each word are marked by the other, proximate words."
+    },
+    {
+      "slug": "tokenizing-deferrality",
+      "title": "Tokenizing Deferrality",
+      "source": "substack",
+      "date": "May 1, 2025",
+      "text": "With the use of AI, we could explicate entire languages and reveal them to be vast articulations of the primes, articulations that can be revised in real time."
+    }
+  ]
+},
+{
+  "id": "morality-and-ethics",
+  "label": "Morality and ethics: moral model, reciprocity, ethics as self-shaping and practice, moral innovation, equality, linguistic presence, joint attention",
+  "spellings": [
+    "ethic",
+    "ethical",
+    "ethics",
+    "immoral",
+    "moral",
+    "morality",
+    "moralmodel",
+    "morals"
+  ],
+  "texts": [
+    {
+      "slug": "crowding-out-the-political-gablog",
+      "title": "Crowding Out the Political",
+      "source": "gablog",
+      "date": "Nov 2018",
+      "text": "If ethics is centered upon some good to be obtained, morality defers another kind of centering—the violent centering involved in sacrificial practices."
+    },
+    {
+      "slug": "morality-and-reference",
+      "title": "Morality and Reference",
+      "source": "gablog",
+      "date": "Jun 2018",
+      "text": "The most fundamentally moral act, I am assuming, is to sustain linguistic presence by keeping that shared center in view."
+    },
+    {
+      "slug": "fraud-and-force",
+      "title": "Fraud and Force",
+      "source": "gablog",
+      "date": "Aug 2018",
+      "text": "No sustainable ethics can be immoral, but morality can’t dictate the content of ethics."
+    },
+    {
+      "slug": "mimeticism-and-morality",
+      "title": "Mimeticism and Morality",
+      "source": "gablog",
+      "date": "Oct 2019",
+      "text": "With imitation in mind, a moral practice would be one that transforms negative mimesis into positive mimesis."
+    },
+    {
+      "slug": "moral-thresholds",
+      "title": "Moral Thresholds",
+      "source": "gablog",
+      "date": "Dec 2017",
+      "text": "All moral questions come down to when we should tell someone to think, to say, to know, to want, to do, to feel, to see, to hear."
+    },
+    {
+      "slug": "im-morality-and-in-equality-gablog",
+      "title": "(Im)morality and (In)equality",
+      "source": "gablog",
+      "date": "Jun 2017",
+      "text": "Morality involves reciprocity and reciprocity not only has nothing to do with equality, but is positively undermined by equality."
+    },
+    {
+      "slug": "moral-modeling-and-ideology",
+      "title": "Moral Modeling and Ideology",
+      "source": "gablog",
+      "date": "Sep 2018",
+      "text": "Morality doesn’t counter (“check and balance”) the occupant of the center; rather, it refrains from seeking to tear apart that occupant, whether physically or symbolically."
+    },
+    {
+      "slug": "central-power-and-the-originary-configuration",
+      "title": "Central Power and the Originary Configuration",
+      "source": "gablog",
+      "date": "Oct 2016",
+      "text": "The moral model, in my view, need mean nothing more than co-presence and reciprocal acknowledgement—we need not and, in my view, had better not, project back to the originary scene any of our own assumptions of “equality.”"
+    },
+    {
+      "slug": "attentionality-originary-ethics",
+      "title": "Attentionality and Originary Ethics: Upclining (Adam Katz)",
+      "source": "pdf",
+      "date": "",
+      "text": "All the resources we need for thinking about ethics lie in joint attention, in our ability to point to something, and approaching ethics in this way might enable us to create more minimal, more pared down, ethical vocabularies."
+    },
+    {
+      "slug": "idioms-of-inquiry-katz",
+      "title": "Another Version of \"Idioms of Inquiry\" Despite the Changed Title (Adam Katz)",
+      "source": "pdf",
+      "date": "Aug 2009",
+      "text": "The creation of moral maxims entails obedience to the command to map imperatives onto indicatives; the shaping of ethical habits is obedience to the command to suit imperatives to ostensives."
+    },
+    {
+      "slug": "mimetic-culture-liminal-culture",
+      "title": "Mimetic Culture, Liminal Culture",
+      "source": "gablog",
+      "date": "Apr 2014",
+      "text": "There are two kinds of moral innovations: one, upward, in which more distance is created between desire and appropriation; and the other, downward, in which that distance is shrunken by the violation of some prohibition with impunity (the innovation lies in the intimation of unlimited possibility, which mimics the generation of human possibility by the originary act of deferral)."
+    },
+    {
+      "slug": "ve-ortexicality-post-axial-age-morality",
+      "title": "Ve/ortexicality: Post-Axial Age Morality",
+      "source": "substack",
+      "date": "Oct 28, 2025",
+      "text": "I’m assuming that post-Axial Age morality will be explicitly inegalitarian, starting off by making explicit the tacit inegalitarianism of any post-Big Man order, including, of course, our own “liberal democracy.”"
+    }
+  ]
+},
+{
+  "id": "violence",
+  "label": "Violence: deferral of violence, mimetic violence, violent imaginary, sacrifice and violent centralizing, honor and vendetta, civilization",
+  "spellings": [
+    "mimeticviolence",
+    "nonviolence",
+    "violence",
+    "violent"
+  ],
+  "texts": [
+    {
+      "slug": "civilization-violence-oblivion",
+      "title": "Civilization, Violence, Oblivion",
+      "source": "gablog",
+      "date": "Dec 2014",
+      "text": "Humanity presupposes the deferral of violence; society presupposes shared norms enhancing and regularizing the capacity to defer violence; civilization further presupposes entire zones of existence in which the deferral of violence can be taken for granted, which is to say that means of deferral and rules for their deployment, need not be posited, even tacitly."
+    },
+    {
+      "slug": "the-ends-of-man",
+      "title": "The Ends of Man",
+      "source": "gablog",
+      "date": "Jun 2018",
+      "text": "We are always and forever mimetic beings, and deferring violence is what we will always be doing."
+    },
+    {
+      "slug": "gasc-2019-paper",
+      "title": "GASC 2019 Paper",
+      "source": "gablog",
+      "date": "Jun 2019",
+      "text": "If language is the deferral of violence, the only thing we are ever talking about is how we are going about deferring violence."
+    },
+    {
+      "slug": "language-policy",
+      "title": "Language Policy",
+      "source": "gablog",
+      "date": "Jun 2019",
+      "text": "The first sign deferred imminent violence; subsequent signs may also do so, or they may defer intimations of merely possible violence, raising the threshold of what would count as a cause for violence."
+    },
+    {
+      "slug": "violent-imaginaries",
+      "title": "Violent Imaginaries",
+      "source": "gablog",
+      "date": "Aug 2013",
+      "text": "All signs, and all of culture, then, would have to be constituted by some violent imaginary, one we could read negatively off of the signs of culture themselves."
+    },
+    {
+      "slug": "psychogeography",
+      "title": "Psychogeography",
+      "source": "gablog",
+      "date": "May 2014",
+      "text": "Modern violent imaginaries seem to oscillate back and forth between fear of a monstrous Big Man and fear of a monstrous anonymous mob."
+    },
+    {
+      "slug": "barbarian-within",
+      "title": "Barbarian Within",
+      "source": "gablog",
+      "date": "Jan 2015",
+      "text": "We can assume that the most dangerous forms of violence will be those that threaten to activate the forms of violence characteristic of the honor society directly supplanted by civilized order: violence upon a member of one group answered by violence against members of the other group."
+    },
+    {
+      "slug": "originary-grammar-and-post-sacrificial-semiotic-agency",
+      "title": "Originary Grammar and Post-Sacrificial Semiotic Agency",
+      "source": "gablog",
+      "date": "Mar 2009",
+      "text": "The Big Man both defers violence by deflecting resentments within the community and becomes a pole of mimetic attraction and hence a more focused violence."
+    },
+    {
+      "slug": "beyond-post-sacrificial",
+      "title": "Beyond “Post-Sacrificial”",
+      "source": "gablog",
+      "date": "May 2019",
+      "text": "Sacrifice is “embarrassing” because it has been discredited, and it has been discredited because the violent centralizing involved in sacrifice—we commit violence against this being that we all focus on in exchange for peace and prosperity—has been revealed as fraudulent."
+    },
+    {
+      "slug": "deferral-of-violence",
+      "title": "Lecture 3: Deferral of Violence",
+      "source": "pdf",
+      "date": "",
+      "text": "The concept of deferral also means we cannot really say what exactly, is being deferred—no one could know that violence has been deferred, because no one can know what would have happened without the sign of deferral."
+    },
+    {
+      "slug": "dual-use",
+      "title": "Dual Use",
+      "source": "substack",
+      "date": "Jan 20, 2023",
+      "text": "If technics, as per my technological hypothesis, is the work of composing the scene for increasingly complex and variegated rituals, then that every scene counterposes in some way the peaceful to the violent use of some “prop” is a plausible architectural principle."
+    },
+    {
+      "slug": "addressing-an-objection-to-the-originary-hypthesis",
+      "title": "Addressing an Objection to the Originary Hypthesis",
+      "source": "substack",
+      "date": "Oct 15, 2025",
+      "text": "What I want to suggest is that there simply is no scenario in which it makes sense to think of a hominin population being unable to control its mimetic violence yet needing to control it."
+    }
+  ]
+},
+{
+  "id": "science",
+  "label": "Science: human and social sciences, scientific method and experiment, scientific revolution, science and the state, scientists, science and the juridical",
+  "spellings": [
+    "humansciences",
+    "science",
+    "sciences",
+    "scientific",
+    "scientism",
+    "scientist",
+    "scientists",
+    "socialscience"
+  ],
+  "texts": [
+    {
+      "slug": "disciplinarity-and-the-center",
+      "title": "Disciplinarity and the Center",
+      "source": "substack",
+      "date": "May 13, 2022",
+      "text": "I think we will be better able to speak of science, or disciplinarity, if we see it as continuous with ritual and juridical deliberation insofar as it is a mode of exchange with the center—in this case, the desacralized center."
+    },
+    {
+      "slug": "recirculating-the-center",
+      "title": "Recirculating the Center",
+      "source": "gablog",
+      "date": "Jun 2020",
+      "text": "The structure of a scientific experiment is similar to that of a sacred ritual insofar as in both cases we have a closed space on which external effects are excluded, we have a precisely organized practice aimed at generating an event with a specific range of expected effects, as a result of which something will be revealed."
+    },
+    {
+      "slug": "generative-anthropology-one-big-discipline",
+      "title": "Generative Anthropology as the One Big Discipline (Adam Katz)",
+      "source": "pdf",
+      "date": "",
+      "text": "The notion that the human sciences should be modeled on the physical sciences, presupposing an objective, neutral observer, universally transparent categories and even mathematical methods, and the equivalent of the experimental method, has been discredited."
+    },
+    {
+      "slug": "disciplining-disciplines",
+      "title": "Disciplining Disciplines",
+      "source": "gablog",
+      "date": "Jun 2018",
+      "text": "Even in the physical sciences, some project set by the center, whether it be creating a new weapons system or curing a disease, is the enabling background of disciplinary work."
+    },
+    {
+      "slug": "order-and-repetition",
+      "title": "Order and Repetition",
+      "source": "gablog",
+      "date": "Jan 2018",
+      "text": "All of the words we use scientifically must have had their origins in some non-scientific use, from which they were lifted and transformed."
+    },
+    {
+      "slug": "paradox-discipline-imperative",
+      "title": "Paradox, Discipline, Imperative",
+      "source": "gablog",
+      "date": "Feb 2019",
+      "text": "If the signifying paradox is constitutive of the human, then humanistic inquiry, or the human sciences, really involves nothing more than exposing and exemplifying that paradox in forms where it had previously been invisible."
+    },
+    {
+      "slug": "originary-calculus",
+      "title": "Originary Calculus",
+      "source": "substack",
+      "date": "Apr 22, 2022",
+      "text": "The juridical is essential for ensuring that those authorized to generate scientific knowledge are handling their data and its ramifications for the public with probity."
+    },
+    {
+      "slug": "a-brief-addendum-to-originally-leftism-revisited",
+      "title": "A Brief Addendum to “Originally Leftism, revisited”",
+      "source": "gablog",
+      "date": "Jul 2016",
+      "text": "I don’t think we would be going too far to say that the origin of the social sciences—economics, sociology, political science, anthropology, psychology, etc.—lies in the imperative to sever the link between discipline and benefit (which would mean all the social sciences are constitutively leftist)."
+    },
+    {
+      "slug": "orders-names-sovereignty",
+      "title": "Orders, Names, Sovereignty",
+      "source": "gablog",
+      "date": "Jul 2017",
+      "text": "Just as some persistent and distorting elements of the sovereign, like his priestliness, need to be burned off to solve the problem of centrality, the scientist needs to be shorn of some of his priestly aura, warrior combativeness and even pretensions to sovereignty."
+    },
+    {
+      "slug": "anthropomorphics-turnings-to-the-center",
+      "title": "Turnings to the Center",
+      "source": "book",
+      "date": "2020",
+      "text": "In the human sciences, it’s the meaning of “key words” within the disciplines that become anomalous, and eventually take on new meanings."
+    },
+    {
+      "slug": "competence",
+      "title": "Competence",
+      "source": "gablog",
+      "date": "May 2009",
+      "text": "An astrologer who stumbled upon the theory of relativity in 1895 would still have been “wrong,” or, more precisely, “not even wrong,” because no one in the scientific community could have done anything with that claim–it didn’t emerge out of some problem recognized by the community, some unanswered question or unresolved anomaly."
+    },
+    {
+      "slug": "quantity",
+      "title": "Quantity",
+      "source": "gablog",
+      "date": "Jun 2006",
+      "text": "We might, indeed, locate the origins of social science in the sparagmos, the destruction and devouring of the central object once the originary sign has been emitted and acknowledged by the group."
+    }
+  ]
+},
+{
+  "id": "work-and-labor",
+  "label": "Work and labor: wage labor, working class, division of labor, automation, unions, production and consumption, meaningful work",
+  "spellings": [
+    "automation",
+    "divisionoflabor",
+    "employment",
+    "labor",
+    "laborunions",
+    "labour",
+    "wageearners",
+    "wagelabor",
+    "workers",
+    "workingclass"
+  ],
+  "texts": [
+    {
+      "slug": "automated-stratification",
+      "title": "Automated Stratification",
+      "source": "gablog",
+      "date": "Jul 2016",
+      "text": "Marx’s main argument for communism was not the injustice of the exploitation of workers, but the projected consequences of the unlimited technological development capitalism makes possible—if all you need to provide everyone with the food, clothing, shelter and entertainment they need is to flip a switch, what would be the logic of paying people to work?"
+    },
+    {
+      "slug": "the-economic-imperative",
+      "title": "The Economic Imperative",
+      "source": "gablog",
+      "date": "Aug 2009",
+      "text": "Labor is still problematic, insofar as it is driven, for most people, by overwhelming imperatives with limited opportunities for ostentation."
+    },
+    {
+      "slug": "social-market-gablog",
+      "title": "Social Market",
+      "source": "gablog",
+      "date": "Oct 2018",
+      "text": "Hannah Arendt remarked that Marx never seemed to consider the implications of the end of labor in the fully automated society he projected communism to be for his own anthropology, which defined man as homo laborans."
+    },
+    {
+      "slug": "production-and-consumption-or-modernity-as-civilizing-and-de-civilizing",
+      "title": "Production and Consumption; or, Modernity as Civilizing and De-Civilizing",
+      "source": "gablog",
+      "date": "Feb 2016",
+      "text": "If we accept a little metaphorical stretching, though, we might be able to say that the salaried classes are comprised of those who differentiate themselves from each other and other classes through their consumption, while the waged classes express class solidarity and resentment towards the higher classes through their consumption."
+    },
+    {
+      "slug": "absolutist-economies-gablog",
+      "title": "Absolutist Economies",
+      "source": "gablog",
+      "date": "Aug 2017",
+      "text": "It should be possible to synthesize the production of consumer goods with respected and meaningful work for most of the population."
+    },
+    {
+      "slug": "they-must-be-represented",
+      "title": "They Must Be Represented",
+      "source": "gablog",
+      "date": "Feb 2016",
+      "text": "The problem with the white working class is that their resentments have no clear object, there is no clear way to remedy or defer them; and, at the same time, those resentments are not a particular threat to anyone either—no one needs to be afraid of the white working class."
+    },
+    {
+      "slug": "constrained-economies",
+      "title": "Constrained Economies",
+      "source": "gablog",
+      "date": "Sep 2018",
+      "text": "If you listen closely, it’s easy to get the sense both parties hate wage workers."
+    },
+    {
+      "slug": "the-event-of-technology-gablog",
+      "title": "The Event of Technology",
+      "source": "gablog",
+      "date": "May 2019",
+      "text": "For quite a while, the development of machinery seemed to track pretty closely intensifications in the division of labor, with each laborer being given increasingly simpler tasks within an increasingly complex process."
+    },
+    {
+      "slug": "the-right-of-the-idiom-2",
+      "title": "The Right of the Idiom, 2",
+      "source": "gablog",
+      "date": "Jul 2010",
+      "text": "Those who cannot develop their property within the existing division of labor will directly target weak links in that division of labor; those whose profits are tied to that division of labor will try to reinforce it and treat innovations as usurpation."
+    },
+    {
+      "slug": "the-political-economy-of-freedom-and-sovereignty",
+      "title": "The Political Economy of Freedom and Sovereignty",
+      "source": "gablog",
+      "date": "Oct 2009",
+      "text": "The tension between the entrepreneur and the “craftsman” so evident in Veblen’s The Theory of the Leisure Class lies, I think, in the way outlays of capital continually upend—indeed, have their very significance in upending—the existing division of labor."
+    }
+  ],
+  "thin": true
+},
+{
+  "id": "race",
+  "label": "Race: race as political category, racism as a term, anti-discrimination law, racial politics, group stereotypes and statistics, white nationalism",
+  "spellings": [
+    "antiracism",
+    "race",
+    "races",
+    "racial",
+    "racialpolitics",
+    "racism",
+    "racist",
+    "whitenationalism",
+    "whiteness"
+  ],
+  "texts": [
+    {
+      "slug": "more-alt-right-programming",
+      "title": "More Alt-Right Programming",
+      "source": "gablog",
+      "date": "Sep 2016",
+      "text": "Whatever the biological reality of race, no race has ever acted as a race, with internal hierarchies, authority structures, forms of obligation, legitimation of violence, all understood to rest on racial grounds."
+    },
+    {
+      "slug": "family-resemblances",
+      "title": "Family Resemblances",
+      "source": "gablog",
+      "date": "May 2016",
+      "text": "Here’s the starting point for this reflection: explicit racial politics is noxious, but implicit racial politics is just part, if not much, of politics."
+    },
+    {
+      "slug": "search-term",
+      "title": "Search Term",
+      "source": "gablog",
+      "date": "Apr 2016",
+      "text": "The real problem with racialized thinking is that it is intrinsically totalitarian—Hannah Arendt was right, in this regard, about the parallel between “race” and “class” as governing concepts of political order."
+    },
+    {
+      "slug": "regime-transplantation",
+      "title": "Regime Transplantation",
+      "source": "gablog",
+      "date": "Feb 2018",
+      "text": "Once you have laws forbidding discrimination on the basis of race, you need a concept like “racism” so that you know who to punish for breaking the law."
+    },
+    {
+      "slug": "dismantling-the-victimocracy",
+      "title": "Dismantling the Victimocracy",
+      "source": "gablog",
+      "date": "Sep 2015",
+      "text": "Insofar as our common rejection of “racism” has elevated us morally and protected us from some violent cataclysm (like a civil war) we can never raise the threshold for “racism”—we can only lower it, as new antagonisms that are “like” the ones we have transcended will generate the needed analogies."
+    },
+    {
+      "slug": "stacking-against-the-big-scene",
+      "title": "Stacking Against the Big Scene",
+      "source": "substack",
+      "date": "Feb 02, 2021",
+      "text": "The most direct way to opt out of such narrative structures (in which whites and blacks fight, do injustices to each other, reconcile, try to work it out, etc.) is to treat only official names as narrativizable agents."
+    },
+    {
+      "slug": "semiotic-engineering-gablog",
+      "title": "Semiotic Engineering",
+      "source": "gablog",
+      "date": "Nov 2017",
+      "text": "If America is a racist society, to eliminate racism in America would be to eliminate America itself; but the problem is that “we” (the “we” accepting the embedded imperative) would be doing so in the name of a presumably racist-free America (otherwise, why single out “America” as the realm to be cleansed?)."
+    },
+    {
+      "slug": "laws-of-probability",
+      "title": "Laws of Probability",
+      "source": "gablog",
+      "date": "Oct 2015",
+      "text": "Of course, to conform to statistical reality is to entrench and intensify it."
+    }
+  ],
+  "draft": true
+},
+{
+  "id": "kingship-and-monarchy",
+  "label": "Kingship and monarchy: sacral kingship, divine kings, big man, king as scapegoat and sacrifice, royal succession, primogeniture, monarchy",
+  "spellings": [
+    "divineking",
+    "king",
+    "kings",
+    "kingship",
+    "monarch",
+    "monarchs",
+    "monarchy",
+    "royalty",
+    "sacralkingship",
+    "sacredkingship"
+  ],
+  "texts": [
+    {
+      "slug": "the-architecture-of-the-center",
+      "title": "The Architecture of the Center",
+      "source": "gablog",
+      "date": "May 2018",
+      "text": "In sacred kingship, the king is the mediator between the community and the supernatural world, or the world created at the origin."
+    },
+    {
+      "slug": "sacral-kingship-and-after-preliminary-reflections",
+      "title": "Sacral Kingship and After: Preliminary Reflections",
+      "source": "gablog",
+      "date": "Jun 2017",
+      "text": "Sacral kings are liable for the benefits they are supposed to bring, and the ritual slaughter of sacral kings is quite common, in some cases apparently ritually prescribed."
+    },
+    {
+      "slug": "anthropomorphics-the-generativity-of-the-center",
+      "title": "The Generativity of the Center",
+      "source": "book",
+      "date": "2020",
+      "text": "The unity of paradoxical, signifying center and the central figure first evident on the originary scene remains intact in sacral kingship, which no doubt accounts for the pervasiveness and longevity of this social form, and even in the extension of its ramifications into modern political leadership."
+    },
+    {
+      "slug": "formalism-all-the-way-down-gablog",
+      "title": "Formalism all the way down",
+      "source": "gablog",
+      "date": "Aug 2017",
+      "text": "The final residue of sacral kingship, which still invests our elected heads of government, is simply that someone must be at the center, and actually being at the center is a kind of a priori proof that it is you that should be there."
+    },
+    {
+      "slug": "way-way-after-sacral-kingship-gablog",
+      "title": "Way, Way, After Sacral Kingship",
+      "source": "gablog",
+      "date": "Jul 2018",
+      "text": "We can assume that there were kings who preferred to delay their sacrifice, indefinitely, if possible, and found the means to do so, perhaps deferring the sacrificial ritual to their natural death and burial."
+    },
+    {
+      "slug": "beyond-post-sacrificial",
+      "title": "Beyond “Post-Sacrificial”",
+      "source": "gablog",
+      "date": "May 2019",
+      "text": "Divine kings introduced layers of bureaucratic mediation between themselves and those they ruled, so they themselves could no longer be sacrificed."
+    },
+    {
+      "slug": "the-left-classical-and-contemporary-and-sovereignty",
+      "title": "The Left, Classical and Contemporary, and Sovereignty",
+      "source": "gablog",
+      "date": "Jul 2016",
+      "text": "Monarchy brings power and responsibility to a single center by essentially making the king the owner of the country: kings would vary in the extent to which they carefully tended to this property, but the identity of property and sovereignty in monarchy is not necessarily a concept we have since improved upon."
+    },
+    {
+      "slug": "sovereign-selection",
+      "title": "Sovereign Selection",
+      "source": "gablog",
+      "date": "Aug 2016",
+      "text": "The purpose of primogeniture, of course, was to eliminate rivalries between the children of the monarch by creating criteria that placed the decision beyond their control (criteria that prevented there being a decision)."
+    },
+    {
+      "slug": "continuum-of-power",
+      "title": "Continuum of Power",
+      "source": "substack",
+      "date": "Aug 20, 2024",
+      "text": "It is true that monarchy is the only real form of governance—everything else is either mimicking monarchy or predicated on the endless struggle to prevent others from installing “their” king (the “tyrant”)."
+    },
+    {
+      "slug": "rotating-dictatorship",
+      "title": "Rotating Dictatorship",
+      "source": "substack",
+      "date": "Dec 17, 2025",
+      "text": "The linear history invented by the Hebrew Bible is essentially the fall of one arrogant king after another until we get to the end when we can all acknowledge God as the only real king."
+    },
+    {
+      "slug": "secular-thinking",
+      "title": "Secular Thinking",
+      "source": "substack",
+      "date": "Jun 29, 2025",
+      "text": "I think we can more straightforwardly address the reality of the imperial, which is to say the human usurpation of the sacred center, with its line taking us from the Big Man, through the chiefs, the sacred kings (who can be sacrificed by the people) and the divine kings (who can demand sacrifices from the people)."
+    },
+    {
+      "slug": "originary-reflections-on-eden",
+      "title": "Originary Reflections on Eden",
+      "source": "substack",
+      "date": "Feb 22, 2022",
+      "text": "I’m also going to keep things resolutely anthropological regarding God, treating Him as an effect of the problem I’m positing as the root of the story: the unacceptable desire for immortality that is constitutive of kingship, at least once it reaches a certain point of continuity, security and grandeur."
+    }
+  ]
+},
 ];
 
 /** The topic a query names, matched on letters only, so "anglomodernity",
