@@ -103,7 +103,6 @@ const ALL_TOPICS: SearchTopic[] = [
   },
   {
     "id": "the-central-intelligence",
-    "draft": true,
     "label": "The central intelligence: data exchange with the center, in the author’s sense",
     "spellings": [
       "centralintelligence",
@@ -174,7 +173,6 @@ export function findTopics(query: string): SearchTopic[] {
   const q = norm(query);
   return q ? SEARCH_TOPICS.filter((t) => t.spellings.includes(q)) : [  {
     "id": "intelligence-agencies",
-    "draft": true,
     "label": "Intelligence agencies: the CIA, the “deep” or permanent state, and rule without succession from the center",
     "spellings": [
       "intelligenceagencies",
