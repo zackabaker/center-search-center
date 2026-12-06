@@ -6,6 +6,31 @@ import SearchPageClient from './SearchPageClient';
 import TopLoadingBar from '@/components/TopLoadingBar';
 import RollingLoader from '@/components/RollingLoader';
 import SceneMark from '@/components/SceneMark';
+import Link from 'next/link';
+import { ResultOpen, RESULT_LIST, RESULT_META, RESULT_ROW, RESULT_TAG, RESULT_TEXT, RESULT_TITLE, highlight } from '@/components/SearchResultRow';
+
+type QuickHit = { slug: string; title: string; source: string; date: string | null; snippet: string };
+const QUICK_LABELS: Record<string, string> = {
+  substack: 'Substack essay', gablog: 'GABlog post', book: 'Anthropomorphics', pdf: 'Essay', lecture: 'Lecture',
+};
+
+// The first results for a ?q= arriving by link, from the server, so a phone
+// shows them at once while the full index downloads.
+function useQuickResults(q: string) {
+  const [quick, setQuick] = useState<{ q: string; total: number; results: QuickHit[] } | null>(null);
+  useEffect(() => {
+    if (q.trim().length < 2) return;
+    let cancelled = false;
+    const t = setTimeout(() => {
+      fetch(`/api/search-quick?q=${encodeURIComponent(q.trim())}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (!cancelled && d) setQuick(d); })
+        .catch(() => {});
+    }, 250);
+    return () => { cancelled = true; clearTimeout(t); };
+  }, [q]);
+  return quick && quick.q === q.trim() ? quick : null;
+}
 
 // The pending query shown while the index streams in. Starts from the URL's
 // ?q= (deep links, shared searches) — set after mount to avoid a hydration
@@ -38,6 +63,7 @@ export default function SearchIndexLoader() {
   const [data, setData] = useState<{ entries: SearchEntry[]; totalPosts: number } | null>(null);
   const [error, setError] = useState(false);
   const [pendingQ, setPendingQ] = usePendingQuery();
+  const quick = useQuickResults(pendingQ);
 
   useEffect(() => {
     let cancelled = false;
@@ -105,12 +131,33 @@ export default function SearchIndexLoader() {
           {/* No suggestion chips here (owner direction, 2026-11-17): a search
               is already under way, so the only thing to show is that it is
               running. */}
-          <RollingLoader
-            className="mt-10"
-            label={pendingQ
-              ? <>Searching for &ldquo;{pendingQ}&rdquo;&hellip;</>
-              : <>Loading the archive&hellip;</>}
-          />
+          {quick && quick.results.length > 0 ? (
+            <section className="mt-6" aria-label="First results">
+              <p className="mb-3 text-sm text-gray-500 dark:text-gray-400">
+                {quick.total.toLocaleString('en-US')}{quick.total === 1 ? ' text' : ' texts'}{' · loading the rest of search…'}
+              </p>
+              <div className={RESULT_LIST}>
+                {quick.results.map((r) => (
+                  <Link key={r.slug} href={`/post/${r.slug}?q=${encodeURIComponent(quick.q)}`} prefetch={false} className={RESULT_ROW}>
+                    <div className={RESULT_META}>
+                      <span className={RESULT_TAG}>{QUICK_LABELS[r.source] ?? r.source}</span>
+                      {r.date && <span className="text-xs text-gray-400">{r.date}</span>}
+                    </div>
+                    <p className={RESULT_TITLE}>{highlight(r.title, quick.q)}</p>
+                    <p className={RESULT_TEXT}>{highlight(r.snippet, quick.q)}</p>
+                    <div className="flex justify-end"><ResultOpen /></div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          ) : (
+            <RollingLoader
+              className="mt-10"
+              label={pendingQ
+                ? <>Searching for &ldquo;{pendingQ}&rdquo;&hellip;</>
+                : <>Loading the archive&hellip;</>}
+            />
+          )}
         </main>
       </>
     );

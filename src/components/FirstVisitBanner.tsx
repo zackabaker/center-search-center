@@ -30,7 +30,7 @@ export default function FirstVisitBanner() {
   if (!show) return null;
 
   return (
-    <div className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/60 px-4 py-2.5 text-sm print:hidden">
+    <div className="mb-3 sm:mb-5 flex items-center justify-between gap-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/60 px-3.5 py-1.5 sm:px-4 sm:py-2.5 text-sm print:hidden">
       <p className="text-gray-600 dark:text-gray-300">
         New to Center Study?{' '}
         <Link

@@ -388,7 +388,7 @@ export default async function PostPage({
       <main className={`${reader ? 'max-w-3xl' : 'max-w-3xl lg:max-w-5xl'} w-full mx-auto px-4 pt-6 pb-24 sm:py-12 overflow-x-hidden lg:overflow-x-visible`}>
         <FirstVisitBanner />
         {/* Top nav — full width */}
-        <div className="flex items-center justify-between mb-6 sm:mb-8 print:hidden">
+        <div className="flex items-center justify-between mb-4 sm:mb-8 print:hidden">
           <Suspense fallback={
             <Link href="/" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 font-medium transition-colors text-sm">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -409,28 +409,28 @@ export default async function PostPage({
           <div className="min-w-0">
             <QuoteShare title={post.title} author={authorName} date={post.date} url={`https://center.study/post/${slug}`} slug={slug} source={post.source} />
             <article>
-              <header className={`mb-8 sm:mb-12${reader ? ' text-center' : ''}`}>
+              <header className={`mb-6 sm:mb-12${reader ? ' text-center' : ''}`}>
                 {reader ? (
                   <>
-                    <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.12em] text-gray-400 dark:text-gray-500 mb-5">
+                    <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.12em] text-gray-400 dark:text-gray-500 mb-3 sm:mb-5">
                       {academic?.issue ?? `${SOURCE_LABELS[post.source]}${chronicleNo ? ` · No. ${chronicleNo}` : ''}${post.date ? ` · ${post.date}` : ''}`}
                     </p>
                     <h1
-                      className="text-3xl sm:text-4xl lg:text-[2.85rem] font-bold leading-tight mb-5"
+                      className="text-[1.75rem] leading-[1.18] sm:text-4xl sm:leading-tight lg:text-[2.85rem] font-bold mb-3 sm:mb-5"
                       style={{ fontFamily: 'var(--prose-font-family)' }}
                     >
                       {post.title}
                     </h1>
                     <p
-                      className="text-xl text-gray-600 dark:text-gray-300 italic mb-4"
+                      className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 italic mb-2 sm:mb-4"
                       style={{ fontFamily: 'var(--prose-font-family)' }}
                     >
                       {bylineInner}
                     </p>
-                    <p className="text-xs text-gray-400 dark:text-gray-500 mb-6">
+                    <p className="text-xs text-gray-400 dark:text-gray-500 mb-4 sm:mb-6">
                       {readingTime} min read · {wordCount.toLocaleString()} words
                     </p>
-                    <div className="flex justify-center mb-7">
+                    <div className="hidden sm:flex justify-center mb-7">
                       <SceneMark size={14} className="text-gray-300 dark:text-gray-600" />
                     </div>
                   </>
@@ -447,7 +447,7 @@ export default async function PostPage({
                     </div>
 
                     <h1
-                      className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-tight mb-4"
+                      className="font-serif text-[1.75rem] leading-[1.18] sm:text-4xl sm:leading-tight lg:text-[2.75rem] font-bold mb-3 sm:mb-4"
                     >
                       {post.title}
                     </h1>
@@ -478,7 +478,7 @@ export default async function PostPage({
 
                 {/* Site mark closes the title block in the standard layout */}
                 {!reader && (
-                  <div className="flex items-center gap-3 mt-7">
+                  <div className="flex items-center gap-3 mt-5 sm:mt-7">
                     <SceneMark size={13} className="text-gray-300 dark:text-gray-600 flex-shrink-0" />
                     <div className="flex-1 border-t border-gray-100 dark:border-gray-800" />
                   </div>
