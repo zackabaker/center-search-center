@@ -1,8 +1,14 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { SEARCH_TOPICS, topicHref, topicName, topicScope } from '@/lib/search-topics';
+import { droppedTopicIds } from '@/lib/topic-decisions';
+import TopicVerdict from '@/components/TopicVerdict';
+import DroppedTopics from './DroppedTopics';
 
 // /topics — every curated topic, A–Z: its name, what it covers, how many texts.
+// Topics the owner has dropped are left out; the owner sees them at the foot.
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: 'Topics',
@@ -10,28 +16,28 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://center.study/topics' },
 };
 
-export default function TopicsIndex() {
-  const topics = [...SEARCH_TOPICS].sort((a, b) => topicName(a).localeCompare(topicName(b)));
+export default async function TopicsIndex() {
+  const dropped = await droppedTopicIds();
+  const byName = [...SEARCH_TOPICS].sort((a, b) => topicName(a).localeCompare(topicName(b)));
+  const topics = byName.filter((t) => !dropped.has(t.id));
   return (
     <main className="max-w-3xl w-full mx-auto px-4 py-10">
       <h1 className="font-serif text-3xl sm:text-4xl font-bold leading-tight mb-8 text-gray-900 dark:text-white">Topics</h1>
       <div className="border-t border-gray-900 dark:border-gray-200">
         {topics.map((t) => (
-          <Link
-            key={t.id}
-            href={topicHref(t)}
-            prefetch={false}
-            className="group block py-4 border-b border-gray-200 dark:border-gray-700"
-          >
-            <p className="font-serif text-xl font-semibold text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400">
-              {topicName(t)}
-              {t.draft && <span className="ml-2 align-middle text-xs font-mono uppercase text-amber-600">draft</span>}
-            </p>
-            {topicScope(t) && <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{topicScope(t)}</p>}
-            <p className="mt-1 text-xs text-gray-400">{t.texts.length} texts</p>
-          </Link>
+          <div key={t.id} className="flex items-start gap-4 py-4 border-b border-gray-200 dark:border-gray-700">
+            <Link href={topicHref(t)} prefetch={false} className="group block flex-1 min-w-0">
+              <p className="font-serif text-xl font-semibold text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                {topicName(t)}
+              </p>
+              {topicScope(t) && <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{topicScope(t)}</p>}
+              <p className="mt-1 text-xs text-gray-400">{t.texts.length} texts</p>
+            </Link>
+            <TopicVerdict id={t.id} className="shrink-0 pt-1" />
+          </div>
         ))}
       </div>
+      <DroppedTopics topics={byName.filter((t) => dropped.has(t.id)).map((t) => ({ id: t.id, name: topicName(t) }))} />
     </main>
   );
 }

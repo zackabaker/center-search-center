@@ -4,11 +4,12 @@ import { GLOSSARY } from '@/data/guide/glossary';
 import { READING_PATHS } from '@/data/guide/reading-paths';
 import { parsePostDate } from '@/lib/dates';
 import { MetadataRoute } from 'next';
+import { droppedTopicIds } from '@/lib/topic-decisions';
 import { SEARCH_TOPICS } from '@/lib/search-topics';
 
 const BASE_URL = 'https://center.study';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = getPublicPosts();
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -47,9 +48,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   // Curated topic reading lists (verbatim passages; drafts are left out in production).
+  const droppedTopics = await droppedTopicIds();
   const topicRoutes: MetadataRoute.Sitemap = [
     { url: `${BASE_URL}/topics`, changeFrequency: 'monthly', priority: 0.7 },
-    ...SEARCH_TOPICS.map((t) => ({
+    ...SEARCH_TOPICS.filter((t) => !droppedTopics.has(t.id)).map((t) => ({
       url: `${BASE_URL}/topics/${t.id}`,
       changeFrequency: 'monthly' as const,
       priority: 0.7,

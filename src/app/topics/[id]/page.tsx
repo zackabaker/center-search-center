@@ -3,6 +3,8 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import GoBack from '@/components/GoBack';
 import { SEARCH_TOPICS, getTopic, topicName, topicScope } from '@/lib/search-topics';
+import TopicVerdict from '@/components/TopicVerdict';
+import { droppedTopicIds } from '@/lib/topic-decisions';
 import { RESULT_LIST, RESULT_META, RESULT_ROW, RESULT_TAG, RESULT_TEXT, RESULT_TITLE } from '@/components/SearchResultRow';
 
 // /topics/<id> — a curated reading list for a subject the texts take up under
@@ -13,6 +15,8 @@ import { RESULT_LIST, RESULT_META, RESULT_ROW, RESULT_TAG, RESULT_TEXT, RESULT_T
 const SOURCE_LABELS: Record<string, string> = {
   substack: 'Substack essay', gablog: 'GABlog post', book: 'Anthropomorphics', pdf: 'Essay', lecture: 'Lecture',
 };
+
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return SEARCH_TOPICS.map((t) => ({ id: t.id }));
@@ -32,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function TopicPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const t = getTopic(id);
-  if (!t) notFound();
+  if (!t || (await droppedTopicIds()).has(t.id)) notFound();
   const name = topicName(t);
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -51,7 +55,7 @@ export default async function TopicPage({ params }: { params: Promise<{ id: stri
         <Link href="/topics" prefetch={false} className="block text-xs font-mono text-gray-400 dark:text-gray-500 uppercase tracking-widest mt-4 mb-1 hover:text-blue-600">Topic</Link>
         <h1 className="font-serif text-3xl sm:text-4xl font-bold leading-tight mb-2 text-gray-900 dark:text-white">{name}</h1>
         {topicScope(t) && <p className="text-base text-gray-500 dark:text-gray-400">{topicScope(t)}</p>}
-        <p className="mt-3 text-sm text-gray-400">{t.texts.length} texts</p>
+        <div className="mt-3 flex items-center gap-4"><p className="text-sm text-gray-400">{t.texts.length} texts</p><TopicVerdict id={t.id} /></div>
       </div>
       <div className={RESULT_LIST}>
         {t.texts.map((x) => (

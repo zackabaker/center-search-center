@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { findTopics, topicHref, topicName, topicScope } from '@/lib/search-topics';
+import { useDroppedTopics } from '@/components/TopicVerdict';
 import { ResultOpen, RESULT_LIST, RESULT_META, RESULT_ROW, RESULT_TAG, RESULT_TEXT, RESULT_TITLE } from '@/components/SearchResultRow';
 
 const SOURCE_LABELS: Record<string, string> = {
@@ -15,7 +16,8 @@ const PREVIEW = 3;
 // Above the keyword results when the query names a curated topic: the texts
 // that take it up, each with a verbatim sentence, in the keyword-row style.
 export default function TopicResults({ query, className = '' }: { query: string; className?: string }) {
-  const topics = findTopics(query);
+  const dropped = useDroppedTopics();
+  const topics = findTopics(query).filter((t) => !dropped.has(t.id));
   if (topics.length === 0) return null;
   return (
     <div className={className}>

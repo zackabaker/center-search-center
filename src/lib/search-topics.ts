@@ -302,8 +302,7 @@ const ALL_TOPICS: SearchTopic[] = [
       "date": "Sep 23, 2023",
       "text": "This must involve, one way or another, setting up bets on the outcome of events that presuppose the possibility of a broker who can be trusted on all sides to name the event and constitute its boundaries—boundaries that are ritual, juridical, and disciplinary."
     }
-  ],
-  "draft": true
+  ]
 },
 {
   "id": "thirdness",
@@ -365,8 +364,7 @@ const ALL_TOPICS: SearchTopic[] = [
       "date": "Nov 2009",
       "text": "We also have thirdness, though, the totality of dispositions that allow for the welcoming, circulation and modification of the transformations introduced by the entrepreneur."
     }
-  ],
-  "draft": true
+  ]
 },
 {
   "id": "artificial-intelligence",
@@ -451,8 +449,7 @@ const ALL_TOPICS: SearchTopic[] = [
       "date": "May 1, 2025",
       "text": "With the use of AI, we could explicate entire languages and reveal them to be vast articulations of the primes, articulations that can be revised in real time."
     }
-  ],
-  "draft": true
+  ]
 },
 {
   "id": "imperative-exchange",
@@ -526,8 +523,7 @@ const ALL_TOPICS: SearchTopic[] = [
       "date": "Jul 01, 2026",
       "text": "The imperative gap is where the imperative exchanges get worked out and where credit is granted, extended, retracted, forgiven and enforced."
     }
-  ],
-  "draft": true
+  ]
 },
 {
   "id": "men-and-women",
@@ -621,8 +617,7 @@ const ALL_TOPICS: SearchTopic[] = [
       "date": "Feb 2010",
       "text": "So, the way out: take marriage out of the hands of the state altogether—return it to the religious institutions and private contractual arrangements."
     }
-  ],
-  "draft": true
+  ]
 },
 {
   "id": "children-and-family",
@@ -703,8 +698,7 @@ const ALL_TOPICS: SearchTopic[] = [
       "date": "Mar 2019",
       "text": "Any individual life can be traced from center to center: the parent(s) at the center of the family, the teacher at the center of the classroom, the principal at the center of the school, the cool kid at the center of the peer group, the boss at the center of the workplace, and many more."
     }
-  ],
-  "draft": true
+  ]
 },
 {
   "id": "education-and-the-university",
@@ -796,8 +790,7 @@ const ALL_TOPICS: SearchTopic[] = [
       "date": "Jan 3, 2025",
       "text": "Beyond my own “belief,” I would make the case that only through the originary hypothesis and the center study that follows from it, can a comprehensive curriculum be developed that overcomes the fragmentation of the modern disciplines without resorting to some kind of orthodoxy, much less the trivium of the medieval university."
     }
-  ],
-  "draft": true
+  ]
 },
 {
   "id": "absolutism",
@@ -871,8 +864,7 @@ const ALL_TOPICS: SearchTopic[] = [
       "date": "Mar 02, 2023",
       "text": "Any king who had his decision implemented as intended was absolutist to that extent, not in spite of his reliance on attending to the interests of the nobility, merchants, peasantry, Church and so on, but precisely because he did attend to them."
     }
-  ],
-  "draft": true
+  ]
 },
 {
   "id": "nick-land-and-neoreaction",
@@ -942,8 +934,7 @@ const ALL_TOPICS: SearchTopic[] = [
       "date": "Jul 01, 2026",
       "text": "One argument I could make for a kind of “accelerationism” is that this continual linguistic updating will likely accelerate with accelerations in the expectancy of scenes (the myriad ways operating on one scene requires reference to other scenes with devices planted in the one you operate on) and that, furthermore, participating in this process as intentionally as possible is what will count as “freedom” under enhanced scenic expectancy."
     }
-  ],
-  "draft": true
+  ]
 },
 {
   "id": "bertrand-de-jouvenel",
@@ -1017,8 +1008,7 @@ const ALL_TOPICS: SearchTopic[] = [
       "date": "Jul 2016",
       "text": "From a pedagogical, rhetorical and propagandistic standpoint, “absolutism” has a lot to recommend itself in the middlistic struggle against the high-low alliance."
     }
-  ],
-  "draft": true
+  ]
 },
 {
   "id": "data-exchange",
@@ -1096,8 +1086,7 @@ const ALL_TOPICS: SearchTopic[] = [
       "date": "Jan 15, 2021",
       "text": "Being maximally addressable—obeying and defying imperatives, authenticating or “decertifying” ostensives, drawing out imperatives from ostensives constitutive of the other’s declaratives—facilitates data exchange."
     }
-  ],
-  "draft": true
+  ]
 },
 {
   "id": "post-sacrificial",
@@ -1167,8 +1156,7 @@ const ALL_TOPICS: SearchTopic[] = [
       "date": "Jun 2017",
       "text": "So, the problem of absolutism is then a problem of establishing a post-sacrificial order."
     }
-  ],
-  "draft": true
+  ]
 },
 {
   "id": "metaphysics",
@@ -1246,8 +1234,7 @@ const ALL_TOPICS: SearchTopic[] = [
       "date": "Nov 2007",
       "text": "Metaphysics assumes a world saturated by existing objects, material and immaterial, all of which objects can, in principle, be known or made present–if nothing is missing, where does the need for the sentence come from?"
     }
-  ],
-  "draft": true
+  ]
 },
 {
   "id": "apocalypse-and-millennialism",
@@ -1319,8 +1306,7 @@ const ALL_TOPICS: SearchTopic[] = [
       "date": "Jan 12, 2024",
       "text": "“Messiah” can be something like a measuring rod for the state of governance, a measuring rod in whose use Jews might specialize but which could be useful to anyone."
     }
-  ],
-  "draft": true
+  ]
 },
 {
   "id": "auto-immunology",
@@ -1371,8 +1357,7 @@ const ALL_TOPICS: SearchTopic[] = [
       "date": "Feb 2015",
       "text": "So, what is happening now is the sharpening of the anti-civilizational pincer movements, which have lost their play character and the inhibitions that accompanied it; the defense of modernity, under the assumption that attacks on it are mere parasites, rather than an auto-immune breakdown; and the search, more or less conscious, for a new rhythm of civilization, in which a renewed civilizing process can simultaneously keep the perennial threats of barbarism and savagery in view."
     }
-  ],
-  "draft": true
+  ]
 },
 {
   "id": "play",
@@ -1445,8 +1430,7 @@ const ALL_TOPICS: SearchTopic[] = [
       "date": "Jul 2020",
       "text": "Either we play according to the rules of some algorithm or we help design their rules—and “helping design” is ultimately a more complex form of “playing according to.”"
     }
-  ],
-  "draft": true
+  ]
 },
 {
   "id": "firms-and-corporations",
@@ -1529,8 +1513,7 @@ const ALL_TOPICS: SearchTopic[] = [
       "date": "Sep 2009",
       "text": "The relationship between business norms and the legal system, then, is an index of the moral health of the economy; and the moral health of the economy is itself an economic “factor”: certainly, much wealth is lost to corruption and fraud, and gained by fair dealing."
     }
-  ],
-  "draft": true
+  ]
 },
 {
   "id": "rome-and-empire",
@@ -1612,8 +1595,7 @@ const ALL_TOPICS: SearchTopic[] = [
       "date": "Aug 02, 2021",
       "text": "If you want to contest and replace one imperial agenda, necessarily bound up with all domestic arrangements, you need to propose another imperial agenda, which will be bound up differently with all domestic arrangements."
     }
-  ],
-  "draft": true
+  ]
 },
 {
   "id": "purity",
@@ -1652,8 +1634,7 @@ const ALL_TOPICS: SearchTopic[] = [
       "date": "Jan 2019",
       "text": "This Gordian knot can only be cut by discrediting scapegoating through the exposure of the bad faith of trying to purify the community by excising some offending member."
     }
-  ],
-  "draft": true
+  ]
 },
 {
   "id": "christianity-and-salvation",
@@ -1748,8 +1729,7 @@ const ALL_TOPICS: SearchTopic[] = [
       "date": "Jul 29, 2025",
       "text": "The Christian revelation already recognizes that, in some sense, Jesus didn’t have to allow himself to be killed—He was God himself, after all."
     }
-  ],
-  "draft": true
+  ]
 },
 
 ];
@@ -1769,7 +1749,29 @@ export const getTopic = (id: string) => SEARCH_TOPICS.find((t) => t.id === id) ?
 /** Every topic the query names (one search word can belong to more than one). */
 export function findTopics(query: string): SearchTopic[] {
   const q = norm(query);
-  return q ? SEARCH_TOPICS.filter((t) => t.spellings.includes(q)) : [];
+  if (!q) return [];
+  const exact = SEARCH_TOPICS.filter((t) => t.spellings.includes(q));
+  if (exact.length || q.length < 7) return exact;
+  // A typo ("central intellignce"): one letter off, two on long words.
+  const room = q.length >= 12 ? 2 : 1;
+  return SEARCH_TOPICS.filter((t) => t.spellings.some((s) => s.length >= 7 && near(q, s, room)));
+}
+
+/** Is the edit distance between a and b at most max? */
+function near(a: string, b: string, max: number): boolean {
+  if (Math.abs(a.length - b.length) > max) return false;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let best = i;
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (cur[j] < best) best = cur[j];
+    }
+    if (best > max) return false;
+    prev = cur;
+  }
+  return prev[b.length] <= max;
 }
 
 export function findTopic(query: string): SearchTopic | null {
