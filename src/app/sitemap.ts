@@ -4,6 +4,7 @@ import { GLOSSARY } from '@/data/guide/glossary';
 import { READING_PATHS } from '@/data/guide/reading-paths';
 import { parsePostDate } from '@/lib/dates';
 import { MetadataRoute } from 'next';
+import { SEARCH_TOPICS } from '@/lib/search-topics';
 
 const BASE_URL = 'https://center.study';
 
@@ -44,6 +45,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/author/gans`,         changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/lectures`,            changeFrequency: 'monthly', priority: 0.6 },
   ];
+
+  // Curated topic reading lists (verbatim passages; drafts are left out in production).
+  const topicRoutes: MetadataRoute.Sitemap = SEARCH_TOPICS.map((t) => ({
+    url: `${BASE_URL}/topics/${t.id}`,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }));
 
   const conceptRoutes: MetadataRoute.Sitemap = CONCEPTS.map((c) => ({
     url: `${BASE_URL}/concepts/${c.slug}`,
@@ -99,5 +107,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: SOURCE_PRIORITY[p.source] ?? 0.6,
     }));
 
-  return [...staticRoutes, ...conceptRoutes, ...termRoutes, ...pathRoutes, ...postRoutes];
+  return [...staticRoutes, ...conceptRoutes, ...topicRoutes, ...termRoutes, ...pathRoutes, ...postRoutes];
 }

@@ -1,0 +1,78 @@
+import { notFound } from 'next/navigation';
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import GoBack from '@/components/GoBack';
+import { SEARCH_TOPICS, getTopic, topicName, topicScope } from '@/lib/search-topics';
+import { RESULT_LIST, RESULT_META, RESULT_ROW, RESULT_TAG, RESULT_TEXT, RESULT_TITLE } from '@/components/SearchResultRow';
+
+// /topics/<id> — a curated reading list for a subject the texts take up under
+// other words (owner direction, 2026-12-05). Every line on the page is the
+// topic's name and scope, the texts' titles, and one verbatim sentence from
+// each; nothing is written for the page.
+
+const SOURCE_LABELS: Record<string, string> = {
+  substack: 'Substack essay', gablog: 'GABlog post', book: 'Anthropomorphics', pdf: 'Essay', lecture: 'Lecture',
+};
+
+export function generateStaticParams() {
+  return SEARCH_TOPICS.map((t) => ({ id: t.id }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const t = getTopic(id);
+  if (!t) return { title: 'Topic not found' };
+  return {
+    title: topicName(t),
+    description: `${topicScope(t)}. ${t.texts.length} texts from the Center Study archive, each with a passage in the author’s words.`,
+    alternates: { canonical: `https://center.study/topics/${t.id}` },
+  };
+}
+
+export default async function TopicPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const t = getTopic(id);
+  if (!t) notFound();
+  const name = topicName(t);
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name,
+    description: topicScope(t),
+    url: `https://center.study/topics/${t.id}`,
+    hasPart: t.texts.map((x) => ({ '@type': 'CreativeWork', name: x.title, url: `https://center.study/post/${x.slug}` })),
+  };
+
+  return (
+    <main className="max-w-3xl w-full mx-auto px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <div className="mb-8">
+        <GoBack label="← Back" />
+        <p className="text-xs font-mono text-gray-400 dark:text-gray-500 uppercase tracking-widest mt-4 mb-1">Topic</p>
+        <h1 className="font-serif text-3xl sm:text-4xl font-bold leading-tight mb-2 text-gray-900 dark:text-white">{name}</h1>
+        {topicScope(t) && <p className="text-base text-gray-500 dark:text-gray-400">{topicScope(t)}</p>}
+        <p className="mt-3 text-sm text-gray-400">{t.texts.length} texts</p>
+      </div>
+      <div className={RESULT_LIST}>
+        {t.texts.map((x) => (
+          <Link
+            key={x.slug}
+            href={`/post/${x.slug}?q=${encodeURIComponent(x.text.replace(/^…/, '').split(/\s+/).slice(0, 8).join(' '))}`}
+            prefetch={false}
+            className={RESULT_ROW}
+          >
+            <div className={RESULT_META}>
+              <span className={RESULT_TAG}>{SOURCE_LABELS[x.source] ?? x.source}</span>
+              {x.date && <span className="text-xs text-gray-400">{x.date}</span>}
+            </div>
+            <p className={RESULT_TITLE}>{x.title}</p>
+            <p className={RESULT_TEXT}>{x.text}</p>
+            <p className="text-sm font-medium text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400">
+              Read it from this passage →
+            </p>
+          </Link>
+        ))}
+      </div>
+    </main>
+  );
+}

@@ -5,11 +5,18 @@
 // of the topic's spellings.
 
 export type TopicText = { slug: string; title: string; source: string; date: string; text: string };
-export type SearchTopic = { id: string; label: string; spellings: string[]; texts: TopicText[] };
+export type SearchTopic = {
+  id: string;
+  label: string; // "Name: what it covers" — the name before the colon titles its page
+  spellings: string[];
+  texts: TopicText[];
+  /** Awaiting the owner's approval: shown only on a local dev server. */
+  draft?: true;
+};
 
 const norm = (q: string) => q.toLowerCase().replace(/[^a-z]/g, '');
 
-export const SEARCH_TOPICS: SearchTopic[] = [
+const ALL_TOPICS: SearchTopic[] = [
   {
     id: 'anglo-modernity',
     label: 'Anglo modernity: late 17th-century England, the Bank of England, credit and the two-party system',
@@ -94,10 +101,156 @@ export const SEARCH_TOPICS: SearchTopic[] = [
       }
     ],
   },
+  {
+    "id": "the-central-intelligence",
+    "draft": true,
+    "label": "The central intelligence: data exchange with the center, in the author’s sense",
+    "spellings": [
+      "centralintelligence",
+      "thecentralintelligence",
+      "dataexchangewiththecentralintelligence"
+    ],
+    "texts": [
+      {
+        "slug": "being-like-data-the-central-intelligence",
+        "title": "Being Like Data; the Central Intelligence",
+        "source": "substack",
+        "date": "Sep 04, 2021",
+        "text": "But if the central intelligence is the secure curation of data so as to make all users and interfaces interoperable in their own curation and emission of data, then it’s an open question what kind of agency capable of doing that might emerge."
+      },
+      {
+        "slug": "originary-grammar-as-model-for-scenic-design-intelligence",
+        "title": "Originary Grammar as Model for Scenic Design Intelligence",
+        "source": "substack",
+        "date": "Sep 26, 2022",
+        "text": "Exchange with the central intelligence presupposes idiomatic intelligence—that is the relation between center and margin—the more idiomatically you articulate your intelligence the greater your tributary relation to the central intelligence."
+      },
+      {
+        "slug": "wisdom-as-searching-the-central-intelligence",
+        "title": "Wisdom as Searching the Central Intelligence",
+        "source": "substack",
+        "date": "Oct 27, 2022",
+        "text": "What will have been the same is the “conversation,” or scene/event that is to be inscribed on the central intelligence as a bias or attractor."
+      },
+      {
+        "slug": "transfer-idiom-as-infra-program",
+        "title": "Transfer Idiom as Infra-program",
+        "source": "substack",
+        "date": "Feb 21, 2023",
+        "text": "We can go full bore into planetary scale computation because programming for singularized succession in perpetuity creates data exchange with the central intelligence rather than data seizure."
+      },
+      {
+        "slug": "debt-and-the-stack",
+        "title": "Debt and the Stack",
+        "source": "substack",
+        "date": "Apr 25, 2024",
+        "text": "So, the oscillation between central bank and central intelligence “appears” within the juridical, and it is only there, including juridical elisions, that we can see and talk about this interplay."
+      },
+      {
+        "slug": "the-theseus-ship-anti-revolution",
+        "title": "The Theseus Ship Anti-Revolution",
+        "source": "substack",
+        "date": "May 15, 2026",
+        "text": "Here I’m going to return to a major “plank” in my own platform to suggest the kinds of planks that might, indirectly, corral the intelligence agencies back into a proper cybernetic (maybe GANSian) relation to decision makers, towards creating genuine central intelligence."
+      }
+    ]
+  },
 ];
 
 /** The topic a query names, matched on letters only, so "anglomodernity",
  *  "anglo modernity" and "Anglo-Modernity" are the same search. */
+export const SEARCH_TOPICS: SearchTopic[] =
+  process.env.NODE_ENV === 'production' ? ALL_TOPICS.filter((t) => !t.draft) : ALL_TOPICS;
+
+/** "Anglo modernity" from "Anglo modernity: late 17th-century England, …". */
+export const topicName = (t: SearchTopic) => t.label.split(':')[0].trim();
+/** What the topic covers — the label after the colon. */
+export const topicScope = (t: SearchTopic) => t.label.split(':').slice(1).join(':').trim();
+export const topicHref = (t: SearchTopic) => `/topics/${t.id}`;
+export const getTopic = (id: string) => SEARCH_TOPICS.find((t) => t.id === id) ?? null;
+
+/** Every topic the query names (one search word can belong to more than one). */
+export function findTopics(query: string): SearchTopic[] {
+  const q = norm(query);
+  return q ? SEARCH_TOPICS.filter((t) => t.spellings.includes(q)) : [  {
+    "id": "intelligence-agencies",
+    "draft": true,
+    "label": "Intelligence agencies: the CIA, the “deep” or permanent state, and rule without succession from the center",
+    "spellings": [
+      "intelligenceagencies",
+      "intelligenceagency",
+      "cia",
+      "thecia",
+      "deepstate",
+      "thedeepstate",
+      "permanentstate",
+      "centralintelligence",
+      "centralintelligenceagency",
+      "spies",
+      "nsa"
+    ],
+    "texts": [
+      {
+        "slug": "originary-debt-credit-succession",
+        "title": "Originary Debt, Credit, Succession",
+        "source": "substack",
+        "date": "Nov 19, 2025",
+        "text": "This is why intelligence agencies rise to power and essentially govern in the liberal, democratic world—it’s the only way to ensure the continuity or any governance if succession is not directed from the center."
+      },
+      {
+        "slug": "initiative",
+        "title": "Initiative",
+        "source": "substack",
+        "date": "Mar 23, 2023",
+        "text": "The intelligence agencies, then, serve primarily to ensure that the scheduled rotations in occupancy of the center do not, let’s say, threaten to institute a “jubilee,” however potentially or indirectly."
+      },
+      {
+        "slug": "deactivating-the-legislature",
+        "title": "Deactivating the Legislature",
+        "source": "substack",
+        "date": "Feb 18, 2025",
+        "text": "This presupposes the executive getting a handle on the intelligence agencies, which is very difficult in practice but at least easy in principle since those agencies have no constitutional authorization—the American political order could be what it is without the CIA and NSA in a way it couldn’t without Congress."
+      },
+      {
+        "slug": "the-theseus-ship-anti-revolution",
+        "title": "The Theseus Ship Anti-Revolution",
+        "source": "substack",
+        "date": "May 15, 2026",
+        "text": "A major part of the power of the intelligence agencies to interfere with the adjudications of the nomos and cripple the sovereign comes from its access to media outlets through which it can spread lies, rumors, and decontextualized and massaged truths."
+      },
+      {
+        "slug": "credit-and-succession",
+        "title": "Credit and Succession",
+        "source": "substack",
+        "date": "Aug 31, 2025",
+        "text": "But one thing that can be said is that intelligence agencies have many ways of wrecking credit when doing so might harm disfavored parties."
+      },
+      {
+        "slug": "a-new-model-of-power",
+        "title": "A New Model of Power",
+        "source": "substack",
+        "date": "Nov 05, 2023",
+        "text": "To put it crudely, neither the central banks nor the security/intelligence agencies can be put in the dock even if, very rarely, a member of either group might be singled out for public opprobrium and even penalties (it seems to me you could count the number of such instances on one hand)."
+      },
+      {
+        "slug": "states-temporary-and-permanent-gablog",
+        "title": "States Temporary and Permanent",
+        "source": "gablog",
+        "date": "Feb 2017",
+        "text": "“Deep state” is more ominous sounding, and perhaps better for a fictional thriller, but “permanent” is both more accurate and more conceptually acute."
+      },
+      {
+        "slug": "gae-unironically",
+        "title": "GAE, Unironically",
+        "source": "substack",
+        "date": "Aug 02, 2021",
+        "text": "One starting point of these reflections was a blog I came across, courtesy of the blogger and publisher Vox Day, which made a case for seeing literary modernism as an artifact of the British and American intelligence agencies—Pound, Joyce, Stein, Hemingway, pretty much all of them, some more tangentially."
+      }
+    ]
+  },
+];
+}
+
 export function findTopic(query: string): SearchTopic | null {
   const q = norm(query);
   if (!q) return null;
