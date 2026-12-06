@@ -11,7 +11,7 @@ import DroppedTopics from './DroppedTopics';
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: 'Topics',
+  title: 'Topics in Center Study',
   description: 'Subjects the Center Study texts take up, each with a reading list and a passage from every text in the author’s words.',
   alternates: { canonical: 'https://center.study/topics' },
 };

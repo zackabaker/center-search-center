@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const t = getTopic(id);
   if (!t) return { title: 'Topic not found' };
   return {
-    title: topicName(t),
-    description: `${topicScope(t)}. ${t.texts.length} texts from the Center Study archive, each with a passage in the author’s words.`,
+    title: `${topicName(t)} in Center Study: ${t.texts.length} texts and passages`,
+    description: `${topicName(t)} in Center Study: ${topicScope(t)}. ${t.texts.length} texts from the archive, each with a passage in the author’s words.`,
     alternates: { canonical: `https://center.study/topics/${t.id}` },
     ...(t.thin ? { robots: { index: false, follow: true } } : {}),
   };

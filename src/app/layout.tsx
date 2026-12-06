@@ -142,6 +142,7 @@ export default function RootLayout({
                 Feedback. */}
             <div className="flex items-center gap-x-5 gap-y-1 flex-wrap">
               <Link href="/search"   className="text-sm py-1.5 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">Search</Link>
+              <Link href="/topics"   className="text-sm py-1.5 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">Topics</Link>
               <Link href="/browse"   className="text-sm py-1.5 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">Archive</Link>
               <Link href="/download" className="text-sm py-1.5 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">Download</Link>
               <Link href="/about"    className="text-sm py-1.5 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">About</Link>

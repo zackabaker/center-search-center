@@ -17,6 +17,7 @@ const NAV_LINKS = [
   { href: '/begin',    label: 'Start' },
   { href: '/guide',    label: 'Guide' },
   { href: '/concepts', label: 'Concepts' },
+  { href: '/topics',   label: 'Topics' },
 ];
 
 export default function SiteNav() {
