@@ -1,7 +1,1368 @@
 {
   "author_id": "1305857593433305095",
-  "fetched_at": "2026-12-03T15:28:33.146Z",
+  "fetched_at": "2026-12-06T00:25:58.692Z",
   "tweets": [
+    {
+      "conversation_id": "2129297234759934210",
+      "created_at": "2026-12-05T19:29:55.000Z",
+      "edit_history_tweet_ids": [
+        "2129297234759934210"
+      ],
+      "id": "2129297234759934210",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 124,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 1
+      },
+      "text": "The problem for the postliberals/NatCons is that they already had their project worked out and then had to shoehorn it into Trump’s presidency and it just doesn’t fit. That’s why there is this awkwardness to Vance."
+    },
+    {
+      "conversation_id": "2129183517053788233",
+      "created_at": "2026-12-05T11:58:03.000Z",
+      "edit_history_tweet_ids": [
+        "2129183517053788233"
+      ],
+      "id": "2129183517053788233",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 125,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "Sovereignty First can think through all questions in an integrated manner, focused on the most fundamental institutions; Identity First is essentially a consumerist stance, prepping people to fight over trickle-down distributional outcomes."
+    },
+    {
+      "conversation_id": "2129180254979928441",
+      "created_at": "2026-12-05T11:45:05.000Z",
+      "edit_history_tweet_ids": [
+        "2129180254979928441"
+      ],
+      "id": "2129180254979928441",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 125,
+        "like_count": 4,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "The basic fraud of Zoomer hype (\"you don't know what time it is,\" etc.) is that it treats the Zoomer as a single agent with a clear intention we can know--rather than as a field of options, struggles, hierarchies and conversations. Deceptive marketing at the expense of Zoomers."
+    },
+    {
+      "conversation_id": "2129178651958685850",
+      "created_at": "2026-12-05T11:38:43.000Z",
+      "edit_history_tweet_ids": [
+        "2129178651958685850"
+      ],
+      "id": "2129178651958685850",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 118,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "Americans under 40 will be rebuilding US sovereignty and cannibalizing to exhaustion the existing form, in some combination--the question is, weighted in which direction, and how heavily? That's the Sovereignty First vs Identity First question."
+    },
+    {
+      "conversation_id": "2129106064746356990",
+      "created_at": "2026-12-05T11:34:58.000Z",
+      "edit_history_tweet_ids": [
+        "2129177707355279362"
+      ],
+      "id": "2129177707355279362",
+      "in_reply_to_user_id": "44196397",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 20,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129106064746356990",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@elonmusk It's the AI version of the Cretan Liar's Paradox."
+    },
+    {
+      "conversation_id": "2128886762336338082",
+      "created_at": "2026-12-05T01:35:41.000Z",
+      "edit_history_tweet_ids": [
+        "2129026893076648380"
+      ],
+      "id": "2129026893076648380",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 12,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129024942289330622",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 I didn't say a different form of globalism; I referred to different ways of opposing globalism."
+    },
+    {
+      "conversation_id": "2128988577212293176",
+      "created_at": "2026-12-05T00:41:27.000Z",
+      "edit_history_tweet_ids": [
+        "2129013245784805657"
+      ],
+      "id": "2129013245784805657",
+      "in_reply_to_user_id": "1575706258900152321",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 31,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128999500908011836",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@mrwittmayer @hpmcd1 It must be possible to ask the LLM to introduce random typical typos to make it look human. If it's not yet, it will be."
+    },
+    {
+      "conversation_id": "2127129929963696237",
+      "created_at": "2026-12-05T00:35:33.000Z",
+      "edit_history_tweet_ids": [
+        "2129011758987673892"
+      ],
+      "id": "2129011758987673892",
+      "in_reply_to_user_id": "2259809232",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 26,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2127129929963696237",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@Super70sSports They needed that scene to make Potter the villain. Otherwise, he may be an asshole, but he's always within his rights."
+    },
+    {
+      "conversation_id": "2128991221892690089",
+      "created_at": "2026-12-04T23:13:56.000Z",
+      "edit_history_tweet_ids": [
+        "2128991221892690089"
+      ],
+      "id": "2128991221892690089",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 255,
+        "like_count": 12,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "Sovereignty First Zoomer&gt;Identity First Zoomer.\n\nBetter Fewer But Better."
+    },
+    {
+      "conversation_id": "2128851718087856170",
+      "created_at": "2026-12-04T23:10:01.000Z",
+      "edit_history_tweet_ids": [
+        "2128990234318663853"
+      ],
+      "id": "2128990234318663853",
+      "in_reply_to_user_id": "3408215668",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 35,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128982819024019960",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@DastDn I can understand young Nazis seeing Israel as the enemy but most of this 50% must be leftists and if leftists see Israel as the enemy of the US shouldn't that make them sympathetic to Israel?"
+    },
+    {
+      "conversation_id": "2128973792785711388",
+      "created_at": "2026-12-04T22:36:20.000Z",
+      "edit_history_tweet_ids": [
+        "2128981756816810279"
+      ],
+      "id": "2128981756816810279",
+      "in_reply_to_user_id": "1034547062589857792",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 119,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128973792785711388",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@DanaAlexaNews How do you see his relationship to the Rockbridge network and 1789 Capital?"
+    },
+    {
+      "conversation_id": "2128973421312663902",
+      "created_at": "2026-12-04T22:03:12.000Z",
+      "edit_history_tweet_ids": [
+        "2128973421312663902"
+      ],
+      "id": "2128973421312663902",
+      "public_metrics": {
+        "bookmark_count": 1,
+        "impression_count": 590,
+        "like_count": 11,
+        "quote_count": 1,
+        "reply_count": 0,
+        "retweet_count": 2
+      },
+      "text": "The struggle between sovereignty first (recreating sovereign institutions) and identity first (resenting some inevitable infringement by those institutions) is going to sharpen considerably in coming years. My own Gen Z guess is that the generation will split between these paths."
+    },
+    {
+      "conversation_id": "2128960869610754127",
+      "created_at": "2026-12-04T21:13:20.000Z",
+      "edit_history_tweet_ids": [
+        "2128960869610754127"
+      ],
+      "id": "2128960869610754127",
+      "public_metrics": {
+        "bookmark_count": 1,
+        "impression_count": 105,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128955716702794025",
+          "type": "quoted"
+        }
+      ],
+      "text": "Yes, this made it clear who Vance was for anyone not determined to see it otherwise.\nhttps://t.co/yiRbGUl4jS"
+    },
+    {
+      "conversation_id": "2128921689757188172",
+      "created_at": "2026-12-04T19:19:00.000Z",
+      "edit_history_tweet_ids": [
+        "2128932099214475457"
+      ],
+      "id": "2128932099214475457",
+      "in_reply_to_user_id": "1436087893718601732",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 111,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128921689757188172",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@sur4js Are intros that dangerous?"
+    },
+    {
+      "conversation_id": "2128879375244226959",
+      "created_at": "2026-12-04T17:01:25.000Z",
+      "edit_history_tweet_ids": [
+        "2128897473053937953"
+      ],
+      "id": "2128897473053937953",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 76,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128897152499712155",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@RachelMoiselle But to your oriignal point, I do not believe that the kind of thing you mention has much to do with anti-Israel anti-Zionist campaigns in the US, regardless of what we think of that particular tactic."
+    },
+    {
+      "conversation_id": "2128879375244226959",
+      "created_at": "2026-12-04T17:00:08.000Z",
+      "edit_history_tweet_ids": [
+        "2128897152499712155"
+      ],
+      "id": "2128897152499712155",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 80,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128896853223620764",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@RachelMoiselle sorry--i'd like to propose another effective response rather than just calling this attempt \"deranged.\""
+    },
+    {
+      "conversation_id": "2128879375244226959",
+      "created_at": "2026-12-04T16:58:57.000Z",
+      "edit_history_tweet_ids": [
+        "2128896853223620764"
+      ],
+      "id": "2128896853223620764",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 79,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128896392785768763",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@RachelMoiselle and in terms of everyday safety and it's hard to tell people never to respond in coin. Nor is there any pro-Israel central controlling such efforts--it's a matter of persuasion and I'd want to propose anothr effective response."
+    },
+    {
+      "conversation_id": "2128879375244226959",
+      "created_at": "2026-12-04T16:57:07.000Z",
+      "edit_history_tweet_ids": [
+        "2128896392785768763"
+      ],
+      "id": "2128896392785768763",
+      "in_reply_to_user_id": "592305057",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 115,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128891446904164530",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@RachelMoiselle But this has nothing to do with hawkishness, by which I assume you meant support for Israeli belligerency or expansionism. As for the strategy itself--there are sustained efforts on the pro-Palestinian side to harm people who are pro-Israel personally, professionally, and in"
+    },
+    {
+      "conversation_id": "2128886762336338082",
+      "created_at": "2026-12-04T16:20:54.000Z",
+      "edit_history_tweet_ids": [
+        "2128887276780294504"
+      ],
+      "id": "2128887276780294504",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 39,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128886762336338082",
+          "type": "replied_to"
+        }
+      ],
+      "text": "their own fantasy of the latter onto Trump. The first leads into all kinds of crucial discussions of strategy, deployment of resources, alliances, assessments of US interests, etc.; the latter can only lead to conspiracy clickbait slop."
+    },
+    {
+      "conversation_id": "2128886762336338082",
+      "created_at": "2026-12-04T16:18:51.000Z",
+      "edit_history_tweet_ids": [
+        "2128886762336338082"
+      ],
+      "id": "2128886762336338082",
+      "public_metrics": {
+        "bookmark_count": 1,
+        "impression_count": 105,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "text": "\"Globalism\" has been a particular form of US power projection and so being against globalism can either be in favor of a different form or against such power projection altogether. Trump falls into the former camp, and a lot of defection from MAGA is from those who projected"
+    },
+    {
+      "conversation_id": "2128879375244226959",
+      "created_at": "2026-12-04T16:11:11.000Z",
+      "edit_history_tweet_ids": [
+        "2128884834483257753"
+      ],
+      "id": "2128884834483257753",
+      "in_reply_to_user_id": "592305057",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 389,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128879375244226959",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@RachelMoiselle \"...which is undoubtedly largely due to the uncompromising hawkishness of pro-Israel lobbyists and advocates.\" No, there is undoubtedly reason to doubt this."
+    },
+    {
+      "conversation_id": "2128883580877357158",
+      "created_at": "2026-12-04T16:06:13.000Z",
+      "edit_history_tweet_ids": [
+        "2128883580877357158"
+      ],
+      "id": "2128883580877357158",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 89,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "Common goodism--socialism or no? Nothing really depends on the answer to this question."
+    },
+    {
+      "conversation_id": "2128861887211171994",
+      "created_at": "2026-12-04T14:41:27.000Z",
+      "edit_history_tweet_ids": [
+        "2128862252342341955"
+      ],
+      "id": "2128862252342341955",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 22,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128861887211171994",
+          "type": "replied_to"
+        }
+      ],
+      "text": "shown the way. But he doesn't seem to be taking that forward-looking approach; rather, he and his troupe seem intent on reviving ghosts from past failed versions of America: Father Coughlin and Pat Buchanan."
+    },
+    {
+      "conversation_id": "2128861887211171994",
+      "created_at": "2026-12-04T14:40:00.000Z",
+      "edit_history_tweet_ids": [
+        "2128861887211171994"
+      ],
+      "id": "2128861887211171994",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 52,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "text": "If Vance wanted to run as Trump's heir he'd be touting the administrations successes endlessly and diplomatically pointing to ways in which new initiatives based on those successes could be generated. I.e., he'd be running on bigger, better Trumpism now that Trump has shown the"
+    },
+    {
+      "conversation_id": "2128826577752375589",
+      "created_at": "2026-12-04T14:26:04.000Z",
+      "edit_history_tweet_ids": [
+        "2128858377837236478"
+      ],
+      "id": "2128858377837236478",
+      "in_reply_to_user_id": "39477726",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 256,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128826577752375589",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@davidhazony I remember Scott Adams, the very next day, said \"Israel just got a lot bigger.\" If one asks \"at whose expense\" that would have been, one might identify the perceived threat."
+    },
+    {
+      "conversation_id": "2128765748256399614",
+      "created_at": "2026-12-04T11:38:33.000Z",
+      "edit_history_tweet_ids": [
+        "2128816220380311922"
+      ],
+      "id": "2128816220380311922",
+      "in_reply_to_user_id": "989267821",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 112,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128765748256399614",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@PhilWMagness The support for Vance is Coughlinite and Buchananite."
+    },
+    {
+      "conversation_id": "2128652570876874798",
+      "created_at": "2026-12-04T01:40:29.000Z",
+      "edit_history_tweet_ids": [
+        "2128665715615944754"
+      ],
+      "id": "2128665715615944754",
+      "in_reply_to_user_id": "1736083384055554048",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 117,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128652570876874798",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@bren45000 The shamelessness is part of his appeal--his fans want to emulate it."
+    },
+    {
+      "conversation_id": "2128661677809762486",
+      "created_at": "2026-12-04T01:39:23.000Z",
+      "edit_history_tweet_ids": [
+        "2128665437500035230"
+      ],
+      "id": "2128665437500035230",
+      "in_reply_to_user_id": "2062347678541922304",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 32,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128665025543873002",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SiobhanShamwow Yes, they've had their bubbles, but there was always a whiff of desperation, as if if they let one \"maybe Vance won't win\" go unanswered the whole thing would fall apart."
+    },
+    {
+      "conversation_id": "2128661025373208620",
+      "created_at": "2026-12-04T01:34:27.000Z",
+      "edit_history_tweet_ids": [
+        "2128664197248737622"
+      ],
+      "id": "2128664197248737622",
+      "in_reply_to_user_id": "27670488",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 38,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128661025373208620",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@Adi13 Musk might be too smart to get in deeper with these people."
+    },
+    {
+      "conversation_id": "2128661677809762486",
+      "created_at": "2026-12-04T01:32:56.000Z",
+      "edit_history_tweet_ids": [
+        "2128663814337929717"
+      ],
+      "id": "2128663814337929717",
+      "in_reply_to_user_id": "2062347678541922304",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 33,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128663010281418870",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SiobhanShamwow More and more I think they just saw an opening that might not come again and swung for the fences. Maybe on some level they know the odds are against them."
+    },
+    {
+      "conversation_id": "2128653021903196220",
+      "created_at": "2026-12-04T01:29:39.000Z",
+      "edit_history_tweet_ids": [
+        "2128662987460202916"
+      ],
+      "id": "2128662987460202916",
+      "in_reply_to_user_id": "1710718005410201600",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 231,
+        "like_count": 5,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 2
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128653021903196220",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@yitzzzzz Intuistition."
+    },
+    {
+      "conversation_id": "2128661677809762486",
+      "created_at": "2026-12-04T01:28:43.000Z",
+      "edit_history_tweet_ids": [
+        "2128662753472655540"
+      ],
+      "id": "2128662753472655540",
+      "in_reply_to_user_id": "2062347678541922304",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 33,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128662185635430682",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SiobhanShamwow Marginal, and yet they seem to capable of doing so much damage and posing such a threat to the right and true way."
+    },
+    {
+      "conversation_id": "2128661677809762486",
+      "created_at": "2026-12-04T01:24:27.000Z",
+      "edit_history_tweet_ids": [
+        "2128661677809762486"
+      ],
+      "id": "2128661677809762486",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 156,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "text": "Either the \"neocons\" and \"NeverTrumpers\" are marginal factions and the attack on them seeks out a convenient scapegoat and distraction or they are very powerful factions with substantial followers and donor bases in which case the Vance faction is crazy to drive them away."
+    },
+    {
+      "conversation_id": "2128651466067829210",
+      "created_at": "2026-12-04T00:43:52.000Z",
+      "edit_history_tweet_ids": [
+        "2128651466067829210"
+      ],
+      "id": "2128651466067829210",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 72,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "All the pro-angry young white men posts I see overlook the fact that Trump is in office. Is Trump doing things that might assuage the anger of the young white men? If not, ok, you’re against Trump; if so, why not insist on continuing and building on those things?"
+    },
+    {
+      "conversation_id": "2128589107425108186",
+      "created_at": "2026-12-04T00:32:47.000Z",
+      "edit_history_tweet_ids": [
+        "2128648675454754919"
+      ],
+      "id": "2128648675454754919",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 27,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128647720521158966",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 You’re the greatest"
+    },
+    {
+      "conversation_id": "2128589107425108186",
+      "created_at": "2026-12-04T00:21:53.000Z",
+      "edit_history_tweet_ids": [
+        "2128645932111544464"
+      ],
+      "id": "2128645932111544464",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 33,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128645376207122904",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 Challenging rankings then becomes the way taste is tested and asserted. This is not important, nor do I worry about Trump's bluster."
+    },
+    {
+      "conversation_id": "2128483293632901144",
+      "created_at": "2026-12-04T00:20:31.000Z",
+      "edit_history_tweet_ids": [
+        "2128645591106510990"
+      ],
+      "id": "2128645591106510990",
+      "in_reply_to_user_id": "1484688530072911875",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 23,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128483293632901144",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@bofrench Which impediments did he propose removing?"
+    },
+    {
+      "conversation_id": "2128589107425108186",
+      "created_at": "2026-12-04T00:13:21.000Z",
+      "edit_history_tweet_ids": [
+        "2128643785684885632"
+      ],
+      "id": "2128643785684885632",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 32,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128643592650727606",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 I don't know how official any of these rankings are anyway."
+    },
+    {
+      "conversation_id": "2128589107425108186",
+      "created_at": "2026-12-03T23:46:04.000Z",
+      "edit_history_tweet_ids": [
+        "2128636917965111566"
+      ],
+      "id": "2128636917965111566",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 34,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128636042014232746",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 Trump is like Muhammad Ali and Michael Jordan. He insists on unanimous acknowledgement that he is the greatest of all time. But in his case it's harder to come by so he wants markers and trophies."
+    },
+    {
+      "conversation_id": "2128589107425108186",
+      "created_at": "2026-12-03T23:42:56.000Z",
+      "edit_history_tweet_ids": [
+        "2128636131613032488"
+      ],
+      "id": "2128636131613032488",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 25,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128635242496073959",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 He likes to capitalize. Maybe because he's a capitalist."
+    },
+    {
+      "conversation_id": "2128589107425108186",
+      "created_at": "2026-12-03T23:34:19.000Z",
+      "edit_history_tweet_ids": [
+        "2128633961253638414"
+      ],
+      "id": "2128633961253638414",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 26,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128633788884570546",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 F creatures?"
+    },
+    {
+      "conversation_id": "2128633594197549350",
+      "created_at": "2026-12-03T23:32:51.000Z",
+      "edit_history_tweet_ids": [
+        "2128633594197549350"
+      ],
+      "id": "2128633594197549350",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 105,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "A single 3 time Trump voter who objects to Vance disproves the Vanceguard's entire theory of resistance to their inevitability. Feel free to disregard everything they say."
+    },
+    {
+      "conversation_id": "2128589107425108186",
+      "created_at": "2026-12-03T23:31:12.000Z",
+      "edit_history_tweet_ids": [
+        "2128633177660895633"
+      ],
+      "id": "2128633177660895633",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 33,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128632885024559284",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 One might say greatness must be striven for."
+    },
+    {
+      "conversation_id": "2128619898947727539",
+      "created_at": "2026-12-03T23:02:54.000Z",
+      "edit_history_tweet_ids": [
+        "2128626055564919193"
+      ],
+      "id": "2128626055564919193",
+      "in_reply_to_user_id": "1710718005410201600",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 33,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128619898947727539",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@yitzzzzz It will be held so it will hold."
+    },
+    {
+      "conversation_id": "2128493956111437979",
+      "created_at": "2026-12-03T22:59:50.000Z",
+      "edit_history_tweet_ids": [
+        "2128625284111081943"
+      ],
+      "id": "2128625284111081943",
+      "in_reply_to_user_id": "2660586589",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 38,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128493956111437979",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@RavenGraceGtr He lies shamelssly and brazenly so that others feel they have no choice but to point it out and his fans can then tell you you're only saying that because he tells the truth about the Jews. That's the routine."
+    },
+    {
+      "conversation_id": "2128607320582103316",
+      "created_at": "2026-12-03T22:50:10.000Z",
+      "edit_history_tweet_ids": [
+        "2128622852911833197"
+      ],
+      "id": "2128622852911833197",
+      "in_reply_to_user_id": "1560341081576939524",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 107,
+        "like_count": 4,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128607320582103316",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@DefiyantlyFree He's signaling to his attack dogs."
+    },
+    {
+      "conversation_id": "2128595219235131837",
+      "created_at": "2026-12-03T22:46:40.000Z",
+      "edit_history_tweet_ids": [
+        "2128621970774429762"
+      ],
+      "id": "2128621970774429762",
+      "in_reply_to_user_id": "1717770750021574656",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 119,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128595219235131837",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@RahamimX Maybe saying Pollard should have been executed is as close as he can come to saying what he really wants to say."
+    },
+    {
+      "conversation_id": "2128147653103895008",
+      "created_at": "2026-12-03T22:44:20.000Z",
+      "edit_history_tweet_ids": [
+        "2128621385274573186"
+      ],
+      "id": "2128621385274573186",
+      "in_reply_to_user_id": "3090115562",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 27,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128147653103895008",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@AddisonSmithTV They will be far more justified in doing so than those who supposedly stayed away or voted Democrat in the midterms because of Iran."
+    },
+    {
+      "conversation_id": "2128620342268825994",
+      "created_at": "2026-12-03T22:41:46.000Z",
+      "edit_history_tweet_ids": [
+        "2128620736806027378"
+      ],
+      "id": "2128620736806027378",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 44,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128620342268825994",
+          "type": "replied_to"
+        }
+      ],
+      "text": "pointless; or they are not working, or the Vanceguard doesn't really care if they're working, and the Coughlinite/Buchananite stuff is what really interests them and is being advanced so as to run more or less explicitly against Trump."
+    },
+    {
+      "conversation_id": "2128620342268825994",
+      "created_at": "2026-12-03T22:40:12.000Z",
+      "edit_history_tweet_ids": [
+        "2128620342268825994"
+      ],
+      "id": "2128620342268825994",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 161,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "text": "Either Trump's policies are working and will create economic conditions that will address the difficulties faced by young white males, in which case, a successor to Trump can simply continue and enhance those policies and all the Coughlinite/Buchananite aggressiveness is"
+    },
+    {
+      "conversation_id": "2128609362516312107",
+      "created_at": "2026-12-03T22:37:30.000Z",
+      "edit_history_tweet_ids": [
+        "2128619663340834919"
+      ],
+      "id": "2128619663340834919",
+      "in_reply_to_user_id": "1691015639576563712",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 151,
+        "like_count": 6,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128609362516312107",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@pegobry_en Shilling for Vance is going to ruin your posting."
+    },
+    {
+      "conversation_id": "2128203058144550919",
+      "created_at": "2026-12-03T21:18:55.000Z",
+      "edit_history_tweet_ids": [
+        "2128599888753733956"
+      ],
+      "id": "2128599888753733956",
+      "in_reply_to_user_id": "843116338205921281",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 189,
+        "like_count": 7,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 1
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128564219125866940",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@kirankling @lmcorrigan1 @patrickc center study center"
+    },
+    {
+      "conversation_id": "2128589107425108186",
+      "created_at": "2026-12-03T20:36:05.000Z",
+      "edit_history_tweet_ids": [
+        "2128589107425108186"
+      ],
+      "id": "2128589107425108186",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 119,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "text": "Has Vance ever shown the slightest interest in American Greatness?"
+    },
+    {
+      "conversation_id": "2128588244098957606",
+      "created_at": "2026-12-03T20:32:39.000Z",
+      "edit_history_tweet_ids": [
+        "2128588244098957606"
+      ],
+      "id": "2128588244098957606",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 150,
+        "like_count": 4,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "Setting aside the \"socialist\" label, now that Vance seems to have dropped his identification as a tech guy what is certain is that all of his political positions are backward looking and all of his thinking comes from pre-WW 2 models like corporatism, Catholic social justice, etc"
+    },
+    {
+      "conversation_id": "2128586218376179968",
+      "created_at": "2026-12-03T20:24:36.000Z",
+      "edit_history_tweet_ids": [
+        "2128586218376179968"
+      ],
+      "id": "2128586218376179968",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 79,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "I wonder how the Vanceguard is doing the math on the votes they lose vs. the votes they gain every time Vance speaks."
+    },
+    {
+      "conversation_id": "2128585710781518153",
+      "created_at": "2026-12-03T20:22:35.000Z",
+      "edit_history_tweet_ids": [
+        "2128585710781518153"
+      ],
+      "id": "2128585710781518153",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 146,
+        "like_count": 4,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "The word \"socialist\" is about to go through dozens of cycles of redefinition on X."
+    },
+    {
+      "conversation_id": "2128523002706809028",
+      "created_at": "2026-12-03T16:22:20.000Z",
+      "edit_history_tweet_ids": [
+        "2128525252594458967"
+      ],
+      "id": "2128525252594458967",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 23,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128524877544173919",
+          "type": "replied_to"
+        }
+      ],
+      "text": "maybe they'll pull it off. I think they're making too many enemies and belieivng too much in their own Zoomer hype, but we're probably going to find out."
+    },
+    {
+      "conversation_id": "2128523002706809028",
+      "created_at": "2026-12-03T16:20:51.000Z",
+      "edit_history_tweet_ids": [
+        "2128524877544173919"
+      ],
+      "id": "2128524877544173919",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 29,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128524139384451097",
+          "type": "replied_to"
+        }
+      ],
+      "text": "opportunity too good to pass up. How, then, to govern? I have to imagine they haven't the slightest idea. I think the odds are against them, but maybe the odds weren't going to get any better. If other factions and donors to the GOP are unable to unite behind a viable candidate"
+    },
+    {
+      "conversation_id": "2128523002706809028",
+      "created_at": "2026-12-03T16:17:55.000Z",
+      "edit_history_tweet_ids": [
+        "2128524139384451097"
+      ],
+      "id": "2128524139384451097",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 39,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128523670327099811",
+          "type": "replied_to"
+        }
+      ],
+      "text": "mutually hostile factions. Then, you assume (or hope, but it's not a bad bet) that the Democrats run a very extreme, DSA, aggressive candidate, against whom you can position yourself as normal. There are a lot of pieces that have to fall right here, but maybe this was seen as an"
+    },
+    {
+      "conversation_id": "2128523002706809028",
+      "created_at": "2026-12-03T16:16:03.000Z",
+      "edit_history_tweet_ids": [
+        "2128523670327099811"
+      ],
+      "id": "2128523670327099811",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 55,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128523002706809028",
+          "type": "replied_to"
+        }
+      ],
+      "text": "what was expected to come of this--how was this campaign to win, and, if it wins, govern? It's a real roll of the dice--to win, you assume a splintered GOP (a splintering you can contribute to) so that you can get the nomination with a cohesive minority against demoralized and"
+    },
+    {
+      "conversation_id": "2128523002706809028",
+      "created_at": "2026-12-03T16:13:24.000Z",
+      "edit_history_tweet_ids": [
+        "2128523002706809028"
+      ],
+      "id": "2128523002706809028",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 127,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "text": "If Tucker Carlson's turn to Jew-baiting post October 7, 2023 was meant to lay the groundwork for Vance's Coughlinite/Buchananite run, we should assume that this is the Rockbridge/1789 Capital project and acknowledge the design and planning. That leaves the question, though, of"
+    },
+    {
+      "conversation_id": "2128451369514524965",
+      "created_at": "2026-12-03T15:48:46.000Z",
+      "edit_history_tweet_ids": [
+        "2128516803626475532"
+      ],
+      "id": "2128516803626475532",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 22,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2128513953684926563",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 The Vanceguard camp has its media. As far as the Church burnings, I don't know who has been doing it or why."
+    },
     {
       "conversation_id": "2128320121433362451",
       "created_at": "2026-12-03T13:39:04.000Z",
