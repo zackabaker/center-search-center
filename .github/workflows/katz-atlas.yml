@@ -52,11 +52,21 @@ jobs:
               docs = db.execute('SELECT count(*) FROM document').fetchone()[0]
               assert docs == atlas['summary']['posts']
               paragraphs = db.execute('SELECT count(*) FROM paragraph').fetchone()[0]
+              pair_support = db.execute("""
+                  SELECT count(*), coalesce(sum(pd.windows),0), min(d.year)
+                  FROM pair_document pd JOIN pair p ON p.id=pd.pair_id
+                  JOIN document d ON d.id=pd.document_id
+                  WHERE p.a='debt-and-credit' AND p.b='idiom'
+              """).fetchone()
+              phrase_hits = db.execute("SELECT count(*) FROM paragraph_fts WHERE paragraph_fts MATCH ?",
+                                       ('"originary scene"',)).fetchone()[0]
           receipt = {
               'exported': export.get('exported'), 'source': 'https://center.study/api/download?sources=gablog,substack&format=json',
               'exportSha256': hashlib.sha256(source.read_bytes()).hexdigest(), 'collectionCounts': dict(by_source),
               'atlas': atlas['summary'], 'canonicalInputSha256': atlas['method']['scopedCanonicalSha256'],
               'paragraphs': paragraphs, 'codeCommit': os.environ['GITHUB_SHA'],
+              'idiomAndDebtCredit': dict(zip(('distinctPosts','windows','earliestObservedYear'), pair_support)),
+              'originarySceneFtsParagraphs': phrase_hits,
           }
           rendered = json.dumps(receipt, indent=2)
           pathlib.Path('release/edition.json').write_text(rendered + '\n')
