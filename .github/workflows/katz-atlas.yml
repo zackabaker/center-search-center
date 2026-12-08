@@ -1,0 +1,73 @@
+name: Build Katz atlas from the published archive
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/katz-corpus-atlas]
+    paths:
+      - .github/workflows/katz-atlas.yml
+      - research/katz-atlas/*.py
+      - research/katz-atlas/atlas.template.html
+      - src/data/ga_context.txt
+      - src/data/guide/concepts.ts
+
+permissions:
+  contents: read
+
+concurrency:
+  group: katz-atlas-research
+  cancel-in-progress: false
+
+jobs:
+  atlas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the complete published GABlog and Substack edition
+        run: |
+          mkdir -p release
+          curl --fail --silent --show-error --location --retry 3 --max-time 90 \
+            'https://center.study/api/download?sources=gablog,substack&format=json' --output /tmp/center-archive.json
+      - name: Build and cross-check the concordance and lexical atlas
+        run: |
+          python3 research/katz-atlas/build_atlas.py --repo . --posts /tmp/center-archive.json --output release/atlas.json
+          python3 research/katz-atlas/build_db.py --repo . --posts /tmp/center-archive.json --atlas release/atlas.json --output /tmp/katz-atlas.sqlite
+          python3 research/katz-atlas/render.py release/atlas.json release/katz-atlas.html
+      - name: Record the edition and integrity checks
+        run: |
+          python3 - <<'PY'
+          import collections, hashlib, json, os, pathlib, sqlite3
+
+          source = pathlib.Path('/tmp/center-archive.json')
+          export = json.loads(source.read_bytes())
+          atlas = json.loads(pathlib.Path('release/atlas.json').read_bytes())
+          by_source = collections.Counter(p['source'] for p in export['posts'])
+          assert export['count'] == len(export['posts'])
+          assert set(by_source) == {'gablog', 'substack'}
+          assert atlas['summary']['bySource']['substack'] == by_source['substack']
+          with sqlite3.connect('/tmp/katz-atlas.sqlite') as db:
+              assert db.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
+              assert not db.execute('PRAGMA foreign_key_check').fetchone()
+              docs = db.execute('SELECT count(*) FROM document').fetchone()[0]
+              assert docs == atlas['summary']['posts']
+              paragraphs = db.execute('SELECT count(*) FROM paragraph').fetchone()[0]
+          receipt = {
+              'exported': export.get('exported'), 'source': 'https://center.study/api/download?sources=gablog,substack&format=json',
+              'exportSha256': hashlib.sha256(source.read_bytes()).hexdigest(), 'collectionCounts': dict(by_source),
+              'atlas': atlas['summary'], 'canonicalInputSha256': atlas['method']['scopedCanonicalSha256'],
+              'paragraphs': paragraphs, 'codeCommit': os.environ['GITHUB_SHA'],
+          }
+          rendered = json.dumps(receipt, indent=2)
+          pathlib.Path('release/edition.json').write_text(rendered + '\n')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('### Katz atlas edition\n\n```json\n' + rendered + '\n```\n')
+          print(rendered)
+          PY
+      - name: Preserve the interactive edition and counts
+        uses: actions/upload-artifact@v4
+        with:
+          name: katz-atlas
+          path: release/
+          if-no-files-found: error
+          retention-days: 14
