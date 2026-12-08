@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import TermLink from '@/components/TermLink';
+import VortexFigure from '@/components/VortexFigure';
 
 // Dotted concept links — same style and hover-card behavior as term links
 // inside posts and the /begin intro.
@@ -119,6 +120,105 @@ function AttentionLevels() {
   );
 }
 
+// The title slide, rebuilt on the page instead of shown as an image (owner,
+// 2026-12-07), so its third figure can move: the pecking order, the center,
+// and the vortex with the center at its vertex. Same layout and palette as
+// the deck's slide 1 (public/avalon/slide-01.webp, still the share image).
+// Every length is in cqw — hundredths of the slide's own width — so it
+// scales like the image did. Always the deck's light palette.
+function TitleSlide() {
+  const INK = '#101820';
+  const INK2 = '#4a5560';
+  const ACCENT = '#1f5673';
+  const px = (n: number) => `${(n / 19.2).toFixed(3)}cqw`;
+  const toc = [
+    ['I', 'What is Center Study?'],
+    ['II', 'The Lineage'],
+    ['III', 'The Paradox of the First Word'],
+    ['IV', 'The Originary Scene'],
+    ['V', 'Center Study as Idiom Laboratory'],
+    ['VI', 'What is to be Done?'],
+  ];
+  return (
+    <figure className="my-8" style={{ containerType: 'inline-size' }}>
+      <div
+        className="relative w-full overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700"
+        style={{ aspectRatio: '16 / 9', background: '#f6f7f8', color: INK, fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif' }}
+      >
+        <div className="absolute inset-x-0 top-0" style={{ height: px(10), background: ACCENT }} />
+        <p className="absolute uppercase" style={{ top: px(84), left: px(96), fontSize: px(22), letterSpacing: '.14em', color: INK2 }}>
+          Avalon Institute Exposition &middot; October 30, 2026
+        </p>
+        <p className="absolute font-bold" style={{ top: px(300), left: px(96), width: px(1150), fontSize: px(150), lineHeight: 0.98, letterSpacing: '-0.02em' }}>
+          An Introduction to Center Study
+        </p>
+        <ul className="absolute list-none" style={{ top: px(280), right: px(96), width: px(460) }}>
+          {toc.map(([rn, title], i) => (
+            <li
+              key={rn}
+              className="grid"
+              style={{
+                gridTemplateColumns: `${px(70)} 1fr`, gap: px(24), padding: `${px(18)} 0`, fontSize: px(28), lineHeight: 1.22, color: INK2,
+                borderTop: '1px solid #d5d9dd', ...(i === toc.length - 1 ? {} : {}),
+              }}
+            >
+              <span className="font-bold" style={{ color: ACCENT }}>{rn}</span>
+              <span>{title}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="absolute flex items-center" style={{ top: px(640), left: px(96), gap: px(30) }} aria-hidden>
+          <svg viewBox="60 40 530 310" fill="none" style={{ width: px(210) }}>
+            <g stroke={INK} strokeWidth={6}>
+              <line x1="325" y1="70" x2="195" y2="190" /><line x1="325" y1="70" x2="455" y2="190" />
+              <line x1="195" y1="190" x2="115" y2="320" /><line x1="195" y1="190" x2="325" y2="320" />
+              <line x1="455" y1="190" x2="325" y2="320" /><line x1="455" y1="190" x2="535" y2="320" />
+            </g>
+            <g fill={INK}>
+              <circle cx="325" cy="70" r="24" />
+              <circle cx="195" cy="190" r="20" /><circle cx="455" cy="190" r="20" />
+              <circle cx="115" cy="320" r="17" /><circle cx="325" cy="320" r="17" /><circle cx="535" cy="320" r="17" />
+            </g>
+          </svg>
+          <TitleArrow width={px(64)} ink={INK} />
+          <svg viewBox="130 25 390 390" fill="none" style={{ width: px(160) }}>
+            <g stroke={INK} strokeWidth={6}>
+              <line x1="325" y1="220" x2="325" y2="50" /><line x1="325" y1="220" x2="325" y2="390" />
+              <line x1="325" y1="220" x2="155" y2="220" /><line x1="325" y1="220" x2="495" y2="220" />
+              <line x1="325" y1="220" x2="205" y2="100" /><line x1="325" y1="220" x2="445" y2="100" />
+              <line x1="325" y1="220" x2="205" y2="340" /><line x1="325" y1="220" x2="445" y2="340" />
+            </g>
+            <g fill={INK}>
+              <circle cx="325" cy="50" r="18" /><circle cx="325" cy="390" r="18" />
+              <circle cx="155" cy="220" r="18" /><circle cx="495" cy="220" r="18" />
+              <circle cx="205" cy="100" r="18" /><circle cx="445" cy="100" r="18" />
+              <circle cx="205" cy="340" r="18" /><circle cx="445" cy="340" r="18" />
+            </g>
+            <circle cx="325" cy="220" r="38" fill={ACCENT} />
+          </svg>
+          <TitleArrow width={px(64)} ink={INK} />
+          <div style={{ width: px(300) }}>
+            <VortexFigure color={INK} />
+          </div>
+        </div>
+        <p className="absolute font-bold" style={{ bottom: px(96), left: px(96), fontSize: px(34), color: ACCENT }}>center.study</p>
+      </div>
+      <figcaption className="sr-only">
+        Title slide: An Introduction to Center Study. Three figures: an animal pecking order, a group around a center, and a cone with the center at its vertex.
+      </figcaption>
+    </figure>
+  );
+}
+
+function TitleArrow({ width, ink }: { width: string; ink: string }) {
+  return (
+    <svg viewBox="0 0 70 24" fill="none" style={{ width, flexShrink: 0 }}>
+      <line x1="2" y1="12" x2="58" y2="12" stroke={ink} strokeWidth={2.5} />
+      <path d="M54,4 L66,12 L54,20" stroke={ink} strokeWidth={2.5} />
+    </svg>
+  );
+}
+
 function P({ children }: { children: React.ReactNode }) {
   return (
     <p className="text-gray-800 dark:text-gray-200 leading-relaxed mb-5">
@@ -213,7 +313,7 @@ export default function IntroPage() {
         </p>
       </header>
 
-      <Slide n={1} alt="Title slide: An Introduction to Center Study" />
+      <TitleSlide />
 
       <H2>I. What Is Center Study?</H2>
       <P>
