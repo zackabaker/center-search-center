@@ -331,6 +331,7 @@ export default function SearchPageClient({
   // zero-result queries are the searches that failed readers, and without n
   // they're invisible in /study.
   const lastLoggedRef = useRef('');
+  const pendingLogRef = useRef<{ q: string; key: string } | null>(null);
   const resultsLenRef = useRef(0);
   useEffect(() => { resultsLenRef.current = results.length; }, [results]);
   useEffect(() => {
@@ -338,12 +339,20 @@ export default function SearchPageClient({
     if (q.length < 2) return;
     const key = `keyword:${q}`;
     if (key === lastLoggedRef.current) return;
+    pendingLogRef.current = { q, key };
     const id = setTimeout(() => {
       lastLoggedRef.current = key;
+      pendingLogRef.current = null;
       logSearch(q, 'keyword', resultsLenRef.current);
     }, 1500);
     return () => clearTimeout(id);
   }, [committed]);
+  // A reader who opens a result inside those 1.5 seconds used to leave no
+  // record of the search at all. Log it as they go.
+  useEffect(() => () => {
+    const p = pendingLogRef.current;
+    if (p && p.key !== lastLoggedRef.current) logSearch(p.q, 'keyword', resultsLenRef.current);
+  }, []);
 
   // Time with this search's results in view (only while the tab is visible).
   // Sent when the visitor moves on, and also each time the tab is hidden,

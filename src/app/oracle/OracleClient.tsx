@@ -1,5 +1,6 @@
 'use client';
 
+import { logSearch } from '@/lib/log-search';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { fetchAccount, signInUrl, type AccountState } from '@/lib/account-client';
@@ -84,6 +85,9 @@ export default function OracleClient() {
   const ask = async (question: string, fresh = false) => {
     const q = question.trim();
     if (q.length < 2 || busy) return;
+    // Into the owner's Searches log too: questions asked here, follow-ups
+    // included, used to appear only in the Tutor room.
+    if (!fresh) logSearch(q, 'ask');
     const prior = fresh ? [] : turns.filter((t) => t.done && t.a);
     const history = prior.flatMap((t) => [
       { role: 'user', content: t.q },
