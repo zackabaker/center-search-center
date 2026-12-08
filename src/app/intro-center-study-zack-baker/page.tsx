@@ -46,7 +46,10 @@ export const metadata: Metadata = {
 // section III's opening question ("His amendment was that he solved…"), and
 // the end of section I's first paragraph and the start of its second were
 // reworded by the owner (the originary hypothesis, "the foundation of
-// Center Study", in place of generative anthropology). Long paragraphs may be split; the
+// Center Study", in place of generative anthropology). On 2026-12-07 the
+// owner began turning the talk into an essay: section I's first paragraph
+// now opens "About ten years ago, as a student at Cal…" (his pick; the
+// thank-you and the audience aside are cut). Long paragraphs may be split; the
 // sentences stay as spoken. Slides render at their cue points in the delivered order (11
 // before 10, 23 before 22, 25 before 24 follow the spoken sequence).
 
@@ -215,13 +218,9 @@ export default function IntroPage() {
 
       <H2>I. What Is Center Study?</H2>
       <P>
-        Thank you all so much for coming out to this introduction to Center
-        Study. It&rsquo;s a full-circle moment for me, because I went to Cal
-        about ten years ago, and some of the people who first opened my mind to
-        these questions of political philosophy and anthropology are in the
-        audience&mdash;Mr. Tivy and others who, in Berkeley at that time, were
-        asking questions about the nature of this social order itself. And
-        those questions led me ultimately to questions of anthropology: What is
+        About ten years ago, as a student at Cal, I met people in Berkeley who
+        were asking questions about the nature of this social order itself.
+        Those questions led me ultimately to questions of anthropology: What is
         the nature, or origin, of the human being? During that time, I
         discovered a strange hypothesis called the{' '}
         <TermLink href="/concepts/originary-scene" defKey="g:originary-hypothesis" className={TERM_CLASS} title="Concept: the originary hypothesis">originary hypothesis</TermLink>
