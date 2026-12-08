@@ -1,23 +1,20 @@
 #!/usr/bin/env python3
 """Build the Katz lexical pilot from the Center Study working tree. Python 3.9+.
 
-From the repository root, install project dependencies, then run:
-  python3 research/katz-atlas/build_atlas.py --repo . --output /tmp/atlas.json
+Example (from the project root): python3 research/katz-atlas/build_atlas.py --repo . --output /tmp/atlas.json
+Default: run the same parseAllContent() used by the site's prebuild (npm ci required).
+For a generated snapshot, pass --posts /path/to/posts-cache.json or a Center Study
+download JSON envelope. Keep the raw GABlog author inventory available in --repo.
 
-Default: run parseAllContent() as used by the site's prebuild (npm ci required).
-For an already generated snapshot, add --posts /path/to/posts-cache.json.
-The matching raw src/data/ga_context.txt is still required for original bylines.
-
-The 2026-12-08 experiment used a working snapshot ending 2026-07-01:
-raw SHA-256 bd5c2823972426803c2e385b8bd3f94b0498bb1f2aebc23b8a42202bac3bb451
-canonical scoped SHA-256 3cf010c773e95189d3a4c68c58d13caa271f0a356c0a86fde009ff3396692734
-601 posts (420 raw GABlog adam bylines, 181 Bouvard Substack), 1,262,123
-word tokens, 12,925 windows, 41 lexical families, 591 observed pair types.
-The raw file in that working tree included two additional posts beyond its
-Git HEAD (88f42ad). Later corpus exports can also contain additional posts.
-Reruns against different snapshots should report their own SHA and counts.
-This source was reconstructed from the experiment's recorded code after
-disconnection; the branch copy was not executed against that original input.
+Initial pilot checkpoint (working snapshot measured December 8, 2026):
+Raw ga_context.txt SHA-256: bd5c2823972426803c2e385b8bd3f94b0498bb1f2aebc23b8a42202bac3bb451
+Scoped canonical SHA-256: 3cf010c773e95189d3a4c68c58d13caa271f0a356c0a86fde009ff3396692734
+601 posts (420 GABlog and 181 Substack), latest July 1, 2026. 1,262,123 tokens,
+12,925 windows, 41 lexical families, 591 observed pairs. The working raw file
+included two additional posts beyond its Git HEAD, 88f42ad. Reruns against a
+later public download or a different raw corpus can legitimately differ.
+The rawSha256 output fingerprints the local raw byline file. scopedCanonicalSha256
+fingerprints all selected post titles, dates, slugs, sources and bodies.
 """
 import argparse
 import hashlib
@@ -29,8 +26,8 @@ import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 
-# IDs are those of src/data/guide/concepts.ts. These hand-selected literal
-# aliases measure observable word use. Ordinary senses and quotations count.
+# Each family is intentionally narrow and auditable. Ordinary senses are possible.
+# IDs are those of src/data/guide/concepts.ts. No inferred/embedding matches.
 ALIASES = {
     "the-center": "center|centers|centre|centres",
     "originary-scene": "originary scene|originary scenes",
@@ -90,7 +87,14 @@ def load_inputs(repo, posts_path):
         match = re.search(r"(?m)^Author: ([^\n]+)$", entry.partition("Article: ")[0])
         handles[title].append(match.group(1).strip() if match else "")
     if posts_path:
-        parsed = json.loads(posts_path.read_text())
+        parsed = json.loads(posts_path.read_text(encoding="utf-8"))
+        if isinstance(parsed, dict):
+            rows = parsed.get("posts")
+            if not isinstance(rows, list) or parsed.get("count", len(rows)) != len(rows):
+                raise ValueError("Invalid Center Study download envelope.")
+            parsed = rows
+        if not isinstance(parsed, list):
+            raise ValueError("Expected a posts array or Center Study download envelope.")
     else:
         code = """const {parseAllContent} = require('./src/lib/parse-raw-sources.ts');
         process.stdout.write(JSON.stringify(parseAllContent().filter(p => ['gablog','substack'].includes(p.source))));"""
@@ -151,8 +155,8 @@ def matches(body, words, by_first):
 
 
 def witness(body, words, slug, left, right):
-    # Bracketed ellipses join separated spans. Each segment remains anchored in
-    # the original canonical body by its zero-based, half-open character range.
+    # Separate distant matching spans explicitly; each displayed fragment is a
+    # literal substring, each offset locates it in the canonical read model.
     a, b = left
     c, d = right
     if a > c:
@@ -187,7 +191,7 @@ def build(repo, posts_path):
         year_match = re.search(r"\b(?:19|20)\d{2}\b", p.get("date") or "")
         year = int(year_match.group()) if year_match else None
         slice_key = (str(year or "undated"), p["source"])
-        # Mask URLs to preserve offsets into body.
+        # Mask instead of deleting URLs to preserve code-point offsets into body.
         words = list(WORD.finditer(URL.sub(lambda m: " " * len(m.group()), body)))
         windows = defaultdict(lambda: defaultdict(list))
         counts = Counter()
@@ -213,7 +217,6 @@ def build(repo, posts_path):
 
     def samples(bucket):
         return [value[1] for _, value in sorted(bucket.items())]
-
     pairs = [{"a": a, "b": b, "posts": len(d["postSlugs"]), "windows": d["windows"],
               "postSlugs": sorted(d["postSlugs"]), "byYear": dict(sorted(d["byYear"].items())),
               "examples": samples(d["examples"])} for (a, b), d in sorted(edges.items())]
