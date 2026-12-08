@@ -32,7 +32,7 @@ jobs:
       - name: Build and cross-check the concordance and lexical atlas
         run: |
           python3 research/katz-atlas/build_atlas.py --repo . --posts /tmp/center-archive.json --output release/atlas.json
-          python3 research/katz-atlas/build_db.py --repo . --posts /tmp/center-archive.json --atlas release/atlas.json --output /tmp/katz-atlas.sqlite
+          python3 research/katz-atlas/build_db.py --repo . --posts /tmp/center-archive.json --atlas release/atlas.json --output release/katz-atlas.sqlite
           python3 research/katz-atlas/render.py release/atlas.json release/katz-atlas.html
       - name: Record the edition and integrity checks
         run: |
@@ -46,7 +46,7 @@ jobs:
           assert export['count'] == len(export['posts'])
           assert set(by_source) == {'gablog', 'substack'}
           assert atlas['summary']['bySource']['substack'] == by_source['substack']
-          with sqlite3.connect('/tmp/katz-atlas.sqlite') as db:
+          with sqlite3.connect('release/katz-atlas.sqlite') as db:
               assert db.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
               assert not db.execute('PRAGMA foreign_key_check').fetchone()
               docs = db.execute('SELECT count(*) FROM document').fetchone()[0]
@@ -64,7 +64,7 @@ jobs:
               summary.write('### Katz atlas edition\n\n```json\n' + rendered + '\n```\n')
           print(rendered)
           PY
-      - name: Preserve the interactive edition and counts
+      - name: Preserve the reader, searchable database and edition receipt
         uses: actions/upload-artifact@v4
         with:
           name: katz-atlas
