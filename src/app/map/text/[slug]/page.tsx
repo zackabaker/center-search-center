@@ -11,6 +11,24 @@ import { EYEBROW, H2, NOTE, Sentence } from '../../ui';
 const META = meta as Record<string, { title: string; date?: string | null; source?: string }>;
 const CORE = new Set(['substack', 'gablog', 'pdf', 'book']);
 
+function Col({ links, side, title, date, href }: { links: TextLink[]; side: 'from' | 'to'; title: (s: string) => string; date: (s: string) => string; href: (s: string) => string }) {
+  return (
+    <ul className="space-y-5">
+      {links.map((l, i) => {
+        const other = side === 'to' ? l.to : l.from;
+        return (
+          <li key={i}>
+            <p className={EYEBROW}>{side === 'to' ? l.kind : `${l.kind} this text`}{l.how === 'explicit' ? ' · named' : ''}</p>
+            <Link href={href(other)} prefetch={false} className="font-serif text-lg font-semibold leading-snug text-gray-900 dark:text-gray-100 hover:text-[var(--accent)]">{title(other)}</Link>
+            <span className="ml-2 text-xs text-gray-500 dark:text-gray-400">{date(other)}</span>
+            <Sentence slug={l.from} sentence={l.sentence} />
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export default async function TextMapPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const map = archiveMap();
@@ -28,22 +46,6 @@ export default async function TextMapPage({ params }: { params: Promise<{ slug: 
     .filter((r) => !linked.has(r.slug) && CORE.has(META[r.slug]?.source ?? '')).slice(0, 6);
   const mineY = yearOf(t.date);
 
-  const Col = ({ links, side }: { links: TextLink[]; side: 'from' | 'to' }) => (
-    <ul className="space-y-5">
-      {links.map((l, i) => {
-        const other = side === 'to' ? l.to : l.from;
-        return (
-          <li key={i}>
-            <p className={EYEBROW}>{side === 'to' ? l.kind : `${l.kind} this text`}{l.how === 'explicit' ? ' · named' : ''}</p>
-            <Link href={href(other)} prefetch={false} className="font-serif text-lg font-semibold leading-snug text-gray-900 dark:text-gray-100 hover:text-[var(--accent)]">{title(other)}</Link>
-            <span className="ml-2 text-xs text-gray-500 dark:text-gray-400">{date(other)}</span>
-            <Sentence slug={l.from} sentence={l.sentence} />
-          </li>
-        );
-      })}
-    </ul>
-  );
-
   return (
     <>
       <Link href="/map" className={EYEBROW + ' hover:text-[var(--accent)]'}>Archive map · text</Link>
@@ -56,12 +58,12 @@ export default async function TextMapPage({ params }: { params: Promise<{ slug: 
         <section>
           <h2 className="font-serif text-xl font-semibold text-gray-900 dark:text-white">← Draws on</h2>
           <p className={NOTE + ' mb-4'}>Earlier texts this one names or follows from.</p>
-          {out.length ? <Col links={out} side="to" /> : <p className={NOTE}>It names no other text in the archive.</p>}
+          {out.length ? <Col links={out} side="to" title={title} date={date} href={href} /> : <p className={NOTE}>It names no other text in the archive.</p>}
         </section>
         <section>
           <h2 className="font-serif text-xl font-semibold text-gray-900 dark:text-white">Drawn on by →</h2>
           <p className={NOTE + ' mb-4'}>Later texts that name or follow from this one.</p>
-          {inn.length ? <Col links={inn} side="from" /> : <p className={NOTE}>No text read so far names it.</p>}
+          {inn.length ? <Col links={inn} side="from" title={title} date={date} href={href} /> : <p className={NOTE}>No text read so far names it.</p>}
         </section>
       </div>
 
