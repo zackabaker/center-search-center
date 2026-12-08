@@ -1047,7 +1047,7 @@ async function loadStudyData(): Promise<StudyData | null> {
       t: a.t,
       sid: a.sid,
     });
-    if (recentReads.length >= 12) break;
+    if (recentReads.length >= 60) break;
   }
 
   // --- top content ---

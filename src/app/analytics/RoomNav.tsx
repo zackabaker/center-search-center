@@ -8,7 +8,6 @@ import { usePathname } from 'next/navigation';
 
 const ROOMS: [href: string, label: string, alsoUnder?: string][] = [
   ['/analytics', 'Overview'],
-  ['/analytics/opportunities', 'Dead ends'],
   ['/analytics/searches', 'Searches'],
   ['/analytics/sources', 'Sources'],
   ['/analytics/x', 'X'],
@@ -18,6 +17,7 @@ const ROOMS: [href: string, label: string, alsoUnder?: string][] = [
   ['/analytics/ai', 'AI'],
   ['/analytics/people', 'People'],
   ['/analytics/tutor', 'Tutor'],
+  ['/analytics/opportunities', 'Dead ends'],
 ];
 
 export default function RoomNav() {

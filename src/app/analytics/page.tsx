@@ -1,23 +1,21 @@
 import Link from 'next/link';
 import { recentPostNotes } from './data';
-import { buildFreshInsights, buildInsights } from './derive';
-import { buildReachCharts, buildReachInsights } from './reach';
+import { buildFreshInsights } from './derive';
+import { buildReachCharts } from './reach';
 import { loadConsole } from './load';
+import { SearchList, loadFreshSearches } from './fresh';
 import NotesEditor from './NotesEditor';
-import OppList from './OppList';
 import TrendsPanel from './TrendsPanel';
 import XReachPanel from './XReachPanel';
 import {
-  InsightList, JourneyCard, Unavailable, dayLabel, fmt, fold, sessionHref, statsHref, sum, thead,
-  timeET, timeOnlyET, topJourneys,
+  InsightList, JourneyCard, Unavailable, dayLabel, fmt, fold, sessionHref, statsHref, thead,
+  timeET, topJourneys,
 } from './ui';
-import { accountOverview } from '@/lib/user-store';
 import { listNotes } from '@/lib/analytics-notes';
 import { listDigests } from '@/lib/analytics-digest';
 import { readGscSnapshot } from '@/lib/gsc';
 import { readX } from '@/lib/x-analytics';
 import { readAllGrowth } from '@/lib/growth';
-import { KIND_LABEL, autoStatuses, buildOpportunities, oppStatuses } from '@/lib/opportunities';
 
 // /analytics — the overview. One screen: how the lines are moving, what the
 // week amounted to in sentences, the few things most worth doing, and the
@@ -30,34 +28,17 @@ export default async function AnalyticsPage() {
   const data = await loadConsole();
   if (!data) return <Unavailable />;
 
-  const [accounts, notes, digests, gsc, statuses, xSnap, growth] = await Promise.all([
-    accountOverview(1).catch(() => null),
+  const [notes, digests, gsc, xSnap, growth] = await Promise.all([
     listNotes(),
     listDigests(12),
     readGscSnapshot(),
-    oppStatuses(),
     readX().catch(() => null),
     readAllGrowth().catch(() => []),
   ]);
   const reach = buildReachCharts(data, xSnap, growth);
 
-  const d7 = data.days.slice(0, 7);
-  const prev7 = data.days.slice(7, 14);
   const d30 = data.days.slice(0, 30);
 
-  const insights = buildInsights({
-    movers: data.movers,
-    aiRef: data.aiRef,
-    crawlers: data.crawlers,
-    search: data.searchOutcome,
-    begin: data.beginFunnel,
-    returns7: sum(d7, (r) => r.returns),
-    returnsPrev7: sum(prev7, (r) => r.returns),
-    follows7: sum(d7, (r) => r.follows),
-    followsPrev7: sum(prev7, (r) => r.follows),
-    newAccounts7: accounts?.last7 ?? 0,
-    completion: data.completion.n > 0 ? data.completion : null,
-  });
   // data.days[0] is today, still partial — yesterday vs. the day before is
   // the freshest apples-to-apples comparison there is, and it moves every
   // day instead of once a week.
@@ -67,11 +48,9 @@ export default async function AnalyticsPage() {
   // look right now.
   const freshJourney = topJourneys(data, 1, 36 * 3_600_000)[0] ?? null;
 
-  const allOpps = buildOpportunities(data, gsc);
-  const auto = autoStatuses(allOpps);
-  const openOpps = allOpps.filter((o) => !statuses[o.id] && !auto[o.id]);
   const journeys = topJourneys(data, 3);
-  const latestDay = data.searchDays[0];
+  const fresh = (await loadFreshSearches(60)).slice(0, 40);
+  const sessionsById = new Map(data.allSessions.map((x) => [x.id, x]));
   // The owner's notes, the corpus's own events (a new essay published), and
   // X posting days — so the readers/searches/reads charts above can show
   // whether a day with more posts on X was also a day with more of either,
@@ -92,7 +71,6 @@ export default async function AnalyticsPage() {
       .join(' · '),
   }));
   const chartNotes = [...notes, ...recentPostNotes(), ...xPostNotes];
-  const reachInsights = buildReachInsights(reach);
 
   return (
     <>
@@ -128,13 +106,6 @@ export default async function AnalyticsPage() {
         </section>
       )}
 
-      {(insights.length > 0 || reachInsights.length > 0) && (
-        <section className="mt-6 rounded-lg border border-gray-200 dark:border-gray-800 px-3 py-3 sm:px-4">
-          <h2 className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">This week</h2>
-          <InsightList insights={[...insights, ...reachInsights]} />
-        </section>
-      )}
-
       {reach && (
         <XReachPanel
           impressions={reach.impressions}
@@ -149,44 +120,8 @@ export default async function AnalyticsPage() {
           <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Latest searches</h2>
           <Link href="/analytics/searches" className="text-xs text-gray-500 underline">all searches →</Link>
         </div>
-        <ol className="mt-2 space-y-1 text-sm">
-          {(latestDay?.items ?? []).slice(-8).reverse().map((s, i) => {
-            const href = sessionHref(data, s.sid, s.t);
-            return (
-              <li key={i} className="flex flex-wrap items-baseline gap-x-2">
-                <span className="w-16 shrink-0 text-xs tabular-nums text-gray-400">{timeOnlyET.format(s.t)}</span>
-                <span className="min-w-0 break-words text-gray-800 dark:text-gray-200">“{s.q}”</span>
-                {s.n === 0 && <span className="text-xs text-rose-600 dark:text-rose-300">0 results</span>}
-                {href && <Link href={href} className="text-xs text-gray-500 underline">visit →</Link>}
-              </li>
-            );
-          })}
-          {!latestDay && <li className="text-gray-400">Nothing logged yet.</li>}
-        </ol>
-        {latestDay && (
-          <p className="mt-1 text-xs text-gray-400">
-            {dayLabel(latestDay.day, true)}{' · '}{latestDay.n}{' search'}{latestDay.n === 1 ? '' : 'es'}
-            {latestDay.sids > 0 && <>{' by '}{latestDay.sids}{' visitor'}{latestDay.sids === 1 ? '' : 's'}</>}
-          </p>
-        )}
-      </section>
-
-      <section className="mt-8">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Dead ends</h2>
-          <Link href="/analytics/opportunities" className="text-xs text-gray-500 underline">
-            {'all '}{openOpps.length}{' open →'}
-          </Link>
-        </div>
-        <p className="mt-1 text-xs text-gray-400">
-          What readers looked for and didn’t find, click, or get an answer to. Read these as hints worth a skim, not a verdict — a search that keeps recurring means more than one that happened once and never came back.
-        </p>
-        <OppList
-          compact
-          items={openOpps.slice(0, 4).map((o) => ({
-            id: o.id, kindLabel: KIND_LABEL[o.kind], title: o.title, evidence: o.evidence, fix: o.fix, links: o.links,
-          }))}
-        />
+        <p className="mt-1 text-xs text-gray-400">Every kind, yours included, read live from the log. Times are Eastern.</p>
+        <SearchList rows={fresh} data={data} />
       </section>
 
       <section className="mt-8">
@@ -194,17 +129,41 @@ export default async function AnalyticsPage() {
           <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Read most recently</h2>
           <Link href="/analytics/reading" className="text-xs text-gray-500 underline">reading →</Link>
         </div>
-        <ol className="mt-2 space-y-1 text-sm">
-          {data.recentReads.slice(0, 7).map((r, i) => (
-            <li key={i} className="flex flex-wrap items-baseline gap-x-2">
-              <span className="w-28 shrink-0 text-xs tabular-nums text-gray-400">{timeET.format(r.t)}</span>
-              {statsHref(r.href) ? (
-                <Link href={statsHref(r.href)!} className="min-w-0 break-words text-gray-900 dark:text-gray-100 hover:underline">{r.title}</Link>
-              ) : (
-                <span className="min-w-0 break-words text-gray-900 dark:text-gray-100">{r.title}</span>
-              )}
-            </li>
-          ))}
+        <p className="mt-1 text-xs text-gray-400">Texts read at least halfway, for a minute and a half or more. Under each: what else that reader did in the same visit.</p>
+        <ol className="mt-2 space-y-2.5 text-sm">
+          {data.recentReads.slice(0, 25).map((r, i) => {
+            const visit = sessionHref(data, r.sid, r.t);
+            const s = visit ? sessionsById.get(visit.split('/').pop()!) : undefined;
+            const path = (s?.events ?? []).filter((e) => e.type === 'search' || e.type === 'read' || e.type === 'page');
+            const reads = (s?.events ?? []).filter((e) => e.type === 'read').length;
+            return (
+              <li key={i}>
+                <div className="flex flex-wrap items-baseline gap-x-2">
+                  <span className="w-28 shrink-0 text-xs tabular-nums text-gray-400">{timeET.format(r.t)}</span>
+                  {statsHref(r.href) ? (
+                    <Link href={statsHref(r.href)!} className="min-w-0 break-words text-gray-900 dark:text-gray-100 hover:underline">{r.title}</Link>
+                  ) : (
+                    <span className="min-w-0 break-words text-gray-900 dark:text-gray-100">{r.title}</span>
+                  )}
+                  {reads > 1 && <span className="text-xs font-medium text-emerald-700 dark:text-emerald-300">{reads}{' texts read this visit'}</span>}
+                  {visit && <Link href={visit} className="text-xs text-gray-500 underline">full path →</Link>}
+                </div>
+                {path.length > 1 && (
+                  <p className="mt-0.5 sm:ml-[7.5rem] text-xs leading-relaxed text-gray-500 dark:text-gray-400 [overflow-wrap:anywhere]">
+                    {path.slice(0, 12).map((e, j) => (
+                      <span key={j}>
+                        {j > 0 && <span className="text-gray-300 dark:text-gray-600">{' → '}</span>}
+                        <span className={e.type === 'read' ? 'font-medium text-gray-700 dark:text-gray-300' : ''}>
+                          {e.type === 'search' ? `searched “${e.label}”` : e.type === 'read' ? `read ${e.label}` : e.label}
+                        </span>
+                      </span>
+                    ))}
+                    {path.length > 12 && <>{' → … '}{path.length - 12}{' more'}</>}
+                  </p>
+                )}
+              </li>
+            );
+          })}
           {data.recentReads.length === 0 && <li className="text-gray-400">No completed reads logged yet.</li>}
         </ol>
       </section>
