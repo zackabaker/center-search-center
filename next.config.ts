@@ -48,6 +48,9 @@ const nextConfig: NextConfig = {
     // The corpus vectors (~50 MB) are bundled ONLY into the semantic-search
     // function — never into every route — so they can't bloat or break others.
     "/api/semantic": ["./vectors/**"],
+    // The archive map reads its flat tables with fs at request time.
+    "/map": ["./src/data/map/**"],
+    "/map/**": ["./src/data/map/**"],
     // The tutor's paragraph vectors (~27 MB), read at runtime from a path
     // tracing can't see — bundled only into the tutor's own functions.
     "/api/tutor/**": ["./tutor/index/keys.json", "./tutor/index/vectors.f32.bin", "./tutor/prompt.md", "./tutor/introduction.md"],
