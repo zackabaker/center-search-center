@@ -75,6 +75,16 @@ export function indexText(): string {
 
 let _prompt: string | null = null;
 export function promptText(): string {
-  if (!_prompt) _prompt = fs.readFileSync(path.join(process.cwd(), 'tutor', 'prompt.md'), 'utf-8').trim();
+  if (!_prompt) {
+    const read = (f: string) => fs.readFileSync(path.join(process.cwd(), 'tutor', f), 'utf-8').trim();
+    // The owner's Introduction to Center Study (the Avalon talk, the page at
+    // /intro-center-study-zack-baker) sits between the index and the note:
+    // it is the site's own answer to "what is this and why does it matter".
+    // tutor/introduction.md is a plain-text copy of that page; refresh it
+    // when the page's wording changes.
+    _prompt =
+      'THE INTRODUCTION: "Introduction to Center Study", a talk by Zack Baker (url="/intro-center-study-zack-baker").\n\n' +
+      read('introduction.md') + '\n\n---\n\n' + read('prompt.md');
+  }
   return _prompt;
 }
