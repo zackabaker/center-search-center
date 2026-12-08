@@ -134,7 +134,16 @@ export default async function AnalyticsPage() {
           {data.recentReads.slice(0, 25).map((r, i) => {
             const visit = sessionHref(data, r.sid, r.t);
             const s = visit ? sessionsById.get(visit.split('/').pop()!) : undefined;
-            const path = (s?.events ?? []).filter((e) => e.type === 'search' || e.type === 'read' || e.type === 'page');
+            // One step per text: a text opened and then read shows once, as read.
+            const raw = (s?.events ?? []).filter((e) => e.type === 'search' || e.type === 'read' || e.type === 'page');
+            const readLabels = new Set(raw.filter((e) => e.type === 'read').map((e) => e.label));
+            const path: typeof raw = [];
+            for (const e of raw) {
+              if (e.type === 'page' && readLabels.has(e.label)) continue;
+              const last = path[path.length - 1];
+              if (last && last.type === e.type && last.label === e.label) continue;
+              path.push(e);
+            }
             const reads = (s?.events ?? []).filter((e) => e.type === 'read').length;
             return (
               <li key={i}>
@@ -154,7 +163,7 @@ export default async function AnalyticsPage() {
                       <span key={j}>
                         {j > 0 && <span className="text-gray-300 dark:text-gray-600">{' → '}</span>}
                         <span className={e.type === 'read' ? 'font-medium text-gray-700 dark:text-gray-300' : ''}>
-                          {e.type === 'search' ? `searched “${e.label}”` : e.type === 'read' ? `read ${e.label}` : e.label}
+                          {e.type === 'search' ? `searched “${e.label}”` : e.type === 'read' ? `read ${e.label}` : `opened ${e.label === '/' ? 'the home page' : e.label}`}
                         </span>
                       </span>
                     ))}
