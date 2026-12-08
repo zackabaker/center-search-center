@@ -13,7 +13,7 @@ The full texts are already in the Center Study GitHub project. The two principal
 | Local reading edition inspected | 464 | 181 | All local rendered records from the two venues |
 | Local Katz/Bouvard study | 420 | 181 | 601 provisionally attributed posts through July 1, 2026 |
 | Live archive on December 8 | 464 | 191 | 655 available venue records, within a wider archive of 2,084 texts and about 5.1 million words |
-| Expected live Katz/Bouvard study | 420 | 191 | 611 if the live GABlog title-byline join reproduces the local 420 |
+| Verified live Katz/Bouvard study | 420 | 191 | 611 after joining the complete December 8 export to the raw GABlog bylines |
 
 The checkout and GitHub main have matching committed GABlog/Substack source blob d497e63cf60ae6280ef980b763783a41a4cdad49. The working copy adds two Substack entries. The production build also fetches the publisher's feed. Treat the published export as a separate dated input with its own checksum.
 
@@ -21,7 +21,11 @@ The GABlog source has **465 entries**. The raw handles are 420 adam, 22 ericgans
 
 The ten additional live Substack titles run from *Tokenizing Succession* on July 15 to *Linguistic Programming* on December 1. The intervening titles are *Totally Datatized Tributarianism*, *Rehearsal and Metascene*, *The Expectant Scene and the Parahost*, *Ritual, Juridical, Disciplinary*, *Language Apocalypse*, *Play at the End of Currency*, *Overlap, Inscripture, Discrete-ization* and *The Deferral of Violence-ism*. Persist the inventory difference by source ID and content revision on each run.
 
-## What the measured pilot found
+## The December edition and the original pilot
+
+The live December 8 rebuild counted **611 eligible posts, 1,285,102 word tokens, 11,092 searchable paragraphs and 13,161 text windows**. The same 41 concept families yield **600 different proximity pairs**, 13,772 pair–window observations and 9,908 distinct pair–post combinations. Two link-only bodies contribute zero word tokens. These figures come from the full two-venue production export. The research workflow regenerates the database, viewer and dated edition receipt from that endpoint.
+
+### Historical comparison
 
 A deterministic pass over the 601 local posts counted **1,262,123 word tokens**, **12,925 consecutive 100-word windows**, **41 curated concept families** and **591 distinct pairs** with at least one same-window appearance. There were 27,666 matched occurrences and 9,552 distinct pair–post combinations. Two URL-only bodies contributed zero word tokens. Generated-cache and fresh-parser runs produced byte-identical pilot JSON on the measured checkout. The scoped canonical hash begins with 3cf010c773e9. These figures describe this dated experiment.
 
