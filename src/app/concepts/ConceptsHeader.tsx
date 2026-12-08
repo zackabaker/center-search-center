@@ -32,6 +32,9 @@ export default function ConceptsHeader({ active }: { active: 'core' | 'glossary'
 
       {/* Tab bar */}
       <div className="flex items-center gap-1 mb-8 border-b border-gray-200 dark:border-gray-800 overflow-x-auto no-scrollbar">
+        <Link href="/topics" prefetch={false} className={tab(false)}>
+          Topics
+        </Link>
         <Link href="/concepts" className={tab(active === 'core')}>
           Core Concepts
         </Link>
