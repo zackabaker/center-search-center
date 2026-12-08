@@ -8,6 +8,12 @@ The atlas lets you select a concept, see which other terms occur near it, filter
 - [Verified research builds](https://github.com/zackabaker/center-search-center/actions?query=branch%3Aresearch%2Fkatz-corpus-atlas+workflow%3A%22Build+Katz+atlas+from+the+published+archive%22). The artifact contains the standalone current reader, JSON measurements, full-text SQLite database and an edition receipt.
 - [Example SQL queries](atlas_queries.sql) for phrase searches, concept occurrences and co-mentions.
 
+## December 8 edition
+
+[Download the verified release bundle](https://github.com/zackabaker/center-search-center/actions/runs/48111681638/artifacts/16190718760) and open `katz-atlas.html`. This edition includes all **611** eligible GABlog and Substack records in the published archive. GitHub retains this run's bundle through December 22, 2026. The sources below can reproduce the atlas from a saved export or rebuild it from the current archive.
+
+The build found 28,328 lexical concept occurrences and 600 different co-mention pairs in 11,092 paragraphs. The full-text phrase search for “originary scene” returns 392 paragraphs. The idiom and debt/credit families share a 100-word window 37 times in 25 posts, first observed in 2022. [Build record](https://github.com/zackabaker/center-search-center/actions/runs/48111681638)
+
 ## Rebuild locally
 
 From the repository root, with Python 3 and SQLite FTS5 available, run:
