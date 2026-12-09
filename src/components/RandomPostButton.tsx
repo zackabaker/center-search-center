@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { markDiscover } from '@/lib/log-share';
 
 const SOURCE_LABELS: Record<string, string> = {
   gablog: 'GABlog',
@@ -74,6 +75,7 @@ export default function RandomPostButton() {
           <Link
             key={post.slug}
             href={`/post/${post.slug}`}
+            onClick={() => markDiscover(post.slug)}
             className="group flex items-center justify-between gap-3 py-3.5 border-b border-gray-200 dark:border-gray-700"
           >
             <div className="min-w-0 flex-1">

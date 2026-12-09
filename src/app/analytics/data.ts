@@ -29,6 +29,8 @@ export type DayRow = {
   reads: number;
   readsMine: number; // owner's own reads (":mine" shadow counter)
   follows: number;
+  listens: number; // Share pressed on a text opened from Discover (readers only; from 2026-12-09)
+  shares: number;  // any other Share press (readers only)
   returns: number | null; // returning readers; null before reader-only counting reaches the day
 };
 
@@ -59,7 +61,7 @@ export type AskHit = {
 
 export type SessionEvent = {
   t: number;
-  type: 'page' | 'search' | 'read' | 'follow' | 'begin' | 'pick' | 'stay';
+  type: 'page' | 'search' | 'read' | 'follow' | 'begin' | 'pick' | 'stay' | 'listen' | 'share';
   label: string;
   href?: string;
   mode?: string;
@@ -327,6 +329,9 @@ function buildSessions(activity: RawActivity[], searches: RawSearch[], begins: B
               readPaths.add(e.path);
               const p = postTitle(e.path);
               events.push({ t: e.t, type: 'read', label: p?.label ?? e.path, href: CLEAN_PATH.test(e.path) ? p?.href ?? e.path : undefined });
+            } else if (e.ev === 'listen' || e.ev === 'share') {
+              const p = postTitle(e.path);
+              events.push({ t: e.t, type: e.ev, label: p?.label ?? e.path, href: CLEAN_PATH.test(e.path) ? p?.href ?? e.path : undefined });
             } else if (e.ev.startsWith('follow')) {
               const [, dest, where] = e.ev.split(':');
               follows.push(dest ?? 'out');
@@ -928,6 +933,8 @@ async function loadStudyData(): Promise<StudyData | null> {
       reads: num(conv.read),
       readsMine: num(conv['read:mine']),
       follows: num(conv.follow),
+      listens: num(act['ev:listen']),
+      shares: num(act['ev:share']),
       returns: Math.max(0, num(conv.return) - num(conv['return:mine'])),
     };
   });

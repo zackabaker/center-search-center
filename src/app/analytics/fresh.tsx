@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { getKV } from '@/lib/kv';
 import type { StudyData } from './data';
-import { sessionHref, timeOnlyET } from './ui';
+import { sessionHref, timeET, timeOnlyET } from './ui';
 
 // The search log read straight from the store on every page load — not from
 // the console's five-minute memo — so a search shows up within seconds
@@ -86,5 +86,58 @@ export function SearchList({
         </section>
       ))}
     </div>
+  );
+}
+
+
+/**
+ * The overview's list: readers' searches only, one line each. The query runs
+ * the search; beside it, what that reader did next and for how long.
+ */
+export function QuietSearchList({ rows, data, cap = 15 }: { rows: FreshSearch[]; data: StudyData; cap?: number }) {
+  const byId = new Map(data.allSessions.map((s) => [s.id, s]));
+  // A reader refining one query ("succ", "success", "succession") shows once, as the last form.
+  const mineOut = rows.filter((r) => !r.mine && !r.auto);
+  const list: FreshSearch[] = [];
+  for (const r of mineOut) {
+    const prev = list[list.length - 1];
+    if (prev && prev.sid && prev.sid === r.sid && prev.t - r.t < 60_000 && prev.q.toLowerCase().startsWith(r.q.toLowerCase())) continue;
+    list.push(r);
+  }
+  const shown = list.slice(0, cap);
+  const rest = list.slice(cap);
+  const Row = ({ s }: { s: FreshSearch }) => {
+    const href = sessionHref(data, s.sid, s.t);
+    const visit = href ? byId.get(href.split('/').pop()!) : undefined;
+    const after = visit ? Math.max(0, visit.end - s.t) : null;
+    const readAfter = visit ? new Set(visit.events.filter((e) => e.type === 'read' && e.t >= s.t).map((e) => e.label)).size : 0;
+    const stayed = after === null ? null : after < 45_000 ? 'left' : after < 90_000 ? 'stayed 1 min' : `stayed ${Math.round(after / 60_000)} min`;
+    return (
+      <li className="flex items-baseline gap-3 py-1.5 border-b border-gray-100 dark:border-gray-800/70">
+        <a href={`/search?q=${encodeURIComponent(s.q)}`} target="_blank" rel="noreferrer" className="min-w-0 flex-1 break-words text-gray-900 dark:text-gray-100 hover:underline">
+          {s.q}
+          {s.mode === 'ask' && <span className="ml-2 text-xs text-indigo-600 dark:text-indigo-300">asked</span>}
+          {s.n === 0 && <span className="ml-2 text-xs text-rose-600 dark:text-rose-300">no results</span>}
+        </a>
+        <span className={`shrink-0 text-xs ${readAfter > 0 ? 'font-medium text-emerald-700 dark:text-emerald-300' : 'text-gray-500 dark:text-gray-400'}`}>
+          {readAfter > 0 ? `read ${readAfter} · ` : ''}{stayed ?? ''}
+        </span>
+        <span className="w-24 shrink-0 text-right text-xs tabular-nums text-gray-400">
+          {href ? <Link href={href} className="hover:underline">{timeET.format(s.t)}</Link> : timeET.format(s.t)}
+        </span>
+      </li>
+    );
+  };
+  if (shown.length === 0) return <p className="mt-2 text-sm text-gray-400">No searches by readers yet.</p>;
+  return (
+    <>
+      <ol className="mt-2 text-sm">{shown.map((s, i) => <Row key={`${s.t}-${i}`} s={s} />)}</ol>
+      {rest.length > 0 && (
+        <details className="mt-1">
+          <summary className="cursor-pointer py-1.5 text-xs text-gray-500 underline">{'Show '}{rest.length}{' earlier'}</summary>
+          <ol className="text-sm">{rest.map((s, i) => <Row key={`${s.t}-${i}`} s={s} />)}</ol>
+        </details>
+      )}
+    </>
   );
 }

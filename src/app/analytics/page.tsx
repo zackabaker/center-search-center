@@ -3,13 +3,13 @@ import { recentPostNotes } from './data';
 import { buildFreshInsights } from './derive';
 import { buildReachCharts } from './reach';
 import { loadConsole } from './load';
-import { SearchList, loadFreshSearches } from './fresh';
+import { QuietSearchList, loadFreshSearches } from './fresh';
 import NotesEditor from './NotesEditor';
 import TrendsPanel from './TrendsPanel';
 import XReachPanel from './XReachPanel';
 import {
-  InsightList, JourneyCard, Unavailable, dayLabel, fmt, fold, sessionHref, statsHref, thead,
-  timeET, topJourneys,
+  InsightList, VisitCard, Unavailable, dayLabel, fmt, fold, sessionHref, thead,
+  textTimes, timeET, topJourneys,
 } from './ui';
 import { listNotes } from '@/lib/analytics-notes';
 import { listDigests } from '@/lib/analytics-digest';
@@ -49,7 +49,7 @@ export default async function AnalyticsPage() {
   const freshJourney = topJourneys(data, 1, 36 * 3_600_000)[0] ?? null;
 
   const journeys = topJourneys(data, 3);
-  const fresh = (await loadFreshSearches(60)).slice(0, 40);
+  const fresh = await loadFreshSearches(400);
   const sessionsById = new Map(data.allSessions.map((x) => [x.id, x]));
   // The owner's notes, the corpus's own events (a new essay published), and
   // X posting days — so the readers/searches/reads charts above can show
@@ -60,7 +60,7 @@ export default async function AnalyticsPage() {
   const xPostsByDay = new Map<string, { text: string; v: number }[]>();
   for (const p of xSnap?.posts.filter((p) => p.kind !== 'reply') ?? []) {
     const d = new Date(p.t).toISOString().slice(0, 10);
-    const text = p.text.replace(/https:\/\/t\.co\/\S+/g, '').trim().replace(/^["“”']+|["“”']+$/g, '').trim().slice(0, 60);
+    const text = p.text.replace(/https:\/\/t\.co\/\S+/g, '').trim().replace(/^["“”']+|["“”']+$/g, '').trim().slice(0, 140);
     (xPostsByDay.get(d) ?? xPostsByDay.set(d, []).get(d)!).push({ text, v: p.v });
   }
   const xPostNotes = [...xPostsByDay.entries()].map(([day, posts]) => ({
@@ -99,8 +99,8 @@ export default async function AnalyticsPage() {
           {freshInsights.length > 0 && <InsightList insights={freshInsights} />}
           {freshJourney && (
             <div className="mt-2.5 pt-2.5 border-t border-gray-100 dark:border-gray-800">
-              <p className="text-xs text-gray-400 mb-1">Most notable visit in the last day and a half:</p>
-              <JourneyCard s={freshJourney} gsc={gsc} />
+              <p className="text-xs text-gray-400 mb-1">Longest engaged visit in the last day and a half. Minutes are per text; the last text of a visit reads low.</p>
+              <ol><VisitCard s={freshJourney} /></ol>
             </div>
           )}
         </section>
@@ -112,6 +112,7 @@ export default async function AnalyticsPage() {
           siteVisits={reach.siteVisits}
           followers={reach.followers}
           xShareOfReferred={reach.xShareOfReferred}
+          posts={xPostNotes}
         />
       )}
 
@@ -120,8 +121,8 @@ export default async function AnalyticsPage() {
           <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Latest searches</h2>
           <Link href="/analytics/searches" className="text-xs text-gray-500 underline">all searches →</Link>
         </div>
-        <p className="mt-1 text-xs text-gray-400">Every kind, yours included, read live from the log. Times are Eastern.</p>
-        <SearchList rows={fresh} data={data} />
+        <p className="mt-1 text-xs text-gray-400">Readers only. Choose a search to run it; the time opens that visit.</p>
+        <QuietSearchList rows={fresh} data={data} />
       </section>
 
       <section className="mt-8">
@@ -129,47 +130,26 @@ export default async function AnalyticsPage() {
           <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Read most recently</h2>
           <Link href="/analytics/reading" className="text-xs text-gray-500 underline">reading →</Link>
         </div>
-        <p className="mt-1 text-xs text-gray-400">Texts read at least halfway, for a minute and a half or more. Under each: what else that reader did in the same visit.</p>
-        <ol className="mt-2 space-y-2.5 text-sm">
-          {data.recentReads.slice(0, 25).map((r, i) => {
+        <p className="mt-1 text-xs text-gray-400">At least half the text and a minute and a half on it. Minutes are the time on that text; the time opens the visit.</p>
+        <ol className="mt-2 text-sm">
+          {data.recentReads.slice(0, 15).map((r, i) => {
             const visit = sessionHref(data, r.sid, r.t);
             const s = visit ? sessionsById.get(visit.split('/').pop()!) : undefined;
-            // One step per text: a text opened and then read shows once, as read.
-            const raw = (s?.events ?? []).filter((e) => e.type === 'search' || e.type === 'read' || e.type === 'page');
-            const readLabels = new Set(raw.filter((e) => e.type === 'read').map((e) => e.label));
-            const path: typeof raw = [];
-            for (const e of raw) {
-              if (e.type === 'page' && readLabels.has(e.label)) continue;
-              const last = path[path.length - 1];
-              if (last && last.type === e.type && last.label === e.label) continue;
-              path.push(e);
-            }
-            const reads = (s?.events ?? []).filter((e) => e.type === 'read').length;
+            const times = s ? textTimes(s) : [];
+            const mine = times.find((x) => x.href === r.href);
+            const others = times.filter((x) => x.read && x.href !== r.href).length;
+            const back = s?.badges.find((b) => b.startsWith('returning'));
             return (
-              <li key={i}>
-                <div className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="w-28 shrink-0 text-xs tabular-nums text-gray-400">{timeET.format(r.t)}</span>
-                  {statsHref(r.href) ? (
-                    <Link href={statsHref(r.href)!} className="min-w-0 break-words text-gray-900 dark:text-gray-100 hover:underline">{r.title}</Link>
-                  ) : (
-                    <span className="min-w-0 break-words text-gray-900 dark:text-gray-100">{r.title}</span>
-                  )}
-                  {reads > 1 && <span className="text-xs font-medium text-emerald-700 dark:text-emerald-300">{reads}{' texts read this visit'}</span>}
-                  {visit && <Link href={visit} className="text-xs text-gray-500 underline">full path →</Link>}
-                </div>
-                {path.length > 1 && (
-                  <p className="mt-0.5 sm:ml-[7.5rem] text-xs leading-relaxed text-gray-500 dark:text-gray-400 [overflow-wrap:anywhere]">
-                    {path.slice(0, 12).map((e, j) => (
-                      <span key={j}>
-                        {j > 0 && <span className="text-gray-300 dark:text-gray-600">{' → '}</span>}
-                        <span className={e.type === 'read' ? 'font-medium text-gray-700 dark:text-gray-300' : ''}>
-                          {e.type === 'search' ? `searched “${e.label}”` : e.type === 'read' ? `read ${e.label}` : `opened ${e.label === '/' ? 'the home page' : e.label}`}
-                        </span>
-                      </span>
-                    ))}
-                    {path.length > 12 && <>{' → … '}{path.length - 12}{' more'}</>}
-                  </p>
-                )}
+              <li key={i} className="flex items-baseline gap-3 py-1.5 border-b border-gray-100 dark:border-gray-800/70">
+                <span className="min-w-0 flex-1 break-words text-gray-900 dark:text-gray-100">
+                  {r.href ? <Link href={r.href} className="hover:underline">{r.title}</Link> : r.title}
+                  {back && <span className="ml-2 text-xs font-medium text-emerald-700 dark:text-emerald-300">{back}</span>}
+                  {others > 0 && <span className="ml-2 text-xs text-gray-500 dark:text-gray-400">{'+'}{others}{' more read'}</span>}
+                </span>
+                <span className="shrink-0 text-xs tabular-nums text-gray-500 dark:text-gray-400">{mine && mine.mins > 0 ? `${mine.mins} min` : ''}</span>
+                <span className="w-24 shrink-0 text-right text-xs tabular-nums text-gray-400">
+                  {visit ? <Link href={visit} className="hover:underline">{timeET.format(r.t)}</Link> : timeET.format(r.t)}
+                </span>
               </li>
             );
           })}
@@ -182,8 +162,8 @@ export default async function AnalyticsPage() {
           <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Journeys this week</h2>
           <Link href="/analytics/journeys" className="text-xs text-gray-500 underline">all journeys →</Link>
         </div>
-        <ol className="mt-3 space-y-3">
-          {journeys.map((s) => <JourneyCard key={s.id} s={s} gsc={gsc} />)}
+        <ol className="mt-3">
+          {journeys.map((s) => <VisitCard key={s.id} s={s} />)}
           {journeys.length === 0 && <li className="text-sm text-gray-400">No engaged visits in the last 7 days.</li>}
         </ol>
       </section>

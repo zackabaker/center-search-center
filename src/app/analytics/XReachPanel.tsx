@@ -32,8 +32,9 @@ const weekOf = (day: string) => {
 };
 const monthOf = (day: string) => day.slice(0, 7);
 
-function bucket(points: Pt[], grain: Grain, op: Op): TrendPoint[] {
-  if (grain === 'daily') return points.slice(-30).map((p) => ({ label: dayLabel(p.day), value: p.value }));
+function bucket(points: Pt[], grain: Grain, op: Op, marks?: Map<string, string>): TrendPoint[] {
+  // Daily points carry that day's posts, so hovering a spike shows what was posted.
+  if (grain === 'daily') return points.slice(-30).map((p) => ({ label: dayLabel(p.day), value: p.value, mark: marks?.get(p.day) }));
   const keyOf = grain === 'weekly' ? weekOf : monthOf;
   const groups = new Map<string, number[]>();
   for (const p of points) {
@@ -58,20 +59,23 @@ export default function XReachPanel({
   siteVisits,
   followers,
   xShareOfReferred,
+  posts,
 }: {
   impressions: Pt[];
   siteVisits: Pt[];
   followers: Pt[];
   xShareOfReferred: Pt[];
+  /** The posts made each day (text and views), shown when a day is hovered. */
+  posts?: { day: string; label: string }[];
 }) {
   const [grain, setGrain] = useState<Grain>('daily');
 
   const view = useMemo(() => ({
-    impressions: bucket(impressions, grain, 'sum'),
-    siteVisits: bucket(siteVisits, grain, 'sum'),
+    impressions: bucket(impressions, grain, 'sum', new Map((posts ?? []).map((p) => [p.day, p.label]))),
+    siteVisits: bucket(siteVisits, grain, 'sum', new Map((posts ?? []).map((p) => [p.day, p.label]))),
     followers: followers.length >= 2 ? bucket(followers, grain, 'last') : [],
     xShare: xShareOfReferred.length >= 2 ? bucket(xShareOfReferred, grain, 'avg') : [],
-  }), [impressions, siteVisits, followers, xShareOfReferred, grain]);
+  }), [impressions, siteVisits, followers, xShareOfReferred, grain, posts]);
 
   const per = grain === 'daily' ? 'day' : grain === 'weekly' ? 'week' : 'month';
   const sum7 = (pts: Pt[]) => pts.slice(-7).reduce((a, p) => a + p.value, 0);

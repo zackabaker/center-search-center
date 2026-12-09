@@ -224,3 +224,66 @@ export function JourneyCard({ s, gsc }: { s: SessionView; gsc?: GscSnapshot | nu
     </li>
   );
 }
+
+
+/**
+ * How long a visit spent on each text: from the moment the text was opened to
+ * the next thing the reader did. The last text of a visit has no "next thing",
+ * so its time runs to the visit's last recorded event and reads low. A gap
+ * over 45 minutes is taken as the tab left open, and capped.
+ */
+export function textTimes(s: SessionView): { label: string; href?: string; mins: number; read: boolean; listened: boolean }[] {
+  const ev = [...s.events].sort((a, b) => a.t - b.t);
+  const rows = new Map<string, { label: string; href?: string; ms: number; read: boolean; listened: boolean }>();
+  const CAP = 45 * 60_000;
+  for (let i = 0; i < ev.length; i++) {
+    const e = ev[i];
+    if (!e.href?.startsWith('/post/')) continue;
+    const row = rows.get(e.href) ?? rows.set(e.href, { label: e.label, href: e.href, ms: 0, read: false, listened: false }).get(e.href)!;
+    if (e.type === 'read') row.read = true;
+    if (e.type === 'listen') row.listened = true;
+    const next = ev[i + 1]?.t ?? s.end;
+    row.ms += Math.min(CAP, Math.max(0, next - e.t));
+  }
+  return [...rows.values()].map((r) => ({ label: r.label, href: r.href, mins: Math.round(r.ms / 60_000), read: r.read, listened: r.listened }));
+}
+
+/** One visit in plain words: when, who (new or back), and what they read for how long. */
+export function VisitCard({ s }: { s: SessionView }) {
+  const texts = textTimes(s).sort((a, b) => Number(b.read) - Number(a.read) || b.mins - a.mins);
+  const searches = [...new Set(s.events.filter((e) => e.type === 'search').map((e) => e.label))];
+  const back = s.badges.find((b) => b.startsWith('returning'));
+  const who = back ?? (s.badges.includes('first visit') ? 'first visit' : null);
+  const from = s.ai ? `${s.ai} (AI)` : s.ref ? sourceName(s.ref) : null;
+  return (
+    <li className="border-b border-gray-200 dark:border-gray-800 py-3 first:pt-0">
+      <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
+        <span className="font-medium text-gray-900 dark:text-gray-100">{timeET.format(s.start)}</span>
+        <span className="text-gray-500 dark:text-gray-400">{duration(s.mins)}</span>
+        {who && <span className={back ? 'font-medium text-emerald-700 dark:text-emerald-300' : 'text-gray-500 dark:text-gray-400'}>{who}</span>}
+        {from && <span className="text-gray-500 dark:text-gray-400">{'from '}{from}</span>}
+        <Link href={`/analytics/session/${s.id}`} className="ml-auto text-xs text-gray-500 underline">full path →</Link>
+      </p>
+      {texts.length > 0 && (
+        <ul className="mt-1.5 space-y-0.5 text-sm">
+          {texts.slice(0, 6).map((t, i) => (
+            <li key={i} className="flex items-baseline gap-2">
+              <span className="w-14 shrink-0 text-right text-xs tabular-nums text-gray-500 dark:text-gray-400">{t.mins < 1 ? '<1 min' : `${t.mins} min`}</span>
+              <span className={`min-w-0 break-words ${t.read ? 'text-gray-900 dark:text-gray-100' : 'text-gray-500 dark:text-gray-400'}`}>
+                {t.href ? <Link href={t.href} className="hover:underline">{t.label}</Link> : t.label}
+              </span>
+              {t.read && <span className="text-xs text-emerald-700 dark:text-emerald-300">read</span>}
+              {t.listened && <span className="text-xs text-amber-700 dark:text-amber-300">sent to listen</span>}
+            </li>
+          ))}
+          {texts.length > 6 && <li className="pl-16 text-xs text-gray-400">{'+'}{texts.length - 6}{' more texts opened'}</li>}
+        </ul>
+      )}
+      {searches.length > 0 && (
+        <p className="mt-1 pl-16 text-xs text-gray-500 dark:text-gray-400">
+          {'searched '}{searches.slice(0, 4).map((q) => `“${q}”`).join(' · ')}{searches.length > 4 ? ` +${searches.length - 4} more` : ''}
+        </p>
+      )}
+    </li>
+  );
+}

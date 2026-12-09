@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { logShare } from '@/lib/log-share';
 
 interface ShareButtonProps {
   title: string;
@@ -11,6 +12,8 @@ export default function ShareButton({ title, url }: ShareButtonProps) {
   const [copied, setCopied] = useState(false);
 
   async function handleShare() {
+    const slug = /\/post\/([^/?#]+)/.exec(url)?.[1];
+    if (slug) logShare(slug);
     if (navigator.share) {
       try {
         await navigator.share({ title, url });

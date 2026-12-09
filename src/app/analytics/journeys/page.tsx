@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { loadConsole } from '../load';
-import { JourneyCard, RoomHead, Unavailable, fold, sessionHref, timeET } from '../ui';
+import { VisitCard, RoomHead, Unavailable, fold, sessionHref, timeET } from '../ui';
 import { HUMAN_EPOCH } from '../data';
 import { readGscSnapshot } from '@/lib/gsc';
 
@@ -53,7 +53,7 @@ export default async function JourneysPage() {
         </p>
       )}
       <ol className="mt-4 space-y-3">
-        {journeys.map((s) => <JourneyCard key={s.id} s={s} gsc={gsc} />)}
+        {journeys.map((s) => <VisitCard key={s.id} s={s} />)}
         {journeys.length === 0 && <li className="text-sm text-gray-400">No reader visits beyond one page in the last 7 days.</li>}
       </ol>
 

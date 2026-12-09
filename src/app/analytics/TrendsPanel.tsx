@@ -26,6 +26,7 @@ export type TrendDay = {
   reads: number;
   readsMine: number;
   returns: number | null; // returning readers (yours excluded); null = not counted that day
+  listens?: number; // Share pressed on a text opened from Discover
 };
 export type TrendWeek = { week: string; n: number; mine: number };
 export type TrendNote = { day: string; label: string };
@@ -101,6 +102,9 @@ export default function TrendsPanel({
     let reads: TrendPoint[];
     let clicks: TrendPoint[];
     let returns: TrendPoint[];
+    let listens: TrendPoint[];
+    const LISTEN_DAY = '2026-12-09'; // first day a listen could be recorded
+    const listenEra = era.filter((r) => r.day >= LISTEN_DAY);
     if (range === 'all') {
       readers = weekly(counted, (r) => r.readers ?? 0, weekMarks);
       reads = weekly(era, readerReads, weekMarks);
@@ -109,12 +113,14 @@ export default function TrendsPanel({
       }));
       clicks = weekly(google, (g) => g.clicks, weekMarks);
       returns = weekly(era.filter((r) => r.returns !== null), (r) => r.returns ?? 0, weekMarks);
+      listens = weekly(listenEra, (r) => r.listens ?? 0, weekMarks);
     } else {
       readers = counted.slice(-win).map((r) => pt(r.day, r.readers ?? 0));
       searches = oldestFirst.slice(-win).map((r) => pt(r.day, readerSearches(r)));
       reads = era.slice(-win).map((r) => pt(r.day, readerReads(r)));
       clicks = google.slice(-win).map((g) => pt(g.day, g.clicks));
       returns = era.filter((r) => r.returns !== null).slice(-win).map((r) => pt(r.day, r.returns ?? 0));
+      listens = listenEra.slice(-win).map((r) => pt(r.day, r.listens ?? 0));
     }
 
     // Deltas: the current period against the one before it.
@@ -131,6 +137,7 @@ export default function TrendsPanel({
     const dReads = delta(days, readerReads);
     const dClicks = delta([...google].reverse(), (g) => g.clicks);
     const dReturns = delta(days.filter((r) => r.returns !== null), (r) => r.returns ?? 0);
+    const dListens = delta(days.filter((r) => r.day >= LISTEN_DAY), (r) => r.listens ?? 0);
 
     // The headline is an average per unit the chart is titled in ("/ day",
     // "/ week"), so it reads on the same scale as the line under it. It used to
@@ -144,7 +151,8 @@ export default function TrendsPanel({
       pts.length > 0 ? `no earlier period yet · since ${pts[0].label.replace(/^wk of /, '')}` : undefined;
     return {
       fReaders: since(readers), fSearches: since(searches), fReads: since(reads), fClicks: since(clicks), fReturns: since(returns),
-      readers, searches, reads, clicks, returns, vs,
+      readers, searches, reads, clicks, returns, listens, vs,
+      hListens: head(listens, dListens), pListens: dListens.pct, fListens: since(listens),
       hReturns: head(returns, dReturns), pReturns: dReturns.pct,
       hReaders: head(readers, dReaders), pReaders: dReaders.pct,
       hSearches: head(searches, dSearches), pSearches: dSearches.pct,
@@ -187,7 +195,7 @@ export default function TrendsPanel({
           deltaVs={view.vs}
         />
         <TrendChart
-          title={`Reader searches / ${per}`}
+          title={`Searches / ${per}`}
           points={view.searches}
           colorClass="text-[#eb6834] dark:text-[#d95926]"
           headline={fmt(view.hSearches)}
@@ -214,6 +222,16 @@ export default function TrendsPanel({
           deltaFallback={view.fReads}
           deltaVs={view.vs}
         />
+        <TrendChart
+          title={`Listens / ${per}`}
+          points={view.listens}
+          colorClass="text-[#b8860b] dark:text-[#d4a72c]"
+          headline={fmt(view.hListens)}
+          deltaPct={view.pListens}
+          deltaFallback={view.fListens}
+          deltaVs={view.vs}
+          note="Share pressed on a text opened from Discover"
+        />
         {withGoogle && (
           <TrendChart
             title={`Clicks from Google / ${per}`}
@@ -230,7 +248,7 @@ export default function TrendsPanel({
         {range === '30d' && <>{'Big number = average per day over the last 7 days; change is against the 7 before. '}</>}
         {range === '90d' && <>{'Big number = average per day over the last 30 days; change is against the 30 before. '}</>}
         {range === 'all' && <>{'Big number = average per week. Searches cover the full retained log; the rest begins with the site’s own instrumentation (late Oct). '}</>}
-        {'Readers are people, not tabs: visits with a real tap, key or mouse move from Nov 18; before that, visits that came from somewhere or opened more than one page. Yours are excluded throughout. A read = at least half the text and 90+ seconds. Returning = a reader back after 1–30 days, counted once a day.'}
+        {'Readers are people, not tabs: visits with a real tap, key or mouse move from Nov 18; before that, visits that came from somewhere or opened more than one page. Yours are excluded throughout. A read = at least half the text and 90+ seconds. Returning = a reader back after 1–30 days, counted once a day. A listen = Share pressed on a text opened from Discover, the usual way a text is sent to a listening app; counted from Dec 9.'}
         {withGoogle && ' Google’s numbers run about two days behind.'}
       </p>
     </div>
