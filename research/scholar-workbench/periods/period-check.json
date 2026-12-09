@@ -1,0 +1,1091 @@
+{
+  "eligible": 611,
+  "expressions": {
+    "deferral": "\\bdeferrals?\\b",
+    "idiom": "\\bidioms?\\b",
+    "imperative-exchange": "\\bimperative exchanges?\\b",
+    "originary-grammar": "\\boriginary grammars?\\b",
+    "resentment": "\\bresentment\\b",
+    "succession": "\\bsuccession\\b"
+  },
+  "cells": [
+    {
+      "concept": "deferral",
+      "periodStart": 2005,
+      "eligible": 67,
+      "coded": 12,
+      "literal": 26,
+      "both": 11,
+      "uncodedExamples": [
+        {
+          "slug": "beginnings-in-the-middle-presence-and-the-infinitesimal",
+          "title": "Beginnings in the Middle: Presence and the Infinitesimal",
+          "paragraph": 12,
+          "exact": "deferrals",
+          "start": 32,
+          "end": 41,
+          "bodySha256": "e1f170ec65478a63b4df8b7ee669f9cd54f6f14343a8d3c98ef7d47a4d8b0066",
+          "url": "https://center.study/post/beginnings-in-the-middle-presence-and-the-infinitesimal#p-12"
+        },
+        {
+          "slug": "hunters-and-craftsmen",
+          "title": "Hunters and Craftsmen",
+          "paragraph": 9,
+          "exact": "deferral",
+          "start": 166,
+          "end": 174,
+          "bodySha256": "5c2d953a156fcac85c55d1725acc37e5e64ecc3a2be364f469f955e85d0b19c4",
+          "url": "https://center.study/post/hunters-and-craftsmen#p-9"
+        },
+        {
+          "slug": "more-problems-in-the-concept-of-imitation",
+          "title": "More problems in the concept of imitation",
+          "paragraph": 7,
+          "exact": "deferral",
+          "start": 21,
+          "end": 29,
+          "bodySha256": "c50266afcbddb235d7a445093485907c700b34adeed63b42ae8eb7fbd0ee448b",
+          "url": "https://center.study/post/more-problems-in-the-concept-of-imitation#p-7"
+        }
+      ]
+    },
+    {
+      "concept": "deferral",
+      "periodStart": 2010,
+      "eligible": 76,
+      "coded": 8,
+      "literal": 13,
+      "both": 6,
+      "uncodedExamples": [
+        {
+          "slug": "after-all",
+          "title": "After All",
+          "paragraph": 13,
+          "exact": "deferral",
+          "start": 291,
+          "end": 299,
+          "bodySha256": "8319213c9b02d64e31f2bfad056801b395c114c893f1c36833ffe7fb5be35040",
+          "url": "https://center.study/post/after-all#p-13"
+        },
+        {
+          "slug": "anti-humanism",
+          "title": "Anti-humanism",
+          "paragraph": 5,
+          "exact": "deferral",
+          "start": 673,
+          "end": 681,
+          "bodySha256": "525d647c69e05e9c78b418597a535a365dad12b25e11e6a76887e1195a408dd6",
+          "url": "https://center.study/post/anti-humanism#p-5"
+        },
+        {
+          "slug": "imperativity",
+          "title": "Imperativity",
+          "paragraph": 19,
+          "exact": "deferral",
+          "start": 576,
+          "end": 584,
+          "bodySha256": "d37aeb0396f1f6c73d04ed7bf42a152e1b6ecf86a91136027086edf219f633b2",
+          "url": "https://center.study/post/imperativity#p-19"
+        }
+      ]
+    },
+    {
+      "concept": "deferral",
+      "periodStart": 2015,
+      "eligible": 246,
+      "coded": 30,
+      "literal": 92,
+      "both": 27,
+      "uncodedExamples": [
+        {
+          "slug": "a-kind-of-apocalyptic-politics",
+          "title": "A Kind of Apocalyptic Politics",
+          "paragraph": 2,
+          "exact": "deferral",
+          "start": 996,
+          "end": 1004,
+          "bodySha256": "e1072ddedbc6fc30476b813ea49587af00395ce765142a41e779c9b3122e21ad",
+          "url": "https://center.study/post/a-kind-of-apocalyptic-politics#p-2"
+        },
+        {
+          "slug": "absolute",
+          "title": "Absolute",
+          "paragraph": 19,
+          "exact": "deferral",
+          "start": 771,
+          "end": 779,
+          "bodySha256": "8d37cb332672d1346fc8f4376d87b607ed6f3dbf7ed888fb751fa30de1083d7f",
+          "url": "https://center.study/post/absolute#p-19"
+        },
+        {
+          "slug": "absolutism-the-axial-age-and-the-laboratory",
+          "title": "Absolutism, the Axial Age and the Laboratory",
+          "paragraph": 15,
+          "exact": "deferral",
+          "start": 373,
+          "end": 381,
+          "bodySha256": "ed5129902b5a940dd37c68f7e95d7cacb2e80bf7dea1e672a714667681d05b1c",
+          "url": "https://center.study/post/absolutism-the-axial-age-and-the-laboratory#p-15"
+        }
+      ]
+    },
+    {
+      "concept": "deferral",
+      "periodStart": 2020,
+      "eligible": 175,
+      "coded": 20,
+      "literal": 81,
+      "both": 20,
+      "uncodedExamples": [
+        {
+          "slug": "centrifugal-signifying",
+          "title": "Centrifugal Signifying",
+          "paragraph": 8,
+          "exact": "deferral",
+          "start": 222,
+          "end": 230,
+          "bodySha256": "689549dd4d0a8aa79d11a903b4c9a35ba7952456fa8fa63813d89d3f243008de",
+          "url": "https://center.study/post/centrifugal-signifying#p-8"
+        },
+        {
+          "slug": "data-mining-the-sentence",
+          "title": "Data Mining the Sentence",
+          "paragraph": 9,
+          "exact": "deferral",
+          "start": 22,
+          "end": 30,
+          "bodySha256": "c52b39315f9b0c22294620a8589bf7a453e1b02650eee3965ccf24860e503fff",
+          "url": "https://center.study/post/data-mining-the-sentence#p-9"
+        },
+        {
+          "slug": "debt-and-the-stack",
+          "title": "Debt and the Stack",
+          "paragraph": 11,
+          "exact": "deferral",
+          "start": 645,
+          "end": 653,
+          "bodySha256": "ba680f087ca83208153f1afaec37b5db5bdd97557d12c4a304916c7949d44699",
+          "url": "https://center.study/post/debt-and-the-stack#p-11"
+        }
+      ]
+    },
+    {
+      "concept": "deferral",
+      "periodStart": 2025,
+      "eligible": 47,
+      "coded": 10,
+      "literal": 32,
+      "both": 9,
+      "uncodedExamples": [
+        {
+          "slug": "addressing-an-objection-to-the-originary-hypthesis",
+          "title": "Addressing an Objection to the Originary Hypthesis",
+          "paragraph": 9,
+          "exact": "deferral",
+          "start": 332,
+          "end": 340,
+          "bodySha256": "1b0264fc9a6418cbb2221f42ed73d8a7876f0269ccdc4ff2f5eb7f0afef2ebac",
+          "url": "https://center.study/post/addressing-an-objection-to-the-originary-hypthesis#p-9"
+        },
+        {
+          "slug": "compression",
+          "title": "Compression",
+          "paragraph": 4,
+          "exact": "deferral",
+          "start": 991,
+          "end": 999,
+          "bodySha256": "04244a5659ab118163b45e3a582dfc6cf542a15ecba6028c98df7fc127baa426",
+          "url": "https://center.study/post/compression#p-4"
+        },
+        {
+          "slug": "credit-and-succession",
+          "title": "Credit and Succession",
+          "paragraph": 14,
+          "exact": "deferral",
+          "start": 133,
+          "end": 141,
+          "bodySha256": "7bca51e672e378dde6930e7db8e6546a1e44ecc0d63b3b84a5d6bd43025b9031",
+          "url": "https://center.study/post/credit-and-succession#p-14"
+        }
+      ]
+    },
+    {
+      "concept": "idiom",
+      "periodStart": 2005,
+      "eligible": 67,
+      "coded": 5,
+      "literal": 11,
+      "both": 4,
+      "uncodedExamples": [
+        {
+          "slug": "barack-obama-the-greatest-president-ever",
+          "title": "Barack Obama, the Greatest President Ever!",
+          "paragraph": 3,
+          "exact": "idiom",
+          "start": 718,
+          "end": 723,
+          "bodySha256": "9f7e373ab5dfcf98b2e61a5a3f697c17d6e80f14b6b4e23b311a9c1d3f8dfef1",
+          "url": "https://center.study/post/barack-obama-the-greatest-president-ever#p-3"
+        },
+        {
+          "slug": "competence",
+          "title": "Competence",
+          "paragraph": 10,
+          "exact": "idiom",
+          "start": 1025,
+          "end": 1030,
+          "bodySha256": "93784de2062e9158b9d0992c0662b026e554064c12eb191ab89daed04438b175",
+          "url": "https://center.study/post/competence#p-10"
+        },
+        {
+          "slug": "futurity-and-presence",
+          "title": "Futurity and Presence",
+          "paragraph": 9,
+          "exact": "idiom",
+          "start": 320,
+          "end": 325,
+          "bodySha256": "22203f4e51496c451009acc24625ceb1bdb731bc3c5b386e57175c468a4f64e2",
+          "url": "https://center.study/post/futurity-and-presence#p-9"
+        }
+      ]
+    },
+    {
+      "concept": "idiom",
+      "periodStart": 2010,
+      "eligible": 76,
+      "coded": 16,
+      "literal": 24,
+      "both": 16,
+      "uncodedExamples": [
+        {
+          "slug": "after-memory",
+          "title": "After Memory",
+          "paragraph": 22,
+          "exact": "idioms",
+          "start": 827,
+          "end": 833,
+          "bodySha256": "317fe0bbdeb039591f7c9dac1716f355a97c3fc224b057081d27fdde191767ef",
+          "url": "https://center.study/post/after-memory#p-22"
+        },
+        {
+          "slug": "anti-humanism",
+          "title": "Anti-humanism",
+          "paragraph": 4,
+          "exact": "idiom",
+          "start": 271,
+          "end": 276,
+          "bodySha256": "525d647c69e05e9c78b418597a535a365dad12b25e11e6a76887e1195a408dd6",
+          "url": "https://center.study/post/anti-humanism#p-4"
+        },
+        {
+          "slug": "language-inquiry",
+          "title": "Language, Inquiry",
+          "paragraph": 21,
+          "exact": "idioms",
+          "start": 778,
+          "end": 784,
+          "bodySha256": "80345a4b183eb6cde4e7f007f3e6be2646eca875948a46253f847d2cf522d41c",
+          "url": "https://center.study/post/language-inquiry#p-21"
+        }
+      ]
+    },
+    {
+      "concept": "idiom",
+      "periodStart": 2015,
+      "eligible": 246,
+      "coded": 1,
+      "literal": 11,
+      "both": 1,
+      "uncodedExamples": [
+        {
+          "slug": "as-who-does-one-speak",
+          "title": "As Who Does One Speak?",
+          "paragraph": 13,
+          "exact": "idiom",
+          "start": 484,
+          "end": 489,
+          "bodySha256": "4da4637000a95f17f8f4c184694937d080f08ec57359e0da0984fbb98d86f3b6",
+          "url": "https://center.study/post/as-who-does-one-speak#p-13"
+        },
+        {
+          "slug": "first-words",
+          "title": "First Words",
+          "paragraph": 12,
+          "exact": "idiom",
+          "start": 132,
+          "end": 137,
+          "bodySha256": "6c8a8612f39a44ad594af6c9d86893fb81cfea5fcb38d14a712060bdf999a088",
+          "url": "https://center.study/post/first-words#p-12"
+        },
+        {
+          "slug": "form-and-paradox",
+          "title": "Form and Paradox",
+          "paragraph": 16,
+          "exact": "idiom",
+          "start": 611,
+          "end": 616,
+          "bodySha256": "a4bf95dd4de60d1f7d1d1073eefa793f6e950554e586525e4752ed4453150da3",
+          "url": "https://center.study/post/form-and-paradox#p-16"
+        }
+      ]
+    },
+    {
+      "concept": "idiom",
+      "periodStart": 2020,
+      "eligible": 175,
+      "coded": 25,
+      "literal": 75,
+      "both": 25,
+      "uncodedExamples": [
+        {
+          "slug": "algorithmizing-sampling-practices",
+          "title": "Algorithmizing Sampling Practices",
+          "paragraph": 6,
+          "exact": "idiom",
+          "start": 180,
+          "end": 185,
+          "bodySha256": "8d328fa45dca50b9676207d891d0310e8aef6ac6491e46e7f5cc9d249d0825bc",
+          "url": "https://center.study/post/algorithmizing-sampling-practices#p-6"
+        },
+        {
+          "slug": "back-to-grammar",
+          "title": "Back to Grammar",
+          "paragraph": 15,
+          "exact": "idiom",
+          "start": 200,
+          "end": 205,
+          "bodySha256": "7c7fe40d6c7471cdbc3f6a82d8bb12bd7b3a4dca16dde8efae392e4f787bf41f",
+          "url": "https://center.study/post/back-to-grammar#p-15"
+        },
+        {
+          "slug": "breakdown",
+          "title": "Breakdown",
+          "paragraph": 18,
+          "exact": "idiom",
+          "start": 674,
+          "end": 679,
+          "bodySha256": "45e9b6334d13156c2b667d2c095f736ff5593c22489a6b379a0efb090f3a6c50",
+          "url": "https://center.study/post/breakdown#p-18"
+        }
+      ]
+    },
+    {
+      "concept": "idiom",
+      "periodStart": 2025,
+      "eligible": 47,
+      "coded": 9,
+      "literal": 27,
+      "both": 9,
+      "uncodedExamples": [
+        {
+          "slug": "all-you-need-is-language",
+          "title": "All You Need Is Language",
+          "paragraph": 6,
+          "exact": "idiom",
+          "start": 629,
+          "end": 634,
+          "bodySha256": "5f22ad0e0e8fde181613387147dd2936725347909f0496cb2ca5192191ce1340",
+          "url": "https://center.study/post/all-you-need-is-language#p-6"
+        },
+        {
+          "slug": "credit-and-succession",
+          "title": "Credit and Succession",
+          "paragraph": 8,
+          "exact": "idioms",
+          "start": 460,
+          "end": 466,
+          "bodySha256": "7bca51e672e378dde6930e7db8e6546a1e44ecc0d63b3b84a5d6bd43025b9031",
+          "url": "https://center.study/post/credit-and-succession#p-8"
+        },
+        {
+          "slug": "credit-idiom-imperative-perfection-expectant-scenes",
+          "title": "Credit-Idiom-Imperative Perfection: Expectant Scenes",
+          "paragraph": 10,
+          "exact": "idioms",
+          "start": 14,
+          "end": 20,
+          "bodySha256": "473ca575b5e74ba6a3dd7c899c6b1099b1b1a982e5e9e66299b76f831d7b6037",
+          "url": "https://center.study/post/credit-idiom-imperative-perfection-expectant-scenes#p-10"
+        }
+      ]
+    },
+    {
+      "concept": "imperative-exchange",
+      "periodStart": 2005,
+      "eligible": 67,
+      "coded": 0,
+      "literal": 0,
+      "both": 0,
+      "uncodedExamples": []
+    },
+    {
+      "concept": "imperative-exchange",
+      "periodStart": 2010,
+      "eligible": 76,
+      "coded": 0,
+      "literal": 0,
+      "both": 0,
+      "uncodedExamples": []
+    },
+    {
+      "concept": "imperative-exchange",
+      "periodStart": 2015,
+      "eligible": 246,
+      "coded": 20,
+      "literal": 25,
+      "both": 19,
+      "uncodedExamples": [
+        {
+          "slug": "as-who-does-one-speak",
+          "title": "As Who Does One Speak?",
+          "paragraph": 18,
+          "exact": "imperative exchanges",
+          "start": 132,
+          "end": 152,
+          "bodySha256": "4da4637000a95f17f8f4c184694937d080f08ec57359e0da0984fbb98d86f3b6",
+          "url": "https://center.study/post/as-who-does-one-speak#p-18"
+        },
+        {
+          "slug": "center-and-origin-the-name-of-the-center-and-centered-names",
+          "title": "Center and Origin: The Name-of-the-Center and Centered Names",
+          "paragraph": 9,
+          "exact": "imperative exchange",
+          "start": 381,
+          "end": 400,
+          "bodySha256": "89bded4eae770ccec75c9e095b20db075bb5aecfaf40992b2b5a9711d610dd8f",
+          "url": "https://center.study/post/center-and-origin-the-name-of-the-center-and-centered-names#p-9"
+        },
+        {
+          "slug": "dialectics",
+          "title": "Dialectics",
+          "paragraph": 12,
+          "exact": "imperative exchange",
+          "start": 705,
+          "end": 724,
+          "bodySha256": "742c0bd4bf90ee204093e7e8ea66d95b0e532be534c1f2cc5ddf22f5cff3ccf2",
+          "url": "https://center.study/post/dialectics#p-12"
+        }
+      ]
+    },
+    {
+      "concept": "imperative-exchange",
+      "periodStart": 2020,
+      "eligible": 175,
+      "coded": 7,
+      "literal": 18,
+      "both": 6,
+      "uncodedExamples": [
+        {
+          "slug": "algorithmizing-sampling-practices",
+          "title": "Algorithmizing Sampling Practices",
+          "paragraph": 2,
+          "exact": "imperative exchange",
+          "start": 69,
+          "end": 88,
+          "bodySha256": "8d328fa45dca50b9676207d891d0310e8aef6ac6491e46e7f5cc9d249d0825bc",
+          "url": "https://center.study/post/algorithmizing-sampling-practices#p-2"
+        },
+        {
+          "slug": "assigning-for-interoperability",
+          "title": "Assigning for Interoperability",
+          "paragraph": 7,
+          "exact": "imperative exchange",
+          "start": 70,
+          "end": 89,
+          "bodySha256": "c3191aabe77ed4a3f0751a713553574edae4c292544506c3573eca07013b956f",
+          "url": "https://center.study/post/assigning-for-interoperability#p-7"
+        },
+        {
+          "slug": "data-mining-the-sentence",
+          "title": "Data Mining the Sentence",
+          "paragraph": 18,
+          "exact": "imperative exchanges",
+          "start": 468,
+          "end": 488,
+          "bodySha256": "c52b39315f9b0c22294620a8589bf7a453e1b02650eee3965ccf24860e503fff",
+          "url": "https://center.study/post/data-mining-the-sentence#p-18"
+        }
+      ]
+    },
+    {
+      "concept": "imperative-exchange",
+      "periodStart": 2025,
+      "eligible": 47,
+      "coded": 4,
+      "literal": 11,
+      "both": 4,
+      "uncodedExamples": [
+        {
+          "slug": "credit-idiom-imperative-perfection-expectant-scenes",
+          "title": "Credit-Idiom-Imperative Perfection: Expectant Scenes",
+          "paragraph": 6,
+          "exact": "imperative exchange",
+          "start": 416,
+          "end": 435,
+          "bodySha256": "473ca575b5e74ba6a3dd7c899c6b1099b1b1a982e5e9e66299b76f831d7b6037",
+          "url": "https://center.study/post/credit-idiom-imperative-perfection-expectant-scenes#p-6"
+        },
+        {
+          "slug": "hyperstitching-the-soliciting-of-the-center-and-the-prolonging-of-the-imperative",
+          "title": "Hyperstitching the Soliciting of the Center and the Prolonging of the Imperative",
+          "paragraph": 11,
+          "exact": "imperative exchange",
+          "start": 436,
+          "end": 455,
+          "bodySha256": "414d397fd5412c0d139199b822c183593b0a1ee5c760edaa778f3af79748c745",
+          "url": "https://center.study/post/hyperstitching-the-soliciting-of-the-center-and-the-prolonging-of-the-imperative#p-11"
+        },
+        {
+          "slug": "linguistic-programming",
+          "title": "Linguistic Programming",
+          "paragraph": 7,
+          "exact": "imperative exchange",
+          "start": 659,
+          "end": 678,
+          "bodySha256": "fe196b0c0bd4afc9555c35092b9f2beec7af6af4dcae8ea78a6d32f6b6c7bede",
+          "url": "https://center.study/post/linguistic-programming#p-7"
+        }
+      ]
+    },
+    {
+      "concept": "originary-grammar",
+      "periodStart": 2005,
+      "eligible": 67,
+      "coded": 7,
+      "literal": 9,
+      "both": 6,
+      "uncodedExamples": [
+        {
+          "slug": "originary-grammar",
+          "title": "originary grammar",
+          "paragraph": 1,
+          "exact": "originary grammar",
+          "start": 29,
+          "end": 46,
+          "bodySha256": "15706e2acd867fe5831a2aa305ecb4ac7a719552f207ba6cc919ee6d88574596",
+          "url": "https://center.study/post/originary-grammar#p-1"
+        },
+        {
+          "slug": "political-syntax-i-mythical-and-legal-declaratives",
+          "title": "Political Syntax I: Mythical and Legal Declaratives",
+          "paragraph": 3,
+          "exact": "originary grammar",
+          "start": 25,
+          "end": 42,
+          "bodySha256": "27568719faf7ba71d52899dccddca60b3b10aa28e6ca266ea76fee5c1a9f2923",
+          "url": "https://center.study/post/political-syntax-i-mythical-and-legal-declaratives#p-3"
+        },
+        {
+          "slug": "why-the-law-is-enough",
+          "title": "Why the Law is Enough",
+          "paragraph": 1,
+          "exact": "Originary Grammar",
+          "start": 125,
+          "end": 142,
+          "bodySha256": "880c5cd124cc2db013cb74993866f6146849853273b66d71b33b85f7cb54fffb",
+          "url": "https://center.study/post/why-the-law-is-enough#p-1"
+        }
+      ]
+    },
+    {
+      "concept": "originary-grammar",
+      "periodStart": 2010,
+      "eligible": 76,
+      "coded": 4,
+      "literal": 6,
+      "both": 4,
+      "uncodedExamples": [
+        {
+          "slug": "the-right-of-the-idiom-2",
+          "title": "The Right of the Idiom, 2",
+          "paragraph": 12,
+          "exact": "originary grammar",
+          "start": 295,
+          "end": 312,
+          "bodySha256": "bfe133a4ce4265cb6c39757c5a3ff8e5081bf4790ffd6a4222d5fc6193220403",
+          "url": "https://center.study/post/the-right-of-the-idiom-2#p-12"
+        },
+        {
+          "slug": "the-right-of-the-idiom-part-1",
+          "title": "The Right of the Idiom: Part 1",
+          "paragraph": 1,
+          "exact": "originary grammar",
+          "start": 376,
+          "end": 393,
+          "bodySha256": "3dd843bb39e4b51171e4ff2d3c08c69a4a12b45c5a279b75dbc69d5d847a31f8",
+          "url": "https://center.study/post/the-right-of-the-idiom-part-1#p-1"
+        }
+      ]
+    },
+    {
+      "concept": "originary-grammar",
+      "periodStart": 2015,
+      "eligible": 246,
+      "coded": 10,
+      "literal": 9,
+      "both": 9,
+      "uncodedExamples": []
+    },
+    {
+      "concept": "originary-grammar",
+      "periodStart": 2020,
+      "eligible": 175,
+      "coded": 14,
+      "literal": 16,
+      "both": 13,
+      "uncodedExamples": [
+        {
+          "slug": "deriving-the-sample-to-its-source",
+          "title": "Deriving the Sample to its Source",
+          "paragraph": 9,
+          "exact": "Originary Grammar",
+          "start": 224,
+          "end": 241,
+          "bodySha256": "ac1957ef7d488f8cf852662024dc8223b05abba12d91876425f93b478c60dab9",
+          "url": "https://center.study/post/deriving-the-sample-to-its-source#p-9"
+        },
+        {
+          "slug": "partitioning-and-parceling-the-imperative",
+          "title": "Partitioning and Parceling the Imperative",
+          "paragraph": 1,
+          "exact": "originary grammar",
+          "start": 151,
+          "end": 168,
+          "bodySha256": "fad91dc23f255e7c6629b950ad06a97540e94f8442e08128ccbc4539d6c491b1",
+          "url": "https://center.study/post/partitioning-and-parceling-the-imperative#p-1"
+        },
+        {
+          "slug": "tokenization",
+          "title": "Tokenization",
+          "paragraph": 3,
+          "exact": "originary grammar",
+          "start": 28,
+          "end": 45,
+          "bodySha256": "8f72dac58fa8a0ad0c83cb6fd900a80e12eef795d41cbe0a561462f373ca4136",
+          "url": "https://center.study/post/tokenization#p-3"
+        }
+      ]
+    },
+    {
+      "concept": "originary-grammar",
+      "periodStart": 2025,
+      "eligible": 47,
+      "coded": 2,
+      "literal": 13,
+      "both": 2,
+      "uncodedExamples": [
+        {
+          "slug": "credit-idiom-imperative-perfection-expectant-scenes",
+          "title": "Credit-Idiom-Imperative Perfection: Expectant Scenes",
+          "paragraph": 9,
+          "exact": "originary grammar",
+          "start": 252,
+          "end": 269,
+          "bodySha256": "473ca575b5e74ba6a3dd7c899c6b1099b1b1a982e5e9e66299b76f831d7b6037",
+          "url": "https://center.study/post/credit-idiom-imperative-perfection-expectant-scenes#p-9"
+        },
+        {
+          "slug": "idiom-and-the-differend",
+          "title": "Idiom and the differend",
+          "paragraph": 5,
+          "exact": "originary grammar",
+          "start": 873,
+          "end": 890,
+          "bodySha256": "d71805c537a91cf2080bf477dc4655609c26e366bc3d103325f076abe6ab594e",
+          "url": "https://center.study/post/idiom-and-the-differend#p-5"
+        },
+        {
+          "slug": "idiomclining",
+          "title": "Idiomclining",
+          "paragraph": 1,
+          "exact": "originary grammar",
+          "start": 680,
+          "end": 697,
+          "bodySha256": "533fbf94aa7ae2020f2e70478d6fd01d53d169d0411ccbfbeef2d1bb1310eca2",
+          "url": "https://center.study/post/idiomclining#p-1"
+        }
+      ]
+    },
+    {
+      "concept": "resentment",
+      "periodStart": 2005,
+      "eligible": 67,
+      "coded": 7,
+      "literal": 25,
+      "both": 7,
+      "uncodedExamples": [
+        {
+          "slug": "basics",
+          "title": "Basics",
+          "paragraph": 5,
+          "exact": "resentment",
+          "start": 608,
+          "end": 618,
+          "bodySha256": "e575e997c0724f2faa2ee912f406c6c5387197bf489c74f0ae3ac955bd8555e0",
+          "url": "https://center.study/post/basics#p-5"
+        },
+        {
+          "slug": "futurity-and-presence",
+          "title": "Futurity and Presence",
+          "paragraph": 2,
+          "exact": "resentment",
+          "start": 51,
+          "end": 61,
+          "bodySha256": "22203f4e51496c451009acc24625ceb1bdb731bc3c5b386e57175c468a4f64e2",
+          "url": "https://center.study/post/futurity-and-presence#p-2"
+        },
+        {
+          "slug": "habits-error-assignments",
+          "title": "Habits, Error, Assignments",
+          "paragraph": 2,
+          "exact": "resentment",
+          "start": 137,
+          "end": 147,
+          "bodySha256": "322e5389c3b328e27e757313e0d67d6315baf049904e548f81f2d49410110435",
+          "url": "https://center.study/post/habits-error-assignments#p-2"
+        }
+      ]
+    },
+    {
+      "concept": "resentment",
+      "periodStart": 2010,
+      "eligible": 76,
+      "coded": 8,
+      "literal": 32,
+      "both": 6,
+      "uncodedExamples": [
+        {
+          "slug": "a-brief-addendum-to-the-mistake-of-liberal-democracy",
+          "title": "A Brief Addendum to “The Mistake of Liberal Democracy”",
+          "paragraph": 1,
+          "exact": "resentment",
+          "start": 909,
+          "end": 919,
+          "bodySha256": "c948390d6ca2159b16f9894772b9b67232a13a768d3bc949b7efbb556288ba64",
+          "url": "https://center.study/post/a-brief-addendum-to-the-mistake-of-liberal-democracy#p-1"
+        },
+        {
+          "slug": "a-little-social-theory",
+          "title": "A Little Social Theory",
+          "paragraph": 20,
+          "exact": "resentment",
+          "start": 290,
+          "end": 300,
+          "bodySha256": "8121ccf0e6c0a5e61ddc08b136b739a34933bfba3fc3d7723577dfd2f517da58",
+          "url": "https://center.study/post/a-little-social-theory#p-20"
+        },
+        {
+          "slug": "a-sapir-katz-hypothesis",
+          "title": "A Sapir-Katz Hypothesis",
+          "paragraph": 7,
+          "exact": "resentment",
+          "start": 318,
+          "end": 328,
+          "bodySha256": "f23c52f0bdfaedefb11571b9c7151c616806c6d730d285a5e2868d230f08750e",
+          "url": "https://center.study/post/a-sapir-katz-hypothesis#p-7"
+        }
+      ]
+    },
+    {
+      "concept": "resentment",
+      "periodStart": 2015,
+      "eligible": 246,
+      "coded": 33,
+      "literal": 100,
+      "both": 28,
+      "uncodedExamples": [
+        {
+          "slug": "a-brief-addendum-to-originally-leftism-revisited",
+          "title": "A Brief Addendum to “Originally Leftism, revisited”",
+          "paragraph": 2,
+          "exact": "resentment",
+          "start": 360,
+          "end": 370,
+          "bodySha256": "0583b1a38ae816b5363e10bf99dd060698b4d130a52c8a538cb07c870609823c",
+          "url": "https://center.study/post/a-brief-addendum-to-originally-leftism-revisited#p-2"
+        },
+        {
+          "slug": "ancestor-worship",
+          "title": "Ancestor Worship",
+          "paragraph": 12,
+          "exact": "resentment",
+          "start": 70,
+          "end": 80,
+          "bodySha256": "230666396f4417d3b85b82574c3152fd7e6700052083c5c2d5b96b47cf428ea2",
+          "url": "https://center.study/post/ancestor-worship#p-12"
+        },
+        {
+          "slug": "ancestries-and-meta-sovereignty",
+          "title": "Ancestries and Meta-Sovereignty",
+          "paragraph": 7,
+          "exact": "resentment",
+          "start": 313,
+          "end": 323,
+          "bodySha256": "19cf1c723eba02bf8b3a13c96921c1bef4a87635f26a35cfb7b2845ae016001b",
+          "url": "https://center.study/post/ancestries-and-meta-sovereignty#p-7"
+        }
+      ]
+    },
+    {
+      "concept": "resentment",
+      "periodStart": 2020,
+      "eligible": 175,
+      "coded": 24,
+      "literal": 70,
+      "both": 24,
+      "uncodedExamples": [
+        {
+          "slug": "a-new-model-of-power",
+          "title": "A New Model of Power",
+          "paragraph": 3,
+          "exact": "resentment",
+          "start": 451,
+          "end": 461,
+          "bodySha256": "63791eb67614e74c15a1ca00afcee300f4adc3fc53a8b1e49d4b5558d80a051e",
+          "url": "https://center.study/post/a-new-model-of-power#p-3"
+        },
+        {
+          "slug": "aspiration",
+          "title": "Aspiration",
+          "paragraph": 12,
+          "exact": "resentment",
+          "start": 380,
+          "end": 390,
+          "bodySha256": "de25136f6fa27cc4be5282e509c760453f8de19580535d8783ea83db18ee488e",
+          "url": "https://center.study/post/aspiration#p-12"
+        },
+        {
+          "slug": "brute-force-computation-and-the-debt-to-the-center",
+          "title": "Brute Force Computation and the Debt to the Center",
+          "paragraph": 23,
+          "exact": "resentment",
+          "start": 32,
+          "end": 42,
+          "bodySha256": "af677187f99cdfdbcfdd843578c706cea64bd19c236d1d1af78d0bda5f333b47",
+          "url": "https://center.study/post/brute-force-computation-and-the-debt-to-the-center#p-23"
+        }
+      ]
+    },
+    {
+      "concept": "resentment",
+      "periodStart": 2025,
+      "eligible": 47,
+      "coded": 0,
+      "literal": 17,
+      "both": 0,
+      "uncodedExamples": [
+        {
+          "slug": "all-you-need-is-language",
+          "title": "All You Need Is Language",
+          "paragraph": 1,
+          "exact": "resentment",
+          "start": 765,
+          "end": 775,
+          "bodySha256": "5f22ad0e0e8fde181613387147dd2936725347909f0496cb2ca5192191ce1340",
+          "url": "https://center.study/post/all-you-need-is-language#p-1"
+        },
+        {
+          "slug": "anthropomorphics-substack",
+          "title": "Anthropomorphics",
+          "paragraph": 13,
+          "exact": "resentment",
+          "start": 164,
+          "end": 174,
+          "bodySha256": "f9dfda6ce47de0b91ee897fa964317b743cfade0683912a3696f317cb1fa15fd",
+          "url": "https://center.study/post/anthropomorphics-substack#p-13"
+        },
+        {
+          "slug": "hyperstitching-the-soliciting-of-the-center-and-the-prolonging-of-the-imperative",
+          "title": "Hyperstitching the Soliciting of the Center and the Prolonging of the Imperative",
+          "paragraph": 12,
+          "exact": "resentment",
+          "start": 405,
+          "end": 415,
+          "bodySha256": "414d397fd5412c0d139199b822c183593b0a1ee5c760edaa778f3af79748c745",
+          "url": "https://center.study/post/hyperstitching-the-soliciting-of-the-center-and-the-prolonging-of-the-imperative#p-12"
+        }
+      ]
+    },
+    {
+      "concept": "succession",
+      "periodStart": 2005,
+      "eligible": 67,
+      "coded": 0,
+      "literal": 1,
+      "both": 0,
+      "uncodedExamples": [
+        {
+          "slug": "one-originary-thinker-s-account-of-the-u-s-election",
+          "title": "One Originary Thinker’s Account of the U.S. Election",
+          "paragraph": 3,
+          "exact": "succession",
+          "start": 557,
+          "end": 567,
+          "bodySha256": "72b07cde3864c8ef104d029dc77ac6e7462d4f7b8eebe41b4142cfbbe9c3058e",
+          "url": "https://center.study/post/one-originary-thinker-s-account-of-the-u-s-election#p-3"
+        }
+      ]
+    },
+    {
+      "concept": "succession",
+      "periodStart": 2010,
+      "eligible": 76,
+      "coded": 0,
+      "literal": 4,
+      "both": 0,
+      "uncodedExamples": [
+        {
+          "slug": "a-little-social-theory",
+          "title": "A Little Social Theory",
+          "paragraph": 21,
+          "exact": "succession",
+          "start": 291,
+          "end": 301,
+          "bodySha256": "8121ccf0e6c0a5e61ddc08b136b739a34933bfba3fc3d7723577dfd2f517da58",
+          "url": "https://center.study/post/a-little-social-theory#p-21"
+        },
+        {
+          "slug": "anti-humanism",
+          "title": "Anti-humanism",
+          "paragraph": 7,
+          "exact": "succession",
+          "start": 161,
+          "end": 171,
+          "bodySha256": "525d647c69e05e9c78b418597a535a365dad12b25e11e6a76887e1195a408dd6",
+          "url": "https://center.study/post/anti-humanism#p-7"
+        },
+        {
+          "slug": "jewish-social-theory-and-anti-semitism",
+          "title": "(Jewish) Social Theory and Anti-Semitism",
+          "paragraph": 5,
+          "exact": "succession",
+          "start": 460,
+          "end": 470,
+          "bodySha256": "e57af1052561e25561341b6be68a871e50d11a40c573c43bf9c3f6b376ea56dd",
+          "url": "https://center.study/post/jewish-social-theory-and-anti-semitism#p-5"
+        }
+      ]
+    },
+    {
+      "concept": "succession",
+      "periodStart": 2015,
+      "eligible": 246,
+      "coded": 6,
+      "literal": 12,
+      "both": 2,
+      "uncodedExamples": [
+        {
+          "slug": "cognition-as-originary-memory",
+          "title": "Cognition as Originary Memory",
+          "paragraph": 5,
+          "exact": "succession",
+          "start": 448,
+          "end": 458,
+          "bodySha256": "f8c980c963668579799ad8a28d4a30360847badcdb76fa751cf6f9fac3d49667",
+          "url": "https://center.study/post/cognition-as-originary-memory#p-5"
+        },
+        {
+          "slug": "consent",
+          "title": "Consent",
+          "paragraph": 15,
+          "exact": "succession",
+          "start": 553,
+          "end": 563,
+          "bodySha256": "cdfec55714bb868744cd34dd49881fe252fc438455688b896d61032a9a1dcca3",
+          "url": "https://center.study/post/consent#p-15"
+        },
+        {
+          "slug": "debts-and-deferences-gablog",
+          "title": "Debts and Deferences",
+          "paragraph": 23,
+          "exact": "succession",
+          "start": 122,
+          "end": 132,
+          "bodySha256": "8abc8e34e456dc162fc8d5dfc9ba3842e851dd54f1639bcaa5e655fea9320b6a",
+          "url": "https://center.study/post/debts-and-deferences-gablog#p-23"
+        }
+      ]
+    },
+    {
+      "concept": "succession",
+      "periodStart": 2020,
+      "eligible": 175,
+      "coded": 46,
+      "literal": 99,
+      "both": 44,
+      "uncodedExamples": [
+        {
+          "slug": "a-bit-more-granularity-for-a-cybernetics-of-judaism-and-thirdness",
+          "title": "A Bit More Granularity for a Cybernetics of Judaism and Thirdness",
+          "paragraph": 19,
+          "exact": "succession",
+          "start": 397,
+          "end": 407,
+          "bodySha256": "9fb1a1b1523133f1b9b1d12e9f555b4bf8622ac046731ea0cfa71deb441f849c",
+          "url": "https://center.study/post/a-bit-more-granularity-for-a-cybernetics-of-judaism-and-thirdness#p-19"
+        },
+        {
+          "slug": "back-to-grammar",
+          "title": "Back to Grammar",
+          "paragraph": 4,
+          "exact": "succession",
+          "start": 243,
+          "end": 253,
+          "bodySha256": "7c7fe40d6c7471cdbc3f6a82d8bb12bd7b3a4dca16dde8efae392e4f787bf41f",
+          "url": "https://center.study/post/back-to-grammar#p-4"
+        },
+        {
+          "slug": "breakdown",
+          "title": "Breakdown",
+          "paragraph": 7,
+          "exact": "succession",
+          "start": 568,
+          "end": 578,
+          "bodySha256": "45e9b6334d13156c2b667d2c095f736ff5593c22489a6b379a0efb090f3a6c50",
+          "url": "https://center.study/post/breakdown#p-7"
+        }
+      ]
+    },
+    {
+      "concept": "succession",
+      "periodStart": 2025,
+      "eligible": 47,
+      "coded": 14,
+      "literal": 33,
+      "both": 14,
+      "uncodedExamples": [
+        {
+          "slug": "anthropomorphics-substack",
+          "title": "Anthropomorphics",
+          "paragraph": 11,
+          "exact": "succession",
+          "start": 545,
+          "end": 555,
+          "bodySha256": "f9dfda6ce47de0b91ee897fa964317b743cfade0683912a3696f317cb1fa15fd",
+          "url": "https://center.study/post/anthropomorphics-substack#p-11"
+        },
+        {
+          "slug": "compression",
+          "title": "Compression",
+          "paragraph": 21,
+          "exact": "succession",
+          "start": 464,
+          "end": 474,
+          "bodySha256": "04244a5659ab118163b45e3a582dfc6cf542a15ecba6028c98df7fc127baa426",
+          "url": "https://center.study/post/compression#p-21"
+        },
+        {
+          "slug": "deferral-and-appropriation-property-and-the-center",
+          "title": "Deferral and Appropriation; Property and the Center",
+          "paragraph": 10,
+          "exact": "succession",
+          "start": 543,
+          "end": 553,
+          "bodySha256": "b9e8985c7af80eceb0846aad4382fdc3fa3946a2c2569239e61f8ebe12da419a",
+          "url": "https://center.study/post/deferral-and-appropriation-property-and-the-center#p-10"
+        }
+      ]
+    }
+  ],
+  "scope": "Distinct attributable GABlog and Substack posts, five-calendar-year bins. Coded means at least one original or extension substantive role, before secondary skeptic judgments. Literal means the listed expression matches a reading paragraph. Neither alone establishes philosophical commitment."
+}
