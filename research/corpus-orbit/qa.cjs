@@ -13,6 +13,13 @@ async function main(){
   const page=await browser.newPage({viewport:{width,height},offline:true,deviceScaleFactor:1});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(pathToFileURL(path.resolve(file)).href);
   await page.waitForSelector('body[data-ready="true"]');await page.waitForFunction(()=>document.querySelector('#mapstatus').textContent.includes('active'));
+  if(name==='desktop'){
+   await page.waitForFunction(()=>openingSince!==null&&cut>first&&cut<last);
+   await page.waitForFunction(()=>openingSince===null&&cut===last,{},{timeout:16000});
+  }else{
+   await page.getByRole('button',{name:'Skip opening'}).click();
+   await page.waitForFunction(()=>openingSince===null&&cut===last);
+  }
   for(const [mode,paperColor] of [['night','#111110'],['sepia','#f7f3ea'],['normal','#f8f8f5']]){
    await page.locator('#reading-mode').selectOption(mode);
    await page.waitForFunction(value=>paper===value&&!dirty,paperColor);
@@ -34,9 +41,21 @@ async function main(){
   await page.locator('#play').click();await page.waitForFunction(()=>cut>first&&cut<last);await page.locator('#play').click();
   await page.locator('#time').focus();await page.keyboard.press('End');await page.waitForFunction(()=>cut===last);
   const select=async(s)=>{await page.locator('#query').fill(s);await page.locator('#query').press('Enter');await page.getByRole('heading',{name:s,exact:true}).waitFor()};
-  await select('Succession');await page.getByRole('button',{name:'Pin thread',exact:true}).click();
-  await page.getByRole('button',{name:'Concept links',exact:true}).click();if(!await page.locator('#detail a.source').count())throw Error('Relationship evidence missing');
+  await select('Succession');
+  await page.getByRole('group',{name:'Distinct texts by year'}).waitFor();
+  const observed=await page.locator('#detail .metrics dd').first().textContent();
+  const expected=await page.evaluate(()=>[...full[selected]].filter(([di])=>inTime(di)).length);
+  if(Number(observed.replaceAll(',',''))!==expected)throw Error('Wrong document frequency');
+  await page.locator('.year-bar:enabled').first().click();
+  await page.locator('#detail .source').first().waitFor();
+  if(!await page.evaluate(()=>historyYear!==null&&tab==='uses'))throw Error('Year did not return passages');
+  await page.getByRole('button',{name:'History',exact:true}).click();
+  await page.locator('.neighbor').first().click();await page.locator('#detail .source').first().waitFor();
+  if(!await page.evaluate(()=>relationPeer!==null&&tab==='ties'))throw Error('Neighbor did not return evidence');
+  await page.getByRole('button',{name:'History',exact:true}).click();
   await page.screenshot({path:path.join(out,name+'-focus.png')});
+  await page.getByRole('button',{name:'Pin thread',exact:true}).click();
+  await page.getByRole('button',{name:'Concept links',exact:true}).click();if(!await page.locator('#detail a.source').count())throw Error('Relationship evidence missing');
   await select('Deferral');await page.getByRole('button',{name:'Pin thread',exact:true}).click();if(await page.locator('#pins button').count()!==2)throw Error('Multi-selection failed');
   await page.locator('#detail .source').first().waitFor();if(!/center\.study\/post\/.+#p-\d+/.test(await page.locator('#detail .source').first().getAttribute('href')))throw Error('Invalid paragraph target');
   await page.locator('#layer').selectOption('literal');await page.locator('#scope').selectOption('katz');await page.getByRole('button',{name:'Earliest mark'}).click();if(await page.evaluate(()=>cut===last))throw Error('Earliest use navigation failed');
@@ -66,7 +85,7 @@ async function main(){
   const dimensions=await page.evaluate(()=>[innerWidth,document.documentElement.scrollWidth]);if(dimensions[1]>dimensions[0]+1||errors.length)throw Error(JSON.stringify({dimensions,errors}));
   await page.close();
  }
- const embed=await browser.newPage({viewport:{width:390,height:844}});
+ const embed=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
  const origin='https://atlas.test';
  const figure=fs.readFileSync(file,'utf8');
  await embed.route(origin+'/**',route=>{
@@ -76,6 +95,7 @@ async function main(){
  await embed.goto(origin+'/map');
  const paperFrame=embed.frameLocator('iframe');
  await paperFrame.getByText(/active threads/).waitFor();
+ if(!await embed.frames()[1].evaluate(()=>openingSince===null&&cut===last))throw Error('Opening ignored reduced motion');
  if(await paperFrame.locator('.site-top').isVisible())throw Error('Duplicate masthead in the site layout');
  await embed.evaluate(()=>{document.documentElement.style.setProperty('--background','#111110');document.documentElement.dataset.readingMode='night'});
  await embed.frames()[1].waitForFunction(()=>paper==='#111110'&&tones===nightTones);

@@ -4,8 +4,8 @@ const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefi
 const button=(label,fn,cls="pill")=>{const b=node("button",label,cls);b.type="button";b.onclick=fn;return b};
 const months="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 const dateName=m=>months[m%12]+" "+Math.floor(m/12), fmt=n=>n.toLocaleString("en-US");
-const lightTones=[[27,79,110],[63,63,59],[42,101,133],[79,79,75],[76,94,100],[57,75,84]];
-const nightTones=[[134,179,201],[200,200,194],[152,187,202],[166,166,160],[136,151,157],[192,196,194]];
+const lightTones=[[27,79,110],[19,110,103],[97,77,150],[176,88,51],[74,113,62],[157,61,103],[58,106,155],[154,118,42]];
+const nightTones=[[134,184,214],[99,202,180],[184,160,222],[233,161,111],[160,196,132],[225,144,177],[135,172,229],[217,194,121]];
 let tones, ink, secondaryInk, paper, accent, accentRGB;
 function readPalette() {
  const root = document.documentElement;
@@ -51,7 +51,7 @@ function initIndexes(){
   function increase(ci,di,kind,n=1){let m=full[ci].get(di);if(!m){m=[0,0];full[ci].set(di,m);byText[di].set(ci,m)}m[kind]+=n;counts[ci][kind]+=n}
   C.forEach((c,i)=>{for(const [d] of c.literal)increase(i,d,0);for(const [sid] of c.mapped)increase(i,S[sid][0],1);
     for(const e of c.edges)increase(i,S[E[e][2]][0],1);
-    c.tone=Math.floor(((c.angle/Math.PI/2+1.5)%1)*tones.length)%tones.length;
+    c.tone=Math.floor(c.seed*tones.length)%tones.length;
     c.find=[c.name,...c.aliases].join(" ").toLowerCase()});
   labelRank=C.map((_,i)=>i).filter(i=>C[i].kind==="concept").sort((a,b)=>counts[b][1]-counts[a][1]);
  for(const link of D.cross){citesOut[link[0]].push(link);if(link[1]>=0)citesIn[link[1]].push(link)}
@@ -72,7 +72,7 @@ function applyAngle(mode){
  $("angle").value=mode;requestDraw()
 }
 function returnToArchive(){
- stop();setSpin(false);pinned.clear();pinButtons();clearFocus();undated=false;closeSearch();$("query").value="";
+ finishOpening();tracingSince=null;stop();setSpin(false);pinned.clear();pinButtons();clearFocus();undated=false;closeSearch();$("query").value="";
  if(scope!=="all"||layer!=="both"){scope="all";layer="both";$("scope").value=scope;$("layer").value=layer;rebuild()}
  reset();setCut(last);$("home").focus({preventScroll:true})
 }
@@ -82,21 +82,15 @@ function centerNeighbors(){
  out.delete(centerId);return out
 }
 function drawCore(proj,labels){
- const base=proj([0,0,0]),low=proj([0,0,elevation(0)]),high=proj([0,0,elevation(1)]);
- ctx.save();ctx.setLineDash([2,5]);ctx.lineWidth=1;ctx.strokeStyle=rgb(accentRGB,.45);
- ctx.beginPath();ctx.moveTo(low[0],low[1]);ctx.lineTo(high[0],high[1]);ctx.stroke();ctx.setLineDash([]);
- const events=series[centerId].events.filter(e=>e.m<=cut);
+ const events=series[centerId].events.filter(e=>e.m<=cut),[x,y]=proj([0,0,0]);
+ ctx.save();
+ // The center is a fine, dated thread on the time axis. Its label shares the map lettering.
  if(events.length){
-  const a=proj(events[0].xyz),b=proj(events[events.length-1].xyz);
-  ctx.strokeStyle=accent;ctx.lineWidth=2.1;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
-  for(const e of events){const q=proj(e.xyz);ctx.fillStyle=e.n?ink:secondaryInk;ctx.fillRect(q[0]-2.2,q[1],4.4,1)}
+  ctx.beginPath();for(const [k,e] of events.entries()){const q=proj(e.xyz);if(k)ctx.lineTo(q[0],q[1]);else ctx.moveTo(q[0],q[1])}
+  ctx.lineWidth=.8;ctx.strokeStyle=rgb(tones[C[centerId].tone],.66);ctx.stroke();
  }
- const [x,y]=base;
- ctx.fillStyle=paper;ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);ctx.fill();
- ctx.fillStyle=secondaryInk;
- for(let step=0;step<8;step++){const angle=Math.PI*step/4;ctx.beginPath();ctx.arc(x+7.6*Math.sin(angle),y+7.6*Math.cos(angle),1.4,0,Math.PI*2);ctx.fill()}
- ctx.fillStyle='#d97706';ctx.beginPath();ctx.arc(x,y,2.2,0,Math.PI*2);ctx.fill();
- ctx.font='600 16px "Source Serif 4", Georgia, serif';ctx.lineWidth=4;ctx.strokeStyle=paper;ctx.strokeText("The Center",x+12,y-6);ctx.fillStyle=ink;ctx.fillText("The Center",x+12,y-6);
+ ctx.fillStyle=accent;ctx.beginPath();ctx.arc(x,y,2.4,0,Math.PI*2);ctx.fill();
+ ctx.font='600 14px Archivo, Arial, sans-serif';ctx.lineWidth=3.2;ctx.strokeStyle=paper;ctx.strokeText("The Center",x+12,y-6);ctx.fillStyle=ink;ctx.fillText("The Center",x+12,y-6);
  const w=ctx.measureText("The Center").width;labels.push([x+12,y-6,w]);coreHit={x,y,w};ctx.restore()
 }
 function drawEnds(proj,labels){
@@ -162,11 +156,57 @@ function size(){
  const rect=canvas.getBoundingClientRect();W=rect.width;H=rect.height;ratio=Math.min(window.devicePixelRatio||1,2);
  canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio);requestDraw()
 }
+const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+const openingDuration=8000;
+let openingSince=null, tracingSince=null, publicationOrder=[];
+function finishOpening(showAll=true){
+ if(openingSince===null)return;
+ openingSince=null;
+ $("arrival").hidden=true;$("opening-control").textContent="Replay opening";
+ if(showAll)setCut(last);
+}
+function startOpening(){
+ if(!C)return;
+ if(inspectorOpen||pinned.size||scope!=="all"||layer!=="both")returnToArchive();
+ stop();setSpin(false);
+ openingSince=performance.now();
+ $("arrival").hidden=false;$("opening-control").textContent="Skip opening";
+ setCut(first);
+}
+function advanceOpening(now){
+ const progress=Math.min(1,(now-openingSince)/openingDuration);
+ const m=Math.round(first+(last-first)*progress);
+ if(m!==cut)setCut(m,false);
+ const recent=publicationOrder.filter(di=>T[di].month<=cut);
+ const di=recent.at(-1);
+ if(di!==undefined){
+  $("arrival-date").textContent=dateName(cut)+"  /  "+fmt(recent.length)+" dated texts";
+  $("arrival-title").textContent=T[di].title;
+ }
+ if(progress>=1)finishOpening();
+}
+function drawTrace(proj, now){
+ if(tracingSince===null||selected<0)return;
+ const trail=series[selected].trail.filter(p=>p[0]<=cut);
+ const elapsed=(now-tracingSince)/1650;
+ if(!trail.length||elapsed>=1){tracingSince=null;return}
+ const n=Math.floor((trail.length-1)*Math.max(0,elapsed));
+ ctx.save();ctx.lineWidth=2.7;ctx.strokeStyle=rgb(tones[C[selected].tone]);
+ ctx.beginPath();let end;
+ for(let i=0;i<=n;i++){
+  const p=trail[i];end=proj([p[1],p[2],p[3]]);if(i)ctx.lineTo(end[0],end[1]);else ctx.moveTo(end[0],end[1])
+ }
+ ctx.stroke();ctx.beginPath();ctx.arc(end[0],end[1],4,0,Math.PI*2);ctx.fillStyle=paper;ctx.fill();ctx.stroke();
+ const stamp=dateName(trail[n][0]);ctx.font="500 13px Archivo, Arial, sans-serif";ctx.lineWidth=4;ctx.strokeStyle=paper;ctx.strokeText(stamp,end[0]+8,end[1]-9);ctx.fillStyle=ink;ctx.fillText(stamp,end[0]+8,end[1]-9);ctx.restore();
+}
+
 function requestDraw(){dirty=true;if(!frame)frame=requestAnimationFrame(render)}
 function render(now){frame=0;
+ if(openingSince!==null)advanceOpening(now);
+ if(tracingSince!==null)dirty=true;
  if(spinning){if(lastMotion)yaw+=Math.min(now-lastMotion,100)*.00019;lastMotion=now;dirty=true}
  if(playing){if(clock&&now-clock>=120/Number($("speed").value)){const step=Math.max(1,Math.floor((now-clock)*Number($("speed").value)/120));setCut(Math.min(last,cut+step),false);clock=now;if(cut>=last)stop()}else if(!clock)clock=now}
- if(dirty){dirty=false;draw()}if((playing||spinning)&&!frame)frame=requestAnimationFrame(render)
+ if(dirty){dirty=false;draw()}if((playing||spinning||openingSince!==null||tracingSince!==null)&&!frame)frame=requestAnimationFrame(render)
 }
 function draw(){
  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H);const proj=camera();pickGrid.clear();named=[];projected=[];
@@ -185,8 +225,8 @@ function draw(){
  function arc(path,x,y,r){path.moveTo(x+r,y);path.arc(x,y,r,0,Math.PI*2)}
  for(const i of rank){const v=series[i];if(!v.events.length||v.events[0].m>cut)continue;visible++;
  const c=C[i],isFocus=i===selected||pinned.has(i)||docset?.has(i),isPeer=peers.has(i),tier=isFocus?4:isPeer?3:v.docs>=34?2:v.docs>=5?1:0;
- const alpha=focused?(isFocus?.95:isPeer?.25:.055):[.12,.21,.44][tier];
- const color= i===selected?accentRGB:tones[c.tone], key=color.join()+":"+tier;
+ const alpha=focused?(isFocus?(i===selected&&tracingSince!==null?.28:.95):isPeer?.25:.055):[.12,.21,.44][tier];
+ const color=tones[c.tone], key=color.join()+":"+tier;
  let lastP=null,prevBand=-1;
  for(const p of v.trail){if(p[0]>cut)break;const q=proj([p[1],p[2],p[3]]);
   const band=Math.max(0,Math.min(4,Math.floor((q[2]+1)*2.5)));
@@ -224,7 +264,7 @@ function draw(){
  }
  ctx.setLineDash([]);
  if(doc>=0&&T[doc].month>=0&&inTime(doc))for(const i of docset){const q=proj(position(i,T[doc].month));ctx.beginPath();ctx.arc(q[0],q[1],3.1,0,Math.PI*2);ctx.strokeStyle=accent;ctx.stroke()}
- ctx.font='14px "Source Serif 4", Georgia, serif' ;
+ ctx.font='500 13px Archivo, Arial, sans-serif' ;
  const labels=[],limit=focused?Math.ceil(6*zoom):Math.ceil((W<600?5:14)*Math.max(1,zoom));
  drawCore(proj,labels);
  const priority=[selected,...pinned,...(peers.size?[...peers].sort((a,b)=>series[b].docs-series[a].docs):[]),...labelRank];
@@ -253,11 +293,12 @@ function draw(){
  if(focusedEvidence&&inTime(focusedEvidence.di)&&T[focusedEvidence.di].month>=0){
   const q=proj(position(focusedEvidence.ci,T[focusedEvidence.di].month));ctx.beginPath();ctx.arc(q[0],q[1],6,0,Math.PI*2);ctx.strokeStyle=accent;ctx.lineWidth=1.9;ctx.stroke()
  }
- drawEnds(proj,labels);drawTug(proj);
+ drawEnds(proj,labels);drawTrace(proj,performance.now());drawTug(proj);
  $("mapstatus").textContent=fmt(visible)+" active threads · "+(W<650?"Drag to turn":"Drag to rotate · Scroll to zoom")
 }
 function stop(){playing=false;clock=0;$("play").textContent="▶";$("play").setAttribute("aria-label","Play time lapse")}
 function setCut(m,refresh=true){
+ if(historyYear!==null&&historyYear>Math.floor(m/12))historyYear=null;
  cut=Math.min(last,Math.max(first,Math.round(m)));$("time").value=cut;$("cutdate").textContent=dateName(cut);$("time").setAttribute("aria-valuetext",dateName(cut));
  if(playing&&selected>=0&&tab==="uses"){const current=series[selected].events.filter(e=>e.m<=cut).pop();focusMonth=current?.m??null;filterDoc=-1}
  else if(focusMonth!==null&&focusMonth>cut)focusMonth=null;
@@ -265,20 +306,23 @@ function setCut(m,refresh=true){
  if(refresh){page=0;if(inspectorOpen)detail()}else if(inspectorOpen&&(!playing||nowPanelReady()))detail();requestDraw()
 }
 let lastPanel=0;function nowPanelReady(){if(performance.now()-lastPanel>500){lastPanel=performance.now();return true}return false}
-function play(){if(playing){stop();return}if(cut>=last)setCut(selected>=0?(series[selected].events[0]?.m??first):first);playing=true;clock=0;$("play").textContent="Ⅱ";$("play").setAttribute("aria-label","Pause time lapse");requestDraw()}
-function changeScope(){scope=$("scope").value;layer=$("layer").value;filterDoc=-1;page=0;
+function play(){if(openingSince!==null){finishOpening(false);return}if(playing){stop();return}if(cut>=last)setCut(selected>=0?(series[selected].events[0]?.m??first):first);playing=true;clock=0;$("play").textContent="Ⅱ";$("play").setAttribute("aria-label","Pause time lapse");requestDraw()}
+function changeScope(){finishOpening();historyYear=null;relationPeer=null;scope=$("scope").value;layer=$("layer").value;filterDoc=-1;page=0;
  if(doc>=0&&!okDoc(doc))clearFocus();rebuild();if(inspectorOpen)detail()}
 function openPanel(){setSpin(false);$("detail").scrollTop=0;inspectorOpen=true;$("detail").hidden=false;$("intro").classList.add("compact");requestDraw()}
-function clearFocus(){focusMonth=null;selected=-1;doc=-1;focusedEvidence=null;filterDoc=-1;inspectorOpen=false;page=0;$("detail").hidden=true;$("intro").classList.remove("compact");requestDraw()}
+function clearFocus(){tracingSince=null;focusMonth=null;selected=-1;doc=-1;focusedEvidence=null;filterDoc=-1;inspectorOpen=false;page=0;$("detail").hidden=true;$("intro").classList.remove("compact");requestDraw()}
 function closeSearch(){$("hits").hidden=true}
+let historyYear=null,relationPeer=null;
 function chooseConcept(ci,di=-1,atMonth=null){
+ finishOpening();historyYear=null;relationPeer=null;tracingSince=reducedMotion.matches?null:performance.now();
  focusMonth=atMonth;
- stop();selected=ci;doc=-1;tab="uses";page=0;filterDoc=di;focusedEvidence=di>=0?{ci,di}:null;
+ stop();selected=ci;doc=-1;tab=di>=0?"uses":"history";page=0;filterDoc=di;focusedEvidence=di>=0?{ci,di}:null;
  if(di>=0&&T[di].month<0)undated=true;
  let earliest=series[ci].events[0]?.m;if(earliest!==undefined&&earliest>cut)setCut(earliest,false);
  closeSearch();$("query").value="";openPanel();detail()
 }
 function chooseText(di){
+ finishOpening();tracingSince=null;historyYear=null;relationPeer=null;
  focusMonth=null;
  stop();if(!okDoc(di)){scope="all";$("scope").value="all";rebuild()}
  if(T[di].month>cut)setCut(T[di].month,false);if(T[di].month<0)undated=true;
@@ -293,7 +337,7 @@ function search(){
  if(!box.childElementCount)box.append(node("small","No matching entry or title."));box.hidden=false
 }
 function titleLine(box,title,kind){const close=button("×",returnToArchive,"close");close.setAttribute("aria-label","Return to all concepts");box.append(close,button("← All concepts",returnToArchive,"backlink"),node("div",kind,"kicker"),node("h2",title))}
-function tabs(box,options){const row=node("div",undefined,"tabbar");for(const [key,label] of options){const b=button(label,()=>{tab=key;page=0;filterDoc=-1;detail()},"");b.setAttribute("aria-pressed",String(tab===key));row.append(b)}box.append(row)}
+function tabs(box,options){const row=node("div",undefined,"tabbar");for(const [key,label] of options){const b=button(label,()=>{tab=key;historyYear=null;relationPeer=null;page=0;filterDoc=-1;detail();$("detail").scrollTop=0},"");b.setAttribute("aria-pressed",String(tab===key));row.append(b)}box.append(row)}
 function article(box,di,s,label){
  const t=T[di],part=node("article",undefined,"card");part.append(node("div",(t.date||"Undated")+" · "+label,"minor"));
  part.append(button(t.title,()=>chooseText(di),"titlebtn"));
@@ -301,7 +345,7 @@ function article(box,di,s,label){
  if(label.startsWith("Wording")){quote=(s[2]>pad?"…":"")+chars.slice(Math.max(0,s[2]-pad),Math.min(chars.length,s[3]+pad)).join("")+(chars.length>s[3]+pad?"…":"")}
  else quote=rawSpan(s);
  part.append(node("blockquote",quote));const link=node("a","Read ¶"+(s[1]+1)+" ↗","source");link.href=urlAt(di,s[1]);link.target="_blank";link.rel="noopener";part.append(link);
- if(selected>=0&&t.month>=0)part.append(button("Locate mark",()=>{focusedEvidence={ci:selected,di};filterDoc=di;page=0;detail();requestDraw()}));
+ if(selected>=0&&t.month>=0)part.append(button("Locate mark",()=>{focusedEvidence={ci:selected,di};tab="uses";historyYear=null;focusMonth=T[di].month;filterDoc=di;page=0;detail();$("detail").scrollTop=0;requestDraw()}));
  box.append(part)
 }
 function paged(box,items,render,max=8){
@@ -311,13 +355,104 @@ function paged(box,items,render,max=8){
 }
 function textOrder(a,b){return (T[a].month<0?1e7:T[a].month)-(T[b].month<0?1e7:T[b].month)||T[a].slug.localeCompare(T[b].slug)}
 function pinButtons(){const box=$("pins");box.replaceChildren();for(const i of pinned){const b=button(C[i].name+" ×",()=>{pinned.delete(i);pinButtons();detail();requestDraw()},"");b.setAttribute("aria-label","Unpin "+C[i].name);box.append(b)}box.hidden=!pinned.size}
-function goToMark(m){stop();filterDoc=-1;focusMonth=m;const di=[...full[selected]].find(([di,v])=>okDoc(di)&&T[di].month===m&&(layer==="both"||v[layer==="literal"?0:1]));focusedEvidence=di?{ci:selected,di:di[0]}:null;setCut(m)}
+function goToMark(m){tab="uses";historyYear=null;stop();filterDoc=-1;focusMonth=m;const di=[...full[selected]].find(([di,v])=>okDoc(di)&&T[di].month===m&&(layer==="both"||v[layer==="literal"?0:1]));focusedEvidence=di?{ci:selected,di:di[0]}:null;setCut(m)}
+function historyPanel(box, docs, seq) {
+ const c=C[selected], tint=rgb(tones[c.tone]);
+ const view=node("section",undefined,"history");
+ view.style.setProperty("--thread",tint);
+ box.append(view);
+ const years=new Map();
+ let hits=0;
+ for(const di of docs){
+  hits+=full[selected].get(di)[layer==="mapped"?1:0];
+  if(T[di].month<0)continue;
+  const year=Math.floor(T[di].month/12);
+  years.set(year,(years.get(year)||0)+1);
+ }
+ const ties=layer==="literal"?[]:c.edges.map(id=>E[id]).filter(e=>inTime(S[e[2]][0]));
+ const peers=new Map();
+ for(const e of ties){
+  const other=e[0]===selected?e[1]:e[0];
+  if(other!==selected)peers.set(other,(peers.get(other)||0)+1);
+ }
+ const metrics=node("dl",undefined,"metrics");
+ for(const [number,label] of [[docs.length,"texts"],[hits,layer==="mapped"?"mapped records":"wording hits"],[peers.size,"linked entries"]]){
+  const cell=node("div");cell.append(node("dt",label),node("dd",fmt(number)));metrics.append(cell)
+ }
+ view.append(metrics);
+ if(seq.length>1)view.append(button("Trace thread",()=>{tracingSince=performance.now();requestDraw()},"trace-button"));
+ if(years.size){
+  const firstYear=Math.floor(first/12),lastYear=Math.floor(cut/12),peak=Math.max(...years.values());
+  const chart=node("div",undefined,"year-bars");chart.setAttribute("role","group");chart.setAttribute("aria-label","Distinct texts by year");
+  const info=node("div",undefined,"year-info");
+  const peakYear=[...years].sort((a,b)=>b[1]-a[1]||a[0]-b[0])[0][0];
+  info.textContent="Peak: "+peak+" "+(peak===1?"text":"texts")+" in "+peakYear;
+  for(let year=firstYear;year<=lastYear;year++){
+   const count=years.get(year)||0;
+   const label=year+" · "+count+(count===1?" text":" texts");
+   const bar=button("",()=>{historyYear=year;focusMonth=null;filterDoc=-1;tab="uses";page=0;detail();$("detail").scrollTop=0},"year-bar");
+   bar.title=label;bar.setAttribute("aria-label",label);bar.disabled=count===0;
+   bar.style.setProperty("--bar",count?Math.max(5,100*count/peak)+"%":"0%");
+   bar.onmouseenter=bar.onfocus=()=>{info.textContent=label};bar.append(node("i"));chart.append(bar)
+  }
+  const scale=node("div",undefined,"year-scale");scale.append(node("span",String(firstYear)),node("span",String(lastYear)));
+  view.append(node("h3","Texts per year"),chart,scale,info)
+ }
+ const spanForMonth=m=>{
+  const mapped=c.mapped.filter(([sid])=>T[S[sid][0]].month===m&&inTime(S[sid][0]));
+  const entry=mapped.find(([,r])=>/defin|revis|coins|sets aside/i.test(r))||mapped[0];
+  if(entry&&layer!=="literal")return [S[entry[0]],entry[1]];
+  const edge=ties.find(e=>T[S[e[2]][0]].month===m);
+  if(edge&&layer!=="literal")return [S[edge[2]],C[edge[0]].name+" "+edge[3]+" "+C[edge[1]].name];
+  const literal=c.literal.find(s=>T[s[0]].month===m&&inTime(s[0]));
+  return literal&&layer!=="mapped"?[literal,"Wording · "+rawSpan(literal)]:null
+ };
+ const marks=seq.filter(e=>e.m<=cut);
+ const range=node("div",undefined,"focus-range");
+ for(const [caption,e] of [["Earliest mark",marks[0]],["Latest mark",marks.at(-1)]]){
+  if(!e)continue;
+  const b=button("",()=>goToMark(e.m),"");b.setAttribute("aria-label",caption);b.append(node("small",caption),node("strong",dateName(e.m)));range.append(b)
+ }
+ view.append(range);
+ if(peers.size){
+  view.append(node("h3","Direct relationships"));
+  const row=node("div",undefined,"neighbor-list");
+  for(const [other,n] of [...peers].sort((a,b)=>b[1]-a[1]||C[a[0]].name.localeCompare(C[b[0]].name)).slice(0,4)){
+   const b=button(C[other].name+" · "+n,()=>{relationPeer=other;tab="ties";page=0;detail();$("detail").scrollTop=0},"neighbor");b.title="Read the relationship evidence for "+C[other].name;row.append(b)
+  }
+  view.append(row)
+ }
+ const seen=new Set();
+ function excerpt(s,role,caption){
+  if(!s||seen.has(s.join(",")))return;
+  seen.add(s.join(","));view.append(node("h3",caption));article(view,s[0],s,role)
+ }
+ if(focusMonth!==null){const chosen=spanForMonth(focusMonth);if(chosen)excerpt(...chosen,"Selected mark · "+dateName(focusMonth))}
+ if(c.definition!=null&&layer!=="literal"&&inTime(S[c.definition][0]))excerpt(S[c.definition],"Recorded definition","Definition in the text");
+ if(marks.length){
+  const early=spanForMonth(marks[0].m);if(early)excerpt(...early,"Earliest dated evidence");
+  const revision=c.mapped.find(([sid,r])=>/revis|sets aside/i.test(r)&&inTime(S[sid][0])&&!seen.has(S[sid].join(",")));
+  if(revision&&layer!=="literal")excerpt(S[revision[0]],revision[1],"A change in use");
+  const late=spanForMonth(marks.at(-1).m);if(late)excerpt(...late,"Latest dated evidence")
+ } else if(!seen.size&&docs.length){
+  const undatedEntry=spanForMonth(-1);if(undatedEntry)excerpt(...undatedEntry,"Undated evidence")
+ }
+}
+
 function conceptPanel(box){
  const c=C[selected],allDocs=[...full[selected]].filter(([di,v])=>okDoc(di)&&(layer==="both"||v[layer==="literal"?0:1]>0)).map(([di])=>di),docs=allDocs.filter(inTime).sort(textOrder);
  const seq=series[selected].events;titleLine(box,c.name,c.kind);
+ const sections=[["history","History"],["uses","Passages"],["ties","Concept links"],["returns","Text returns"]];
+ if(selected!==centerId&&c.edges.some(id=>E[id][0]===centerId||E[id][1]===centerId))sections.push(["axis","With The Center"]);
+ tabs(box,sections);
  const keep=button(pinned.has(selected)?"Unpin thread":"Pin thread",()=>{if(pinned.has(selected))pinned.delete(selected);else pinned.add(selected);pinButtons();detail()});box.append(keep);
  if(pinned.size>1||pinned.size===1&&!pinned.has(selected)){const shared=docs.filter(di=>[...pinned].every(i=>{const v=full[i].get(di);return v&&(layer==="both"||v[layer==="literal"?0:1])}));box.append(node("div",shared.length+" texts shared with all pinned threads","minor"));if(shared.length){const choose=node("select");choose.setAttribute("aria-label","Open a shared text");const start=node("option","Browse shared texts…");start.value="";choose.append(start);for(const di of shared){const opt=node("option",(T[di].date||"Undated")+" · "+T[di].title);opt.value=di;choose.append(opt)}choose.onchange=()=>{if(choose.value!=="")chooseText(Number(choose.value))};box.append(choose)}}
  const nUndated=allDocs.filter(di=>T[di].month<0).length;
+ if(tab==="history"){
+  historyPanel(box,docs,seq);
+  if(nUndated)box.append(button((undated?"Hide":"Include")+" undated ("+nUndated+")",()=>{undated=!undated;detail()}));
+  return
+ }
  box.append(node("p",fmt(docs.length)+" texts in view"+(seq.length?" · "+dateName(seq[0].m)+" onward":""),"minor"));
  if(seq.length){
   const endpoints=node("div",undefined,"focus-range");
@@ -329,19 +464,18 @@ function conceptPanel(box){
  }
  if(selected===centerId)box.append(node("p",centerNeighbors().size+" directly linked entries in the current date and corpus selection.","minor"));
  if(nUndated){const b=button((undated?"Hide":"Include")+" undated ("+nUndated+")",()=>{undated=!undated;page=0;detail()});box.append(b)}
- const sections=[["uses","Passages"],["ties","Concept links"],["returns","Text returns"]];
- if(selected!==centerId&&c.edges.some(id=>E[id][0]===centerId||E[id][1]===centerId))sections.push(["axis","With The Center"]);
- tabs(box,sections);
  if(tab==="uses"){
+  if(historyYear!==null)box.append(node("div","Texts from "+historyYear,"yearmark"),button("Show all years",()=>{historyYear=null;filterDoc=-1;page=0;detail()}));
   if(focusMonth!==null){box.append(node("div","Selected mark · "+dateName(focusMonth),"yearmark"),button("Show all dates",()=>{focusMonth=null;filterDoc=-1;page=0;detail()}))}
   const options=node("select");options.setAttribute("aria-label","Filter passages by text");const any=node("option","All texts in view");any.value="-1";options.append(any);
-  for(const di of docs.filter(di=>focusMonth===null||T[di].month===focusMonth)){const o=node("option",(T[di].date||"Undated")+" · "+T[di].title);o.value=di;options.append(o)}options.value=filterDoc;options.onchange=()=>{filterDoc=Number(options.value);page=0;focusedEvidence=filterDoc>=0?{ci:selected,di:filterDoc}:null;detail();requestDraw()};box.append(options);
-  const entries=[],seen=new Set();function add(s,role){if(!inTime(s[0])||(focusMonth!==null&&T[s[0]].month!==focusMonth)||(filterDoc>=0&&s[0]!==filterDoc))return;const k=s.join()+role;if(!seen.has(k)){seen.add(k);entries.push([s,role])}}
+  for(const di of docs.filter(di=>(historyYear===null||Math.floor(T[di].month/12)===historyYear)&&(focusMonth===null||T[di].month===focusMonth))){const o=node("option",(T[di].date||"Undated")+" · "+T[di].title);o.value=di;options.append(o)}options.value=filterDoc;options.onchange=()=>{filterDoc=Number(options.value);page=0;focusedEvidence=filterDoc>=0?{ci:selected,di:filterDoc}:null;detail();requestDraw()};box.append(options);
+  const entries=[],seen=new Set();function add(s,role){if(!inTime(s[0])||(historyYear!==null&&Math.floor(T[s[0]].month/12)!==historyYear)||(focusMonth!==null&&T[s[0]].month!==focusMonth)||(filterDoc>=0&&s[0]!==filterDoc))return;const k=s.join()+role;if(!seen.has(k)){seen.add(k);entries.push([s,role])}}
   if(layer!=="literal"){for(const [sid,r,v] of c.mapped)add(S[sid],r+(v?" · "+v:""));for(const eid of c.edges){const e=E[eid];add(S[e[2]],C[e[0]].name+" "+e[3]+" "+C[e[1]].name)}}
   if(layer!=="mapped")for(const h of c.literal)add(h,"Wording · "+rawSpan(h));
   entries.sort(([a],[b])=>textOrder(a[0],b[0])||a[1]-b[1]||a[2]-b[2]);box.append(node("h3",fmt(entries.length)+" passage records"));paged(box,entries,([s,role])=>article(box,s[0],s,role))
  }else if(tab==="ties"||tab==="axis"){
-  const ties=c.edges.map(k=>E[k]).filter(e=>inTime(S[e[2]][0])&&(tab!=="axis"||e[0]===centerId||e[1]===centerId)).sort((a,b)=>textOrder(S[a[2]][0],S[b[2]][0]));
+  const ties=c.edges.map(k=>E[k]).filter(e=>inTime(S[e[2]][0])&&(relationPeer===null||e[0]===relationPeer||e[1]===relationPeer)&&(tab!=="axis"||e[0]===centerId||e[1]===centerId)).sort((a,b)=>textOrder(S[a[2]][0],S[b[2]][0]));
+  if(relationPeer!==null)box.append(button("Show all connections",()=>{relationPeer=null;page=0;detail()}));
   box.append(node("p","Each connection has a cited passage. Follow a neighbor to change the highlighted thread.","minor"));
   paged(box,ties,e=>{const other=e[0]===selected?e[1]:e[0];const row=node("div");row.append(node("h3",C[e[0]].name+" "+e[3]+" "+C[e[1]].name),button("Follow "+C[other].name,()=>chooseConcept(other)));box.append(row);article(box,S[e[2]][0],S[e[2]],e[4]+(e[5]?" · "+e[5]:""))},5)
  }else{
@@ -382,13 +516,15 @@ canvas.onpointerup=e=>{const [x,y]=loc(e);pointers.delete(e.pointerId);if(tug){c
 };canvas.onpointercancel=e=>{pointers.delete(e.pointerId);tug=null;dragged=true;$("hover").hidden=true;requestDraw()};canvas.onpointerleave=()=>{$("hover").hidden=true};
 canvas.addEventListener("wheel",e=>{e.preventDefault();zoomBy(Math.exp(-.0014*e.deltaY),...loc(e))},{passive:false});
 canvas.onkeydown=e=>{const dir={ArrowLeft:[-.13,0],ArrowRight:[.13,0],ArrowUp:[0,-.13],ArrowDown:[0,.13]}[e.key];if(dir){e.preventDefault();setSpin(false);$("angle").value="free";yaw+=dir[0];tilt+=dir[1];requestDraw()}else if(e.key==="+"||e.key==="=")zoomBy(1.2);else if(e.key==="-")zoomBy(1/1.2);else if(e.key===" "){e.preventDefault();play()}};
+$("opening-control").onclick=()=>openingSince!==null?finishOpening():startOpening();
+document.addEventListener("pointerdown",e=>{if(openingSince!==null&&!e.target.closest("#opening-control,#play,#time,canvas"))finishOpening()},true);
 $("query").oninput=search;$("query").onfocus=()=>{if(C)search()};$("query").onkeydown=e=>{if(e.key==="Escape"){closeSearch();$("query").blur()}if(e.key==="ArrowDown"){$("hits").querySelector("button")?.focus();e.preventDefault()}if(e.key==="Enter"){$("hits").querySelector("button")?.click()}};
 document.addEventListener("pointerdown",e=>{if(!e.target.closest(".searchbox"))closeSearch()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("guide").open){returnToArchive()}});
 $("home").onclick=returnToArchive;$("core").onclick=()=>{if(centerId>=0)chooseConcept(centerId)};
 $("angle").onchange=()=>applyAngle($("angle").value);$("spin").onclick=()=>setSpin(!spinning);
 $("more").onclick=()=>zoomBy(1.28);$("less").onclick=()=>zoomBy(1/1.28);$("reset").onclick=reset;$("help").onclick=()=>{$("guide").showModal()};$("dismiss").onclick=()=>$("guide").close();
-$("time").oninput=()=>{stop();setCut(Number($("time").value))};$("play").onclick=play;$("scope").onchange=changeScope;$("layer").onchange=changeScope;
+$("time").oninput=()=>{finishOpening(false);stop();setCut(Number($("time").value))};$("play").onclick=play;$("scope").onchange=changeScope;$("layer").onchange=changeScope;
 function axisYears(){const years=[Math.floor(first/12)];for(let y=Math.ceil((years[0]+1)/5)*5;y<Math.floor(last/12)-1;y+=5)years.push(y);if(years[0]!==Math.floor(last/12))years.push(Math.floor(last/12));return years}
 async function main(){
  matchReadingMode();
@@ -398,6 +534,8 @@ async function main(){
  document.querySelector("#intro .kicker").textContent=Math.floor(first/12)+" — "+Math.floor(last/12);for(const y of axisYears())$("ticks").append(node("span",String(y)));
  await Promise.all([document.fonts.load('14px Archivo'),document.fonts.load('14px "Source Serif 4"')]);
  initIndexes();rebuild();$("scopeNote").textContent=fmt(C.length)+" catalog entries in "+T.length+" texts. "+(T.length-dates.length)+" undated texts remain searchable and available from each thread. Coarse dates retain their source labels; a year-only or season-only date is placed at January for plotting. Wording matches whole tokens, ignoring case and spacing. Bibliographic references, citations and reviewed concepts retain their source wording.";
- $("loading").hidden=true;new ResizeObserver(size).observe(canvas);size();document.body.dataset.ready="true";
+ $("loading").hidden=true;new ResizeObserver(size).observe(canvas);size();publicationOrder=T.map((_,i)=>i).filter(i=>T[i].month>=0).sort(textOrder);
+ if(!reducedMotion.matches)startOpening();
+ document.body.dataset.ready="true";
 }
 main().catch(err=>{$("loading").textContent="The archive could not open in this browser. Open the HTML in a current browser.";console.error(err)});
