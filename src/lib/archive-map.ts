@@ -9,7 +9,9 @@ export type Quote = { slug: string; sentence: string; date?: string };
 export type MapConcept = {
   id: string; name: string; spellings: string[]; kind: string; seed?: boolean; proposed?: boolean;
   firstUse?: Quote; definition?: Quote;
+  texts?: number; shown?: boolean; author?: string;
 };
+export type Reference = { refId: string; slug: string; stance: string; sentence: string };
 export type Mention = { conceptId: string; slug: string; role: string; sentence: string };
 export type TextLink = { from: string; to: string; how: 'explicit' | 'stated'; kind: string; sentence: string };
 export type ConceptLink = { a: string; b: string; kind: string; slug: string; how: string; sentence: string };
@@ -22,6 +24,7 @@ type MapData = {
   mentions: Mention[];
   textLinks: TextLink[];
   conceptLinks: ConceptLink[];
+  references: Reference[];
   positions: Record<string, [number, number]>;
 };
 
@@ -47,6 +50,7 @@ export function archiveMap(): MapData {
     mentions: jsonl<Mention>('mentions.jsonl'),
     textLinks: jsonl<TextLink>('text-links.jsonl'),
     conceptLinks: jsonl<ConceptLink>('concept-links.jsonl'),
+    references: jsonl<Reference>('references.jsonl'),
     positions,
   };
   return cached;

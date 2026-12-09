@@ -19,6 +19,12 @@ export default async function ConceptMapPage({ params }: { params: Promise<{ id:
     .map((m) => ({ ...m, y: yearOf(date(m.slug)) }))
     .sort((a, b) => (a.y ?? 9999) - (b.y ?? 9999));
   const dated = mentions.filter((m) => m.y !== null);
+  const isRef = c.kind === 'person' || c.kind === 'work';
+  const STANCES = ['builds on', 'argues with', 'discusses'];
+  const refs = map.references
+    .filter((r) => r.refId === id)
+    .map((r) => ({ ...r, y: yearOf(date(r.slug)) }))
+    .sort((a, b) => (a.y ?? 9999) - (b.y ?? 9999));
   const allYears = [...map.texts.values()].map((t) => yearOf(t.date)).filter((y): y is number => y !== null);
   const y0 = Math.floor(Math.min(...allYears)), y1 = Math.ceil(Math.max(...allYears) + 0.01);
 
@@ -56,7 +62,11 @@ export default async function ConceptMapPage({ params }: { params: Promise<{ id:
     <>
       <Link href="/map" className={EYEBROW + ' hover:text-[var(--accent)]'}>Archive map · concept</Link>
       <h1 className="mt-2 font-serif text-3xl sm:text-4xl font-bold leading-tight text-gray-900 dark:text-white">{c.name}</h1>
-      <p className={NOTE + ' mt-2'}>{new Set(mentions.map((m) => m.slug)).size} texts work on it.</p>
+      <p className={NOTE + ' mt-2'}>
+        {isRef
+          ? `${c.kind === 'work' && c.author ? `${c.author}. ` : ''}${new Set(refs.map((r) => r.slug)).size} texts engage with ${c.kind === 'person' ? 'this writer' : 'this work'}.`
+          : `${new Set(mentions.map((m) => m.slug)).size} texts work on it.`}
+      </p>
 
       {c.firstUse && (
         <section className="mt-6">
@@ -71,6 +81,44 @@ export default async function ConceptMapPage({ params }: { params: Promise<{ id:
         </section>
       )}
 
+      {isRef ? (
+        <>
+          <h2 className={H2}>Over the years</h2>
+          <p className={NOTE}>Each mark is a text, placed by its date and by how it takes the {c.kind === 'person' ? 'writer' : 'work'} up.</p>
+          <div className="mt-3 overflow-x-auto">
+            <svg viewBox={`0 0 ${W} ${top + 3 * rowH + 26}`} className="w-full min-w-[560px]" role="img" aria-label={`Texts that engage with ${c.name}, by year`}>
+              {STANCES.map((r, i) => (
+                <g key={r}>
+                  <line x1={L} x2={W - R} y1={top + i * rowH + rowH / 2} y2={top + i * rowH + rowH / 2} stroke="currentColor" strokeOpacity="0.12" />
+                  <text x={L - 10} y={top + i * rowH + rowH / 2 + 4} textAnchor="end" fontSize="11" fill="currentColor" opacity="0.7">{r}</text>
+                </g>
+              ))}
+              {Array.from({ length: y1 - y0 + 1 }, (_, i) => y0 + i).filter((y) => y % 2 === 0).map((y) => (
+                <text key={y} x={x(y)} y={top + 3 * rowH + 20} textAnchor="middle" fontSize="10" fill="currentColor" opacity="0.6">{y}</text>
+              ))}
+              {refs.filter((r) => r.y !== null).map((r, i) => (
+                <a key={i} href={`#r-${refs.indexOf(r)}`}>
+                  <title>{`${title(r.slug)} (${date(r.slug)}): ${r.sentence}`}</title>
+                  <circle cx={x(r.y!)} cy={top + STANCES.indexOf(r.stance) * rowH + rowH / 2} r="4.5" fill="var(--accent)" fillOpacity="0.75" />
+                </a>
+              ))}
+            </svg>
+          </div>
+          <ol className="mt-4 border-t border-gray-900 dark:border-gray-200">
+            {refs.map((r, i) => (
+              <li key={i} id={`r-${i}`} className="py-4 border-b border-gray-200 dark:border-gray-700 scroll-mt-24 target:bg-[color-mix(in_srgb,var(--accent)_8%,transparent)]">
+                <p className="flex flex-wrap items-baseline gap-x-3 text-sm">
+                  <span className="tabular-nums text-gray-500 dark:text-gray-400">{date(r.slug) || 'undated'}</span>
+                  <Link href={`/map/text/${r.slug}`} prefetch={false} className="font-serif text-lg font-semibold text-gray-900 dark:text-gray-100 hover:text-[var(--accent)]">{title(r.slug)}</Link>
+                  <span className={EYEBROW}>{r.stance}</span>
+                </p>
+                <Sentence slug={r.slug} sentence={r.sentence} />
+              </li>
+            ))}
+          </ol>
+        </>
+      ) : (
+        <>
       <h2 className={H2}>Over the years</h2>
       <p className={NOTE}>Each mark is a text, placed by its date and by what the text does with the concept. Tap a mark for its sentence.</p>
       <div className="mt-3 overflow-x-auto">
@@ -115,8 +163,11 @@ export default async function ConceptMapPage({ params }: { params: Promise<{ id:
         ))}
       </ol>
 
-      <h2 className={H2}>Worked out with</h2>
-      {neighbours.length === 0 ? (
+        </>
+      )}
+
+      {!isRef && <h2 className={H2}>Worked out with</h2>}
+      {isRef ? null : neighbours.length === 0 ? (
         <p className={NOTE}>No text read so far relates it to another concept in a sentence.</p>
       ) : (
         <>

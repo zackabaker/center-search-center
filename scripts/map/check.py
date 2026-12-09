@@ -16,8 +16,18 @@ LINK_KINDS = {'continues', 'returns to', 'revises', 'answers', 'cites'}
 PAIR_KINDS = {'is a kind of', 'is the same as', 'follows from', 'is opposed to', 'replaces', 'is used with'}
 
 def flat(s): return re.sub(r'\s+', ' ', s).strip()
-def key(s): return re.sub(r'[^a-z0-9]', '', s.lower())
-def slugify(s): return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+def key(s):
+    import unicodedata
+    s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
+    """Letters and digits only, without a leading "the" or a plural s, so plain
+    spelling variants land on one concept."""
+    k = re.sub(r'[^a-z0-9]', '', re.sub(r'^\s*the\s+', '', s.lower().replace('-', ' ')))
+    if len(k) > 4 and k.endswith('s') and not k.endswith(('ss', 'us', 'is')): k = k[:-1]
+    return k
+def slugify(s):
+    import unicodedata
+    s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 def read_jsonl(p): return [json.loads(l) for l in open(p)] if os.path.exists(p) else []
 def write_jsonl(p, rows):
     with open(p, 'w') as f:
@@ -48,7 +58,6 @@ def main(work):
         k = key(name)
         if not k: return None
         if k in by_key: return by_key[k]
-        if k.endswith('s') and k[:-1] in by_key: return by_key[k[:-1]]
         if not create or len(name) > 60: return None
         cid = slugify(name)
         concepts[cid] = {'id': cid, 'name': name.strip(), 'spellings': [], 'kind': 'idiom' if ' ' in name.strip() or '/' in name else 'concept', 'seed': False, 'proposed': True}
@@ -111,6 +120,41 @@ def main(work):
                 if x['kind'] == 'work' and x.get('author'): concepts[rid]['author'] = x['author'].strip()
             refs.append({'refId': rid, 'slug': slug, 'stance': x['stance'], 'sentence': flat(x['sentence'])}); kept += 1
 
+    # merges decided by the reconcilers or the owner: src/data/map/merges.json, {"merged id": "kept id"}
+    merges = json.load(open(f'{OUT}/merges.json')) if os.path.exists(f'{OUT}/merges.json') else {}
+    merges = {a: b for a, b in merges.items() if a in concepts and b in concepts}  # ignore a merge whose ids no longer exist
+    def kept_id(i):
+        seen = set()
+        while i in merges and i not in seen: seen.add(i); i = merges[i]
+        return i
+    for old_id in list(merges):
+        k = kept_id(old_id)
+        if old_id in concepts and k in concepts and k != old_id:
+            gone = concepts.pop(old_id)
+            sp = concepts[k].setdefault('spellings', [])
+            for n in [gone['name'], *gone.get('spellings', [])]:
+                if n != concepts[k]['name'] and n not in sp: sp.append(n)
+    for m in mentions: m['conceptId'] = kept_id(m['conceptId'])
+    for r in refs: r['refId'] = kept_id(r['refId'])
+    for l in clinks: l['a'], l['b'] = kept_id(l['a']), kept_id(l['b'])
+    clinks = [l for l in clinks if l['a'] != l['b']]
+    seen_m = set(); uniq = []
+    for m in mentions:
+        k = (m['conceptId'], m['slug'], m['role'])
+        if k not in seen_m: seen_m.add(k); uniq.append(m)
+    mentions = uniq
+
+    # records a skeptic refuted or the owner struck: src/data/map/struck.json, [{"ref": [...], "why": "..."}]
+    struck = json.load(open(f'{OUT}/struck.json')) if os.path.exists(f'{OUT}/struck.json') else []
+    gone_m = {(kept_id(x['ref'][1]), x['ref'][2], x['ref'][3]) for x in struck if x['ref'][0] == 'm'}
+    gone_p = {(kept_id(x['ref'][1]), kept_id(x['ref'][2]), x['ref'][3], x['ref'][4]) for x in struck if x['ref'][0] == 'p'}
+    gone_t = {tuple(x['ref'][1:]) for x in struck if x['ref'][0] == 't'}
+    n0 = len(mentions) + len(clinks) + len(tlinks)
+    mentions = [m for m in mentions if (m['conceptId'], m['slug'], m['role']) not in gone_m]
+    clinks = [l for l in clinks if (l['a'], l['b'], l['slug'], l['kind']) not in gone_p]
+    tlinks = [l for l in tlinks if (l['from'], l['to'], l['kind']) not in gone_t]
+    n_struck = n0 - len(mentions) - len(clinks) - len(tlinks)
+
     # first use and definition, from the records themselves (earliest by date)
     order = lambda m: date_key(posts[m['slug']].get('date'))
     for c in concepts.values(): c.pop('firstUse', None); c.pop('definition', None)
@@ -145,7 +189,7 @@ def main(work):
     write_jsonl(f'{OUT}/text-links.jsonl', tlinks)
     write_jsonl(f'{OUT}/concept-links.jsonl', clinks)
     write_jsonl(f'{OUT}/references.jsonl', refs)
-    run = {'date': datetime.date.today().isoformat(), 'textsRead': len(redone), 'kept': kept, 'dropped': dropped, 'droppedWhy': why,
+    run = {'date': datetime.date.today().isoformat(), 'textsRead': len(redone), 'kept': kept, 'dropped': dropped, 'struck': n_struck, 'droppedWhy': why,
            'tables': {'texts': len(texts), 'concepts': len(concept_rows), 'mentions': len(mentions), 'textLinks': len(tlinks), 'conceptLinks': len(clinks), 'references': len(refs)}}
     with open(f'{OUT}/runs.jsonl', 'a') as f: f.write(json.dumps(run) + '\n')
     print(json.dumps(run, indent=1))

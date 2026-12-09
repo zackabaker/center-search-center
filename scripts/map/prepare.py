@@ -26,7 +26,8 @@ def seed():
             seen.add(k); out.append({'id': i, 'name': name, 'kind': kind})
     g = json.load(open(f'{ROOT}/src/data/guide/concept-glossary.json'))
     ts = open(f'{ROOT}/src/data/guide/concepts.ts').read()
-    names = dict(re.findall(r'"slug":\s*"([^"]+)",\s*"title":\s*"([^"]+)"', ts))
+    names = {}
+    for sl, ti in re.findall(r'"slug":\s*"([^"]+)",\s*"title":\s*"([^"]+)"', ts): names.setdefault(sl, ti)  # first = the concept's own title
     for cid in g: add(cid, names.get(cid, cid.replace('-', ' ').capitalize()))
     gl = open(f'{ROOT}/src/data/guide/glossary.ts').read()
     for term, slug in re.findall(r'\{ term: "([^"]+)", slug: "([^"]+)"', gl): add(slug, term)

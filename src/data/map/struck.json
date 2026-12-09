@@ -1,0 +1,2423 @@
+[
+ {
+  "ref": [
+   "p",
+   "consciousness",
+   "the-sacred",
+   "salvation-from-the-east",
+   "is the same as"
+  ],
+  "why": "Reports an idea held by certain Eastern sects; not the author's own assertion of identity"
+ },
+ {
+  "ref": [
+   "p",
+   "resentment",
+   "authority",
+   "some-further-inquiry-into-hlvm-gablog",
+   "follows from"
+  ],
+  "why": "Resentment is a response to violated trust in authorities, not derived from authority as such; offered as one way of conceptualizing"
+ },
+ {
+  "ref": [
+   "m",
+   "generative-logic-of-translation",
+   "toward-a-generative-logic-of-translation",
+   "defines"
+  ],
+  "why": "Comparative remark about a generative logic, not a definition of the phrase"
+ },
+ {
+  "ref": [
+   "p",
+   "iterative-center",
+   "post-sacrificial",
+   "hypothesis-practice-vs-narrative-the-iterative-center-gablog",
+   "replaces"
+  ],
+  "why": "'Not merely the post-sacrificial' adds to the term rather than replacing it"
+ },
+ {
+  "ref": [
+   "p",
+   "succession",
+   "market",
+   "originary-debt-credit-succession",
+   "replaces"
+  ],
+  "why": "Sentence says succession fluctuations replicate price change (mimic the market's information function), not that succession replaces the market"
+ },
+ {
+  "ref": [
+   "p",
+   "the-middle",
+   "liberalism",
+   "some-further-inquiry-into-hlvm-gablog",
+   "is opposed to"
+  ],
+  "why": "Says the Middle is an anomaly liberalism can't account for, not that it is opposed to liberalism"
+ },
+ {
+  "ref": [
+   "p",
+   "constitutive-resentment",
+   "resentment",
+   "on-love-resentment-and-the-early-chronicles",
+   "is a kind of"
+  ],
+  "why": "Describes a 'constitutive' understanding/account of resentment, not a subtype of resentment"
+ },
+ {
+  "ref": [
+   "m",
+   "originary-satire",
+   "idiomatic-intelligence-and-the-black-box",
+   "defines"
+  ],
+  "why": "Sentence only names 'this act'; the description of what it is sits in the preceding sentences"
+ },
+ {
+  "ref": [
+   "m",
+   "market",
+   "constrained-economies",
+   "defines"
+  ],
+  "why": "Tentative suggestion of a way to think about markets (as networks), not a statement of what a market is"
+ },
+ {
+  "ref": [
+   "p",
+   "legislature",
+   "the-juridical",
+   "from-consultative-stand-off-to-slush-funded-grants-of-bureaucratic-authority-mod",
+   "is opposed to"
+  ],
+  "why": "Says a legislature is dispensable while a juridical order is needed; a contrast in necessity, not an opposition between the two"
+ },
+ {
+  "ref": [
+   "m",
+   "sample",
+   "deriving-the-sample-to-its-source",
+   "defines"
+  ],
+  "why": "Applies the word (any use of language is a sample) rather than saying what a sample is; the definition is in the preceding sentences"
+ },
+ {
+  "ref": [
+   "p",
+   "linguistic-presence",
+   "absolute-imperative",
+   "semiotic-engineering-gablog",
+   "is the same as"
+  ],
+  "why": "Sentence equates linguistic presence with 'sustain the center'; 'absolute imperative' is not named or equated here"
+ },
+ {
+  "ref": [
+   "p",
+   "morality",
+   "the-center",
+   "absolutist-morality",
+   "follows from"
+  ],
+  "why": "Target is a lecture title, not a concept; sentence glosses morality as responsibility to the center rather than deriving it"
+ },
+ {
+  "ref": [
+   "m",
+   "islands-of-symmetry",
+   "ga-as-the-thinking-of-the-center",
+   "coins"
+  ],
+  "why": "passing metaphor in scare quotes, used once; not a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "degree-zero-of-the-victimary",
+   "hostages",
+   "coins"
+  ],
+  "why": "passing descriptive phrase ('a kind of degree zero of...'), not a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "originary-psychology",
+   "on-conversion",
+   "coins"
+  ],
+  "why": "'something like an originary psychology' is a one-off passing phrase, not introduced as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "open-market-in-faith",
+   "on-conversion",
+   "coins"
+  ],
+  "why": "descriptive phrase used once in passing, not flagged as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "persuasion",
+   "on-conversion",
+   "revises"
+  ],
+  "why": "proposes a use for persuasion; no earlier account of it is corrected"
+ },
+ {
+  "ref": [
+   "m",
+   "auxiliary-forces",
+   "originary-grammar-and-political-transparency",
+   "coins"
+  ],
+  "why": "ordinary phrase, only \"auxiliary\" quoted in passing"
+ },
+ {
+  "ref": [
+   "m",
+   "zone-of-symmetry",
+   "political-syntax-ii-generative-declaratives",
+   "coins"
+  ],
+  "why": "descriptive phrase used once in passing"
+ },
+ {
+  "ref": [
+   "m",
+   "subtle-and-irreversible",
+   "subtle-and-irreversible",
+   "coins"
+  ],
+  "why": "ordinary descriptive adjectives, not a term of art"
+ },
+ {
+  "ref": [
+   "m",
+   "operationalization",
+   "representation",
+   "coins"
+  ],
+  "why": "ordinary social-science word, not his coinage"
+ },
+ {
+  "ref": [
+   "m",
+   "iteration",
+   "the-holy-grammar-of-presence",
+   "coins"
+  ],
+  "why": "iteration is Derrida's/ordinary term"
+ },
+ {
+  "ref": [
+   "m",
+   "transcendence",
+   "the-holy-grammar-of-presence",
+   "revises"
+  ],
+  "why": "Equates transcendence with iterability as an alternative description; no earlier account is corrected"
+ },
+ {
+  "ref": [
+   "m",
+   "post-victimary-imperative",
+   "idioms-of-inquiry",
+   "coins"
+  ],
+  "why": "descriptive one-off phrase built on Gans's 'post-victimary'; not introduced as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "calculus-of-resentment",
+   "common-sense",
+   "coins"
+  ],
+  "why": "descriptive phrase used once in passing ('a kind of calculus of resentment')"
+ },
+ {
+  "ref": [
+   "m",
+   "political-economy-of-signs",
+   "the-grammar-of-the-political-economy-of-media",
+   "coins"
+  ],
+  "why": "Baudrillard's phrase"
+ },
+ {
+  "ref": [
+   "m",
+   "intermedia",
+   "the-grammar-of-the-political-economy-of-media",
+   "coins"
+  ],
+  "why": "'Intermedia' is an established term (Dick Higgins), used once in passing, not his coinage"
+ },
+ {
+  "ref": [
+   "m",
+   "backlash-to-the-backlash",
+   "that-80s-left",
+   "coins"
+  ],
+  "why": "descriptive phrase used once in passing"
+ },
+ {
+  "ref": [
+   "m",
+   "idiomatic-models",
+   "imperativity",
+   "coins"
+  ],
+  "why": "descriptive phrase used once in passing"
+ },
+ {
+  "ref": [
+   "m",
+   "grammar-of-the-scene",
+   "anthropoetics-from-habit-to-maxim",
+   "coins"
+  ],
+  "why": "descriptive phrase ('a grammar of the scene') used once in passing, not named as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "metaphorical-rights-talk",
+   "the-right-of-the-idiom-2",
+   "coins"
+  ],
+  "why": "descriptive one-off phrase; 'rights talk' is an existing term"
+ },
+ {
+  "ref": [
+   "m",
+   "crowding",
+   "the-right-of-the-idiom-2",
+   "coins"
+  ],
+  "why": "ordinary word used once in passing ('crowding of party discourse'), not introduced as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "rights",
+   "the-right-of-the-idiom-2",
+   "revises"
+  ],
+  "why": "states a view of rights; no earlier account corrected"
+ },
+ {
+  "ref": [
+   "m",
+   "single-scenelessness",
+   "post-millennialism-and-originary-grammar",
+   "coins"
+  ],
+  "why": "one-off quip used once in passing, not a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "parapraxis",
+   "a-little-social-theory",
+   "coins"
+  ],
+  "why": "Freud's term; he says he is borrowing/mistaking Freud's terms"
+ },
+ {
+  "ref": [
+   "m",
+   "mandatory-central-scene",
+   "the-problem-and-possible-necessity-of-politics",
+   "coins"
+  ],
+  "why": "descriptive phrase, not a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "modernity",
+   "one-two-three-many-modernities",
+   "revises"
+  ],
+  "why": "describes the dominant modernity; no earlier account of the concept is corrected"
+ },
+ {
+  "ref": [
+   "m",
+   "clear-sentence",
+   "the-terror-of-the-given",
+   "coins"
+  ],
+  "why": "ordinary descriptive phrase, not marked or introduced as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "minimal-gnosticism",
+   "anthropoetics-redemption-of-hostages",
+   "coins"
+  ],
+  "why": "passing descriptive phrase ('a kind of'), not a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "equality-under-the-sign",
+   "jewish-ga",
+   "coins"
+  ],
+  "why": "passing contrast phrase, not a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "line-of-attention",
+   "flipping-the-conference",
+   "coins"
+  ],
+  "why": "Ordinary descriptive phrase, not marked or introduced as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "differend",
+   "flipping-the-conference",
+   "revises"
+  ],
+  "why": "Lyotard's term; sentence defines it, no earlier account changed"
+ },
+ {
+  "ref": [
+   "m",
+   "self",
+   "psychogeography",
+   "revises"
+  ],
+  "why": "restates his earlier account of the self, does not change it"
+ },
+ {
+  "ref": [
+   "m",
+   "mimetic-law",
+   "barbarian-within",
+   "coins"
+  ],
+  "why": "'basic mimetic law' is a passing descriptive phrase, not a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "civilizational-fanaticism",
+   "digitality-and-civilization",
+   "coins"
+  ],
+  "why": "descriptive phrase used once in a parenthetical aside, not a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "impartial-observer",
+   "victims-perpetrators-bystanders-remarks-on-the-70th-anniversary-of-the-liberatio",
+   "revises"
+  ],
+  "why": "describes the Shoah shattering impartial observation; no earlier account of the concept is revised"
+ },
+ {
+  "ref": [
+   "m",
+   "rhythm-of-civilization",
+   "a-note-on-civilization-and-periodization",
+   "coins"
+  ],
+  "why": "passing descriptive phrase, not introduced as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "re-civilizing-process",
+   "a-note-on-civilization-and-periodization",
+   "coins"
+  ],
+  "why": "descriptive phrase used once in passing, not presented as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "vital-interest",
+   "random-political-indexes",
+   "sets aside"
+  ],
+  "why": "He criticises the bureaucrats' use but keeps and redefines 'vital interest' (allies/enemies); not dropped"
+ },
+ {
+  "ref": [
+   "m",
+   "civilizational-fanatics",
+   "the-rhythm-of-civilization",
+   "coins"
+  ],
+  "why": "passing descriptive phrase"
+ },
+ {
+  "ref": [
+   "m",
+   "re-barbarization",
+   "the-rhythm-of-civilization",
+   "coins"
+  ],
+  "why": "existing word used descriptively in passing, not marked as his term"
+ },
+ {
+  "ref": [
+   "m",
+   "civilizational-gradation",
+   "victimary-feudalism",
+   "coins"
+  ],
+  "why": "descriptive phrase in a passing parenthesis, not a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "moral-exhibitionism",
+   "victimary-feudalism",
+   "coins"
+  ],
+  "why": "ordinary descriptive phrase used once in passing"
+ },
+ {
+  "ref": [
+   "m",
+   "pseudo-nomos",
+   "originary-zionism",
+   "coins"
+  ],
+  "why": "one-off predicate built on Schmitt's nomos; not introduced as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "zionism",
+   "originary-zionism",
+   "revises"
+  ],
+  "why": "defines Zionism; no earlier account corrected"
+ },
+ {
+  "ref": [
+   "m",
+   "flouting-civilization",
+   "digital-civilization-slouching-from-silicon-valley-to-be-born",
+   "coins"
+  ],
+  "why": "ordinary verb phrase in passing, not a term"
+ },
+ {
+  "ref": [
+   "m",
+   "digital-politics-of-cool",
+   "digital-civilization-slouching-from-silicon-valley-to-be-born",
+   "coins"
+  ],
+  "why": "one-off descriptive phrase built as a parallel to 'bio-politics of immigration', not a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "de-naturizing",
+   "flouting-civilization",
+   "coins"
+  ],
+  "why": "ad hoc participle used once in passing, not introduced as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "human-nature",
+   "revised-version-of-high-point-paper",
+   "sets aside"
+  ],
+  "why": "reports what transhumanism and posthumanism agree on, not his own rejection"
+ },
+ {
+  "ref": [
+   "m",
+   "analytic",
+   "the-digitized-prefixed-being-humanization-and-rehumanaturization",
+   "coins"
+  ],
+  "why": "ordinary word (analytic/synthetic pair)"
+ },
+ {
+  "ref": [
+   "m",
+   "trudgery",
+   "originary-memory-and-delight",
+   "coins"
+  ],
+  "why": "nonce pun on 'trudge', used once in passing, not a term of art"
+ },
+ {
+  "ref": [
+   "m",
+   "big-lies",
+   "victimary-perfect-storm-the-five-big-lies",
+   "coins"
+  ],
+  "why": "'Big Lie' is an established idiom, not his coinage; only capitalized here"
+ },
+ {
+  "ref": [
+   "m",
+   "term-of-anathematization",
+   "dismantling-the-victimocracy",
+   "coins"
+  ],
+  "why": "descriptive phrase used in passing, not a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "temporal-canopy",
+   "up-from-victimhood",
+   "coins"
+  ],
+  "why": "one-off metaphor ('a kind of ..., we might say'), not a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "victimary-thinking",
+   "up-from-victimhood",
+   "sets aside"
+  ],
+  "why": "sentence says tearing it down is not enough; not itself an act of rejecting a concept"
+ },
+ {
+  "ref": [
+   "m",
+   "immunology",
+   "immunology",
+   "coins"
+  ],
+  "why": "term explicitly drawn from Sloterdijk"
+ },
+ {
+  "ref": [
+   "m",
+   "respons-able",
+   "event-al-morality",
+   "coins"
+  ],
+  "why": "borrowed theory idiom; he credits Levinas/Bakhtin"
+ },
+ {
+  "ref": [
+   "m",
+   "liberalism",
+   "making-a-difference-meta-politics-anti-politics-and-political-ontology",
+   "sets aside"
+  ],
+  "why": "critiques one premise of liberal theories (crediting Marx); does not drop 'liberalism' in this sentence"
+ },
+ {
+  "ref": [
+   "m",
+   "liberalism",
+   "some-hidden-infrastructures-of-civilization",
+   "sets aside"
+  ],
+  "why": "describes liberal consensus's collapse, not his own rejection"
+ },
+ {
+  "ref": [
+   "m",
+   "speaking-your-mind",
+   "speaking-your-mind-minding-your-speech",
+   "coins"
+  ],
+  "why": "ordinary English idiom he glosses, not his coinage"
+ },
+ {
+  "ref": [
+   "m",
+   "core",
+   "immigration-and-then-some-other-things",
+   "coins"
+  ],
+  "why": "ordinary word"
+ },
+ {
+  "ref": [
+   "m",
+   "biophobia",
+   "nationalism-and-biopolitics",
+   "coins"
+  ],
+  "why": "existing word used once in passing, not introduced as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "productivist-consumerism",
+   "production-and-consumption-or-modernity-as-civilizing-and-de-civilizing",
+   "coins"
+  ],
+  "why": "descriptive phrase used once in passing"
+ },
+ {
+  "ref": [
+   "m",
+   "free-trade",
+   "the-right-contested",
+   "sets aside"
+  ],
+  "why": "only questions free-trade orthodoxy rhetorically; no rejection, and he agrees protectionism would backfire"
+ },
+ {
+  "ref": [
+   "m",
+   "rights",
+   "playing-the-odds",
+   "revises"
+  ],
+  "why": "tentative speculation ('maybe it will turn out'), not a correction of an earlier account"
+ },
+ {
+  "ref": [
+   "m",
+   "comparison",
+   "israel-as-model",
+   "sets aside"
+  ],
+  "why": "rejects resentful double-standard discourse, not 'comparison' as a concept; the essay itself uses Israel as a model"
+ },
+ {
+  "ref": [
+   "m",
+   "equality",
+   "what-is-happening",
+   "sets aside"
+  ],
+  "why": "reports the alt-right's response; also keeps formal equality"
+ },
+ {
+  "ref": [
+   "m",
+   "victimary-economy",
+   "coming-to-a-head",
+   "coins"
+  ],
+  "why": "'victimary' is Gans's term; 'victimary economy' is a passing descriptive phrase"
+ },
+ {
+  "ref": [
+   "m",
+   "declarative-culture",
+   "coming-to-a-head",
+   "sets aside"
+  ],
+  "why": "rejects the dogmatism of declarative culture on one issue; does not drop the concept (and it is Gans's term)"
+ },
+ {
+  "ref": [
+   "m",
+   "consequential-disagreements",
+   "proper-politics",
+   "coins"
+  ],
+  "why": "A one-off defining gloss of 'politics', not a named term of art"
+ },
+ {
+  "ref": [
+   "m",
+   "imperial-ratchet",
+   "nation-state",
+   "coins"
+  ],
+  "why": "passing descriptive phrase ('imperial ratcheting'), not named or marked as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "transcendentalizing-resentment",
+   "resentment-good-and-bad-some-reflections-on-eric-gans-s-latest-chronicle-the-tri",
+   "coins"
+  ],
+  "why": "passing descriptive phrase riffing on Gans's 'transcendence of resentment'; the term actually named here is 'unrestricted, unqualified resentment'"
+ },
+ {
+  "ref": [
+   "m",
+   "eventuate",
+   "a-brief-note-on-the-latest-chronicle-of-love-resentment",
+   "coins"
+  ],
+  "why": "ordinary word, one-off wordplay"
+ },
+ {
+  "ref": [
+   "m",
+   "virtuous-absolutist-state",
+   "another-alt-right-program",
+   "coins"
+  ],
+  "why": "descriptive phrase used once in passing"
+ },
+ {
+  "ref": [
+   "m",
+   "monarchy",
+   "sovereign-selection",
+   "sets aside"
+  ],
+  "why": "only dynastic succession is judged unreliable, explicitly 'not to be completely ruled out'; monarchy itself is not dropped"
+ },
+ {
+  "ref": [
+   "m",
+   "unbound-rivalries",
+   "the-sovereign-and-the-infinite",
+   "coins"
+  ],
+  "why": "scare-quoted adjective used once in passing"
+ },
+ {
+  "ref": [
+   "m",
+   "the-infinite",
+   "the-sovereign-and-the-infinite",
+   "coins"
+  ],
+  "why": "'the infinite' is an ordinary word; the term flagged in the sentence is 'incommensurable' gift exchange"
+ },
+ {
+  "ref": [
+   "m",
+   "partial-reciprocal-translatability",
+   "the-sovereign-remembering-of-names",
+   "coins"
+  ],
+  "why": "descriptive phrase, not set off as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "post-imperial-tradition",
+   "tradition-conserved-is-sovereignty-conserved",
+   "coins"
+  ],
+  "why": "ordinary descriptive phrase used in passing"
+ },
+ {
+  "ref": [
+   "m",
+   "temporality-of-sovereignty",
+   "states-temporary-and-permanent-gablog",
+   "coins"
+  ],
+  "why": "descriptive phrase inside a rhetorical question, not a coined term"
+ },
+ {
+  "ref": [
+   "m",
+   "attentional-dispositions",
+   "the-attentional-structure-of-sovereignty",
+   "coins"
+  ],
+  "why": "ordinary descriptive phrase, not set off as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "consular-relation",
+   "the-attentional-structure-of-sovereignty",
+   "coins"
+  ],
+  "why": "descriptive phrase used once in passing, not introduced as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "equality-mongering",
+   "equality-and-morality-gablog",
+   "coins"
+  ],
+  "why": "ordinary '-mongering' formation used once in passing, not a term of art"
+ },
+ {
+  "ref": [
+   "m",
+   "sovereign-remnants",
+   "absolutist-morality",
+   "coins"
+  ],
+  "why": "passing descriptive phrase referring back to dual loyalties"
+ },
+ {
+  "ref": [
+   "m",
+   "formalism",
+   "formalism-all-the-way-down-gablog",
+   "revises"
+  ],
+  "why": "interprets Moldbug's formalism in his own terms; does not change an earlier account"
+ },
+ {
+  "ref": [
+   "m",
+   "algorithm-resistant-praxis",
+   "power-media-and-counter-algorithmic-praxis",
+   "coins"
+  ],
+  "why": "descriptive phrase used once ('such an ...'); the essay's own named term is 'counter-algorithmic praxis'"
+ },
+ {
+  "ref": [
+   "m",
+   "counter-mimicking",
+   "centering",
+   "coins"
+  ],
+  "why": "one-off hedged gloss ('in a sense... counter-mimicking or iterating'), not introduced as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "firstness",
+   "mimetic-theory-and-high-low-v-the-middle",
+   "coins"
+  ],
+  "why": "sentence coins firsts/seconds, not Firstness (Peirce term)"
+ },
+ {
+  "ref": [
+   "m",
+   "individualism",
+   "centrality-power-sovereignty",
+   "revises"
+  ],
+  "why": "conditional endorsement of a sense of the word, not a correction of an earlier account"
+ },
+ {
+  "ref": [
+   "m",
+   "egalitarian-grid",
+   "the-counter-inquisition-gablog",
+   "coins"
+  ],
+  "why": "descriptive phrase, not a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "chain-of-trust",
+   "absolutist-epistemology",
+   "coins"
+  ],
+  "why": "common phrase, not his coinage"
+ },
+ {
+  "ref": [
+   "m",
+   "ostensive-imperative-declarative",
+   "first-words",
+   "revises"
+  ],
+  "why": "extends Olson's insight about writing; does not correct an earlier account of the speech forms"
+ },
+ {
+  "ref": [
+   "m",
+   "metalanguage",
+   "the-meaning-of-meaning-and-metalanguage",
+   "coins"
+  ],
+  "why": "metalanguage is a standard linguistic term, not his coinage"
+ },
+ {
+  "ref": [
+   "m",
+   "threads-of-sovereignty",
+   "the-temporality-of-sovereignty",
+   "coins"
+  ],
+  "why": "one-off metaphor, not a term of art"
+ },
+ {
+  "ref": [
+   "m",
+   "metalanguage",
+   "linguistically-constructed-empires-within-empires",
+   "revises"
+  ],
+  "why": "only equates a new name with earlier names; the account is not changed"
+ },
+ {
+  "ref": [
+   "m",
+   "sovereignty",
+   "primus-and-skunkworker",
+   "sets aside"
+  ],
+  "why": "hypothetically entertains Andrew Willard Jones's rejection ('let's say, with...'), not his own dropping of the concept"
+ },
+ {
+  "ref": [
+   "m",
+   "thisness",
+   "on-the-use-of-the-center-margin-model-to-displace-the-left-right-model",
+   "coins"
+  ],
+  "why": "'thisness' is a standard philosophical word (haecceity), not his coinage"
+ },
+ {
+  "ref": [
+   "m",
+   "thought-experiment",
+   "the-disciplines-the-imperative-of-the-center-the-generative-thought-experiment",
+   "revises"
+  ],
+  "why": "explains what the previous post's thought experiment meant; clarifies, does not revise"
+ },
+ {
+  "ref": [
+   "m",
+   "bureaucrat-of-the-self",
+   "fraud-and-force",
+   "coins"
+  ],
+  "why": "passing figurative phrase, used once"
+ },
+ {
+  "ref": [
+   "m",
+   "un-networky",
+   "constrained-economies",
+   "coins"
+  ],
+  "why": "nonce adjective used once in passing, not a term of art"
+ },
+ {
+  "ref": [
+   "m",
+   "doubled-scene",
+   "the-declarative-order-and-inquiry",
+   "coins"
+  ],
+  "why": "descriptive phrase used once; not marked or named as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "firstness",
+   "dialectics",
+   "sets aside"
+  ],
+  "why": "he denies Gans's firstness/reciprocity oscillation is a dialectic; he does not reject firstness itself"
+ },
+ {
+  "ref": [
+   "m",
+   "digression-within-the-discourse",
+   "the-worlding-event",
+   "coins"
+  ],
+  "why": "ad hoc hyphenated description used once, not a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "moebius-strip",
+   "moebius-strip",
+   "coins"
+  ],
+  "why": "Moebius strip is an ordinary existing term used as a metaphor/title image, not a coinage"
+ },
+ {
+  "ref": [
+   "m",
+   "fractal",
+   "media-as-scene-gablog",
+   "coins"
+  ],
+  "why": "ordinary word used as an adjective in passing"
+ },
+ {
+  "ref": [
+   "m",
+   "dedifferentiation",
+   "dedifferentiation",
+   "coins"
+  ],
+  "why": "'Dedifferentiation' is an established sociological term, not his coinage"
+ },
+ {
+  "ref": [
+   "m",
+   "scapegoating",
+   "anthropomorphics-origin-and-hypothesis",
+   "sets aside"
+  ],
+  "why": "reports Gans's critique of Girard's origin account; scapegoating as a concept is not dropped"
+ },
+ {
+  "ref": [
+   "m",
+   "secular-satire",
+   "anthropomorphics-the-aesthetics-of-the-center",
+   "coins"
+  ],
+  "why": "'secular satire' is an ordinary descriptive phrase, not introduced as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "allergy-to-the-originary",
+   "the-origin-of-language",
+   "coins"
+  ],
+  "why": "descriptive phrase in passing"
+ },
+ {
+  "ref": [
+   "m",
+   "mythology-of-the-individual",
+   "design-and-the-attentional-economy",
+   "coins"
+  ],
+  "why": "descriptive phrase used once in passing"
+ },
+ {
+  "ref": [
+   "m",
+   "semiotics-of-marking",
+   "design-and-the-attentional-economy",
+   "coins"
+  ],
+  "why": "descriptive phrase used once in a contrast, not introduced as a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "deferral-of-violation",
+   "hunger-artistry-of-the-word",
+   "coins"
+  ],
+  "why": "tentative parenthetical alternative he immediately doubts; not adopted as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "the-stack",
+   "the-stack-the-city",
+   "revises"
+  ],
+  "why": "prescribes how Bratton's Stack should be ordered; does not revise an earlier account of the concept"
+ },
+ {
+  "ref": [
+   "m",
+   "political-pedagogical-engagement",
+   "conversivity",
+   "coins"
+  ],
+  "why": "descriptive compound used once in passing"
+ },
+ {
+  "ref": [
+   "m",
+   "appified",
+   "the-pursuit-of-appiness",
+   "coins"
+  ],
+  "why": "common tech neologism used once in passing, not his term of art"
+ },
+ {
+  "ref": [
+   "m",
+   "scapegoat-level-attention",
+   "aspiration",
+   "coins"
+  ],
+  "why": "descriptive phrase in passing, not introduced as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "executive-culture",
+   "successful-succession",
+   "coins"
+  ],
+  "why": "ordinary descriptive phrase used in passing"
+ },
+ {
+  "ref": [
+   "m",
+   "aesthetics",
+   "the-aesthetic-as-liminally-scenic",
+   "revises"
+  ],
+  "why": "summary formulation, no earlier account changed"
+ },
+ {
+  "ref": [
+   "m",
+   "imperative-exchange",
+   "algorithmizing-sampling-practices",
+   "revises"
+  ],
+  "why": "describes a historical shift in the forms of imperative exchange, not a correction of an earlier account"
+ },
+ {
+  "ref": [
+   "m",
+   "stack-whisperer",
+   "global-dominion",
+   "coins"
+  ],
+  "why": "one-off quip ('a kind of Stack whisperer') built on Bratton's 'Stack'; not introduced as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "imperative-exchange",
+   "fict-tech-tion-archae-tecture",
+   "sets aside"
+  ],
+  "why": "describes a social practice being superseded by scenic design; the concept itself is not rejected or dropped"
+ },
+ {
+  "ref": [
+   "m",
+   "mimological-impressments",
+   "toward-a-unified-idiom",
+   "revises"
+  ],
+  "why": "announces a return to an abortive concept; the sentence does not change its account"
+ },
+ {
+  "ref": [
+   "m",
+   "party-currency",
+   "data-as-currency",
+   "coins"
+  ],
+  "why": "plain descriptive phrase (a currency for a party), not a named idiom"
+ },
+ {
+  "ref": [
+   "m",
+   "scapegoating",
+   "the-originary-hypothesis-in-itself",
+   "sets aside"
+  ],
+  "why": "Reports that the originary hypothesis denies Girard's founding scapegoating; the author is not himself dropping the concept here"
+ },
+ {
+  "ref": [
+   "m",
+   "mimetic-morality",
+   "in-the-image-towards-an-emulation-economy",
+   "coins"
+  ],
+  "why": "descriptive phrase used once in passing, not marked or defined as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "imperial-formalist",
+   "gae-unironically",
+   "coins"
+  ],
+  "why": "passing descriptive adjective used once; formalism is not his term"
+ },
+ {
+  "ref": [
+   "m",
+   "resentment",
+   "originary-hypothesis-as-mobius-strip",
+   "revises"
+  ],
+  "why": "proposes a new hypothesis about resentment; does not change or correct an earlier account"
+ },
+ {
+  "ref": [
+   "m",
+   "emulation-economy",
+   "revivalistics",
+   "coins"
+  ],
+  "why": "sentence has only the descriptive phrase 'economy of emulation', not set off as a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "infrastructural-translation",
+   "originary-hypothesis-as-shared-source-and-target",
+   "coins"
+  ],
+  "why": "adjective plus noun describing the work in passing, not introduced as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "sovereign-imaginary",
+   "originary-hypothesis-as-shared-source-and-target",
+   "revises"
+  ],
+  "why": "only recalls the concept and its later renaming; no revision is made in this sentence"
+ },
+ {
+  "ref": [
+   "m",
+   "participatory-naming",
+   "scenic-linguistic-undecidability",
+   "coins"
+  ],
+  "why": "descriptive phrase used once in passing, not set off as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "practice",
+   "selving",
+   "sets aside"
+  ],
+  "why": "reports North's refusal of 'practice'; author only says he sees the point"
+ },
+ {
+  "ref": [
+   "m",
+   "resentment",
+   "selving",
+   "revises"
+  ],
+  "why": "what is revised is Bateson's definition of information, not an earlier account of resentment"
+ },
+ {
+  "ref": [
+   "m",
+   "succession",
+   "selving",
+   "revises"
+  ],
+  "why": "says concept gets more precise; no account corrected"
+ },
+ {
+  "ref": [
+   "m",
+   "distance-language-learning",
+   "language-the-ultimate-source-and-analysis-of-data",
+   "coins"
+  ],
+  "why": "one-off descriptive phrase (play on 'distance learning'), not marked as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "ritual",
+   "inscription",
+   "sets aside"
+  ],
+  "why": "he raises an objection but explicitly says he will not ban the word and keeps using it"
+ },
+ {
+  "ref": [
+   "m",
+   "juridical-scientific-interfaces",
+   "originary-calculus",
+   "coins"
+  ],
+  "why": "descriptive compound, not a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "deconstruction",
+   "originary-style",
+   "revises"
+  ],
+  "why": "claims to complete deconstruction's work, does not change the account of the concept"
+ },
+ {
+  "ref": [
+   "m",
+   "the-juridical",
+   "war-art-bureaucracy-and-other-miscellanies",
+   "revises"
+  ],
+  "why": "tentative new framing; no earlier account identified"
+ },
+ {
+  "ref": [
+   "m",
+   "hinge",
+   "questioning-god",
+   "coins"
+  ],
+  "why": "ordinary word in scare quotes, used once in passing"
+ },
+ {
+  "ref": [
+   "m",
+   "woke-speculator",
+   "breakdown",
+   "coins"
+  ],
+  "why": "passing descriptive phrase"
+ },
+ {
+  "ref": [
+   "m",
+   "congealed-imperative",
+   "dual-use",
+   "coins"
+  ],
+  "why": "passing metaphor (a kind of...)"
+ },
+ {
+  "ref": [
+   "m",
+   "singularized-succession",
+   "options-on-succession",
+   "revises"
+  ],
+  "why": "elaborates/makes explicit what he has been saying; no correction of the earlier account"
+ },
+ {
+  "ref": [
+   "m",
+   "justice",
+   "on-the-juridical-disciplinary-line",
+   "revises"
+  ],
+  "why": "projects a future institution; no earlier account of justice corrected"
+ },
+ {
+  "ref": [
+   "m",
+   "brokerage",
+   "initiative",
+   "coins"
+  ],
+  "why": "ordinary word in scare quotes, not introduced as his own term"
+ },
+ {
+  "ref": [
+   "m",
+   "bidirectional-imperative",
+   "back-to-grammar",
+   "coins"
+  ],
+  "why": "term credited to @scenictechnics"
+ },
+ {
+  "ref": [
+   "m",
+   "the-center",
+   "scene-stacking",
+   "revises"
+  ],
+  "why": "alternative to demystifying the center, not a correction of an earlier account"
+ },
+ {
+  "ref": [
+   "m",
+   "data-sublime",
+   "idiomatic-intelligence-and-the-black-box",
+   "coins"
+  ],
+  "why": "'data sublime' is a passing scare-quoted phrase (existing critical idiom), used once, not his term of art"
+ },
+ {
+  "ref": [
+   "m",
+   "programming-language",
+   "techno-grammar",
+   "revises"
+  ],
+  "why": "Restates the formulas and appends one; no earlier account of 'programming language' is corrected"
+ },
+ {
+  "ref": [
+   "m",
+   "the-sign",
+   "the-sample-as-our-donation-to-the-center",
+   "revises"
+  ],
+  "why": "about the sample, does not revise account of the sign"
+ },
+ {
+  "ref": [
+   "m",
+   "ritual",
+   "the-scene-is-the-same",
+   "revises"
+  ],
+  "why": "historical claim about how ritual is now articulated, not a correction of an earlier account"
+ },
+ {
+  "ref": [
+   "m",
+   "intentionality",
+   "presence-and-intention-in-sampling-as-currency",
+   "revises"
+  ],
+  "why": "sentence paraphrases de Man's reframing of intention; the revision is de Man's, not the author's own"
+ },
+ {
+  "ref": [
+   "m",
+   "sovereignty",
+   "centrifugal-signifying",
+   "revises"
+  ],
+  "why": "describes a historical shift in how sovereignty is exercised, not a correction of an earlier account of the concept"
+ },
+ {
+  "ref": [
+   "m",
+   "the-center",
+   "centrifugal-signifying",
+   "revises"
+  ],
+  "why": "describes historical shift of the center, not a corrected account"
+ },
+ {
+  "ref": [
+   "m",
+   "money",
+   "data-exchange",
+   "revises"
+  ],
+  "why": "states a thesis about money; no earlier account is changed"
+ },
+ {
+  "ref": [
+   "m",
+   "logic-of-contingency",
+   "the-contingency-of-the-hypothesis",
+   "coins"
+  ],
+  "why": "generic philosophical phrase used descriptively, not his own term"
+ },
+ {
+  "ref": [
+   "m",
+   "liberalism",
+   "the-contingency-of-the-hypothesis",
+   "sets aside"
+  ],
+  "why": "sentence is about Gans making GA the ideology of liberal democracy; it does not itself reject liberalism"
+ },
+ {
+  "ref": [
+   "m",
+   "originary-syntax",
+   "fit-to-measure",
+   "coins"
+  ],
+  "why": "'a more originary syntax' is a descriptive comparative phrase, not a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "resentment",
+   "fit-to-measure",
+   "revises"
+  ],
+  "why": "prescribes a future form of resentment; no earlier account is corrected"
+ },
+ {
+  "ref": [
+   "m",
+   "politics-of-hostage-taking",
+   "hostage-taking",
+   "coins"
+  ],
+  "why": "ordinary descriptive phrase, not a coinage"
+ },
+ {
+  "ref": [
+   "m",
+   "money",
+   "learncoin",
+   "revises"
+  ],
+  "why": "projects what money will become; does not correct an earlier account of money"
+ },
+ {
+  "ref": [
+   "m",
+   "capital",
+   "thirdness-and-the-same-sentence",
+   "revises"
+  ],
+  "why": "gives 'capital' a speculative new sense; no earlier account of capital is corrected in the sentence or context"
+ },
+ {
+  "ref": [
+   "m",
+   "metacurrency",
+   "mining-idioms-in-thirdness",
+   "coins"
+  ],
+  "why": "existing word used once in passing, not introduced as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "imperative-spectrum",
+   "downstream-of-the-imperative",
+   "coins"
+  ],
+  "why": "passing descriptive phrase ('one end of the imperative spectrum')"
+ },
+ {
+  "ref": [
+   "m",
+   "sub-juridical",
+   "reconstituting-kinship",
+   "coins"
+  ],
+  "why": "descriptive prefix adjective in passing"
+ },
+ {
+  "ref": [
+   "m",
+   "succession-rituals",
+   "continuum-of-power",
+   "coins"
+  ],
+  "why": "ordinary descriptive phrase, not marked or introduced as a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "media",
+   "nomos-class-action",
+   "sets aside"
+  ],
+  "why": "proposes replacing the news media as an institution, not dropping the concept of media"
+ },
+ {
+  "ref": [
+   "m",
+   "blockchain-governance",
+   "blockchaining-the-center",
+   "coins"
+  ],
+  "why": "existing term from the crypto world, used in passing"
+ },
+ {
+  "ref": [
+   "m",
+   "plural-scenicity",
+   "on-credit-and-the-idiom",
+   "coins"
+  ],
+  "why": "passing descriptive phrase used once, not marked as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "deem",
+   "toward-a-curriculum-for-the-new-officer-class-academy",
+   "coins"
+  ],
+  "why": "'deem' is an ordinary word he examines etymologically, not a coinage"
+ },
+ {
+  "ref": [
+   "m",
+   "deterrence",
+   "deferral-debt-and-the-idiom",
+   "sets aside"
+  ],
+  "why": "distinguishes deterrence from deferral (which includes it), not dropped"
+ },
+ {
+  "ref": [
+   "m",
+   "expectations",
+   "media-technology-and-originary-grammar",
+   "coins"
+  ],
+  "why": "'expectations' is an ordinary word"
+ },
+ {
+  "ref": [
+   "m",
+   "meta-faith",
+   "deferral-and-appropriation-property-and-the-center",
+   "coins"
+  ],
+  "why": "passing 'a kind of meta-faith', not set up as a term"
+ },
+ {
+  "ref": [
+   "m",
+   "blockchaining-your-idioms",
+   "paradox-and-post-dox",
+   "coins"
+  ],
+  "why": "one-off metaphor ('think of it as'), not a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "hallowed-sites",
+   "esthetic-sacred-originary-modernity",
+   "coins"
+  ],
+  "why": "ordinary phrase used once as an appositive gloss for 'forms of sacrality'"
+ },
+ {
+  "ref": [
+   "m",
+   "the-last",
+   "esthetic-sacred-originary-modernity",
+   "coins"
+  ],
+  "why": "ordinary word used descriptively (a 'last' user), not a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "centralization-through-equalization",
+   "event-origin-center",
+   "coins"
+  ],
+  "why": "definitional gloss used once, not a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "infiltrator",
+   "event-origin-center",
+   "coins"
+  ],
+  "why": "ordinary word used in its ordinary sense"
+ },
+ {
+  "ref": [
+   "m",
+   "infiltration",
+   "event-origin-center",
+   "coins"
+  ],
+  "why": "ordinary word ('infiltrator'), not a coinage; the claimed form 'infiltration' is not in the sentence"
+ },
+ {
+  "ref": [
+   "m",
+   "dis-ordering",
+   "generative-anthropology-one-big-discipline",
+   "coins"
+  ],
+  "why": "typographic descriptive phrase, not a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "rehearsing-for-the-improbable",
+   "mimesis-center-auto-immunology",
+   "coins"
+  ],
+  "why": "quoted phrase of unclear origin, may be Ross's"
+ },
+ {
+  "ref": [
+   "m",
+   "election",
+   "power-and-paradox-pdf",
+   "sets aside"
+  ],
+  "why": "he explains election as an attempt to resolve the paradox of power transfer; no rejection in this sentence"
+ },
+ {
+  "ref": [
+   "m",
+   "civilization",
+   "the-anthropoetics-of-power",
+   "coins"
+  ],
+  "why": "ordinary word; he imports an existing concept into originary thinking, not a coinage"
+ },
+ {
+  "ref": [
+   "m",
+   "archive-of-conversations",
+   "writing-pedagogy-katz",
+   "coins"
+  ],
+  "why": "descriptive metaphor, not a term of art"
+ },
+ {
+  "ref": [
+   "m",
+   "counter-imitation",
+   "mimetic",
+   "coins"
+  ],
+  "why": "describes Gans's insight; descriptive, not his own term"
+ },
+ {
+  "ref": [
+   "m",
+   "imminence-of-imminence",
+   "deferral-of-violence",
+   "coins"
+  ],
+  "why": "one-off wordplay on 'imminently imminent', not a named term"
+ },
+ {
+  "ref": [
+   "m",
+   "horizon-of-any-act-of-deferral",
+   "deferral-of-violence",
+   "coins"
+  ],
+  "why": "ordinary descriptive question phrase, not a term"
+ },
+ {
+  "ref": [
+   "t",
+   "how-the-west-was-lost",
+   "no-elephants-around-here",
+   "returns to"
+  ],
+  "why": "sentence refers to Rosa Brooks's earlier LA Times column, not to the author's own earlier text"
+ },
+ {
+  "ref": [
+   "t",
+   "how-the-west-was-lost",
+   "darkest-just-before-the-dawn",
+   "returns to"
+  ],
+  "why": "'this piece' is a New York Times article, not the named earlier post; passage is signed by Eric Gans"
+ },
+ {
+  "ref": [
+   "t",
+   "on-conversion",
+   "the-anti-white-guilt-coalition",
+   "cites"
+  ],
+  "why": "names the coalition (a group/idea), does not refer to or cite the earlier post as a text"
+ },
+ {
+  "ref": [
+   "t",
+   "for-a-jew-crusader-alliance",
+   "the-coming-sparagmos",
+   "returns to"
+  ],
+  "why": "vague 'as I have argued before'; no text named"
+ },
+ {
+  "ref": [
+   "t",
+   "fr-re-jacques-a-chronicle-about-derrida-and-ga",
+   "for-a-jew-crusader-alliance",
+   "cites"
+  ],
+  "why": "post is by Eric Gans; previous post not named"
+ },
+ {
+  "ref": [
+   "t",
+   "assignments-for-president-obama",
+   "one-originary-thinker-s-account-of-the-u-s-election",
+   "returns to"
+  ],
+  "why": "vague 'argument I have made so far'; no text named"
+ },
+ {
+  "ref": [
+   "t",
+   "assignments-for-president-obama",
+   "taking-the-victimary-measure",
+   "returns to"
+  ],
+  "why": "vague 'I have also suggested'; no text named or identifiable"
+ },
+ {
+  "ref": [
+   "t",
+   "hunters-and-craftsmen",
+   "idioms-of-inquiry",
+   "returns to"
+  ],
+  "why": "vague 'a few posts back'; context does not name the text"
+ },
+ {
+  "ref": [
+   "t",
+   "rendering-is-the-stay-of-frenzy-ou-ga-po",
+   "oupopo-a-preliminary-political-combinatorial",
+   "continues"
+  ],
+  "why": "Only 'a couple of times in the past few posts' about Oulipo; no specific text named"
+ },
+ {
+  "ref": [
+   "t",
+   "self-evidency",
+   "anthropoetics-originary-mistakenness",
+   "returns to"
+  ],
+  "why": "vague 'writing much lately of mistakenness'; no specific text named"
+ },
+ {
+  "ref": [
+   "t",
+   "save-the-pretzels-for-the-gas-jets",
+   "anthropoetics-originary-mistakenness",
+   "returns to"
+  ],
+  "why": "refers to his arguments for a concept generally, not to a specific named text"
+ },
+ {
+  "ref": [
+   "t",
+   "economism",
+   "exodus-from-the-dead-end-of-history",
+   "returns to"
+  ],
+  "why": "not named; 'argued for more recently' is vague, and the buy-out idea appears in 'Exodus..., 2', not part 1"
+ },
+ {
+  "ref": [
+   "t",
+   "digitality-and-civilization",
+   "barbarian-within",
+   "continues"
+  ],
+  "why": "refers only to 'my series on civilization' and to Gans's Chronicle; the named post is not identified"
+ },
+ {
+  "ref": [
+   "t",
+   "victimary-feudalism",
+   "the-rhythm-of-civilization",
+   "continues"
+  ],
+  "why": "vague 'recent inquiries into civilization'; no text named"
+ },
+ {
+  "ref": [
+   "t",
+   "the-grammar-of-civilization",
+   "the-rhythm-of-civilization",
+   "continues"
+  ],
+  "why": "'Pursuing my distinction' names no text; reference not unmistakable"
+ },
+ {
+  "ref": [
+   "t",
+   "flouting-civilization",
+   "the-rhythm-of-civilization",
+   "returns to"
+  ],
+  "why": "vague 'recent posts'; the named text is not identified"
+ },
+ {
+  "ref": [
+   "t",
+   "victimary-perfect-storm-the-five-big-lies",
+   "queering-the-normal-norming-the-queer-taking-thought-before-the-lights-go-out",
+   "returns to"
+  ],
+  "why": "vague 'a few posts back'; text not named"
+ },
+ {
+  "ref": [
+   "t",
+   "deconstructing-the-victimary",
+   "victimary-perfect-storm-the-five-big-lies",
+   "returns to"
+  ],
+  "why": "only 'a recent post'; context does not name the text"
+ },
+ {
+  "ref": [
+   "t",
+   "social-knowledge",
+   "nationalist-cybernetics",
+   "returns to"
+  ],
+  "why": "vague 'in recent posts'; no text named"
+ },
+ {
+  "ref": [
+   "t",
+   "groups",
+   "up-from-victimhood",
+   "returns to"
+  ],
+  "why": "only a vague 'recent posts'; the named text is not identified"
+ },
+ {
+  "ref": [
+   "t",
+   "production-and-consumption-or-modernity-as-civilizing-and-de-civilizing",
+   "immigration-and-then-some-other-things",
+   "returns to"
+  ],
+  "why": "refers to the Arch Druid blog mentioned 'a couple of times', not to the named post"
+ },
+ {
+  "ref": [
+   "t",
+   "nationalism-globalism-empire",
+   "immigration-and-then-some-other-things",
+   "returns to"
+  ],
+  "why": "vague 'an earlier post'; context does not name the text"
+ },
+ {
+  "ref": [
+   "t",
+   "coming-to-a-head",
+   "participation",
+   "returns to"
+  ],
+  "why": "vague 'spoken recently'; text not named"
+ },
+ {
+  "ref": [
+   "t",
+   "ideology-revisited",
+   "the-three-resentments",
+   "returns to"
+  ],
+  "why": "sentence refers to Reactionary Future's post; own text only vaguely 'a couple of posts back'"
+ },
+ {
+  "ref": [
+   "t",
+   "sovereignty-heisenbergian-and-godelian",
+   "prospects-therapeutic-vs-disciplinary-orders",
+   "cites"
+  ],
+  "why": "vague 'a previous post'; text not named"
+ },
+ {
+  "ref": [
+   "t",
+   "power-and-digital-order",
+   "power-media-and-counter-algorithmic-praxis",
+   "returns to"
+  ],
+  "why": "'a couple of posts back' does not identify the text"
+ },
+ {
+  "ref": [
+   "t",
+   "programming-power-and-declarative-culture",
+   "absolutism-the-axial-age-and-the-laboratory",
+   "returns to"
+  ],
+  "why": "vague 'I have suggested'; no text named"
+ },
+ {
+  "ref": [
+   "t",
+   "first-words",
+   "technology-and-magic-doings-and-happenings",
+   "continues"
+  ],
+  "why": "vague 'recent posts' on NSM verbs; no text named"
+ },
+ {
+  "ref": [
+   "t",
+   "disciplining-disciplines",
+   "primus-and-skunkworker",
+   "returns to"
+  ],
+  "why": "sentence only uses the word skunkworkers; no reference to an earlier text"
+ },
+ {
+  "ref": [
+   "t",
+   "crowding-out-the-political-gablog",
+   "puppets-and-probes",
+   "cites"
+  ],
+  "why": "vague: recent discussions, no text named"
+ },
+ {
+  "ref": [
+   "t",
+   "crowding-out-the-political-gablog",
+   "moral-ethical-governance",
+   "cites"
+  ],
+  "why": "vague 'some of my recent discussions'; no text named"
+ },
+ {
+  "ref": [
+   "t",
+   "esthetic-oscillations",
+   "logocentrism-media-and-originary-satire",
+   "continues"
+  ],
+  "why": "vague 'some recent posts'; text not named"
+ },
+ {
+  "ref": [
+   "t",
+   "accessing-the-ostensive-within-the-declarative",
+   "the-worlding-event",
+   "returns to"
+  ],
+  "why": "'more recently' with no title; text not identifiable from context"
+ },
+ {
+  "ref": [
+   "t",
+   "moebius-strip",
+   "the-central-imaginary-gablog",
+   "returns to"
+  ],
+  "why": "vague 'a previous post'; context does not name the text"
+ },
+ {
+  "ref": [
+   "t",
+   "anthropomorphics-the-generativity-of-the-center",
+   "anthropomorphics-the-center-and-the-declarative",
+   "returns to"
+  ],
+  "why": "vague 'I mentioned earlier'; no text named, likely earlier in the same work"
+ },
+ {
+  "ref": [
+   "t",
+   "anthropomorphics-metalanguage-and-metapolitics",
+   "anthropomorphics-the-center-and-the-declarative",
+   "returns to"
+  ],
+  "why": "vague \"as I mentioned earlier\", no text named"
+ },
+ {
+  "ref": [
+   "t",
+   "anthropomorphics-declarative-order-and-the-center",
+   "anthropomorphics-talk-of-the-center",
+   "returns to"
+  ],
+  "why": "Vague 'We looked before'; no text named"
+ },
+ {
+  "ref": [
+   "t",
+   "anthropomorphics-the-end-of-secular-thinking",
+   "anthropomorphics-mediated-centrality",
+   "cites"
+  ],
+  "why": "vague 'my earlier discussion of media'; the text is not named"
+ },
+ {
+  "ref": [
+   "t",
+   "hunger-artistry-of-the-word",
+   "mistakenness-revisited-gablog",
+   "returns to"
+  ],
+  "why": "vague: reviewed recently, text not named"
+ },
+ {
+  "ref": [
+   "t",
+   "the-stack-the-city",
+   "design-and-the-attentional-economy",
+   "cites"
+  ],
+  "why": "vague 'a little while back'; no text named"
+ },
+ {
+  "ref": [
+   "t",
+   "aspiration",
+   "conversivity",
+   "returns to"
+  ],
+  "why": "'a couple of posts ago' is vague; the context does not name or unmistakably identify Conversivity"
+ },
+ {
+  "ref": [
+   "t",
+   "successful-succession",
+   "the-imperative-of-the-occupant-of-the-center",
+   "returns to"
+  ],
+  "why": "vague 'a recent post'; context does not name the text"
+ },
+ {
+  "ref": [
+   "t",
+   "resistance-without-supersovereignty",
+   "the-aesthetic-as-liminally-scenic",
+   "returns to"
+  ],
+  "why": "vague 'more recently, I have proposed'; text not named"
+ },
+ {
+  "ref": [
+   "t",
+   "scenic-technics",
+   "scenic-design-practices",
+   "continues"
+  ],
+  "why": "vague 'over several posts'; context does not name the text"
+ },
+ {
+  "ref": [
+   "t",
+   "petitioning-technology",
+   "in-the-image-towards-an-emulation-economy",
+   "returns to"
+  ],
+  "why": "'a couple of posts back' with no title, and the named text is a month earlier"
+ },
+ {
+  "ref": [
+   "t",
+   "originary-style",
+   "ergodism",
+   "returns to"
+  ],
+  "why": "refers to the concept, not to the earlier text"
+ },
+ {
+  "ref": [
+   "t",
+   "disciplinarity-and-the-center",
+   "media-as-infrastructural-translation",
+   "continues"
+  ],
+  "why": "'To continue' names no earlier text; target not identifiable from the sentence"
+ },
+ {
+  "ref": [
+   "t",
+   "media-as-infrastructural-translation",
+   "originary-calculus",
+   "continues"
+  ],
+  "why": "'the last few posts' is vague; no single text is named or unmistakably identified"
+ },
+ {
+  "ref": [
+   "t",
+   "literature-as-para-data-and-intelligence-exchange-with-the-center",
+   "war-art-bureaucracy-and-other-miscellanies",
+   "returns to"
+  ],
+  "why": "vague 'a few posts back'; text not named"
+ },
+ {
+  "ref": [
+   "t",
+   "options-on-succession",
+   "the-sufficiency-of-singularized-succession-in-perpetuity",
+   "returns to"
+  ],
+  "why": "vague 'I've been speaking of'; no specific earlier text identified"
+ },
+ {
+  "ref": [
+   "t",
+   "options-on-succession",
+   "converting-assets-to-data-tributarianism",
+   "returns to"
+  ],
+  "why": "vague: other posts, no text named"
+ },
+ {
+  "ref": [
+   "t",
+   "back-to-grammar",
+   "programming",
+   "continues"
+  ],
+  "why": "vague 'some recent posts'; the text 'Programming' is not named"
+ },
+ {
+  "ref": [
+   "t",
+   "back-to-grammar",
+   "the-transfer-idiom",
+   "returns to"
+  ],
+  "why": "'I've proposed' refers to the concept, not to a named or identifiable earlier text"
+ },
+ {
+  "ref": [
+   "t",
+   "techno-grammar",
+   "programming",
+   "continues"
+  ],
+  "why": "vague 'recent posts' (plural); the named text is not identified"
+ },
+ {
+  "ref": [
+   "t",
+   "the-longest-most-convoluted-revised-and-thickly-imagined-title-deed-possible-substack",
+   "the-affordances-of-god-continued",
+   "continues"
+  ],
+  "why": "'a recent discussion of the Hebrew Bible' is not named and is two months earlier; not unmistakable"
+ },
+ {
+  "ref": [
+   "t",
+   "the-longest-most-convoluted-revised-and-thickly-imagined-title-deed-possible-substack",
+   "idiomatic-intelligence-and-the-black-box",
+   "returns to"
+  ],
+  "why": "vague \"previously entertained\", no text named"
+ },
+ {
+  "ref": [
+   "t",
+   "learncoin",
+   "singularized-succession-in-perpetuity",
+   "continues"
+  ],
+  "why": "'Back to the question...' names no text; the link to that title is not shown"
+ },
+ {
+  "ref": [
+   "t",
+   "thirdness-and-the-same-sentence",
+   "the-same-sentence",
+   "returns to"
+  ],
+  "why": "uses the concept 'same sentence'; no reference to the earlier text"
+ },
+ {
+  "ref": [
+   "t",
+   "blockchaining-the-center",
+   "thirdness",
+   "cites"
+  ],
+  "why": "'Thirdness' here names the project/company alongside Nomos, not the earlier post as a text"
+ },
+ {
+  "ref": [
+   "t",
+   "universal-translation-machine",
+   "trails-of-liminal-succession",
+   "continues"
+  ],
+  "why": "'a couple of posts back' with no title or link; cannot be tied to the named text"
+ },
+ {
+  "ref": [
+   "t",
+   "on-the-existence-of-world-scenes",
+   "universal-translation-machine",
+   "continues"
+  ],
+  "why": "uses the phrase 'universal translation machine' as a concept; no reference to an earlier text"
+ },
+ {
+  "ref": [
+   "t",
+   "on-the-existence-of-world-scenes",
+   "stacked-presencing",
+   "returns to"
+  ],
+  "why": "refers to the concept and to this text itself, not the earlier post"
+ },
+ {
+  "ref": [
+   "t",
+   "on-credit-and-the-idiom",
+   "universal-translation-machine",
+   "continues"
+  ],
+  "why": "'My last post' on Dec 20, 2024 would be 'On the Existence of World Scenes' (Dec 7), which falls between; dates do not fit Nov 24 text"
+ },
+ {
+  "ref": [
+   "t",
+   "the-thing-that-it-is-toward-a-curriculum-for-the-officer-class",
+   "universal-translation-machine",
+   "continues"
+  ],
+  "why": "vague 'preceding posts'; no text named"
+ },
+ {
+  "ref": [
+   "t",
+   "the-thing-that-it-is-toward-a-curriculum-for-the-officer-class",
+   "stacked-presencing",
+   "cites"
+  ],
+  "why": "refers to an ongoing term, not to the earlier text"
+ },
+ {
+  "ref": [
+   "t",
+   "judaism-as-civilizational-blockchain",
+   "the-palestine-war",
+   "cites"
+  ],
+  "why": "vague 'a previous post'; text not named"
+ },
+ {
+  "ref": [
+   "t",
+   "toward-a-curriculum-for-the-new-officer-class-academy",
+   "the-thing-that-it-is-toward-a-curriculum-for-the-officer-class",
+   "continues"
+  ],
+  "why": "sentence does not refer to the earlier text; 'proposed' Academy is not a reference to it"
+ },
+ {
+  "ref": [
+   "t",
+   "toward-a-curriculum-for-the-new-officer-class-academy",
+   "singularized-succession-in-perpetuity",
+   "returns to"
+  ],
+  "why": "refers to the concept SSIP, not to the earlier text"
+ },
+ {
+  "ref": [
+   "t",
+   "the-problem-of-obedience-revisited",
+   "demand-and-the-grammar-of-desire",
+   "returns to"
+  ],
+  "why": "vague 'I have written of'; text not named"
+ },
+ {
+  "ref": [
+   "t",
+   "the-grammar-of-technology-substack",
+   "originary-debt-credit-succession",
+   "continues"
+  ],
+  "why": "a couple of posts back does not fit a two-month gap; text not named"
+ }
+]

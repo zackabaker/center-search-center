@@ -41,6 +41,7 @@ export default async function TextMapPage({ params }: { params: Promise<{ slug: 
   const out = map.textLinks.filter((l) => l.from === slug);
   const inn = map.textLinks.filter((l) => l.to === slug);
   const mentions = map.mentions.filter((m) => m.slug === slug);
+  const refs = map.references.filter((r) => r.slug === slug);
   const linked = new Set([...out.map((l) => l.to), ...inn.map((l) => l.from)]);
   const near = ((related as Record<string, { slug: string; score: number }[]>)[slug] ?? [])
     .filter((r) => !linked.has(r.slug) && CORE.has(META[r.slug]?.source ?? '')).slice(0, 6);
@@ -81,6 +82,25 @@ export default async function TextMapPage({ params }: { params: Promise<{ slug: 
           </li>
         ))}
       </ul>
+
+      {refs.length > 0 && (
+        <>
+          <h2 className={H2}>Writers and works it takes up</h2>
+          <ul className="mt-3 border-t border-gray-900 dark:border-gray-200">
+            {refs.map((r, i) => (
+              <li key={i} className="py-4 border-b border-gray-200 dark:border-gray-700">
+                <p className="flex flex-wrap items-baseline gap-x-3">
+                  <Link href={`/map/concept/${r.refId}`} prefetch={false} className="font-serif text-lg font-semibold text-gray-900 dark:text-gray-100 hover:text-[var(--accent)]">
+                    {map.concepts.get(r.refId)?.name ?? r.refId}
+                  </Link>
+                  <span className={EYEBROW}>{r.stance}</span>
+                </p>
+                <Sentence slug={slug} sentence={r.sentence} />
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
 
       {near.length > 0 && (
         <>
