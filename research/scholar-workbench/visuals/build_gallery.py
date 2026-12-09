@@ -1,7 +1,5 @@
 """Package the six scholarly visual studies as one offline HTML file."""
 import argparse
-import base64
-import gzip
 import json
 from pathlib import Path
 
@@ -24,13 +22,13 @@ def main():
     studies = []
     for key, name, question, description in VIEWS:
         path = args.panels / (key + ".html")
-        raw = path.read_bytes()
-        compressed = gzip.compress(raw, compresslevel=9, mtime=0)
+        html = path.read_text()
         studies.append(dict(id=key, name=name, question=question, description=description,
-                            page=base64.b64encode(compressed).decode("ascii")))
+                            page=html))
     template = (HERE / "gallery.template.html").read_text()
     assert template.count("__GALLERY_DATA__") == 1
-    args.output.write_text(template.replace("__GALLERY_DATA__", json.dumps(studies, separators=(",", ":"))))
+    data = json.dumps(studies, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    args.output.write_text(template.replace("__GALLERY_DATA__", data))
     print(f"{len(studies)} visual studies, {args.output.stat().st_size:,} bytes")
 
 
