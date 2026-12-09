@@ -21,11 +21,11 @@ $("notes").oninput=()=>{book.notes=$("notes").value;persist()};
 $("download").onclick=()=>{const md=["# Center Study · working reading",book.notes,...book.pins.map(p=>"## "+p.study+" — "+p.title+"\n\n> "+p.quote.replaceAll("\n","\n> ")+"\n\n"+p.url)].join("\n\n");const url=URL.createObjectURL(new Blob([md],{type:"text/markdown"}));const a=item("a","");a.href=url;a.download="center-study-reading.md";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)};
 window.addEventListener("message",e=>{if(e.source!==frame.contentWindow||!selected)return;const d=e.data;if(!d||d.type!=="center-study-pin"||typeof d.quote!=="string"||!d.quote.trim()||d.quote.length>20000||typeof d.url!=="string"||!/^https:\/\/center\.study\/post\/[a-z0-9%_.~/-]+#p-\d+$/i.test(d.url))return;const title=typeof d.title==="string"?d.title.slice(0,500):d.url;
  if(!book.pins.some(p=>p.url===d.url&&p.quote===d.quote&&p.study===selected.name))book.pins.push({study:selected.name,title,url:d.url,quote:d.quote});persist();renderBook();$("status").textContent="Passage saved.";});
-async function show(id){const record=items.find(v=>v.id===id)||items[0],n=++revision;selected=record;
+async function show(id){const record=items.find(v=>v.id===id)||items[0];if(selected?.id===record.id)return;const n=++revision;selected=record;
  for(const [key,b] of buttons)b.setAttribute("aria-pressed",String(key===record.id));
  $("question").textContent=record.question;$("description").textContent=record.description;frame.title=record.name;
  try{if(!cache.has(record.id)){const bytes=Uint8Array.from(atob(record.page),ch=>ch.charCodeAt(0));const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));cache.set(record.id,await new Response(stream).text())}
- if(n===revision){frame.removeAttribute("data-ready");frame.onload=()=>{if(n===revision)frame.dataset.ready=record.id};frame.srcdoc=cache.get(record.id)}}catch{$("description").textContent="Open in a current browser with gzip decompression support."}}
+ if(n===revision){frame.srcdoc=cache.get(record.id).replace(/<html\b/i,'<html data-visual-study="'+record.id+'"');frame.dataset.ready=record.id}}catch{$("description").textContent="Open in a current browser with gzip decompression support."}}
 for(const record of items){const b=item("button",record.name);b.type="button";b.onclick=()=>{location.hash=record.id};$("views").append(b);buttons.set(record.id,b)}
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));renderBook();show(location.hash.slice(1));
 </script></body></html>

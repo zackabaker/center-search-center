@@ -18,11 +18,12 @@ async function main() {
       page.on('pageerror', error => console.error('Browser error', error.message));
       await page.goto(pathToFileURL(path.resolve(source)).href);
       for (const [index,id] of urls.entries()) {
+        console.log('Checking', device, id);
         const nav = page.locator('#views button').nth(index);
         await nav.click();
         await page.waitForFunction(chosen => document.querySelector('#panel').dataset.ready === chosen, id);
         const inner = page.frameLocator('#panel');
-        const demo = inner.locator('[data-demo]:visible').first();
+        const demo = inner.locator('html[data-visual-study='+id+'] [data-demo]:visible').first();
         await demo.waitFor();
         const dimensions = await inner.locator('html').evaluate(el => [window.innerWidth, el.scrollWidth]);
         if (dimensions[1] > dimensions[0] + 3) throw Error(id+' overflows '+device+': '+dimensions.join('/'));
