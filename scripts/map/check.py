@@ -41,6 +41,9 @@ def main(work):
     for c in concepts.values():
         for n in [c['id'], c['name'], *c.get('spellings', [])]: by_key.setdefault(key(n), c['id'])
 
+    ref_by_key = {key(c['name']): c['id'] for c in concepts.values() if c.get('kind') in ('person', 'work')}
+    by_key = {k: v for k, v in by_key.items() if concepts[v].get('kind') not in ('person', 'work')}
+
     def concept_id(name, slug, sentence, create):
         k = key(name)
         if not k: return None
@@ -62,6 +65,7 @@ def main(work):
     mentions = [m for m in read_jsonl(f'{OUT}/mentions.jsonl') if m['slug'] not in redone]
     tlinks = [l for l in read_jsonl(f'{OUT}/text-links.jsonl') if l['from'] not in redone]
     clinks = [l for l in read_jsonl(f'{OUT}/concept-links.jsonl') if l['slug'] not in redone]
+    refs = [r for r in read_jsonl(f'{OUT}/references.jsonl') if r['slug'] not in redone]
     kept = dropped = 0; why = {}
     def drop(reason):
         nonlocal dropped; dropped += 1; why[reason] = why.get(reason, 0) + 1
@@ -92,6 +96,21 @@ def main(work):
             if not a or not b or a == b: drop('concept link: concept not known'); continue
             clinks.append({'a': a, 'b': b, 'kind': x['kind'], 'slug': slug, 'how': 'stated', 'sentence': flat(x['sentence'])}); kept += 1
 
+    # thinkers and works a text engages with: kept as concepts of kind person / work
+        for x in t.get('references', []):
+            if x.get('kind') not in ('person', 'work') or x.get('stance') not in ('builds on', 'argues with', 'discusses'): drop('reference: bad kind'); continue
+            if not has(slug, x.get('sentence', '')): drop('reference: sentence not in text'); continue
+            name = re.sub(r'\s+', ' ', x.get('name', '')).strip()
+            k = key(name)
+            if not k or len(name) > 120: drop('reference: no usable name'); continue
+            rid = ref_by_key.get(k)
+            if not rid:
+                rid = ('p-' if x['kind'] == 'person' else 'w-') + slugify(name)
+                ref_by_key[k] = rid
+                concepts[rid] = {'id': rid, 'name': name, 'spellings': [], 'kind': x['kind'], 'seed': False}
+                if x['kind'] == 'work' and x.get('author'): concepts[rid]['author'] = x['author'].strip()
+            refs.append({'refId': rid, 'slug': slug, 'stance': x['stance'], 'sentence': flat(x['sentence'])}); kept += 1
+
     # first use and definition, from the records themselves (earliest by date)
     order = lambda m: date_key(posts[m['slug']].get('date'))
     for c in concepts.values(): c.pop('firstUse', None); c.pop('definition', None)
@@ -102,8 +121,15 @@ def main(work):
             c['firstUse'] = {'slug': m['slug'], 'date': posts[m['slug']].get('date') or '', 'sentence': m['sentence']}
         if m['role'] == 'defines' and 'definition' not in c:
             c['definition'] = {'slug': m['slug'], 'sentence': m['sentence']}
-    used = {m['conceptId'] for m in mentions} | {l['a'] for l in clinks} | {l['b'] for l in clinks}
+    used = {m['conceptId'] for m in mentions} | {l['a'] for l in clinks} | {l['b'] for l in clinks} | {r['refId'] for r in refs}
+    in_texts = {}
+    for m in mentions: in_texts.setdefault(m['conceptId'], set()).add(m['slug'])
+    for r in refs: in_texts.setdefault(r['refId'], set()).add(r['slug'])
     concept_rows = [c for c in concepts.values() if c['id'] in used]
+    for c in concept_rows:
+        c['texts'] = len(in_texts.get(c['id'], ()))
+        # a concept the readers proposed shows only once two texts work on it (owner, 2026-12-08)
+        c['shown'] = bool(c.get('seed')) or c['texts'] >= 2
 
     old_texts = {t['slug']: t for t in read_jsonl(f'{OUT}/texts.jsonl')}
     for slug in redone:
@@ -118,8 +144,9 @@ def main(work):
     write_jsonl(f'{OUT}/mentions.jsonl', mentions)
     write_jsonl(f'{OUT}/text-links.jsonl', tlinks)
     write_jsonl(f'{OUT}/concept-links.jsonl', clinks)
+    write_jsonl(f'{OUT}/references.jsonl', refs)
     run = {'date': datetime.date.today().isoformat(), 'textsRead': len(redone), 'kept': kept, 'dropped': dropped, 'droppedWhy': why,
-           'tables': {'texts': len(texts), 'concepts': len(concept_rows), 'mentions': len(mentions), 'textLinks': len(tlinks), 'conceptLinks': len(clinks)}}
+           'tables': {'texts': len(texts), 'concepts': len(concept_rows), 'mentions': len(mentions), 'textLinks': len(tlinks), 'conceptLinks': len(clinks), 'references': len(refs)}}
     with open(f'{OUT}/runs.jsonl', 'a') as f: f.write(json.dumps(run) + '\n')
     print(json.dumps(run, indent=1))
 

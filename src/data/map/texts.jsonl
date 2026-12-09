@@ -1,60 +1,708 @@
+{"slug": "quantity", "title": "Quantity", "date": "Jun 2006", "source": "gablog", "layer": "core", "contentHash": "ffc3d91f50a75e34"}
+{"slug": "introductory", "title": "Introductory", "date": "Jun 2006", "source": "gablog", "layer": "core", "contentHash": "bb3e2ae5d4e02fa1"}
+{"slug": "ga-as-the-thinking-of-the-center", "title": "GA as the Thinking of the Center", "date": "Jun 2006", "source": "gablog", "layer": "core", "contentHash": "908e93ca3d92b48a"}
 {"slug": "desecration", "title": "Desecration", "date": "Jun 2006", "source": "gablog", "layer": "core", "contentHash": "a21604d362988b35"}
+{"slug": "how-the-west-was-lost", "title": "How the West Was Lost", "date": "Jul 2006", "source": "gablog", "layer": "core", "contentHash": "708d5e0a5d3eed7c"}
+{"slug": "darkest-just-before-the-dawn", "title": "Darkest Just before the Dawn?", "date": "Jul 2006", "source": "gablog", "layer": "core", "contentHash": "513f3a5c1bfdc87b"}
+{"slug": "hostages", "title": "Hostages", "date": "Jul 2006", "source": "gablog", "layer": "core", "contentHash": "ec2cd3ac39b04d3d"}
+{"slug": "the-free-exchange-of-ideas", "title": "The Free Exchange of Ideas", "date": "Jul 2006", "source": "gablog", "layer": "core", "contentHash": "108d25cabcb4bf3c"}
+{"slug": "postmodernity-as-white-guilt-michael-haneke-s-cach-first-impressions", "title": "Postmodernity as White Guilt: Michael Haneke’s Caché (first impressions)", "date": "Jul 2006", "source": "gablog", "layer": "core", "contentHash": "ceb07ba1084de941"}
+{"slug": "the-9-11-event", "title": "The 9/11 Event", "date": "Jul 2006", "source": "gablog", "layer": "core", "contentHash": "48c79750c3d7238a"}
+{"slug": "no-elephants-around-here", "title": "No elephants around here!", "date": "Jul 2006", "source": "gablog", "layer": "core", "contentHash": "487cb285b3d17d28"}
+{"slug": "the-clash-of-the-clash-of-civilizations", "title": "The Clash of the Clash of Civilizations", "date": "Jul 2006", "source": "gablog", "layer": "core", "contentHash": "62f860c6b50e9a5c"}
+{"slug": "podhoretz", "title": "Podhoretz", "date": "Aug 2006", "source": "gablog", "layer": "core", "contentHash": "18b1257ba6f12a26"}
+{"slug": "chronicle-338-the-final-conflict", "title": "Chronicle 338 – The Final Conflict", "date": "Aug 2006", "source": "gablog", "layer": "core", "contentHash": "5687114a8a86ebf0"}
+{"slug": "white-guilt-meets-the-aztecs", "title": "White Guilt Meets the Aztecs", "date": "Aug 2006", "source": "gablog", "layer": "core", "contentHash": "05872b614113cbbb"}
+{"slug": "ending-white-guilt", "title": "Ending White Guilt", "date": "Aug 2006", "source": "gablog", "layer": "core", "contentHash": "a71a56dc5061ee71"}
+{"slug": "the-anti-white-guilt-coalition", "title": "The Anti-White Guilt Coalition", "date": "Aug 2006", "source": "gablog", "layer": "core", "contentHash": "45ca39eae1f3e8d8"}
+{"slug": "the-forms-of-the-war", "title": "The forms of the war", "date": "Sep 2006", "source": "gablog", "layer": "core", "contentHash": "b687f760d59e4760"}
+{"slug": "engaging-the-other", "title": "Engaging the Other", "date": "Sep 2006", "source": "gablog", "layer": "core", "contentHash": "5300cce80f747fba"}
+{"slug": "on-conversion", "title": "On Conversion", "date": "Oct 2006", "source": "gablog", "layer": "core", "contentHash": "247f5b54a0791ce2"}
 {"slug": "the-coming-sparagmos", "title": "The Coming Sparagmos?", "date": "Oct 2006", "source": "gablog", "layer": "core", "contentHash": "992313342128b2a4"}
+{"slug": "on-deferral", "title": "On Deferral", "date": "Oct 2006", "source": "gablog", "layer": "core", "contentHash": "03e28aae7323c8cf"}
+{"slug": "the-bush-doctrine-r-i-p", "title": "The Bush Doctrine, R.I.P.", "date": "Nov 2006", "source": "gablog", "layer": "core", "contentHash": "47e090afa7a01397"}
+{"slug": "no-enemies-on-the-left", "title": "No enemies on the Left", "date": "Dec 2006", "source": "gablog", "layer": "core", "contentHash": "e072c1cf4643e35e"}
+{"slug": "for-a-jew-crusader-alliance", "title": "For a Jew-Crusader Alliance", "date": "Dec 2006", "source": "gablog", "layer": "core", "contentHash": "789f578e9b6895e7"}
+{"slug": "fr-re-jacques-a-chronicle-about-derrida-and-ga", "title": "Frère Jacques: a Chronicle about Derrida and GA", "date": "Dec 2006", "source": "gablog", "layer": "core", "contentHash": "c5ecefa26326defb"}
+{"slug": "where-we-are", "title": "Where we are", "date": "Dec 2006", "source": "gablog", "layer": "core", "contentHash": "86bccfb964aba517"}
+{"slug": "a-little-more-ga-in-the-public-sphere", "title": "A little more GA in the public sphere", "date": "Dec 2006", "source": "gablog", "layer": "core", "contentHash": "4ccd84ae2cc16ee1"}
+{"slug": "post-9-11-epistemology", "title": "Post-9/11 Epistemology", "date": "Dec 2006", "source": "gablog", "layer": "core", "contentHash": "f6c9684cc3a2e126"}
+{"slug": "constitutionalism-political-thinking-center", "title": "Constitutionalism: A Political Thinking of the Center (Adam Katz)", "date": "Jan 2007", "source": "pdf", "layer": "core", "contentHash": "f0872be1f6d6b2c4"}
+{"slug": "constitutionalism-and-the-global-intifada-an-essay-on-originary-political-thinki", "title": "Constitutionalism and the Global Intifada: An Essay on Originary Political Thinking", "date": "Feb 2007", "source": "gablog", "layer": "core", "contentHash": "43c94b67c9d6571d"}
+{"slug": "gans-katz-on-white-guilt", "title": "Gans & Katz on White Guilt", "date": "Mar 2007", "source": "gablog", "layer": "core", "contentHash": "54d316e3d17577d0"}
+{"slug": "what-is-originary", "title": "What is originary?", "date": "Apr 2007", "source": "gablog", "layer": "core", "contentHash": "f58de96caf71d110"}
+{"slug": "chronicle-344-right-and-left", "title": "Chronicle 344, ‘Right and Left’", "date": "May 2007", "source": "gablog", "layer": "core", "contentHash": "02f54d5addec1f6e"}
+{"slug": "calculus-of-covenants-fifth-generation-warfare", "title": "A Calculus of Covenants; or, Fifth Generation Warfare (Adam Katz)", "date": "May 2007", "source": "pdf", "layer": "core", "contentHash": "4f6532e23da02b34"}
+{"slug": "chronicle-346-thoughts-on-originary-narrative", "title": "Chronicle 346: Thoughts on Originary Narrative", "date": "May 2007", "source": "gablog", "layer": "core", "contentHash": "a472f8ee67082282"}
+{"slug": "chronicle-345-tragedy-and-christianity-minimal-and-maximal-faith", "title": "Chronicle 345: Tragedy and Christianity: Minimal and Maximal Faith", "date": "May 2007", "source": "gablog", "layer": "core", "contentHash": "0d58986d772a01da"}
+{"slug": "no-longer-raining-on-the-just-and-unjust-alike", "title": "No longer raining on the just and unjust alike", "date": "May 2007", "source": "gablog", "layer": "core", "contentHash": "2c6a8a7c6a704938"}
+{"slug": "incarnations-of-evangelicism-avatars-of-a-new-modernity", "title": "Incarnations of Evangelicism: Avatars of a New Modernity", "date": "Jul 2007", "source": "gablog", "layer": "core", "contentHash": "505814545146f686"}
+{"slug": "chronicle-348-the-four-freedoms", "title": "Chronicle 348 – The Four Freedoms", "date": "Sep 2007", "source": "gablog", "layer": "core", "contentHash": "aa62603399467f22"}
+{"slug": "victimary-statements-statements-of-the-center", "title": "Victimary Statements; Statements of the Center", "date": "Oct 2007", "source": "gablog", "layer": "core", "contentHash": "670f468459141a70"}
+{"slug": "witness-protection-or-the-post-romantic-individual", "title": "Witness Protection, or the Post Romantic Individual", "date": "Oct 2007", "source": "gablog", "layer": "core", "contentHash": "48c365ede22272fe"}
+{"slug": "god-s-eternal-word-is-human-freedom", "title": "God’s Eternal Word is Human Freedom", "date": "Oct 2007", "source": "gablog", "layer": "core", "contentHash": "f696bd6586d40892"}
+{"slug": "tribes-of-terror", "title": "Tribes of Terror", "date": "Nov 2007", "source": "gablog", "layer": "core", "contentHash": "e0bae28e2ef087c6"}
+{"slug": "originary-grammar-and-political-transparency", "title": "Originary Grammar and Political Transparency", "date": "Nov 2007", "source": "gablog", "layer": "core", "contentHash": "c10996fd681c482d"}
+{"slug": "political-syntax-i-mythical-and-legal-declaratives", "title": "Political Syntax I: Mythical and Legal Declaratives", "date": "Dec 2007", "source": "gablog", "layer": "core", "contentHash": "27568719faf7ba71"}
+{"slug": "the-global-civil-war-of-position", "title": "The Global Civil War of Position", "date": "Dec 2007", "source": "gablog", "layer": "core", "contentHash": "48e01661c21fed2d"}
+{"slug": "chronicle-353-a-new-way-of-thinking", "title": "Chronicle 353 – A New Way of Thinking", "date": "Jan 2008", "source": "gablog", "layer": "core", "contentHash": "a8c150b38b828c2c"}
+{"slug": "covenant-zone", "title": "Covenant Zone", "date": "Jan 2008", "source": "gablog", "layer": "core", "contentHash": "daf64e1943014c57"}
+{"slug": "political-syntax-iii-and-originary-thinking", "title": "Political Syntax (III) and Originary Thinking", "date": "Jan 2008", "source": "gablog", "layer": "core", "contentHash": "369ed67ca57a67d9"}
+{"slug": "the-post-romantic-individual", "title": "The Post-Romantic Individual", "date": "Jan 2008", "source": "gablog", "layer": "core", "contentHash": "2feec5ed75b50067"}
+{"slug": "political-syntax-ii-generative-declaratives", "title": "Political Syntax II: Generative Declaratives", "date": "Jan 2008", "source": "gablog", "layer": "core", "contentHash": "2b5d2122cd30d48b"}
 {"slug": "composition-pedagogy", "title": "Composition Pedagogy", "date": "Mar 2008", "source": "gablog", "layer": "core", "contentHash": "50d7250be68a29b4"}
+{"slug": "chronicles-354-355", "title": "Chronicles 354 & 355", "date": "Mar 2008", "source": "gablog", "layer": "core", "contentHash": "3bbd2e781c667903"}
+{"slug": "anthropoetics-marginalist-politics", "title": "Marginalist Politics, Political Grammar (Adam Katz)", "date": "Jun 2008", "source": "pdf", "layer": "core", "contentHash": "a8a5fb9b0e44ad5b"}
+{"slug": "latest-chronicles-358-361", "title": "Latest Chronicles: 358 – 361", "date": "Aug 2008", "source": "gablog", "layer": "core", "contentHash": "62467c12179b71ad"}
+{"slug": "samples-of-originary-political-thinking-i-habits-and-maxims", "title": "Samples of Originary Political Thinking I: Habits and Maxims", "date": "Sep 2008", "source": "gablog", "layer": "core", "contentHash": "79f98c9981479b1b"}
+{"slug": "the-market-and-disinterest", "title": "The Market and Disinterest", "date": "Oct 2008", "source": "gablog", "layer": "core", "contentHash": "95c1c2900ce1ab7e"}
+{"slug": "more-on-the-election-from-an-originary-thinker", "title": "More on the Election from an Originary Thinker", "date": "Nov 2008", "source": "gablog", "layer": "core", "contentHash": "f0de5fb70a36d615"}
+{"slug": "one-originary-thinker-s-account-of-the-u-s-election", "title": "One Originary Thinker’s Account of the U.S. Election", "date": "Nov 2008", "source": "gablog", "layer": "core", "contentHash": "72b07cde3864c8ef"}
+{"slug": "victimary-modernity-and-covenantal-modernity", "title": "Victimary Modernity and Covenantal Modernity", "date": "Nov 2008", "source": "gablog", "layer": "core", "contentHash": "255efed2a88aee4c"}
+{"slug": "conservative-rule-as-exceptionally-normal-and-normally-exceptional", "title": "Conservative Rule as Exceptionally Normal and Normally Exceptional", "date": "Nov 2008", "source": "gablog", "layer": "core", "contentHash": "8d107a2fc8d36822"}
+{"slug": "subtle-and-irreversible", "title": "Subtle and Irreversible", "date": "Nov 2008", "source": "gablog", "layer": "core", "contentHash": "dd116e3e2b0f363a"}
+{"slug": "everyone-s-happy", "title": "Everyone’s Happy!", "date": "Nov 2008", "source": "gablog", "layer": "core", "contentHash": "b12a498185d6781e"}
+{"slug": "barack-obama-the-greatest-president-ever", "title": "Barack Obama, the Greatest President Ever!", "date": "Nov 2008", "source": "gablog", "layer": "core", "contentHash": "9f7e373ab5dfcf98"}
+{"slug": "taking-the-victimary-measure", "title": "Taking the Victimary Measure", "date": "Dec 2008", "source": "gablog", "layer": "core", "contentHash": "95d75b23664e86a1"}
 {"slug": "reality-and-its-constructions", "title": "Reality and Its Constructions", "date": "Dec 2008", "source": "gablog", "layer": "core", "contentHash": "b34c382d06c9250e"}
+{"slug": "assignments-for-president-obama", "title": "Assignments for President Obama", "date": "Jan 2009", "source": "gablog", "layer": "core", "contentHash": "8607f32d0abc607b"}
+{"slug": "new-blog", "title": "New blog", "date": "Jan 2009", "source": "gablog", "layer": "core", "contentHash": "9630b5a629347293"}
+{"slug": "originary-grammar", "title": "originary grammar", "date": "Mar 2009", "source": "gablog", "layer": "core", "contentHash": "15706e2acd867fe5"}
+{"slug": "habits-error-assignments", "title": "Habits, Error, Assignments", "date": "Mar 2009", "source": "gablog", "layer": "core", "contentHash": "322e5389c3b328e2"}
+{"slug": "originary-grammar-and-post-sacrificial-semiotic-agency", "title": "Originary Grammar and Post-Sacrificial Semiotic Agency", "date": "Mar 2009", "source": "gablog", "layer": "core", "contentHash": "23da7d2a6d379084"}
+{"slug": "syntactic-entanglements", "title": "Syntactic entanglements", "date": "Apr 2009", "source": "gablog", "layer": "core", "contentHash": "efdf2901bd58d9ee"}
+{"slug": "representation", "title": "Representation", "date": "Apr 2009", "source": "gablog", "layer": "core", "contentHash": "dffa0ac2b4c5dc7f"}
+{"slug": "basics", "title": "Basics", "date": "Apr 2009", "source": "gablog", "layer": "core", "contentHash": "e575e997c0724f2f"}
+{"slug": "habit-and-errors-and-composition", "title": "Habit and Errors and Composition (Adam Katz)", "date": "Apr 2009", "source": "pdf", "layer": "core", "contentHash": "6b877c4ee75e7678"}
+{"slug": "below-the-threshold", "title": "Below the Threshold", "date": "May 2009", "source": "gablog", "layer": "core", "contentHash": "6d1cf1100eff9b8f"}
 {"slug": "competence", "title": "Competence", "date": "May 2009", "source": "gablog", "layer": "core", "contentHash": "93784de2062e9158"}
+{"slug": "obama-s-symmetries", "title": "Obama’s Symmetries", "date": "Jun 2009", "source": "gablog", "layer": "core", "contentHash": "3c6cfe18d10b6d5e"}
+{"slug": "indicative-culture-katz", "title": "Indicative Culture (Adam Katz)", "date": "Jun 2009", "source": "pdf", "layer": "core", "contentHash": "238f470a34cb9507"}
+{"slug": "futurity-and-presence", "title": "Futurity and Presence", "date": "Jun 2009", "source": "gablog", "layer": "core", "contentHash": "22203f4e51496c45"}
+{"slug": "the-holy-grammar-of-presence", "title": "The Holy Grammar of Presence", "date": "Jun 2009", "source": "gablog", "layer": "core", "contentHash": "231d0efc0b088f32"}
+{"slug": "idioms-of-inquiry", "title": "Idioms of Inquiry", "date": "Jul 2009", "source": "gablog", "layer": "core", "contentHash": "0979484bd04702ec"}
+{"slug": "between-knowledge-and-sacrifice-what-to-do-with-michael-jackson", "title": "Between knowledge and sacrifice: what to do with Michael Jackson?", "date": "Jul 2009", "source": "gablog", "layer": "core", "contentHash": "d06068c9748336c4"}
+{"slug": "beginnings-in-the-middle-presence-and-the-infinitesimal", "title": "Beginnings in the Middle: Presence and the Infinitesimal", "date": "Aug 2009", "source": "gablog", "layer": "core", "contentHash": "e1f170ec65478a63"}
+{"slug": "why-the-law-is-enough", "title": "Why the Law is Enough", "date": "Aug 2009", "source": "gablog", "layer": "core", "contentHash": "880c5cd124cc2db0"}
+{"slug": "the-economic-imperative", "title": "The Economic Imperative", "date": "Aug 2009", "source": "gablog", "layer": "core", "contentHash": "4596fa37c324c500"}
 {"slug": "idioms-of-inquiry-katz", "title": "Another Version of \"Idioms of Inquiry\" Despite the Changed Title (Adam Katz)", "date": "Aug 2009", "source": "pdf", "layer": "core", "contentHash": "4fffdd8a37d61772"}
+{"slug": "popular-culture", "title": "Popular Culture", "date": "Sep 2009", "source": "gablog", "layer": "core", "contentHash": "621e33076dd09dc7"}
+{"slug": "hunters-and-craftsmen", "title": "Hunters and Craftsmen", "date": "Sep 2009", "source": "gablog", "layer": "core", "contentHash": "5c2d953a156fcac8"}
+{"slug": "common-sense", "title": "Common Sense", "date": "Oct 2009", "source": "gablog", "layer": "core", "contentHash": "ef93f8e5ed4b61c5"}
+{"slug": "the-political-economy-of-freedom-and-sovereignty", "title": "The Political Economy of Freedom and Sovereignty", "date": "Oct 2009", "source": "gablog", "layer": "core", "contentHash": "c4a4dab7ac7c3933"}
+{"slug": "political-marginalism-originary-grammar-cultural-generativity", "title": "Political Marginalism, Originary Grammar, Cultural Generativity", "date": "Nov 2009", "source": "gablog", "layer": "core", "contentHash": "51fca59c732fa416"}
+{"slug": "reflections-on-political-economy-from-firstness-to-thirdness", "title": "Reflections on Political Economy from Firstness to Thirdness", "date": "Nov 2009", "source": "gablog", "layer": "core", "contentHash": "3eb4521108a3e58c"}
+{"slug": "more-problems-in-the-concept-of-imitation", "title": "More problems in the concept of imitation", "date": "Dec 2009", "source": "gablog", "layer": "core", "contentHash": "c50266afcbddb235"}
+{"slug": "classicism-romanticism-and-marginalism-problems-in-the-concept-of-imitation", "title": "Classicism, Romanticism and Marginalism: Problems in the Concept of Imitation", "date": "Dec 2009", "source": "gablog", "layer": "core", "contentHash": "83ea217671f62e9c"}
+{"slug": "the-grammar-of-desire-and-resentment", "title": "The Grammar of Desire and Resentment", "date": "Dec 2009", "source": "gablog", "layer": "core", "contentHash": "1203022c423d2f34"}
+{"slug": "oupopo-a-preliminary-political-combinatorial", "title": "Oupopo: A Preliminary Political Combinatorial", "date": "Jan 2010", "source": "gablog", "layer": "core", "contentHash": "cc2e6ec88b9eaaf8"}
+{"slug": "a-minimal-rule-for-political-discourse", "title": "A Minimal Rule for Political Discourse", "date": "Jan 2010", "source": "gablog", "layer": "core", "contentHash": "26b6b387e7539f1d"}
+{"slug": "the-grammar-of-the-political-economy-of-media", "title": "The Grammar of the Political Economy of Media", "date": "Jan 2010", "source": "gablog", "layer": "core", "contentHash": "2f83bb7f2b075f6e"}
 {"slug": "rendering-is-the-stay-of-frenzy-ou-ga-po", "title": "Rendering is the Stay of Frenzy: Ou-GA-po", "date": "Jan 2010", "source": "gablog", "layer": "core", "contentHash": "ec4895a0f4008122"}
+{"slug": "gasc-2010-website", "title": "GASC 2010 Website", "date": "Feb 2010", "source": "gablog", "layer": "core", "contentHash": "ce55304cef4c0d8f"}
+{"slug": "that-80s-left", "title": "That 80s Left", "date": "Feb 2010", "source": "gablog", "layer": "core", "contentHash": "039be4f803202208"}
+{"slug": "more-thoughts-on-minimal-secessionism", "title": "More thoughts on minimal secessionism", "date": "Feb 2010", "source": "gablog", "layer": "core", "contentHash": "c3402bdedcedbc9b"}
+{"slug": "the-mistake-of-liberal-democracy", "title": "The Mistake of Liberal Democracy", "date": "Feb 2010", "source": "gablog", "layer": "core", "contentHash": "66b34b7300872520"}
+{"slug": "marginalism-as-minimal-secession", "title": "Marginalism as Minimal Secession", "date": "Feb 2010", "source": "gablog", "layer": "core", "contentHash": "16f9a89b5cc15cf9"}
+{"slug": "anti-humanism", "title": "Anti-humanism", "date": "Mar 2010", "source": "gablog", "layer": "core", "contentHash": "525d647c69e05e9c"}
+{"slug": "imperativity", "title": "Imperativity", "date": "Mar 2010", "source": "gablog", "layer": "core", "contentHash": "d37aeb0396f1f6c7"}
+{"slug": "a-brief-addendum-to-the-mistake-of-liberal-democracy", "title": "A Brief Addendum to “The Mistake of Liberal Democracy”", "date": "Mar 2010", "source": "gablog", "layer": "core", "contentHash": "c948390d6ca2159b"}
+{"slug": "some-thoughts-on-the-democrats-victory-on-health-care-with-obama-s-intifada-agai", "title": "Some thoughts on the Democrats’ victory on health care (with Obama’s intifada against Israel in mind as well)", "date": "Mar 2010", "source": "gablog", "layer": "core", "contentHash": "ec42dbde18b6dfce"}
+{"slug": "new-blog-1", "title": "New Blog", "date": "Mar 2010", "source": "gablog", "layer": "core", "contentHash": "765598cd4c56e13b"}
+{"slug": "pre-existing-conditions", "title": "Pre-existing Conditions", "date": "Mar 2010", "source": "gablog", "layer": "core", "contentHash": "335bed270087325d"}
+{"slug": "anthropoetics-from-habit-to-maxim", "title": "From Habit to Maxim: Gertrude Stein and Originary Language (Adam Katz)", "date": "Mar 2010", "source": "pdf", "layer": "core", "contentHash": "e520702eaaf92822"}
+{"slug": "gasc-2010-update", "title": "GASC 2010 Update", "date": "Mar 2010", "source": "gablog", "layer": "core", "contentHash": "56fc23bcd8a2d9f9"}
+{"slug": "anthropoetics-spring-issue-15-2-now-available-http-www-anthropoetics-ucla-edu-ap", "title": "Anthropoetics’ Spring issue 15:2 now available! http://www.anthropoetics.ucla.edu/ap1502/index.htm", "date": "Apr 2010", "source": "gablog", "layer": "core", "contentHash": "3f37b73b7d0409af"}
+{"slug": "gasc-2010-update-1", "title": "GASC 2010 Update", "date": "Apr 2010", "source": "gablog", "layer": "core", "contentHash": "8b126d5a68d3ea8b"}
+{"slug": "the-right-of-the-idiom-part-1", "title": "The Right of the Idiom: Part 1", "date": "Apr 2010", "source": "gablog", "layer": "core", "contentHash": "3dd843bb39e4b511"}
+{"slug": "victimary-progressivism", "title": "victimary progressivism", "date": "Apr 2010", "source": "gablog", "layer": "core", "contentHash": "132e8760615e4fbb"}
+{"slug": "the-right-of-the-idiom-continued", "title": "The Right of the Idiom, continued", "date": "Apr 2010", "source": "gablog", "layer": "core", "contentHash": "df289e03ea35b612"}
+{"slug": "zombies-again", "title": "zombies again", "date": "May 2010", "source": "gablog", "layer": "core", "contentHash": "9f852510b5022004"}
+{"slug": "the-right-of-the-idiom-continued-addendum", "title": "The Right of the Idiom continued, addendum", "date": "May 2010", "source": "gablog", "layer": "core", "contentHash": "dccbeb03640be5ab"}
+{"slug": "zombies", "title": "zombies", "date": "May 2010", "source": "gablog", "layer": "core", "contentHash": "21e46f03415c41b8"}
+{"slug": "zombie-post", "title": "zombie post", "date": "May 2010", "source": "gablog", "layer": "core", "contentHash": "c72aef1b17a22693"}
+{"slug": "gasc-2010-update-2", "title": "GASC 2010 Update", "date": "May 2010", "source": "gablog", "layer": "core", "contentHash": "af50529a384146d6"}
 {"slug": "anti-semitism-and-the-victimary-era", "title": "Anti-semitism and the Victimary Era", "date": "May 2010", "source": "gablog", "layer": "core", "contentHash": "1a92e4dd931ffdbd"}
+{"slug": "the-right-of-the-idiom-3", "title": "The Right of the Idiom, 3", "date": "Jul 2010", "source": "gablog", "layer": "core", "contentHash": "40588ea546c14461"}
+{"slug": "the-right-of-the-idiom-2", "title": "The Right of the Idiom, 2", "date": "Jul 2010", "source": "gablog", "layer": "core", "contentHash": "bfe133a4ce4265cb"}
+{"slug": "anti-semitism", "title": "Anti-Semitism", "date": "Aug 2010", "source": "gablog", "layer": "core", "contentHash": "ed2ee227a5a00572"}
+{"slug": "the-right-of-the-idiom-yet-again", "title": "The Right of the Idiom, Yet Again", "date": "Sep 2010", "source": "gablog", "layer": "core", "contentHash": "1e9214355d90dff3"}
+{"slug": "islamovictimism", "title": "Islamovictimism", "date": "Sep 2010", "source": "gablog", "layer": "core", "contentHash": "7cf50e3f39bb3ad8"}
+{"slug": "anthropoetics-originary-mistakenness", "title": "Originary Mistakenness, Defilement and Modernity (Adam Katz)", "date": "Sep 2010", "source": "pdf", "layer": "core", "contentHash": "fa77459c566e40b3"}
+{"slug": "a-sapir-katz-hypothesis", "title": "A Sapir-Katz Hypothesis", "date": "Oct 2010", "source": "gablog", "layer": "core", "contentHash": "f23c52f0bdfaedef"}
+{"slug": "self-evidency", "title": "Self-Evidency", "date": "Oct 2010", "source": "gablog", "layer": "core", "contentHash": "db0ac959ae990b16"}
+{"slug": "the-rights-of-the-anyown-2-the-idioms-of-the-anyown", "title": "The Rights of the Anyown 2: The Idioms of the Anyown", "date": "Nov 2010", "source": "gablog", "layer": "core", "contentHash": "2d7563984e82b099"}
+{"slug": "the-rights-of-the-anyown-1-a-politics-of-redemption", "title": "The Rights of the Anyown 1: A Politics of Redemption", "date": "Nov 2010", "source": "gablog", "layer": "core", "contentHash": "a00fcce8394568f9"}
 {"slug": "sarah-palin-anyown-and-the-constitutional-reformation", "title": "Sarah Palin, Anyown, and the Constitutional Reformation", "date": "Dec 2010", "source": "gablog", "layer": "core", "contentHash": "7e0a82f8653a8ef0"}
+{"slug": "language-inquiry", "title": "Language, Inquiry", "date": "Dec 2010", "source": "gablog", "layer": "core", "contentHash": "80345a4b183eb6cd"}
+{"slug": "obama-and-palin-opposing-anthropologies", "title": "Obama and Palin: Opposing Anthropologies", "date": "Jan 2011", "source": "gablog", "layer": "core", "contentHash": "a8a131b0b3d38054"}
+{"slug": "madison-not-cairo", "title": "Madison, not Cairo", "date": "Mar 2011", "source": "gablog", "layer": "core", "contentHash": "17aa35b748370a7f"}
+{"slug": "health-care", "title": "Health Care", "date": "May 2011", "source": "gablog", "layer": "core", "contentHash": "cddd8ac4ae17b7df"}
+{"slug": "post-millennialism-and-originary-grammar", "title": "Post-millennialism and Originary Grammar", "date": "Jul 2011", "source": "gablog", "layer": "core", "contentHash": "7a6184ceaf40a7fa"}
+{"slug": "a-little-social-theory", "title": "A Little Social Theory", "date": "Aug 2011", "source": "gablog", "layer": "core", "contentHash": "8121ccf0e6c0a5e6"}
+{"slug": "save-the-pretzels-for-the-gas-jets", "title": "Save the Pretzels for the Gas Jets", "date": "Sep 2011", "source": "gablog", "layer": "core", "contentHash": "66625828491744e7"}
+{"slug": "exodus-from-the-dead-end-of-history", "title": "Exodus from the Dead End of History", "date": "Sep 2011", "source": "gablog", "layer": "core", "contentHash": "1442c2b8f039e840"}
+{"slug": "exodus-from-the-dead-end-of-history-2", "title": "Exodus from the Dead End of History, 2", "date": "Sep 2011", "source": "gablog", "layer": "core", "contentHash": "c77c450cf7198aa3"}
+{"slug": "economism", "title": "Economism", "date": "Nov 2011", "source": "gablog", "layer": "core", "contentHash": "2e4cf855a61d3aae"}
+{"slug": "a-note-on-ows", "title": "A Note on OWS", "date": "Nov 2011", "source": "gablog", "layer": "core", "contentHash": "f16261b4ef774dfd"}
+{"slug": "futher-reflections-on-occupy-wall-street", "title": "Futher Reflections on Occupy Wall Street", "date": "Dec 2011", "source": "gablog", "layer": "core", "contentHash": "391d85ffeda00397"}
 {"slug": "the-problem-and-possible-necessity-of-politics", "title": "The Problem and Possible Necessity of Politics", "date": "Dec 2011", "source": "gablog", "layer": "core", "contentHash": "d86ab60628015f34"}
+{"slug": "elitism-in-zuccotti-park", "title": "Elitism in Zuccotti Park", "date": "Jan 2012", "source": "gablog", "layer": "core", "contentHash": "ce69a18f2bdb838f"}
+{"slug": "the-day-of-the-locust", "title": "The Day of the Locust", "date": "Jan 2012", "source": "gablog", "layer": "core", "contentHash": "57b3f4d701e9dd2e"}
+{"slug": "one-two-three-many-modernities", "title": "One, Two, Three, Many Modernities", "date": "Feb 2012", "source": "gablog", "layer": "core", "contentHash": "a6cf2d1b344ac6f8"}
+{"slug": "property-and-pedagogy", "title": "Property and Pedagogy", "date": "Feb 2012", "source": "gablog", "layer": "core", "contentHash": "d5b9f20c14dc8522"}
+{"slug": "the-terror-of-the-given", "title": "The Terror of the Given", "date": "May 2012", "source": "gablog", "layer": "core", "contentHash": "3cca507e9d5fc79d"}
+{"slug": "why-not", "title": "Why not", "date": "Jun 2012", "source": "gablog", "layer": "core", "contentHash": "7fe39064fd949ef7"}
+{"slug": "after-all", "title": "After All", "date": "Jun 2012", "source": "gablog", "layer": "core", "contentHash": "8319213c9b02d64e"}
+{"slug": "living-on", "title": "Living On", "date": "Jul 2012", "source": "gablog", "layer": "core", "contentHash": "79049dbf6fba389a"}
+{"slug": "jewish-social-theory-and-anti-semitism", "title": "(Jewish) Social Theory and Anti-Semitism", "date": "Aug 2012", "source": "gablog", "layer": "core", "contentHash": "e57af1052561e255"}
+{"slug": "anthropoetics-redemption-of-hostages", "title": "The Redemption of Hostages (Adam Katz)", "date": "Sep 2012", "source": "pdf", "layer": "core", "contentHash": "73c786ee8c5fffd0"}
+{"slug": "jewish-ga", "title": "Jewish GA", "date": "Oct 2012", "source": "gablog", "layer": "core", "contentHash": "b56cb37e65288876"}
+{"slug": "after-democracy", "title": "After Democracy", "date": "Nov 2012", "source": "gablog", "layer": "core", "contentHash": "ae61fa1f4d29b602"}
+{"slug": "victimocracy", "title": "Victimocracy", "date": "Nov 2012", "source": "gablog", "layer": "core", "contentHash": "c954e9e9df4c8ea0"}
+{"slug": "after-memory", "title": "After Memory", "date": "Dec 2012", "source": "gablog", "layer": "core", "contentHash": "317fe0bbdeb03959"}
+{"slug": "double-helix-v1-farmer-review", "title": "Book Review: After the Public Turn — Frank Farmer (Adam Katz)", "date": "Jan 2013", "source": "pdf", "layer": "core", "contentHash": "c9204c52c5716179"}
 {"slug": "notes-on-cool-not-cool-notes", "title": "Notes on Cool (not cool notes)", "date": "Jan 2013", "source": "gablog", "layer": "core", "contentHash": "65e4ecc997e1ef9e"}
+{"slug": "notes-on-equality", "title": "Notes on Equality", "date": "Jan 2013", "source": "gablog", "layer": "core", "contentHash": "09a7408707030f2d"}
+{"slug": "paulmania", "title": "Paulmania", "date": "Mar 2013", "source": "gablog", "layer": "core", "contentHash": "f3c4e35452a2a5e1"}
+{"slug": "the-loves-that-will-dare-not-speak-their-names", "title": "The Loves that will Dare not Speak Their Names", "date": "Mar 2013", "source": "gablog", "layer": "core", "contentHash": "cb50f05fe66da227"}
+{"slug": "flipping-the-conference", "title": "Flipping the Conference", "date": "May 2013", "source": "gablog", "layer": "core", "contentHash": "ac62e276e15769be"}
+{"slug": "violent-imaginaries", "title": "Violent Imaginaries", "date": "Aug 2013", "source": "gablog", "layer": "core", "contentHash": "6598a1f76b30e4de"}
+{"slug": "what-does-hedgehog-know", "title": "What does Hedgehog know?", "date": "Dec 2013", "source": "gablog", "layer": "core", "contentHash": "a4184b3c51fb69c1"}
+{"slug": "a-brief-note-on-terminology", "title": "A brief note on terminology", "date": "Dec 2013", "source": "gablog", "layer": "core", "contentHash": "d4ae01d18d11ae8c"}
+{"slug": "double-helix-v2-tomasello-review", "title": "Book Review: A Natural History of Human Thinking — Michael Tomasello (Adam Katz)", "date": "Jan 2014", "source": "pdf", "layer": "core", "contentHash": "27712b8377d2ee42"}
+{"slug": "the-victimary-bambina", "title": "The Victimary Bambina", "date": "Feb 2014", "source": "gablog", "layer": "core", "contentHash": "aba8fc00035f0541"}
+{"slug": "originary-memory", "title": "Originary Memory", "date": "Feb 2014", "source": "gablog", "layer": "core", "contentHash": "4da24880a972098b"}
+{"slug": "property", "title": "Property", "date": "Mar 2014", "source": "gablog", "layer": "core", "contentHash": "57e31252850ce5cb"}
+{"slug": "back-to-nature", "title": "Back to Nature", "date": "Mar 2014", "source": "gablog", "layer": "core", "contentHash": "075cf2536dc88e7b"}
 {"slug": "mimetic-culture-liminal-culture", "title": "Mimetic Culture, Liminal Culture", "date": "Apr 2014", "source": "gablog", "layer": "core", "contentHash": "5c20989a628fbe88"}
+{"slug": "selfy", "title": "Selfy", "date": "Apr 2014", "source": "gablog", "layer": "core", "contentHash": "fa1f8070e83962cf"}
+{"slug": "psychogeography", "title": "Psychogeography", "date": "May 2014", "source": "gablog", "layer": "core", "contentHash": "39ad2d46c7074e0e"}
+{"slug": "further-reflections-consciousness-free-will", "title": "Further Reflections, Consciousness & Free Will", "date": "Jun 2014", "source": "gablog", "layer": "core", "contentHash": "ad798e890d66ad17"}
+{"slug": "after-liberalism", "title": "After Liberalism", "date": "Jun 2014", "source": "gablog", "layer": "core", "contentHash": "1dc4faa4a8f9cbb3"}
+{"slug": "reflections-on-reading-raymond-tallis-aping-mankind", "title": "Reflections on reading Raymond Tallis, Aping Mankind", "date": "Jun 2014", "source": "gablog", "layer": "core", "contentHash": "b71af7221c63338e"}
+{"slug": "after-liberalism-2", "title": "After Liberalism 2", "date": "Jul 2014", "source": "gablog", "layer": "core", "contentHash": "d36826925f375281"}
+{"slug": "a-few-thoughts-on-gaza", "title": "A Few Thoughts on Gaza", "date": "Jul 2014", "source": "gablog", "layer": "core", "contentHash": "a5f62afcab216124"}
+{"slug": "thought-experiment", "title": "Thought Experiment", "date": "Jul 2014", "source": "gablog", "layer": "core", "contentHash": "0147a4d8a2e7caa1"}
+{"slug": "brain-as-computer", "title": "Brain as computer", "date": "Jul 2014", "source": "gablog", "layer": "core", "contentHash": "5e6c3699f483f044"}
+{"slug": "civilization-violence-oblivion", "title": "Civilization, Violence, Oblivion", "date": "Dec 2014", "source": "gablog", "layer": "core", "contentHash": "f0dbdfc0ce30ff1c"}
 {"slug": "victimary-terrorism-or-the-brinsley-left", "title": "Victimary Terrorism; or, the Brinsley Left", "date": "Dec 2014", "source": "gablog", "layer": "core", "contentHash": "0e09cecbfe3efdca"}
+{"slug": "civilization-and-its-end-s", "title": "Civilization and Its End(s)", "date": "Dec 2014", "source": "gablog", "layer": "core", "contentHash": "73277949f2d29658"}
+{"slug": "system-s-theory", "title": "System’s Theory", "date": "Dec 2014", "source": "gablog", "layer": "core", "contentHash": "ecc967942ab7f73f"}
+{"slug": "the-future-must-not-belong-to-those-who-slander-the-prophet-of-islam-president-b", "title": "The Future Must Not Belong to Those Who Slander the Prophet of Islam (President Barack Obama)", "date": "Jan 2015", "source": "gablog", "layer": "core", "contentHash": "9fd0955fadeb82af"}
+{"slug": "barbarian-within", "title": "Barbarian Within", "date": "Jan 2015", "source": "gablog", "layer": "core", "contentHash": "6972baab57f47bed"}
+{"slug": "victims-perpetrators-bystanders-remarks-on-the-70th-anniversary-of-the-liberatio", "title": "Victims, Perpetrators, Bystanders: Remarks on the 70th Anniversary of the Liberation of Auschwitz", "date": "Jan 2015", "source": "gablog", "layer": "core", "contentHash": "8397de49d04cb731"}
+{"slug": "digitality-and-civilization", "title": "Digitality and Civilization", "date": "Jan 2015", "source": "gablog", "layer": "core", "contentHash": "a0a779386bb1922f"}
+{"slug": "double-helix-v3-bury-review", "title": "Book Review: Exercises in Criticism — Louis Bury (Adam Katz)", "date": "Jan 2015", "source": "pdf", "layer": "core", "contentHash": "3f2b482c132d781a"}
+{"slug": "victimary-feudalism", "title": "Victimary Feudalism", "date": "Feb 2015", "source": "gablog", "layer": "core", "contentHash": "ba8e09a923fb87db"}
+{"slug": "bio-politics", "title": "Bio-Politics", "date": "Feb 2015", "source": "gablog", "layer": "core", "contentHash": "69562befe812f827"}
+{"slug": "a-note-on-civilization-and-periodization", "title": "A Note on Civilization and Periodization", "date": "Feb 2015", "source": "gablog", "layer": "core", "contentHash": "41a94a4a1d532b9a"}
+{"slug": "random-political-indexes", "title": "Random Political Indexes", "date": "Feb 2015", "source": "gablog", "layer": "core", "contentHash": "17da0cc1f3178bff"}
+{"slug": "the-rhythm-of-civilization", "title": "The Rhythm of Civilization", "date": "Feb 2015", "source": "gablog", "layer": "core", "contentHash": "78bc2a416351afa8"}
+{"slug": "the-grammar-of-civilization", "title": "The Grammar of Civilization", "date": "Mar 2015", "source": "gablog", "layer": "core", "contentHash": "0a38aadd2a1f238f"}
+{"slug": "originary-zionism", "title": "Originary Zionism", "date": "Mar 2015", "source": "gablog", "layer": "core", "contentHash": "f327798c70a719b4"}
 {"slug": "a-modest-really-proposal", "title": "A Modest (Really) Proposal", "date": "Mar 2015", "source": "gablog", "layer": "core", "contentHash": "cdfb2f9dc1678b02"}
+{"slug": "lgbt-is-for-vendetta", "title": "LGBT is for Vendetta", "date": "Mar 2015", "source": "gablog", "layer": "core", "contentHash": "1905c1f10832c3ca"}
+{"slug": "flouting-civilization", "title": "Flouting Civilization", "date": "Apr 2015", "source": "gablog", "layer": "core", "contentHash": "f9082bbc79cee95c"}
+{"slug": "sea-change", "title": "Sea Change", "date": "Apr 2015", "source": "gablog", "layer": "core", "contentHash": "b062308e1b27737e"}
+{"slug": "digital-civilization-slouching-from-silicon-valley-to-be-born", "title": "Digital Civilization, Slouching from Silicon Valley to be Born", "date": "Apr 2015", "source": "gablog", "layer": "core", "contentHash": "5faeaa01b9e71d55"}
+{"slug": "revised-version-of-high-point-paper", "title": "Revised version of High Point paper", "date": "May 2015", "source": "gablog", "layer": "core", "contentHash": "34f25d79470d8122"}
+{"slug": "the-digitized-prefixed-being-humanization-and-rehumanaturization", "title": "The Digitized, Prefixed Being: Humanization and Rehumanaturization", "date": "May 2015", "source": "gablog", "layer": "core", "contentHash": "5685bc230177073e"}
+{"slug": "toward-a-unified-field-theory-of-the-left", "title": "Toward a Unified Field Theory of the Left", "date": "Jun 2015", "source": "gablog", "layer": "core", "contentHash": "bdadb92a79a3dfe9"}
+{"slug": "queering-the-normal-norming-the-queer-taking-thought-before-the-lights-go-out", "title": "Queering the Normal, Norming the Queer: Taking Thought before the Lights Go Out", "date": "Jun 2015", "source": "gablog", "layer": "core", "contentHash": "d0c9cffc74c97f87"}
+{"slug": "what-kind-of-government", "title": "What kind of government?", "date": "Jun 2015", "source": "gablog", "layer": "core", "contentHash": "c1f35e6f17eafc3e"}
+{"slug": "civilizational-hide-and-seek", "title": "Civilizational Hide and Seek", "date": "Jun 2015", "source": "gablog", "layer": "core", "contentHash": "41e208548edf70fa"}
 {"slug": "originary-memory-and-delight", "title": "Originary Memory and Delight", "date": "Jun 2015", "source": "gablog", "layer": "core", "contentHash": "cc85b3d302d97f7b"}
+{"slug": "victimary-perfect-storm-the-five-big-lies", "title": "Victimary Perfect Storm: The Five Big Lies", "date": "Jul 2015", "source": "gablog", "layer": "core", "contentHash": "91403f0bb7f38cd4"}
+{"slug": "on-the-necessity-and-modes-of-desecration", "title": "On the Necessity and Modes of Desecration", "date": "Jul 2015", "source": "gablog", "layer": "core", "contentHash": "9e2d62b31958a188"}
+{"slug": "deconstructing-the-victimary", "title": "Deconstructing the Victimary", "date": "Aug 2015", "source": "gablog", "layer": "core", "contentHash": "e6446156f4f7817a"}
+{"slug": "meritocracy-yes-but", "title": "Meritocracy, yes, but…", "date": "Sep 2015", "source": "gablog", "layer": "core", "contentHash": "a9d161471e23eba0"}
+{"slug": "dismantling-the-victimocracy-2", "title": "Dismantling the Victimocracy 2", "date": "Sep 2015", "source": "gablog", "layer": "core", "contentHash": "f460e0a656e86b22"}
+{"slug": "social-knowledge", "title": "Social Knowledge", "date": "Sep 2015", "source": "gablog", "layer": "core", "contentHash": "570c7fa6519ad965"}
 {"slug": "nationalist-cybernetics", "title": "Nationalist Cybernetics", "date": "Sep 2015", "source": "gablog", "layer": "core", "contentHash": "386098c1e8be9693"}
+{"slug": "dismantling-the-victimocracy", "title": "Dismantling the Victimocracy", "date": "Sep 2015", "source": "gablog", "layer": "core", "contentHash": "461ab58e3273a4bc"}
+{"slug": "up-from-victimhood", "title": "Up from Victimhood", "date": "Sep 2015", "source": "gablog", "layer": "core", "contentHash": "7dc7801f1b26010b"}
+{"slug": "laws-of-probability", "title": "Laws of Probability", "date": "Oct 2015", "source": "gablog", "layer": "core", "contentHash": "2cb47dacd47efc7c"}
+{"slug": "rivalrous-order", "title": "Rivalrous Order", "date": "Oct 2015", "source": "gablog", "layer": "core", "contentHash": "3c9ba8d151506e23"}
+{"slug": "groups", "title": "Groups", "date": "Oct 2015", "source": "gablog", "layer": "core", "contentHash": "fae5e4cfa635e779"}
+{"slug": "addendum-to-groups", "title": "Addendum to “Groups”", "date": "Oct 2015", "source": "gablog", "layer": "core", "contentHash": "12399d5272f43837"}
+{"slug": "theory-of-language-as-theory-of-war", "title": "Theory of Language as Theory of War", "date": "Nov 2015", "source": "gablog", "layer": "core", "contentHash": "e2e55c33676f3640"}
+{"slug": "immunology", "title": "Immunology", "date": "Nov 2015", "source": "gablog", "layer": "core", "contentHash": "88aa855b5bdb32f8"}
+{"slug": "the-dialectics-of-nationalism", "title": "The Dialectics of Nationalism", "date": "Nov 2015", "source": "gablog", "layer": "core", "contentHash": "ebe8f7d6ed1df629"}
+{"slug": "making-a-difference-meta-politics-anti-politics-and-political-ontology", "title": "Making a Difference: Meta-politics, Anti-politics and Political Ontology", "date": "Dec 2015", "source": "gablog", "layer": "core", "contentHash": "641c8c2544235f95"}
+{"slug": "event-al-morality", "title": "Event-al Morality", "date": "Dec 2015", "source": "gablog", "layer": "core", "contentHash": "44cf8de0c0507acb"}
+{"slug": "speaking-your-mind-minding-your-speech", "title": "Speaking Your Mind, Minding Your Speech", "date": "Dec 2015", "source": "gablog", "layer": "core", "contentHash": "9c34b44167e1b232"}
+{"slug": "with-whom-are-we-at-war-shortest-blog-post-ever", "title": "With whom are we at War? (Shortest Blog post ever)", "date": "Dec 2015", "source": "gablog", "layer": "core", "contentHash": "90e5ee0a10c0b335"}
 {"slug": "some-hidden-infrastructures-of-civilization", "title": "Some Hidden Infrastructures of Civilization", "date": "Dec 2015", "source": "gablog", "layer": "core", "contentHash": "a4b9f52f43d1143a"}
+{"slug": "the-offspring-of-the-progenitor-of-lies", "title": "The Offspring of the Progenitor of Lies", "date": "Jan 2016", "source": "gablog", "layer": "core", "contentHash": "7498d5205c1c549c"}
+{"slug": "a-kind-of-apocalyptic-politics", "title": "A Kind of Apocalyptic Politics", "date": "Jan 2016", "source": "gablog", "layer": "core", "contentHash": "e1072ddedbc6fc30"}
+{"slug": "immigration-and-resentment-of-jewish-firstness", "title": "Immigration and Resentment of Jewish Firstness", "date": "Jan 2016", "source": "gablog", "layer": "core", "contentHash": "cb4bc425d55ac3fe"}
+{"slug": "immigration-and-then-some-other-things", "title": "Immigration (and then some other things)", "date": "Jan 2016", "source": "gablog", "layer": "core", "contentHash": "42d33a53745d227c"}
+{"slug": "double-helix-v4-becker-ho-review", "title": "Book Review: The Essence of Jargon — Alice Becker-Ho (Adam Katz)", "date": "Jan 2016", "source": "pdf", "layer": "core", "contentHash": "f349f57ab885c487"}
+{"slug": "fighting-pc", "title": "Fighting PC", "date": "Feb 2016", "source": "gablog", "layer": "core", "contentHash": "51367594b4835aa2"}
+{"slug": "production-and-consumption-or-modernity-as-civilizing-and-de-civilizing", "title": "Production and Consumption; or, Modernity as Civilizing and De-Civilizing", "date": "Feb 2016", "source": "gablog", "layer": "core", "contentHash": "9647e21c247367f4"}
+{"slug": "they-must-be-represented", "title": "They Must Be Represented", "date": "Feb 2016", "source": "gablog", "layer": "core", "contentHash": "04427afbd3f0516e"}
+{"slug": "nationalism-and-biopolitics", "title": "Nationalism and Biopolitics", "date": "Feb 2016", "source": "gablog", "layer": "core", "contentHash": "6a309fefe4399414"}
+{"slug": "the-androsphere-or-the-return-of-the-big-man-who-never-really-left", "title": "The Androsphere, or the Return of the Big Man (Who Never Really Left)", "date": "Feb 2016", "source": "gablog", "layer": "core", "contentHash": "cc837ad43bc068b3"}
 {"slug": "the-right-contested", "title": "The Right, Contested", "date": "Feb 2016", "source": "gablog", "layer": "core", "contentHash": "38d3f110c9537d69"}
+{"slug": "trumpism", "title": "Trumpism", "date": "Mar 2016", "source": "gablog", "layer": "core", "contentHash": "132f5d6953cd8fac"}
+{"slug": "playing-the-odds", "title": "Playing the Odds", "date": "Mar 2016", "source": "gablog", "layer": "core", "contentHash": "30e038717808f41d"}
+{"slug": "participation", "title": "Participation", "date": "Mar 2016", "source": "gablog", "layer": "core", "contentHash": "dc64995c4bfdac3d"}
+{"slug": "search-term", "title": "Search Term", "date": "Apr 2016", "source": "gablog", "layer": "core", "contentHash": "39fbfd76a7bb89a1"}
+{"slug": "what-is-happening", "title": "What is Happening", "date": "Apr 2016", "source": "gablog", "layer": "core", "contentHash": "2a7eaff1352701df"}
+{"slug": "nationalism-globalism-empire", "title": "Nationalism, Globalism, Empire", "date": "Apr 2016", "source": "gablog", "layer": "core", "contentHash": "ed3947ee1091e34f"}
+{"slug": "israel-as-model", "title": "Israel as Model", "date": "Apr 2016", "source": "gablog", "layer": "core", "contentHash": "d8241b7d0d1e9826"}
+{"slug": "coming-to-a-head", "title": "Coming to a Head", "date": "May 2016", "source": "gablog", "layer": "core", "contentHash": "e4d83a344f0b5c97"}
+{"slug": "family-resemblances", "title": "Family Resemblances", "date": "May 2016", "source": "gablog", "layer": "core", "contentHash": "bd0ea677271977ae"}
 {"slug": "consent", "title": "Consent", "date": "May 2016", "source": "gablog", "layer": "core", "contentHash": "cdfec55714bb8687"}
+{"slug": "converse", "title": "Converse", "date": "May 2016", "source": "gablog", "layer": "core", "contentHash": "2fb2598dffd06d3e"}
+{"slug": "you-take-the-high-road", "title": "You Take the High Road…", "date": "May 2016", "source": "gablog", "layer": "core", "contentHash": "c8b455950cd70a8e"}
+{"slug": "proper-politics", "title": "Proper Politics", "date": "May 2016", "source": "gablog", "layer": "core", "contentHash": "232124d87f325080"}
+{"slug": "nation-state", "title": "Nation/State", "date": "Jun 2016", "source": "gablog", "layer": "core", "contentHash": "cbf4fd75b6cb119d"}
+{"slug": "resentment-good-and-bad-some-reflections-on-eric-gans-s-latest-chronicle-the-tri", "title": "Resentment, Good and Bad: Some Reflections on Eric Gans’s Latest Chronicle, “The Triumph of Resentment”", "date": "Jun 2016", "source": "gablog", "layer": "core", "contentHash": "7af17fbf96160963"}
+{"slug": "the-marginal-anthropomorph", "title": "The Marginal Anthropomorph", "date": "Jun 2016", "source": "gablog", "layer": "core", "contentHash": "a5bc5be464659dd3"}
+{"slug": "absolute", "title": "Absolute", "date": "Jul 2016", "source": "gablog", "layer": "core", "contentHash": "8d37cb332672d134"}
+{"slug": "power", "title": "Power", "date": "Jul 2016", "source": "gablog", "layer": "core", "contentHash": "babe718509477aef"}
+{"slug": "sovereignty-nomos-and-parrhesia", "title": "Sovereignty, Nomos and Parrhesia", "date": "Jul 2016", "source": "gablog", "layer": "core", "contentHash": "2d6d45e186d39e99"}
+{"slug": "truth", "title": "Truth", "date": "Jul 2016", "source": "gablog", "layer": "core", "contentHash": "f032a528e6735c7f"}
+{"slug": "the-high-low-alliance-toward-a-middlist-absolutist-politics", "title": "The High-Low Alliance: Toward a Middlist Absolutist Politics", "date": "Jul 2016", "source": "gablog", "layer": "core", "contentHash": "8c9525ee33cbc189"}
+{"slug": "a-brief-addendum-to-originally-leftism-revisited", "title": "A Brief Addendum to “Originally Leftism, revisited”", "date": "Jul 2016", "source": "gablog", "layer": "core", "contentHash": "0583b1a38ae816b5"}
 {"slug": "automated-stratification", "title": "Automated Stratification", "date": "Jul 2016", "source": "gablog", "layer": "core", "contentHash": "77284c70f77c184d"}
+{"slug": "the-left-classical-and-contemporary-and-sovereignty", "title": "The Left, Classical and Contemporary, and Sovereignty", "date": "Jul 2016", "source": "gablog", "layer": "core", "contentHash": "a530ca380d8242a5"}
+{"slug": "little-big-men", "title": "Little Big Men", "date": "Jul 2016", "source": "gablog", "layer": "core", "contentHash": "d0733f7ff5585927"}
+{"slug": "originary-leftism-revisited", "title": "Originary Leftism, revisited", "date": "Jul 2016", "source": "gablog", "layer": "core", "contentHash": "d1f23192ac200e09"}
+{"slug": "america-first-but-there-s-no-american-people", "title": "America First, but there’s no “American People”", "date": "Jul 2016", "source": "gablog", "layer": "core", "contentHash": "2e120c7861685a35"}
+{"slug": "the-originary-hypothesis-and-reactionary-thinking", "title": "The Originary Hypothesis and Reactionary Thinking", "date": "Aug 2016", "source": "gablog", "layer": "core", "contentHash": "3d0525ce1d74f13f"}
 {"slug": "another-alt-right-program", "title": "Another Alt Right program,", "date": "Aug 2016", "source": "gablog", "layer": "core", "contentHash": "700da92af5a9127a"}
+{"slug": "a-brief-note-on-the-latest-chronicle-of-love-resentment", "title": "A Brief Note on the Latest Chronicle of Love & Resentment", "date": "Aug 2016", "source": "gablog", "layer": "core", "contentHash": "532bf28b6824d3a3"}
+{"slug": "the-alt-right-s-coming-out", "title": "The Alt-Right’s Coming Out", "date": "Aug 2016", "source": "gablog", "layer": "core", "contentHash": "552848d6c40a6e1f"}
+{"slug": "what-is-to-be-undone-1", "title": "What is to be Undone?, 1", "date": "Aug 2016", "source": "gablog", "layer": "core", "contentHash": "3a8530dbc91d2a4c"}
+{"slug": "ancestor-worship", "title": "Ancestor Worship", "date": "Aug 2016", "source": "gablog", "layer": "core", "contentHash": "230666396f4417d3"}
+{"slug": "technopower", "title": "Technopower", "date": "Aug 2016", "source": "gablog", "layer": "core", "contentHash": "d41685630bb8e551"}
+{"slug": "the-alt-right-nationalism-and-absolute-reaction", "title": "The Alt-Right, Nationalism and Absolute Reaction", "date": "Aug 2016", "source": "gablog", "layer": "core", "contentHash": "2f4c2d280ce851a4"}
+{"slug": "sovereign-selection", "title": "Sovereign Selection", "date": "Aug 2016", "source": "gablog", "layer": "core", "contentHash": "33521e100bfb6386"}
+{"slug": "liberal-ga-reactionary-ga", "title": "Liberal GA, Reactionary GA", "date": "Aug 2016", "source": "gablog", "layer": "core", "contentHash": "98be1359e373c10c"}
+{"slug": "frame-symmetry-equality", "title": "Frame, Symmetry, Equality", "date": "Aug 2016", "source": "gablog", "layer": "core", "contentHash": "67f98a5ca19cf10b"}
+{"slug": "an-interesting-moment-in-hillary-clinton-s-speech", "title": "An Interesting Moment in Hillary Clinton’s Speech", "date": "Aug 2016", "source": "gablog", "layer": "core", "contentHash": "b3f04d674b3588c7"}
+{"slug": "reaction-as-political-praxis", "title": "Reaction as Political Praxis", "date": "Sep 2016", "source": "gablog", "layer": "core", "contentHash": "88f87a82b79458ed"}
+{"slug": "the-sovereign-and-the-infinite", "title": "The Sovereign and the Infinite", "date": "Sep 2016", "source": "gablog", "layer": "core", "contentHash": "fa71d12d7db7f078"}
 {"slug": "more-alt-right-programming", "title": "More Alt-Right Programming", "date": "Sep 2016", "source": "gablog", "layer": "core", "contentHash": "9cfb0cc062064acd"}
+{"slug": "securing-sovereignty", "title": "Securing Sovereignty", "date": "Sep 2016", "source": "gablog", "layer": "core", "contentHash": "cb6d6f109edf286d"}
+{"slug": "the-three-resentments", "title": "The Three Resentments", "date": "Sep 2016", "source": "gablog", "layer": "core", "contentHash": "d3a99b000b1153ca"}
+{"slug": "anthropomorphics-and-reaction", "title": "Anthropomorphics and Reaction", "date": "Sep 2016", "source": "gablog", "layer": "core", "contentHash": "d66820a933b44e29"}
+{"slug": "sovereign-shifts", "title": "Sovereign Shifts", "date": "Sep 2016", "source": "gablog", "layer": "core", "contentHash": "33a74a7fcdd0bc2c"}
+{"slug": "absolutist-sovereignty", "title": "Absolutist Sovereignty", "date": "Oct 2016", "source": "gablog", "layer": "core", "contentHash": "357a4ddc1140b8fa"}
+{"slug": "the-constraints-of-sovereignty-value-and-order", "title": "The Constraints of Sovereignty: Value and Order", "date": "Oct 2016", "source": "gablog", "layer": "core", "contentHash": "4f138685cf184ca0"}
+{"slug": "central-power-and-the-originary-configuration", "title": "Central Power and the Originary Configuration", "date": "Oct 2016", "source": "gablog", "layer": "core", "contentHash": "4d77adc6003c870b"}
+{"slug": "saturating-sovereignty", "title": "Saturating Sovereignty", "date": "Oct 2016", "source": "gablog", "layer": "core", "contentHash": "8e98225df3a6070f"}
 {"slug": "the-prospects-of-sovereignty", "title": "The Prospects of Sovereignty", "date": "Oct 2016", "source": "gablog", "layer": "core", "contentHash": "4e595705e604d664"}
+{"slug": "ideology-revisited", "title": "Ideology, Revisited", "date": "Oct 2016", "source": "gablog", "layer": "core", "contentHash": "7c012e64d1b0ff43"}
+{"slug": "the-two-charismas", "title": "The Two Charismas", "date": "Oct 2016", "source": "gablog", "layer": "core", "contentHash": "c3eb1367f6f63340"}
+{"slug": "sovereignty-difference-reciprocity-nature-value", "title": "Sovereignty, Difference, Reciprocity, Nature, Value", "date": "Nov 2016", "source": "gablog", "layer": "core", "contentHash": "894116cf2648044d"}
+{"slug": "principles-imagining-sovereignty-fantasizing-anarchy", "title": "Principles: Imagining Sovereignty, Fantasizing Anarchy", "date": "Nov 2016", "source": "gablog", "layer": "core", "contentHash": "832629f505002a55"}
+{"slug": "sovereignty-as-conquest", "title": "Sovereignty as Conquest", "date": "Nov 2016", "source": "gablog", "layer": "core", "contentHash": "3d24efabe410a622"}
+{"slug": "liberal-democracy-is-the-concealment-of-power", "title": "“Liberal Democracy” is the Concealment of Power", "date": "Dec 2016", "source": "gablog", "layer": "core", "contentHash": "f387fae545d141ad"}
+{"slug": "speech-and-sovereignty", "title": "Speech and Sovereignty", "date": "Dec 2016", "source": "gablog", "layer": "core", "contentHash": "a82cd5944e40eb85"}
+{"slug": "the-sovereign-remembering-of-names", "title": "The Sovereign Remembering of Names", "date": "Dec 2016", "source": "gablog", "layer": "core", "contentHash": "6e936962217f3240"}
+{"slug": "tradition-conserved-is-sovereignty-conserved", "title": "Tradition Conserved is Sovereignty Conserved", "date": "Dec 2016", "source": "gablog", "layer": "core", "contentHash": "6f70b599ba416142"}
+{"slug": "prospects-therapeutic-vs-disciplinary-orders", "title": "Prospects: Therapeutic vs. Disciplinary Orders", "date": "Dec 2016", "source": "gablog", "layer": "core", "contentHash": "18a0051eb126bd38"}
 {"slug": "language-the-deepest-and-most-reliable-tradition", "title": "Language, the Deepest and Most Reliable Tradition", "date": "Jan 2017", "source": "gablog", "layer": "core", "contentHash": "3d90ce8be90bfbcb"}
+{"slug": "the-ministry-of-true-naming", "title": "The Ministry of True Naming", "date": "Jan 2017", "source": "gablog", "layer": "core", "contentHash": "5844f27a8902afe1"}
+{"slug": "states-temporary-and-permanent-gablog", "title": "States Temporary and Permanent", "date": "Feb 2017", "source": "gablog", "layer": "core", "contentHash": "fe11b9fe9dacca13"}
+{"slug": "power-and-paradox-gablog", "title": "Power and Paradox", "date": "Feb 2017", "source": "gablog", "layer": "core", "contentHash": "06df50debee6fddc"}
+{"slug": "fathers-and-sovereigns", "title": "Fathers and Sovereigns", "date": "Feb 2017", "source": "gablog", "layer": "core", "contentHash": "b5b4bb16251ef55c"}
+{"slug": "ancestries-and-meta-sovereignty", "title": "Ancestries and Meta-Sovereignty", "date": "Mar 2017", "source": "gablog", "layer": "core", "contentHash": "19cf1c723eba02bf"}
+{"slug": "sovereignty-and-standardization", "title": "Sovereignty and Standardization", "date": "Mar 2017", "source": "gablog", "layer": "core", "contentHash": "f661b5675b675532"}
+{"slug": "sovereignty-heisenbergian-and-godelian", "title": "Sovereignty Heisenbergian and Godelian", "date": "Mar 2017", "source": "gablog", "layer": "core", "contentHash": "74aefb44d31a8872"}
+{"slug": "sovereign-commands-anarchistic-demands-gablog", "title": "Sovereign Commands, Anarchistic Demands", "date": "Apr 2017", "source": "gablog", "layer": "core", "contentHash": "139a4d4b9c001939"}
+{"slug": "virality-and-sovereignty", "title": "Virality and Sovereignty", "date": "Apr 2017", "source": "gablog", "layer": "core", "contentHash": "af9bde04d448e767"}
 {"slug": "absolutism-and-history-gablog", "title": "Absolutism and History", "date": "May 2017", "source": "gablog", "layer": "core", "contentHash": "eb36fbec2113d49a"}
+{"slug": "auditioning-gablog", "title": "Auditioning", "date": "May 2017", "source": "gablog", "layer": "core", "contentHash": "1fbde130870e42b9"}
+{"slug": "the-attentional-structure-of-sovereignty", "title": "The Attentional Structure of Sovereignty", "date": "May 2017", "source": "gablog", "layer": "core", "contentHash": "2093cc4e42731b0c"}
+{"slug": "absolutism-some-clarifications-gablog", "title": "Absolutism: Some Clarifications", "date": "May 2017", "source": "gablog", "layer": "core", "contentHash": "79284b9e4b4e0e31"}
+{"slug": "cognition-as-originary-memory", "title": "Cognition as Originary Memory", "date": "Jun 2017", "source": "gablog", "layer": "core", "contentHash": "f8c980c963668579"}
+{"slug": "im-morality-and-in-equality-gablog", "title": "(Im)morality and (In)equality", "date": "Jun 2017", "source": "gablog", "layer": "core", "contentHash": "34bb637a3af8cc94"}
+{"slug": "sacral-kingship-and-after-preliminary-reflections", "title": "Sacral Kingship and After: Preliminary Reflections", "date": "Jun 2017", "source": "gablog", "layer": "core", "contentHash": "139604c24b7b4852"}
+{"slug": "equality-and-morality-gablog", "title": "Equality and Morality", "date": "Jun 2017", "source": "gablog", "layer": "core", "contentHash": "f5a17ddfaa85ba12"}
+{"slug": "the-roots-of-political-correctness", "title": "The Roots of Political Correctness", "date": "Jul 2017", "source": "gablog", "layer": "core", "contentHash": "b6232d9dffd705b9"}
 {"slug": "sovereign-as-onomastician-in-chief", "title": "Sovereign as Onomastician-in-Chief", "date": "Jul 2017", "source": "gablog", "layer": "core", "contentHash": "38a03465900b4081"}
+{"slug": "orders-names-sovereignty", "title": "Orders, Names, Sovereignty", "date": "Jul 2017", "source": "gablog", "layer": "core", "contentHash": "e89347b219a15fd3"}
+{"slug": "debts-and-deferences-gablog", "title": "Debts and Deferences", "date": "Jul 2017", "source": "gablog", "layer": "core", "contentHash": "8abc8e34e456dc16"}
+{"slug": "trump-s-process-of-inquiry-gablog", "title": "Trump’s Process of Inquiry", "date": "Aug 2017", "source": "gablog", "layer": "core", "contentHash": "c8b0d9eeac53b584"}
+{"slug": "brief-remark-on-recent-event", "title": "Brief Remark on Recent Event", "date": "Aug 2017", "source": "gablog", "layer": "core", "contentHash": "d2ce2ec7a627d2ad"}
+{"slug": "absolutist-morality", "title": "Absolutist Morality", "date": "Aug 2017", "source": "gablog", "layer": "core", "contentHash": "fff1844530dd0d6d"}
+{"slug": "the-modernity-of-absolutism", "title": "The Modernity of Absolutism", "date": "Aug 2017", "source": "gablog", "layer": "core", "contentHash": "da2ba2c4377402db"}
+{"slug": "roots-of-pc-continued", "title": "Roots of PC (continued)", "date": "Aug 2017", "source": "gablog", "layer": "core", "contentHash": "0cd3711a87ed7383"}
+{"slug": "formalism-all-the-way-down-gablog", "title": "Formalism all the way down", "date": "Aug 2017", "source": "gablog", "layer": "core", "contentHash": "6fe085175b26d926"}
+{"slug": "absolutist-economies-gablog", "title": "Absolutist Economies", "date": "Aug 2017", "source": "gablog", "layer": "core", "contentHash": "db34edc1ec4bea28"}
+{"slug": "power-media-and-counter-algorithmic-praxis", "title": "Power, Media, and Counter-Algorithmic Praxis", "date": "Sep 2017", "source": "gablog", "layer": "core", "contentHash": "df8da16c9db652f3"}
 {"slug": "the-generativity-of-deferral", "title": "The Generativity of Deferral", "date": "Sep 2017", "source": "gablog", "layer": "core", "contentHash": "5321d593c0f45ad4"}
+{"slug": "p-ower-gablog", "title": "(P)ower", "date": "Sep 2017", "source": "gablog", "layer": "core", "contentHash": "045cf0e080974984"}
+{"slug": "incorporation-gablog", "title": "Incorporation", "date": "Sep 2017", "source": "gablog", "layer": "core", "contentHash": "f71404e999289d74"}
+{"slug": "centering", "title": "Centering", "date": "Oct 2017", "source": "gablog", "layer": "core", "contentHash": "fcdc0f4c0e70a9aa"}
+{"slug": "mimetic-theory-and-high-low-v-the-middle", "title": "Mimetic Theory and High-Low v the Middle", "date": "Oct 2017", "source": "gablog", "layer": "core", "contentHash": "41639c174d9155b3"}
+{"slug": "power-and-digital-order", "title": "Power and Digital Order", "date": "Oct 2017", "source": "gablog", "layer": "core", "contentHash": "4d004ad102086bcd"}
+{"slug": "autocracy-stalks-the-end-of-history", "title": "Autocracy Stalks the End of History", "date": "Oct 2017", "source": "gablog", "layer": "core", "contentHash": "49c0593fd07f4670"}
+{"slug": "distilling-sovereignty-gablog", "title": "Distilling Sovereignty", "date": "Oct 2017", "source": "gablog", "layer": "core", "contentHash": "3ad75dd7f254f1ce"}
+{"slug": "the-single-source-of-moral-and-intellectual-innovation-gablog", "title": "The Single Source of Moral and Intellectual Innovation", "date": "Oct 2017", "source": "gablog", "layer": "core", "contentHash": "1d299e0ea2bebaef"}
 {"slug": "semiotic-engineering-gablog", "title": "Semiotic Engineering", "date": "Nov 2017", "source": "gablog", "layer": "core", "contentHash": "cca7c5101f3e829c"}
+{"slug": "declarative-imaginary", "title": "Declarative Imaginary", "date": "Nov 2017", "source": "gablog", "layer": "core", "contentHash": "20d2ea41762f9c1f"}
+{"slug": "originary-grammar-and-political-grammar-gablog", "title": "Originary Grammar and Political Grammar", "date": "Nov 2017", "source": "gablog", "layer": "core", "contentHash": "df74532fc0ac753b"}
+{"slug": "felicity", "title": "Felicity", "date": "Nov 2017", "source": "gablog", "layer": "core", "contentHash": "ba25837e8538d90a"}
+{"slug": "the-counter-inquisition-gablog", "title": "The Counter-Inquisition", "date": "Dec 2017", "source": "gablog", "layer": "core", "contentHash": "e0f43eddf8174228"}
+{"slug": "sovereign-resentments", "title": "Sovereign Resentments", "date": "Dec 2017", "source": "gablog", "layer": "core", "contentHash": "2883bd5aebca7aaf"}
+{"slug": "centrality-power-sovereignty", "title": "Centrality, Power, Sovereignty", "date": "Dec 2017", "source": "gablog", "layer": "core", "contentHash": "c443a282e650394d"}
+{"slug": "moral-thresholds", "title": "Moral Thresholds", "date": "Dec 2017", "source": "gablog", "layer": "core", "contentHash": "ad9a529072b4f957"}
+{"slug": "order-and-repetition", "title": "Order and Repetition", "date": "Jan 2018", "source": "gablog", "layer": "core", "contentHash": "1872146e9c127147"}
+{"slug": "absolutist-epistemology", "title": "Absolutist Epistemology", "date": "Jan 2018", "source": "gablog", "layer": "core", "contentHash": "b56e32e545e6c12a"}
+{"slug": "absolutism-the-axial-age-and-the-laboratory", "title": "Absolutism, the Axial Age and the Laboratory", "date": "Jan 2018", "source": "gablog", "layer": "core", "contentHash": "ed5129902b5a940d"}
+{"slug": "technology-and-magic-doings-and-happenings", "title": "Technology and Magic, Doings and Happenings", "date": "Jan 2018", "source": "gablog", "layer": "core", "contentHash": "e65068d61f2760ba"}
+{"slug": "programming-power-and-declarative-culture", "title": "Programming, Power and Declarative Culture", "date": "Jan 2018", "source": "gablog", "layer": "core", "contentHash": "3240e213432e6461"}
+{"slug": "double-helix-v6-praxis-of-entry", "title": "A Praxis of Entry: First-Year Writing as the Critical Thinking Course (Adam Katz)", "date": "Jan 2018", "source": "pdf", "layer": "core", "contentHash": "ce4c5a053364a020"}
 {"slug": "first-words", "title": "First Words", "date": "Feb 2018", "source": "gablog", "layer": "core", "contentHash": "6c8a8612f39a44ad"}
+{"slug": "the-grammar-of-technology-gablog", "title": "The Grammar of Technology", "date": "Feb 2018", "source": "gablog", "layer": "core", "contentHash": "679cef9f414fc3bb"}
+{"slug": "regime-transplantation", "title": "Regime Transplantation", "date": "Feb 2018", "source": "gablog", "layer": "core", "contentHash": "9b5bafcce0ece725"}
+{"slug": "force-and-education", "title": "Force and Education", "date": "Feb 2018", "source": "gablog", "layer": "core", "contentHash": "dcb47a323704247c"}
+{"slug": "declarative-culture-and-imperium-in-imperio-gablog", "title": "Declarative Culture and Imperium in Imperio", "date": "Mar 2018", "source": "gablog", "layer": "core", "contentHash": "0d2a55ef54eed678"}
+{"slug": "within-language", "title": "Within Language", "date": "Mar 2018", "source": "gablog", "layer": "core", "contentHash": "9ffdba9b177f1000"}
+{"slug": "the-meaning-of-meaning-and-metalanguage", "title": "The Meaning of Meaning, and Metalanguage", "date": "Mar 2018", "source": "gablog", "layer": "core", "contentHash": "f7456664d00d191b"}
+{"slug": "centerism-gablog", "title": "Centerism", "date": "Mar 2018", "source": "gablog", "layer": "core", "contentHash": "2e1a5faedd29dac8"}
+{"slug": "the-discourse-of-the-center", "title": "The Discourse of the Center", "date": "Apr 2018", "source": "gablog", "layer": "core", "contentHash": "4d39c2f63db82d67"}
 {"slug": "the-temporality-of-sovereignty", "title": "The Temporality of Sovereignty", "date": "Apr 2018", "source": "gablog", "layer": "core", "contentHash": "73f954e6fd47a30d"}
+{"slug": "on-the-culling-of-cant", "title": "On the Culling of Cant", "date": "Apr 2018", "source": "gablog", "layer": "core", "contentHash": "9d4388cd6b708524"}
+{"slug": "primus-and-skunkworker", "title": "Primus and Skunkworker", "date": "May 2018", "source": "gablog", "layer": "core", "contentHash": "66897400a4b753dc"}
+{"slug": "linguistically-constructed-empires-within-empires", "title": "Linguistically Constructed Empires within Empires", "date": "May 2018", "source": "gablog", "layer": "core", "contentHash": "d79f9a3dce12f3ba"}
+{"slug": "the-architecture-of-the-center", "title": "The Architecture of the Center", "date": "May 2018", "source": "gablog", "layer": "core", "contentHash": "0d05432b593c8bcf"}
+{"slug": "center-alignment", "title": "Center Alignment", "date": "May 2018", "source": "gablog", "layer": "core", "contentHash": "661830cb8de6cab9"}
+{"slug": "center-and-centrality", "title": "Center and Centrality", "date": "May 2018", "source": "gablog", "layer": "core", "contentHash": "73fba1293d3acc1c"}
+{"slug": "disciplining-disciplines", "title": "Disciplining Disciplines", "date": "Jun 2018", "source": "gablog", "layer": "core", "contentHash": "24a5c3c80b957dab"}
+{"slug": "the-ends-of-man", "title": "The Ends of Man", "date": "Jun 2018", "source": "gablog", "layer": "core", "contentHash": "7d167e2ff4ac40c1"}
+{"slug": "morality-and-reference", "title": "Morality and Reference", "date": "Jun 2018", "source": "gablog", "layer": "core", "contentHash": "b9a18a850b37de46"}
+{"slug": "on-the-use-of-the-center-margin-model-to-displace-the-left-right-model", "title": "On the Use of the Center-Margin Model to Displace the Left-Right Model", "date": "Jun 2018", "source": "gablog", "layer": "core", "contentHash": "f9d7ca58a556f5de"}
+{"slug": "girard-on-the-passion", "title": "Girard on the Passion", "date": "Jul 2018", "source": "gablog", "layer": "core", "contentHash": "5fabf11330138d65"}
 {"slug": "learning-discipline-and-the-thought-experiment", "title": "Learning, Discipline and the Thought Experiment", "date": "Jul 2018", "source": "gablog", "layer": "core", "contentHash": "564c0227bd03fe08"}
+{"slug": "prolegomena-to-the-study-of-the-origins-of-the-disciplines-gablog", "title": "Prolegomena to the Study of the Origins of the Disciplines", "date": "Jul 2018", "source": "gablog", "layer": "core", "contentHash": "5e7247736c64dd1a"}
+{"slug": "reflections-on-the-passion", "title": "Reflections on the Passion", "date": "Jul 2018", "source": "gablog", "layer": "core", "contentHash": "ff9c8fda4542cb4e"}
+{"slug": "the-disciplines-the-imperative-of-the-center-the-generative-thought-experiment", "title": "The Disciplines, the Imperative of the Center, the Generative Thought Experiment", "date": "Jul 2018", "source": "gablog", "layer": "core", "contentHash": "d178076613ed63d4"}
+{"slug": "way-way-after-sacral-kingship-gablog", "title": "Way, Way, After Sacral Kingship", "date": "Jul 2018", "source": "gablog", "layer": "core", "contentHash": "a25f4fcce04b4a1b"}
+{"slug": "towards-permanence", "title": "Towards Permanence", "date": "Jul 2018", "source": "gablog", "layer": "core", "contentHash": "4f3af6538fd6885f"}
+{"slug": "narrative", "title": "Narrative", "date": "Aug 2018", "source": "gablog", "layer": "core", "contentHash": "f760d5ec32d66f7e"}
+{"slug": "hypothetically-speaking-gablog", "title": "Hypothetically Speaking", "date": "Aug 2018", "source": "gablog", "layer": "core", "contentHash": "f1c143402c9b8069"}
+{"slug": "money-and-capital-as-media-and-power", "title": "Money and Capital as Media and Power", "date": "Aug 2018", "source": "gablog", "layer": "core", "contentHash": "ece9ddc1ea4c17ff"}
+{"slug": "fraud-and-force", "title": "Fraud and Force", "date": "Aug 2018", "source": "gablog", "layer": "core", "contentHash": "0cf76deeee999680"}
+{"slug": "signing-up", "title": "Signing Up", "date": "Sep 2018", "source": "gablog", "layer": "core", "contentHash": "76dbd9e4184db20d"}
+{"slug": "constrained-economies", "title": "Constrained Economies", "date": "Sep 2018", "source": "gablog", "layer": "core", "contentHash": "af138056b777e5da"}
+{"slug": "moral-modeling-and-ideology", "title": "Moral Modeling and Ideology", "date": "Sep 2018", "source": "gablog", "layer": "core", "contentHash": "058ca4980c48b78b"}
 {"slug": "moral-ethical-governance", "title": "Moral, Ethical Governance", "date": "Sep 2018", "source": "gablog", "layer": "core", "contentHash": "a50e9912b94063ce"}
+{"slug": "what-are-we-talking-about-when-we-talk-about-the-market-gablog", "title": "What are We Talking About When We Talk About the Market?", "date": "Oct 2018", "source": "gablog", "layer": "core", "contentHash": "93da44049edcb6d0"}
+{"slug": "social-market-gablog", "title": "Social Market", "date": "Oct 2018", "source": "gablog", "layer": "core", "contentHash": "f8c6ac2aec1acbcc"}
+{"slug": "deferral-as-media", "title": "Deferral as Media", "date": "Oct 2018", "source": "gablog", "layer": "core", "contentHash": "009c905408a46cb9"}
+{"slug": "puppets-and-probes", "title": "Puppets and Probes", "date": "Oct 2018", "source": "gablog", "layer": "core", "contentHash": "fc46002734a7a01e"}
 {"slug": "naming-origins-and-the-necessary-self-referentiality-of-social-order-gablog", "title": "Naming, Origins and the Necessary Self-Referentiality of Social Order", "date": "Nov 2018", "source": "gablog", "layer": "core", "contentHash": "f407319a778919f2"}
+{"slug": "gans-unified-field-theory-1-2", "title": "Gans: Unified field Theory 1 & 2", "date": "Nov 2018", "source": "gablog", "layer": "core", "contentHash": "4b62123450324c28"}
+{"slug": "hostages-proxies-and-moles", "title": "Hostages, Proxies, and Moles", "date": "Nov 2018", "source": "gablog", "layer": "core", "contentHash": "2e317e2d98cda62f"}
+{"slug": "crowding-out-the-political-gablog", "title": "Crowding Out the Political", "date": "Nov 2018", "source": "gablog", "layer": "core", "contentHash": "c48ce2eb6da2469a"}
+{"slug": "logocentrism-media-and-originary-satire", "title": "Logocentrism, Media, and Originary Satire", "date": "Nov 2018", "source": "gablog", "layer": "core", "contentHash": "9394fc668449c393"}
+{"slug": "on-the-proper-use-of-the-declarative-sentence", "title": "On the Proper Use of the Declarative Sentence", "date": "Dec 2018", "source": "gablog", "layer": "core", "contentHash": "42c8bb15050a1d01"}
+{"slug": "the-name-of-god-technomedia-and-the-model-of-the-work-of-art", "title": "The Name of God, Technomedia, and the Model of the Work of Art", "date": "Dec 2018", "source": "gablog", "layer": "core", "contentHash": "4912e8ad79d5070e"}
+{"slug": "distribution-from-the-center", "title": "Distribution from the Center", "date": "Dec 2018", "source": "gablog", "layer": "core", "contentHash": "4303b90a0ef2ff0c"}
+{"slug": "esthetic-oscillations", "title": "Esthetic Oscillations", "date": "Dec 2018", "source": "gablog", "layer": "core", "contentHash": "2b8bbe1d4f10956e"}
+{"slug": "towards-a-globalist-victimary-unified-field-theory", "title": "Towards a Globalist-Victimary Unified Field Theory", "date": "Dec 2018", "source": "gablog", "layer": "core", "contentHash": "bb35870293e8098a"}
+{"slug": "more-on-the-proper-use-of-declarative-sentences", "title": "More on the Proper Use of Declarative Sentences", "date": "Jan 2019", "source": "gablog", "layer": "core", "contentHash": "725a193df0b09c08"}
+{"slug": "paradoxicality", "title": "Paradoxicality", "date": "Jan 2019", "source": "gablog", "layer": "core", "contentHash": "38f08a6201c3bb6d"}
+{"slug": "discipline-and-debt", "title": "Discipline and Debt", "date": "Jan 2019", "source": "gablog", "layer": "core", "contentHash": "74022d91297b244c"}
+{"slug": "jousse-review-double-helix", "title": "Book Review: Memory, Memorization and Memorizers — Marcel Jousse (Adam Katz)", "date": "Jan 2019", "source": "pdf", "layer": "core", "contentHash": "a6c829bc5a12e637"}
+{"slug": "a-unified-field-theory-of-victimocracy", "title": "A Unified Field Theory of Victimocracy", "date": "Jan 2019", "source": "gablog", "layer": "core", "contentHash": "6cc8d53604298557"}
+{"slug": "how-does-the-center-speak", "title": "How Does the Center speak?", "date": "Jan 2019", "source": "gablog", "layer": "core", "contentHash": "68fee21849c97253"}
+{"slug": "the-declarative-order-and-inquiry", "title": "The Declarative Order and Inquiry", "date": "Jan 2019", "source": "gablog", "layer": "core", "contentHash": "3418a3772fb9ce57"}
+{"slug": "form-and-paradox", "title": "Form and Paradox", "date": "Feb 2019", "source": "gablog", "layer": "core", "contentHash": "a4bf95dd4de60d1f"}
+{"slug": "salvation-from-the-east", "title": "Salvation from the East", "date": "Feb 2019", "source": "gablog", "layer": "core", "contentHash": "04ac500f00e650b6"}
+{"slug": "relevance", "title": "Relevance", "date": "Feb 2019", "source": "gablog", "layer": "core", "contentHash": "a5d69232cb2ea041"}
+{"slug": "paradox-discipline-imperative", "title": "Paradox, Discipline, Imperative", "date": "Feb 2019", "source": "gablog", "layer": "core", "contentHash": "f3ba0036902f2860"}
 {"slug": "can-networks-crowd-out-markets-gablog", "title": "Can Networks Crowd Out Markets?", "date": "Feb 2019", "source": "gablog", "layer": "core", "contentHash": "50ca53e276e1b9f4"}
+{"slug": "dialectics", "title": "Dialectics", "date": "Mar 2019", "source": "gablog", "layer": "core", "contentHash": "742c0bd4bf90ee20"}
+{"slug": "identities", "title": "Identities", "date": "Mar 2019", "source": "gablog", "layer": "core", "contentHash": "10743437d8e1cd9c"}
+{"slug": "the-central-imaginary-gablog", "title": "The Central Imaginary", "date": "Mar 2019", "source": "gablog", "layer": "core", "contentHash": "db6d6aaeef16614c"}
+{"slug": "the-worlding-event", "title": "The Worlding Event", "date": "Mar 2019", "source": "gablog", "layer": "core", "contentHash": "9d892282f05b3ed5"}
+{"slug": "the-big-scene-is-the-anthropological-basis-of-anarchist-ontology-gablog", "title": "The Big Scene is the Anthropological Basis of Anarchist Ontology", "date": "Apr 2019", "source": "gablog", "layer": "core", "contentHash": "d923b1f97ba14a52"}
 {"slug": "some-further-inquiry-into-hlvm-gablog", "title": "Some further inquiry into HLvM", "date": "Apr 2019", "source": "gablog", "layer": "core", "contentHash": "d6f3edb0d6a15eed"}
+{"slug": "moebius-strip", "title": "Moebius Strip", "date": "Apr 2019", "source": "gablog", "layer": "core", "contentHash": "98755db14d20169b"}
+{"slug": "accessing-the-ostensive-within-the-declarative", "title": "Accessing the Ostensive within the Declarative", "date": "Apr 2019", "source": "gablog", "layer": "core", "contentHash": "8fea10c78a22b2f5"}
+{"slug": "total-semiotics-or-exteriorizing-the-interiors", "title": "Total Semiotics, or Exteriorizing the Interiors", "date": "Apr 2019", "source": "gablog", "layer": "core", "contentHash": "95526dc2d33bff37"}
+{"slug": "the-event-of-technology-gablog", "title": "The Event of Technology", "date": "May 2019", "source": "gablog", "layer": "core", "contentHash": "c98d413f02b0ec0f"}
+{"slug": "the-paradoxical-telos-of-the-aesthetic-gablog", "title": "The Paradoxical Telos of the Aesthetic", "date": "May 2019", "source": "gablog", "layer": "core", "contentHash": "5f9fdcfdaaebe9fb"}
+{"slug": "market-capillarism-gablog", "title": "Market Capillarism", "date": "May 2019", "source": "gablog", "layer": "core", "contentHash": "33990ffbd309d2bd"}
+{"slug": "beyond-post-sacrificial", "title": "Beyond “Post-Sacrificial”", "date": "May 2019", "source": "gablog", "layer": "core", "contentHash": "72ec6d57215c9b6f"}
+{"slug": "from-metapolitics-to-politics", "title": "From Metapolitics to Politics", "date": "Jun 2019", "source": "gablog", "layer": "core", "contentHash": "0e54b436d6987282"}
 {"slug": "language-policy", "title": "Language Policy", "date": "Jun 2019", "source": "gablog", "layer": "core", "contentHash": "a3dec695f2c6d3ba"}
+{"slug": "gasc-2019-paper", "title": "GASC 2019 Paper", "date": "Jun 2019", "source": "gablog", "layer": "core", "contentHash": "40cdac765870ea47"}
+{"slug": "center-and-origin-the-name-of-the-center-and-centered-names", "title": "Center and Origin: The Name-of-the-Center and Centered Names", "date": "Jun 2019", "source": "gablog", "layer": "core", "contentHash": "89bded4eae770cce"}
+{"slug": "mistakenness-revisited-gablog", "title": "Mistakenness Revisited", "date": "Jul 2019", "source": "gablog", "layer": "core", "contentHash": "408be176e5a0ffe8"}
+{"slug": "language-paradoxed", "title": "Language Paradoxed", "date": "Jul 2019", "source": "gablog", "layer": "core", "contentHash": "5cc05e07b6f27ef1"}
+{"slug": "media-as-scene-gablog", "title": "Media as Scene", "date": "Jul 2019", "source": "gablog", "layer": "core", "contentHash": "490458de6a142fdb"}
+{"slug": "dedifferentiation", "title": "Dedifferentiation", "date": "Oct 2019", "source": "gablog", "layer": "core", "contentHash": "f667571bbe89d710"}
+{"slug": "mimeticism-and-morality", "title": "Mimeticism and Morality", "date": "Oct 2019", "source": "gablog", "layer": "core", "contentHash": "af87f5f21519e8a3"}
+{"slug": "some-paradoxes", "title": "Some Paradoxes", "date": "Nov 2019", "source": "gablog", "layer": "core", "contentHash": "8437670a563f3c08"}
+{"slug": "languaging-practices", "title": "Languaging Practices", "date": "Nov 2019", "source": "gablog", "layer": "core", "contentHash": "657fbffc9c705f18"}
+{"slug": "conditions-for-an-enduring-technostructural-civilization", "title": "Conditions for an Enduring Technostructural Civilization", "date": "Dec 2019", "source": "gablog", "layer": "core", "contentHash": "185f0b8535c69291"}
+{"slug": "as-who-does-one-speak", "title": "As Who Does One Speak?", "date": "Dec 2019", "source": "gablog", "layer": "core", "contentHash": "4da4637000a95f17"}
+{"slug": "the-origin-of-language", "title": "The Origin of Language", "date": "2020", "source": "pdf", "layer": "core", "contentHash": "5ff5f9a7fb5f1fe1"}
+{"slug": "anthropomorphics-the-center-without-metalanguage", "title": "The Center Without Metalanguage", "date": "2020", "source": "book", "layer": "core", "contentHash": "f699c01c65c6845f"}
+{"slug": "anthropomorphics-book", "title": "Anthropomorphics: An Originary Grammar of the Center", "date": "2020", "source": "book", "layer": "core", "contentHash": "e1aeca23da35cf20"}
+{"slug": "anthropomorphics-the-centrality-of-the-center", "title": "The Centrality of the Center", "date": "2020", "source": "book", "layer": "core", "contentHash": "93ef10bc097fee7c"}
 {"slug": "anthropomorphics-the-center-and-imperative-authority", "title": "The Center and Imperative Authority", "date": "2020", "source": "book", "layer": "core", "contentHash": "d97f1b245d96b71a"}
-{"slug": "anthropomorphics-the-use-of-a-center", "title": "The Use of a Center", "date": "2020", "source": "book", "layer": "core", "contentHash": "9d6dcc06c2b494d9"}
 {"slug": "anthropomorphics-the-center-speaking", "title": "The Center, Speaking", "date": "2020", "source": "book", "layer": "core", "contentHash": "52595fb60f4560d2"}
+{"slug": "anthropomorphics-declarative-order-and-the-center", "title": "Declarative Order and the Center", "date": "2020", "source": "book", "layer": "core", "contentHash": "5e4a8d127e10e3f8"}
+{"slug": "anthropomorphics-metalanguage-and-metapolitics", "title": "Metalanguage and Metapolitics", "date": "2020", "source": "book", "layer": "core", "contentHash": "ed6f2ed157f9745c"}
+{"slug": "anthropomorphics-talk-of-the-center", "title": "Talk of the Center", "date": "2020", "source": "book", "layer": "core", "contentHash": "cf365a14df82e7e4"}
+{"slug": "anthropomorphics-skewing-toward-the-center", "title": "Skewing Toward the Center", "date": "2020", "source": "book", "layer": "core", "contentHash": "de253c94ba5a1bbb"}
+{"slug": "anthropomorphics-the-generativity-of-the-center", "title": "The Generativity of the Center", "date": "2020", "source": "book", "layer": "core", "contentHash": "d4d0e9b24da466d2"}
+{"slug": "anthropomorphics-mediated-centrality", "title": "Mediated Centrality", "date": "2020", "source": "book", "layer": "core", "contentHash": "7a0296e6ddc3626d"}
+{"slug": "anthropomorphics-turnings-to-the-center", "title": "Turnings to the Center", "date": "2020", "source": "book", "layer": "core", "contentHash": "c8430c03a43b8cb4"}
+{"slug": "anthropomorphics-signifying-center-occupied-center", "title": "Signifying Center, Occupied Center", "date": "2020", "source": "book", "layer": "core", "contentHash": "b2f40716d4c5e9ce"}
+{"slug": "anthropomorphics-the-center-and-the-declarative", "title": "The Center and the Declarative", "date": "2020", "source": "book", "layer": "core", "contentHash": "e254be3fc42022b3"}
+{"slug": "anthropomorphics-the-use-of-a-center", "title": "The Use of a Center", "date": "2020", "source": "book", "layer": "core", "contentHash": "9d6dcc06c2b494d9"}
+{"slug": "anthropomorphics-a-grammar-of-the-social", "title": "A Grammar of the Social", "date": "2020", "source": "book", "layer": "core", "contentHash": "144ed4e580f24073"}
+{"slug": "anthropomorphics-post-sacrificial-centrality", "title": "Post-Sacrificial Centrality", "date": "2020", "source": "book", "layer": "core", "contentHash": "a8bbbb7060a7f34c"}
+{"slug": "anthropomorphics-maintaining-the-present-of-the-center", "title": "Maintaining the Present of the Center", "date": "2020", "source": "book", "layer": "core", "contentHash": "d424c07023daa07f"}
+{"slug": "anthropomorphics-centered-technology", "title": "Centered Technology", "date": "2020", "source": "book", "layer": "core", "contentHash": "98cb4067f3083383"}
+{"slug": "anthropomorphics-origin-and-hypothesis", "title": "Origin and Hypothesis", "date": "2020", "source": "book", "layer": "core", "contentHash": "ec7995486add96d2"}
+{"slug": "anthropomorphics-the-end-of-secular-thinking", "title": "The End of Secular Thinking", "date": "2020", "source": "book", "layer": "core", "contentHash": "f314ad4844b9cda8"}
+{"slug": "anthropomorphics-the-aesthetics-of-the-center", "title": "The Aesthetics of the Center", "date": "2020", "source": "book", "layer": "core", "contentHash": "9df0719e56379e77"}
+{"slug": "anthropomorphics-center-and-distribution", "title": "Center and Distribution", "date": "2020", "source": "book", "layer": "core", "contentHash": "82f0827b438d7680"}
+{"slug": "double-helix-v8-natures-of-data-review", "title": "Book Review: Natures of Data — Fischer et al. (Adam Katz)", "date": "Jan 2020", "source": "pdf", "layer": "core", "contentHash": "d06979ced1aa9c06"}
+{"slug": "design-imitation-and-the-transfer-translation", "title": "Design, Imitation, and the Transfer Translation", "date": "Jan 2020", "source": "gablog", "layer": "core", "contentHash": "52cf105223329517"}
+{"slug": "design-and-the-attentional-economy", "title": "Design and the Attentional Economy", "date": "Jan 2020", "source": "gablog", "layer": "core", "contentHash": "a901049da1303cb8"}
+{"slug": "hunger-artistry-of-the-word", "title": "Hunger Artistry of the Word", "date": "Feb 2020", "source": "gablog", "layer": "core", "contentHash": "9ec1d2e7b45eaf90"}
+{"slug": "praxis", "title": "Praxis", "date": "Feb 2020", "source": "gablog", "layer": "core", "contentHash": "2161cf0ff1e90815"}
+{"slug": "declarative-culture-properly-understood-gablog", "title": "Declarative Culture, Properly Understood", "date": "Mar 2020", "source": "gablog", "layer": "core", "contentHash": "847b7461d59a3883"}
+{"slug": "toward-a-generative-logic-of-translation", "title": "Toward a Generative Logic of Translation", "date": "Mar 2020", "source": "gablog", "layer": "core", "contentHash": "397c6696add861fe"}
+{"slug": "the-stack-the-city", "title": "The Stack, the City", "date": "Mar 2020", "source": "gablog", "layer": "core", "contentHash": "6f55c4e9583be342"}
 {"slug": "the-pursuit-of-appiness", "title": "The Pursuit of Appiness", "date": "Apr 2020", "source": "gablog", "layer": "core", "contentHash": "3b5b175e9d0bd28f"}
+{"slug": "nominalization-imperativity-and-reading-quick-or-patient", "title": "Nominalization, Imperativity and Reading, Quick or Patient", "date": "Apr 2020", "source": "gablog", "layer": "core", "contentHash": "8786006f9da77106"}
+{"slug": "conversivity", "title": "Conversivity", "date": "Apr 2020", "source": "gablog", "layer": "core", "contentHash": "ba1fd5df1658d4d3"}
+{"slug": "urbanomics", "title": "Urbanomics", "date": "May 2020", "source": "gablog", "layer": "core", "contentHash": "fde54cb2290ac19b"}
+{"slug": "exchanges-withe-center-over-time", "title": "Exchanges withe Center Over Time", "date": "May 2020", "source": "gablog", "layer": "core", "contentHash": "d5c5bad04d84af2b"}
+{"slug": "aspiration", "title": "Aspiration", "date": "May 2020", "source": "gablog", "layer": "core", "contentHash": "de25136f6fa27cc4"}
+{"slug": "deriving-the-sample-to-its-source", "title": "Deriving the Sample to its Source", "date": "May 2020", "source": "gablog", "layer": "core", "contentHash": "ac1957ef7d488f8c"}
+{"slug": "recirculating-the-center", "title": "Recirculating the Center", "date": "Jun 2020", "source": "gablog", "layer": "core", "contentHash": "617ee4d3f94caa62"}
+{"slug": "toward-a-media-moral-synthesis", "title": "Toward a Media-Moral Synthesis", "date": "Jun 2020", "source": "gablog", "layer": "core", "contentHash": "84b0fe67bc98eb92"}
+{"slug": "the-imperative-of-the-occupant-of-the-center", "title": "The Imperative of the Occupant of the Center", "date": "Jun 2020", "source": "gablog", "layer": "core", "contentHash": "1fe197c5679a4b7b"}
 {"slug": "truth-and-practice", "title": "Truth and Practice", "date": "Jul 2020", "source": "gablog", "layer": "core", "contentHash": "c45a6e1b9ceee791"}
+{"slug": "the-v-e-o-rticist-app", "title": "The V(e/o)rticist App", "date": "Jul 2020", "source": "gablog", "layer": "core", "contentHash": "404e521728058924"}
+{"slug": "the-imperative-constant", "title": "The Imperative Constant", "date": "Jul 2020", "source": "gablog", "layer": "core", "contentHash": "2cf6e9d4b1da4931"}
+{"slug": "the-model-of-data", "title": "The Model of Data", "date": "Aug 2020", "source": "gablog", "layer": "core", "contentHash": "78556f1e551f6573"}
+{"slug": "hypothesizing-the-present", "title": "Hypothesizing the Present", "date": "Aug 2020", "source": "gablog", "layer": "core", "contentHash": "9c6d55065721a82e"}
+{"slug": "successful-succession", "title": "Successful Succession", "date": "Aug 2020", "source": "gablog", "layer": "core", "contentHash": "0f95aede427a2985"}
+{"slug": "transposing-the-scene", "title": "Transposing the Scene", "date": "Aug 2020", "source": "gablog", "layer": "core", "contentHash": "52d25af420c79efe"}
+{"slug": "power-and-capital", "title": "Power and Capital", "date": "Sep 2020", "source": "gablog", "layer": "core", "contentHash": "806c9432e01239e1"}
+{"slug": "a-single-sample-is-enough-to-hypothesize-the-all", "title": "A Single Sample is Enough to Hypothesize the All", "date": "Sep 2020", "source": "gablog", "layer": "core", "contentHash": "0e5dd757ef6bed45"}
+{"slug": "hypothesis-practice-vs-narrative-the-iterative-center-gablog", "title": "Hypothesis/Practice Vs. Narrative: The Iterative Center", "date": "Sep 2020", "source": "gablog", "layer": "core", "contentHash": "82ee31f0af65640c"}
+{"slug": "maximal-addressability-within-the-field-of-sample-utterances", "title": "Maximal Addressability within the Field of Sample Utterances", "date": "Oct 2020", "source": "gablog", "layer": "core", "contentHash": "90cf42caae245519"}
 {"slug": "the-aesthetic-as-liminally-scenic", "title": "The Aesthetic as Liminally Scenic", "date": "Oct 2020", "source": "gablog", "layer": "core", "contentHash": "25156166f8701312"}
+{"slug": "scenic-design-practices", "title": "Scenic Design Practices", "date": "Oct 2020", "source": "gablog", "layer": "core", "contentHash": "d258c740b7749b93"}
+{"slug": "originary-hypothesizing", "title": "Originary Hypothesizing", "date": "Nov 19, 2020", "source": "substack", "layer": "core", "contentHash": "d4e943135bce8f76"}
+{"slug": "resistance-without-supersovereignty", "title": "Resistance without Supersovereignty", "date": "Nov 2020", "source": "gablog", "layer": "core", "contentHash": "df15aa7a75ff3d0c"}
+{"slug": "reconceptualizing-desire-substack", "title": "Reconceptualizing Desire", "date": "Nov 19, 2020", "source": "substack", "layer": "core", "contentHash": "f92219712ae73f42"}
+{"slug": "the-bearer-of-sovereignty", "title": "The Bearer of Sovereignty", "date": "Nov 29, 2020", "source": "substack", "layer": "core", "contentHash": "68d614cf0bd29920"}
+{"slug": "scenic-design-practices-the-transfer-translation-of-events-into-scenes", "title": "Scenic Design Practices: The Transfer Translation of Events into Scenes", "date": "Dec 16, 2020", "source": "substack", "layer": "core", "contentHash": "c70df8a6f23710c7"}
+{"slug": "scenic-technics", "title": "Scenic Technics", "date": "Dec 6, 2020", "source": "substack", "layer": "core", "contentHash": "0fcb09a1d37abb92"}
+{"slug": "mimological-impressments", "title": "Mimological Impressments", "date": "Dec 27, 2020", "source": "substack", "layer": "core", "contentHash": "8897072ff2e65606"}
+{"slug": "the-sign-substack", "title": "The Sign", "date": "Dec 3, 2020", "source": "substack", "layer": "core", "contentHash": "c6b6d62cf11de7b4"}
+{"slug": "assigning-for-interoperability", "title": "Assigning for Interoperability", "date": "Jan 15, 2021", "source": "substack", "layer": "core", "contentHash": "c3191aabe77ed4a3"}
+{"slug": "sampling-on-the-data-exchange", "title": "Sampling on the Data Exchange", "date": "Jan 4, 2021", "source": "substack", "layer": "core", "contentHash": "b57ca820f093d576"}
+{"slug": "double-helix-v9-teaching-machines-review", "title": "Book Review: Teaching Machines — Audrey Watters (Adam Katz)", "date": "Jan 2021", "source": "pdf", "layer": "core", "contentHash": "d5d3587293a80d51"}
 {"slug": "the-algorithm-as-originary-stack", "title": "The Algorithm as Originary Stack", "date": "Jan 23, 2021", "source": "substack", "layer": "core", "contentHash": "7054f3ffeca7ca71"}
+{"slug": "stacking-against-the-big-scene", "title": "Stacking Against the Big Scene", "date": "Feb 02, 2021", "source": "substack", "layer": "core", "contentHash": "dfe75209c3deda7d"}
+{"slug": "ostensive-imperative-generativity-and-scenic-design-practices", "title": "Ostensive-Imperative Generativity and Scenic Design Practices", "date": "Feb 25, 2021", "source": "substack", "layer": "core", "contentHash": "6364509cd48b4301"}
+{"slug": "idiomatic-intelligence-intelligent-idiomaticity", "title": "Idiomatic Intelligence/Intelligent Idiomaticity", "date": "Feb 14, 2021", "source": "substack", "layer": "core", "contentHash": "36a50c5c0a896f01"}
+{"slug": "be-an-interface-between-power-and-the-user", "title": "Be an Interface Between Power and the User", "date": "Mar 14, 2021", "source": "substack", "layer": "core", "contentHash": "111c49a3e53e67eb"}
+{"slug": "algorithmizing-sampling-practices", "title": "Algorithmizing Sampling Practices", "date": "Mar 5, 2021", "source": "substack", "layer": "core", "contentHash": "8d328fa45dca50b9"}
+{"slug": "paradoxes-of-self-referentiality-as-algorithmic-practice", "title": "Paradoxes of Self-Referentiality as Algorithmic Practice", "date": "Mar 23, 2021", "source": "substack", "layer": "core", "contentHash": "3081efd4c16c3089"}
+{"slug": "global-dominion", "title": "Global Dominion", "date": "Mar 31, 2021", "source": "substack", "layer": "core", "contentHash": "e7dcca367c509ff0"}
 {"slug": "staged-succession-marginalizing-the-victimary-and-scapegoating-in-a-single-move", "title": "Staged Succession: Marginalizing the Victimary and Scapegoating in a Single Move", "date": "Apr 20, 2021", "source": "substack", "layer": "core", "contentHash": "6cf59dbc18a0bb4e"}
+{"slug": "fict-tech-tion-archae-tecture", "title": "Fict-tech-tion;  Archae-tecture", "date": "Apr 29, 2021", "source": "substack", "layer": "core", "contentHash": "c6887bca7cd67d20"}
+{"slug": "writing-as-technics", "title": "Writing as Technics", "date": "Apr 10, 2021", "source": "substack", "layer": "core", "contentHash": "3101527473de96a7"}
+{"slug": "toward-a-unified-idiom", "title": "Toward a Unified Idiom", "date": "May 09, 2021", "source": "substack", "layer": "core", "contentHash": "d25065a04beae2d5"}
+{"slug": "data-mining-the-sentence", "title": "Data Mining the Sentence", "date": "May 29, 2021", "source": "substack", "layer": "core", "contentHash": "c52b39315f9b0c22"}
+{"slug": "language-as-model-for-technics-literature-between-translation-and-transposition", "title": "Language as Model for Technics: Literature Between Translation and Transposition", "date": "May 19, 2021", "source": "substack", "layer": "core", "contentHash": "6fe53eb4898134b6"}
+{"slug": "data-as-currency", "title": "Data as Currency", "date": "Jun 8, 2021", "source": "substack", "layer": "core", "contentHash": "9247a6bc90399f1b"}
+{"slug": "the-originary-hypothesis-in-itself", "title": "The Originary Hypothesis in Itself", "date": "Jun 17, 2021", "source": "substack", "layer": "core", "contentHash": "46ff0e2c7d5acfac"}
+{"slug": "the-prospects-of-the-hypothesis", "title": "The Prospects of the Hypothesis", "date": "Jun 25, 2021", "source": "substack", "layer": "core", "contentHash": "f8fbedd28be75f49"}
+{"slug": "the-same-sample", "title": "The Same Sample", "date": "Jul 23, 2021", "source": "substack", "layer": "core", "contentHash": "544de779de54f7a8"}
+{"slug": "in-the-image-towards-an-emulation-economy", "title": "In the Image: Towards an Emulation Economy", "date": "Jul 13, 2021", "source": "substack", "layer": "core", "contentHash": "f0400bc8eca6de02"}
+{"slug": "the-transdisciplinarity-of-the-hypothesis", "title": "The Transdisciplinarity of the Hypothesis", "date": "Jul 03, 2021", "source": "substack", "layer": "core", "contentHash": "e55ba6e48367c480"}
+{"slug": "translating-infrastructure", "title": "Translating Infrastructure", "date": "Aug 23, 2021", "source": "substack", "layer": "core", "contentHash": "1d3cd928908c07dc"}
+{"slug": "petitioning-technology", "title": "Petitioning Technology", "date": "Aug 13, 2021", "source": "substack", "layer": "core", "contentHash": "426c829fbf29dc03"}
 {"slug": "gae-unironically", "title": "GAE, Unironically", "date": "Aug 02, 2021", "source": "substack", "layer": "core", "contentHash": "5f1513f6ad4eaf4d"}
+{"slug": "being-like-data-the-central-intelligence", "title": "Being Like Data; the Central Intelligence", "date": "Sep 04, 2021", "source": "substack", "layer": "core", "contentHash": "419371673813c025"}
+{"slug": "scenic-event-intelligence", "title": "Scenic/Event Intelligence", "date": "Sep 27, 2021", "source": "substack", "layer": "core", "contentHash": "f910f90b3ae9255f"}
+{"slug": "event-intelligence", "title": "Event Intelligence", "date": "Sep 14, 2021", "source": "substack", "layer": "core", "contentHash": "50431b5c9dd67883"}
+{"slug": "originary-hypothesis-as-mobius-strip", "title": "Originary Hypothesis as Mobius Strip", "date": "Oct 24, 2021", "source": "substack", "layer": "core", "contentHash": "b216f7f7515db381"}
+{"slug": "revivalistics", "title": "Revivalistics", "date": "Oct 09, 2021", "source": "substack", "layer": "core", "contentHash": "0ee5256eae052cf9"}
+{"slug": "figuring-things-out", "title": "Figuring Things Out", "date": "Nov 28, 2021", "source": "substack", "layer": "core", "contentHash": "6e44502e176783e6"}
+{"slug": "ergodism", "title": "Ergodism", "date": "Nov 04, 2021", "source": "substack", "layer": "core", "contentHash": "3880fa63a3e29f64"}
 {"slug": "scale", "title": "Scale", "date": "Nov 16, 2021", "source": "substack", "layer": "core", "contentHash": "a67ac2b38274b114"}
+{"slug": "scenic-linguistic-undecidability", "title": "Scenic/Linguistic Undecidability", "date": "Dec 07, 2021", "source": "substack", "layer": "core", "contentHash": "6efd784cd42665a6"}
+{"slug": "originary-hypothesis-as-shared-source-and-target", "title": "Originary Hypothesis as Shared Source and Target", "date": "Dec 29, 2021", "source": "substack", "layer": "core", "contentHash": "7e96d021e370d64b"}
+{"slug": "selving", "title": "Selving", "date": "Dec 18, 2021", "source": "substack", "layer": "core", "contentHash": "e57a864f8fb6bbd0"}
+{"slug": "intelligence-and-technics", "title": "Intelligence and Technics", "date": "Jan 22, 2022", "source": "substack", "layer": "core", "contentHash": "0be855aabf1a81b9"}
+{"slug": "double-helix-v10-amerika-review", "title": "Book Review: My Life as an Artificial Creative Intelligence — Mark Amerika (Adam Katz)", "date": "Jan 2022", "source": "pdf", "layer": "core", "contentHash": "9d720c7893c19eeb"}
+{"slug": "language-the-ultimate-source-and-analysis-of-data", "title": "Language, the Ultimate Source and Analysis of Data", "date": "Jan 09, 2022", "source": "substack", "layer": "core", "contentHash": "225f506fbe75a7b5"}
+{"slug": "originary-reflections-on-eden", "title": "Originary Reflections on Eden", "date": "Feb 22, 2022", "source": "substack", "layer": "core", "contentHash": "311ae401e9b6d769"}
+{"slug": "negative-capability", "title": "Negative Capability", "date": "Feb 13, 2022", "source": "substack", "layer": "core", "contentHash": "7d785f0d7e99cde6"}
+{"slug": "resentment", "title": "Resentment", "date": "Feb 03, 2022", "source": "substack", "layer": "core", "contentHash": "bae6fcf5dbd59d17"}
+{"slug": "inscription", "title": "Inscription", "date": "Mar 06, 2022", "source": "substack", "layer": "core", "contentHash": "ac777781f515fa60"}
+{"slug": "inscripto-punctualism", "title": "Inscripto-punctualism", "date": "Mar 29, 2022", "source": "substack", "layer": "core", "contentHash": "def86d83288f08d3"}
 {"slug": "infiltrative-inscription", "title": "Infiltrative Inscription", "date": "Mar 18, 2022", "source": "substack", "layer": "core", "contentHash": "0f5a78a3e752f9a1"}
+{"slug": "originary-style", "title": "Originary Style", "date": "Apr 10, 2022", "source": "substack", "layer": "core", "contentHash": "8a54953c3fc35d0a"}
+{"slug": "originary-calculus", "title": "Originary Calculus", "date": "Apr 22, 2022", "source": "substack", "layer": "core", "contentHash": "cd8c100a8145126a"}
+{"slug": "converting-assets-to-data-tributarianism", "title": "Converting Assets to Data: Tributarianism", "date": "May 24, 2022", "source": "substack", "layer": "core", "contentHash": "64a8b213a90f1395"}
+{"slug": "media-as-infrastructural-translation", "title": "Media as Infrastructural Translation", "date": "May 03, 2022", "source": "substack", "layer": "core", "contentHash": "f9b22e51ee433bc9"}
+{"slug": "disciplinarity-and-the-center", "title": "Disciplinarity and the Center", "date": "May 13, 2022", "source": "substack", "layer": "core", "contentHash": "d2da0bbc9ded1316"}
+{"slug": "writing-as-the-programming-of-scenes-the-affordances-of-god", "title": "Writing as the Programming of Scenes: The Affordances of God", "date": "Jun 16, 2022", "source": "substack", "layer": "core", "contentHash": "aacf9a68f623817a"}
+{"slug": "programming-and-visuality-toward-inscipto-punctual-cultivation", "title": "Programming and Visuality: Toward Inscipto-Punctual Cultivation", "date": "Jun 04, 2022", "source": "substack", "layer": "core", "contentHash": "90afc42d0a8639e0"}
+{"slug": "some-political-reflections", "title": "Some Political Reflections", "date": "Jul 20, 2022", "source": "substack", "layer": "core", "contentHash": "2b9053d1a9226ad3"}
+{"slug": "the-center-its-affordances-and-issuances-and-time", "title": "The Center, its Affordances and Issuances, and Time.", "date": "Jul 13, 2022", "source": "substack", "layer": "core", "contentHash": "ae3ff24ce5d84862"}
+{"slug": "on-love-resentment-and-the-early-chronicles", "title": "On Love, Resentment and the Early Chronicles", "date": "Jul 06, 2022", "source": "substack", "layer": "core", "contentHash": "7fd02e68e5d6f3d0"}
+{"slug": "war-art-bureaucracy-and-other-miscellanies", "title": "War, Art, Bureaucracy and other Miscellanies", "date": "Jul 29, 2022", "source": "substack", "layer": "core", "contentHash": "3ca1783c1f1e48ba"}
 {"slug": "generating-idiomatic-intelligences-and-translation-practices", "title": "Generating Idiomatic Intelligences and Translation Practices", "date": "Jul 02, 2022", "source": "substack", "layer": "core", "contentHash": "65a1305c7b69f90b"}
+{"slug": "literature-as-para-data-and-intelligence-exchange-with-the-center", "title": "Literature as Para-Data and Intelligence Exchange with the Center", "date": "Aug 24, 2022", "source": "substack", "layer": "core", "contentHash": "7c0a23b8b6ecabe3"}
+{"slug": "questioning-god", "title": "Questioning God", "date": "Aug 05, 2022", "source": "substack", "layer": "core", "contentHash": "bdb8cc73630d4155"}
+{"slug": "languaging-ordering", "title": "Languaging Ordering", "date": "Aug 14, 2022", "source": "substack", "layer": "core", "contentHash": "d1c17da7bdaf7b80"}
+{"slug": "the-holding-and-the-held-center-beyond-disagreement", "title": "The Holding and the Held Center: Beyond Disagreement", "date": "Sep 13, 2022", "source": "substack", "layer": "core", "contentHash": "c9a113f1ff3c6d57"}
+{"slug": "originary-grammar-as-model-for-scenic-design-intelligence", "title": "Originary Grammar as Model for Scenic Design Intelligence", "date": "Sep 26, 2022", "source": "substack", "layer": "core", "contentHash": "90426701b0059ba8"}
 {"slug": "through-and-out-of-politics", "title": "Through and Out of Politics", "date": "Sep 03, 2022", "source": "substack", "layer": "core", "contentHash": "068591033d51de5c"}
+{"slug": "media-as-ritual", "title": "Media as Ritual", "date": "Oct 04, 2022", "source": "substack", "layer": "core", "contentHash": "09a3a054409f1c3f"}
+{"slug": "wisdom-as-searching-the-central-intelligence", "title": "Wisdom as Searching the Central Intelligence", "date": "Oct 27, 2022", "source": "substack", "layer": "core", "contentHash": "e89e0fca2d7be2c8"}
+{"slug": "will-have-been-the-same-future-perfectism-or-derivatives-of-the-tributary", "title": "Will Have Been the Same: Future Perfectism, or Derivatives of the Tributary", "date": "Oct 14, 2022", "source": "substack", "layer": "core", "contentHash": "29646570788a0585"}
+{"slug": "idiomatic-intelligence-as-register", "title": "Idiomatic Intelligence as Register", "date": "Nov 17, 2022", "source": "substack", "layer": "core", "contentHash": "49e8ad0103683aef"}
+{"slug": "the-sufficiency-of-singularized-succession-in-perpetuity", "title": "The Sufficiency of Singularized Succession in Perpetuity", "date": "Nov 07, 2022", "source": "substack", "layer": "core", "contentHash": "2b9b89dbfc1e2564"}
+{"slug": "programming-the-same", "title": "Programming the Same", "date": "Nov 29, 2022", "source": "substack", "layer": "core", "contentHash": "d5a16e49251bff66"}
+{"slug": "the-scene-on-which-you-find-yourself", "title": "The Scene On Which You Find Yourself", "date": "Dec 20, 2022", "source": "substack", "layer": "core", "contentHash": "78d3e928b08b4dab"}
+{"slug": "tethering-and-toggling-ritual-juridical-and-disciplinary", "title": "Tethering and Toggling Ritual, Juridical and Disciplinary", "date": "Dec 10, 2022", "source": "substack", "layer": "core", "contentHash": "8292a929bc6adcf9"}
+{"slug": "there-is-no-economy-pdf", "title": "There Is No Economy but Only the Debt to the Center: Money, Capital and the Tributary", "date": "Spring 2023", "source": "pdf", "layer": "core", "contentHash": "c7b1590e5f627d4e"}
+{"slug": "breakdown", "title": "Breakdown", "date": "Jan 01, 2023", "source": "substack", "layer": "core", "contentHash": "45e9b6334d13156c"}
+{"slug": "options-on-succession", "title": "Options on Succession", "date": "Jan 31, 2023", "source": "substack", "layer": "core", "contentHash": "176e0878e5e5277a"}
 {"slug": "dual-use", "title": "Dual Use", "date": "Jan 20, 2023", "source": "substack", "layer": "core", "contentHash": "dca97c637031f5c2"}
+{"slug": "the-transfer-idiom", "title": "The Transfer Idiom", "date": "Jan 11, 2023", "source": "substack", "layer": "core", "contentHash": "f3bab859cd46ce11"}
+{"slug": "transfer-idiom-as-infra-program", "title": "Transfer Idiom as Infra-program", "date": "Feb 21, 2023", "source": "substack", "layer": "core", "contentHash": "fae9da81a216b42f"}
+{"slug": "on-the-juridical-disciplinary-line", "title": "On the Juridical/Disciplinary Line", "date": "Feb 10, 2023", "source": "substack", "layer": "core", "contentHash": "8319c051d30795b7"}
+{"slug": "threading-through-history", "title": "Threading through History", "date": "Mar 02, 2023", "source": "substack", "layer": "core", "contentHash": "3ccf5ebf99f6be50"}
+{"slug": "programming", "title": "Programming", "date": "Mar 13, 2023", "source": "substack", "layer": "core", "contentHash": "f1895d39c9eba5b6"}
+{"slug": "initiative", "title": "Initiative", "date": "Mar 23, 2023", "source": "substack", "layer": "core", "contentHash": "90acb3d4d45b7ed8"}
+{"slug": "data-as-currency-and-the-debt-to-the-center", "title": "Data as Currency and the Debt to the Center", "date": "Apr 04, 2023", "source": "substack", "layer": "core", "contentHash": "8cbd141da8e5ce38"}
+{"slug": "back-to-grammar", "title": "Back to Grammar", "date": "Apr 15, 2023", "source": "substack", "layer": "core", "contentHash": "7c7fe40d6c7471cd"}
+{"slug": "there-is-no-economy-substack", "title": "There is No Economy", "date": "Apr 23, 2023", "source": "substack", "layer": "core", "contentHash": "5950aee521c19171"}
 {"slug": "scene-stacking", "title": "Scene Stacking", "date": "May 25, 2023", "source": "substack", "layer": "core", "contentHash": "b9c17a6d4a434092"}
+{"slug": "from-consultative-stand-off-to-slush-funded-grants-of-bureaucratic-authority-mod", "title": "From Consultative Stand-Off to Slush Funded Grants of Bureaucratic Authority: Modern Legislatures", "date": "May 15, 2023", "source": "substack", "layer": "core", "contentHash": "d481f0ab608b55cc"}
+{"slug": "the-affordances-of-god-continued", "title": "The Affordances of God, Continued", "date": "May 02, 2023", "source": "substack", "layer": "core", "contentHash": "62bb1dc4fe25e6ff"}
+{"slug": "idiomatic-intelligence-and-the-black-box", "title": "Idiomatic Intelligence and the Black Box", "date": "Jun 12, 2023", "source": "substack", "layer": "core", "contentHash": "442ba8fe7d74f0e7"}
+{"slug": "techno-grammar", "title": "Techno-Grammar", "date": "Jun 04, 2023", "source": "substack", "layer": "core", "contentHash": "d187cf364e318977"}
+{"slug": "perfecting-the-imperative", "title": "Perfecting the Imperative", "date": "Jun 21, 2023", "source": "substack", "layer": "core", "contentHash": "4d200991ee666135"}
+{"slug": "the-longest-most-convoluted-revised-and-thickly-imagined-title-deed-possible-substack", "title": "The Longest, Most Convoluted, Revised and Thickly Imagined Title Deed Possible", "date": "Jul 13, 2023", "source": "substack", "layer": "core", "contentHash": "71af6dd2f46d79c3"}
+{"slug": "the-sample-as-our-donation-to-the-center", "title": "The Sample as Our Donation to the Center", "date": "Jul 23, 2023", "source": "substack", "layer": "core", "contentHash": "c8782a78bcc6ab20"}
+{"slug": "the-scene-is-the-same", "title": "The Scene is the Same", "date": "Jul 03, 2023", "source": "substack", "layer": "core", "contentHash": "482a75faa8797d2e"}
+{"slug": "idioms-as-operationalized-samples", "title": "Idioms as Operationalized Samples", "date": "Aug 23, 2023", "source": "substack", "layer": "core", "contentHash": "7bbab0b048a26f3d"}
 {"slug": "presence-and-intention-in-sampling-as-currency", "title": "Presence and Intention in Sampling as Currency", "date": "Aug 03, 2023", "source": "substack", "layer": "core", "contentHash": "843d3d39f90a1868"}
+{"slug": "designing-idioms-for-data-treatment", "title": "Designing Idioms for Data Treatment", "date": "Aug 13, 2023", "source": "substack", "layer": "core", "contentHash": "37861c412fdadae6"}
+{"slug": "centrifugal-signifying", "title": "Centrifugal Signifying", "date": "Sep 03, 2023", "source": "substack", "layer": "core", "contentHash": "689549dd4d0a8aa7"}
+{"slug": "data-exchange", "title": "Data Exchange", "date": "Sep 23, 2023", "source": "substack", "layer": "core", "contentHash": "3b3396e52cb74f4f"}
+{"slug": "the-contingency-of-the-hypothesis", "title": "The Contingency of the Hypothesis", "date": "Sep 13, 2023", "source": "substack", "layer": "core", "contentHash": "eca98f0ee457c4fd"}
+{"slug": "fit-to-measure", "title": "Fit to Measure", "date": "Oct 03, 2023", "source": "substack", "layer": "core", "contentHash": "a54e11ec1ec87c4c"}
+{"slug": "exhaustive-imitation", "title": "Exhaustive Imitation", "date": "Oct 27, 2023", "source": "substack", "layer": "core", "contentHash": "bacd69637874b61f"}
+{"slug": "hostage-taking", "title": "Hostage Taking", "date": "Oct 10, 2023", "source": "substack", "layer": "core", "contentHash": "f5230e4b29745a25"}
+{"slug": "a-new-model-of-power", "title": "A New Model of Power", "date": "Nov 05, 2023", "source": "substack", "layer": "core", "contentHash": "63791eb67614e74c"}
+{"slug": "debits-and-credits", "title": "Debits and Credits", "date": "Nov 22, 2023", "source": "substack", "layer": "core", "contentHash": "2520f68d9e8b6457"}
+{"slug": "imperatives-for-idiom-creation", "title": "Imperatives for Idiom Creation", "date": "Nov 13, 2023", "source": "substack", "layer": "core", "contentHash": "73c71a02d5b62366"}
+{"slug": "tokenization", "title": "Tokenization", "date": "Dec 12, 2023", "source": "substack", "layer": "core", "contentHash": "8f72dac58fa8a0ad"}
+{"slug": "thirdness", "title": "Thirdness", "date": "Dec 02, 2023", "source": "substack", "layer": "core", "contentHash": "c1946800fe3c046b"}
 {"slug": "partitioning-and-parceling-the-imperative", "title": "Partitioning and Parceling the Imperative", "date": "Dec 23, 2023", "source": "substack", "layer": "core", "contentHash": "fad91dc23f255e7c"}
+{"slug": "infra-humaning", "title": "Infra-Humaning", "date": "Jan 23, 2024", "source": "substack", "layer": "core", "contentHash": "b091e8368b6dacf0"}
+{"slug": "muffled-transmission-from-the-center-substack", "title": "Muffled Transmission from the Center", "date": "Jan 02, 2024", "source": "substack", "layer": "core", "contentHash": "550fa70012f0b49b"}
+{"slug": "a-cybernetics-of-judaism", "title": "A Cybernetics of Judaism", "date": "Jan 12, 2024", "source": "substack", "layer": "core", "contentHash": "7fe4118a2849c77e"}
+{"slug": "modeling-thirdness", "title": "Modeling Thirdness", "date": "Feb 15, 2024", "source": "substack", "layer": "core", "contentHash": "46ed80e352d284ca"}
+{"slug": "if-then-the-idiom-of-data-exchange-substack", "title": "If… Then: The Idiom of Data Exchange", "date": "Feb 03, 2024", "source": "substack", "layer": "core", "contentHash": "3f18085ef1244393"}
+{"slug": "modeling-thirdness-2", "title": "Modeling Thirdness 2", "date": "Feb 27, 2024", "source": "substack", "layer": "core", "contentHash": "4a67a5ae6fb9697c"}
 {"slug": "singularized-succession-in-perpetuity", "title": "Singularized Succession in Perpetuity", "date": "Mar 09, 2024", "source": "substack", "layer": "core", "contentHash": "a22f112dda7a549a"}
+{"slug": "learncoin", "title": "Learncoin", "date": "Mar 21, 2024", "source": "substack", "layer": "core", "contentHash": "e66ca0df20f24d12"}
+{"slug": "the-sentence-as-metric", "title": "The Sentence as Metric", "date": "Apr 02, 2024", "source": "substack", "layer": "core", "contentHash": "e330e1fc7a0f3dea"}
+{"slug": "a-bit-more-granularity-for-a-cybernetics-of-judaism-and-thirdness", "title": "A Bit More Granularity for a Cybernetics of Judaism and Thirdness", "date": "Apr 14, 2024", "source": "substack", "layer": "core", "contentHash": "9fb1a1b1523133f1"}
+{"slug": "debt-and-the-stack", "title": "Debt and the Stack", "date": "Apr 25, 2024", "source": "substack", "layer": "core", "contentHash": "ba680f087ca83208"}
+{"slug": "the-same-sentence", "title": "The Same Sentence", "date": "May 09, 2024", "source": "substack", "layer": "core", "contentHash": "9bc4339dfe9471bf"}
+{"slug": "brute-force-computation-and-the-debt-to-the-center", "title": "Brute Force Computation and the Debt to the Center", "date": "May 22, 2024", "source": "substack", "layer": "core", "contentHash": "af677187f99cdfdb"}
+{"slug": "mining-idioms-in-thirdness", "title": "Mining Idioms in Thirdness", "date": "Jun 26, 2024", "source": "substack", "layer": "core", "contentHash": "056c0f4164b18d95"}
+{"slug": "thirdness-and-the-same-sentence", "title": "Thirdness and the Same Sentence", "date": "Jun 14, 2024", "source": "substack", "layer": "core", "contentHash": "7e3275884103d601"}
+{"slug": "the-tokenization-of-resentment", "title": "The Tokenization of Resentment", "date": "Jun 03, 2024", "source": "substack", "layer": "core", "contentHash": "eec24e0e5bb1def9"}
+{"slug": "downstream-of-the-imperative", "title": "Downstream of the Imperative", "date": "Jul 7, 2024", "source": "substack", "layer": "core", "contentHash": "cf7508617a1f75a4"}
 {"slug": "the-political-infrastructure-of-judaism-the-inscription-of-the-reality-and-vanit", "title": "The Political Infrastructure of Judaism: The Inscription of the Reality and Vanity of Empire", "date": "Jul 19, 2024", "source": "substack", "layer": "core", "contentHash": "cb6f7c05469f7cd7"}
+{"slug": "reconstituting-kinship", "title": "Reconstituting Kinship", "date": "Jul 31, 2024", "source": "substack", "layer": "core", "contentHash": "751789a319f4a2f3"}
+{"slug": "continuum-of-power", "title": "Continuum of Power", "date": "Aug 20, 2024", "source": "substack", "layer": "core", "contentHash": "0fc953c1ed622d0c"}
+{"slug": "thinking-only-through-models", "title": "Thinking only through Models", "date": "Aug 9, 2024", "source": "substack", "layer": "core", "contentHash": "300a786823f33bd1"}
+{"slug": "tokenizing-the-primes", "title": "Tokenizing the Primes", "date": "Sep 2, 2024", "source": "substack", "layer": "core", "contentHash": "e49afe8747ab7abe"}
+{"slug": "nomos-class-action", "title": "Nomos/Class Action", "date": "Sep 12, 2024", "source": "substack", "layer": "core", "contentHash": "c1addb36bdabb2ad"}
+{"slug": "stacked-presencing", "title": "Stacked Presencing", "date": "Sep 24, 2024", "source": "substack", "layer": "core", "contentHash": "6e7662bdb7e2c6ef"}
+{"slug": "blockchaining-the-center", "title": "Blockchaining the Center", "date": "Oct 18, 2024", "source": "substack", "layer": "core", "contentHash": "f735a937656088be"}
+{"slug": "trails-of-liminal-succession", "title": "Trails of Liminal Succession", "date": "Oct 29, 2024", "source": "substack", "layer": "core", "contentHash": "1445f67f0f74fb5b"}
+{"slug": "demand-and-the-grammar-of-desire", "title": "Demand and the Grammar of Desire", "date": "Oct 8, 2024", "source": "substack", "layer": "core", "contentHash": "460c313562ec264d"}
+{"slug": "the-palestine-war", "title": "The Palestine War", "date": "Nov 11, 2024", "source": "substack", "layer": "core", "contentHash": "41bc39e5cb1698ad"}
 {"slug": "universal-translation-machine", "title": "Universal Translation Machine", "date": "Nov 24, 2024", "source": "substack", "layer": "core", "contentHash": "109d7ddc900a3175"}
+{"slug": "on-credit-and-the-idiom", "title": "On Credit and the Idiom", "date": "Dec 20, 2024", "source": "substack", "layer": "core", "contentHash": "873adc061926132d"}
+{"slug": "on-the-existence-of-world-scenes", "title": "On the Existence of World Scenes", "date": "Dec 7, 2024", "source": "substack", "layer": "core", "contentHash": "6d9df97f93c7dc55"}
+{"slug": "judaism-as-civilizational-blockchain", "title": "Judaism as Civilizational Blockchain", "date": "Jan 17, 2025", "source": "substack", "layer": "core", "contentHash": "8b54f3be659b644b"}
+{"slug": "the-thing-that-it-is-toward-a-curriculum-for-the-officer-class", "title": "The Thing That It Is: Toward a Curriculum for the Officer Class", "date": "Jan 3, 2025", "source": "substack", "layer": "core", "contentHash": "9f75a45298f2b40c"}
+{"slug": "deactivating-the-legislature", "title": "Deactivating the Legislature", "date": "Feb 18, 2025", "source": "substack", "layer": "core", "contentHash": "9565dccaf9cb0243"}
+{"slug": "toward-a-curriculum-for-the-new-officer-class-academy", "title": "Toward a Curriculum for the New Officer Class Academy", "date": "Mar 4, 2025", "source": "substack", "layer": "core", "contentHash": "59fc2fe97105d842"}
+{"slug": "antisemitism-and-power", "title": "Antisemitism and Power", "date": "Mar 19, 2025", "source": "substack", "layer": "core", "contentHash": "6e118afd44512d98"}
+{"slug": "the-problem-of-obedience-revisited", "title": "The Problem of Obedience, Revisited", "date": "Apr 1, 2025", "source": "substack", "layer": "core", "contentHash": "bf4247ca8b50a173"}
+{"slug": "all-you-need-is-language", "title": "All You Need Is Language", "date": "Apr 17, 2025", "source": "substack", "layer": "core", "contentHash": "5f22ad0e0e8fde18"}
+{"slug": "deferral-debt-and-the-idiom", "title": "Deferral, Debt and the Idiom", "date": "May 28, 2025", "source": "substack", "layer": "core", "contentHash": "3c99ead08b9e9333"}
 {"slug": "tokenizing-deferrality", "title": "Tokenizing Deferrality", "date": "May 1, 2025", "source": "substack", "layer": "core", "contentHash": "a66633cbf813f998"}
+{"slug": "monopoly", "title": "Monopoly", "date": "May 14, 2025", "source": "substack", "layer": "core", "contentHash": "13ee56d1aa10fe8e"}
+{"slug": "a-couple-of-texts-on-writing-pedagogy", "title": "A Couple of Texts on Writing Pedagogy", "date": "Jun 5, 2025", "source": "substack", "layer": "core", "contentHash": "e3e16a489bd82c35"}
+{"slug": "secular-thinking", "title": "Secular Thinking", "date": "Jun 29, 2025", "source": "substack", "layer": "core", "contentHash": "f47281015a0cf7ef"}
+{"slug": "nomos-and-transfer-translation", "title": "Nomos and Transfer Translation", "date": "Jun 17, 2025", "source": "substack", "layer": "core", "contentHash": "663b04355c682168"}
+{"slug": "measuring-deferral", "title": "Measuring Deferral", "date": "Jul 15, 2025", "source": "substack", "layer": "core", "contentHash": "7fe1f9df9f3ce0b7"}
+{"slug": "the-pointman", "title": "The Pointman", "date": "Jul 29, 2025", "source": "substack", "layer": "core", "contentHash": "6fa1ef121978f08b"}
+{"slug": "credit-and-succession", "title": "Credit and Succession", "date": "Aug 31, 2025", "source": "substack", "layer": "core", "contentHash": "7bca51e672e378dd"}
+{"slug": "tagging-and-tracking-the-human", "title": "Tagging and Tracking the Human", "date": "Aug 14, 2025", "source": "substack", "layer": "core", "contentHash": "6e8d86be205f00ac"}
+{"slug": "anthropomorphics-substack", "title": "Anthropomorphics", "date": "Sep 30, 2025", "source": "substack", "layer": "core", "contentHash": "f9dfda6ce47de0b9"}
 {"slug": "notes-on-governance-and-center-study-politics", "title": "Notes on Governance and Center Study Politics", "date": "Sep 13, 2025", "source": "substack", "layer": "core", "contentHash": "0bc301b794e9d32b"}
+{"slug": "ve-ortexicality-post-axial-age-morality", "title": "Ve/ortexicality: Post-Axial Age Morality", "date": "Oct 28, 2025", "source": "substack", "layer": "core", "contentHash": "546d08acf3a4ee87"}
+{"slug": "addressing-an-objection-to-the-originary-hypthesis", "title": "Addressing an Objection to the Originary Hypthesis", "date": "Oct 15, 2025", "source": "substack", "layer": "core", "contentHash": "1b0264fc9a6418cb"}
+{"slug": "originary-debt-credit-succession", "title": "Originary Debt, Credit, Succession", "date": "Nov 19, 2025", "source": "substack", "layer": "core", "contentHash": "820f37f3fdd12be9"}
+{"slug": "compression", "title": "Compression", "date": "Dec 02, 2025", "source": "substack", "layer": "core", "contentHash": "04244a5659ab1181"}
+{"slug": "rotating-dictatorship", "title": "Rotating Dictatorship", "date": "Dec 17, 2025", "source": "substack", "layer": "core", "contentHash": "a43e77718ce3f989"}
+{"slug": "the-grammar-of-technology-substack", "title": "The Grammar of Technology", "date": "Jan 16, 2026", "source": "substack", "layer": "core", "contentHash": "7c670f0588a31492"}
+{"slug": "media-technology-and-originary-grammar", "title": "Media, Technology and Originary Grammar", "date": "Jan 29, 2026", "source": "substack", "layer": "core", "contentHash": "fed7de979c7cc40e"}
+{"slug": "idiomclining", "title": "Idiomclining", "date": "Jan 01, 2026", "source": "substack", "layer": "core", "contentHash": "533fbf94aa7ae202"}
+{"slug": "credit-idiom-imperative-perfection-expectant-scenes", "title": "Credit-Idiom-Imperative Perfection: Expectant Scenes", "date": "Feb 14, 2026", "source": "substack", "layer": "core", "contentHash": "473ca575b5e74ba6"}
 {"slug": "promise-fraud-the-options-on-the-imperative-messiah", "title": "Promise, Fraud, the Options on the Imperative, Messiah", "date": "Mar 15, 2026", "source": "substack", "layer": "core", "contentHash": "ff7d09c5771e94e8"}
+{"slug": "idiom-and-the-differend", "title": "Idiom and the differend", "date": "Mar 01, 2026", "source": "substack", "layer": "core", "contentHash": "d71805c537a91cf2"}
+{"slug": "perfecting-the-imperative-and-imperative-exchange-originary-fintech", "title": "Perfecting the Imperative and Imperative Exchange: Originary FinTech", "date": "Mar 31, 2026", "source": "substack", "layer": "core", "contentHash": "ea4378daef734e1a"}
+{"slug": "style-markers-and-measurements-of-deferral", "title": "Style: Markers and Measurements of Deferral", "date": "Apr 15, 2026", "source": "substack", "layer": "core", "contentHash": "186058b967ca0c2a"}
+{"slug": "trails-of-attentionality", "title": "Trails of Attentionality", "date": "Apr 30, 2026", "source": "substack", "layer": "core", "contentHash": "887b4de798bb0189"}
+{"slug": "the-theseus-ship-anti-revolution", "title": "The Theseus Ship Anti-Revolution", "date": "May 15, 2026", "source": "substack", "layer": "core", "contentHash": "2fa7501be013ee30"}
+{"slug": "deferral-and-appropriation-property-and-the-center", "title": "Deferral and Appropriation; Property and the Center", "date": "May 31, 2026", "source": "substack", "layer": "core", "contentHash": "b9e8985c7af80ece"}
+{"slug": "hyperstitching-the-soliciting-of-the-center-and-the-prolonging-of-the-imperative", "title": "Hyperstitching the Soliciting of the Center and the Prolonging of the Imperative", "date": "Jun 15, 2026", "source": "substack", "layer": "core", "contentHash": "414d397fd5412c0d"}
+{"slug": "paradox-and-post-dox", "title": "Paradox and Post-Dox", "date": "Jul 01, 2026", "source": "substack", "layer": "core", "contentHash": "c3fb027d93941c28"}
+{"slug": "nemesis-jouvenelian-liberal-model", "title": "Book Review: Nemesis — The Jouvenelian vs. the Liberal Model of Human Orders (Adam Katz)", "date": "", "source": "pdf", "layer": "core", "contentHash": "9678ecd83c5483d7"}
+{"slug": "talk-of-the-center-adam-katz", "title": "Talk of the Center (Adam Katz)", "date": "", "source": "pdf", "layer": "core", "contentHash": "e025c197bd61ca0b"}
+{"slug": "the-center", "title": "Lecture 4: The Center", "date": "", "source": "pdf", "layer": "core", "contentHash": "b313fa6b28c36bd6"}
+{"slug": "introduction-to-disciplinarity", "title": "An Introduction to Disciplinarity (Adam Katz)", "date": "", "source": "pdf", "layer": "core", "contentHash": "6d2eb83f6a615112"}
+{"slug": "attentionality-originary-ethics", "title": "Attentionality and Originary Ethics: Upclining (Adam Katz)", "date": "", "source": "pdf", "layer": "core", "contentHash": "b8b437d11f439b25"}
+{"slug": "originary-technics", "title": "Originary Technics (Adam Katz)", "date": "", "source": "pdf", "layer": "core", "contentHash": "4d8d009ea7b2b13e"}
+{"slug": "mimetic", "title": "Lecture 2: Mimetic", "date": "", "source": "pdf", "layer": "core", "contentHash": "2af7319e95fbfb89"}
+{"slug": "deferral-of-violence", "title": "Lecture 3: Deferral of Violence", "date": "", "source": "pdf", "layer": "core", "contentHash": "42f102ac1cb86b4e"}
+{"slug": "why-generative-anthropology", "title": "Why Generative Anthropology (Peter Goldman)", "date": "", "source": "pdf", "layer": "core", "contentHash": "d91fa1a1cf09407c"}
 {"slug": "linguistic-turn-generative-literacy", "title": "The Linguistic Turn and Generative Literacy (Adam Katz)", "date": "", "source": "pdf", "layer": "core", "contentHash": "6e33568e498add77"}
+{"slug": "the-sign-pdf", "title": "Lecture 5: The Sign", "date": "", "source": "pdf", "layer": "core", "contentHash": "c5a91c4954383185"}
+{"slug": "origin", "title": "Lecture 1: Origin", "date": "", "source": "pdf", "layer": "core", "contentHash": "45f7c438f9a59797"}
+{"slug": "writing-pedagogy-katz2", "title": "AI and Writing — Book Review (Adam Katz)", "date": "", "source": "pdf", "layer": "core", "contentHash": "a5dc18b86af5f1b5"}
+{"slug": "generative-anthropology-one-big-discipline", "title": "Generative Anthropology as the One Big Discipline (Adam Katz)", "date": "", "source": "pdf", "layer": "core", "contentHash": "caaf84ea0e85a23f"}
+{"slug": "the-anthropoetics-of-power", "title": "The Anthropoetics of Power", "date": "", "source": "pdf", "layer": "core", "contentHash": "2aa3c7ce99468937"}
+{"slug": "power-and-paradox-pdf", "title": "Power and Paradox (Adam Katz)", "date": "", "source": "pdf", "layer": "core", "contentHash": "1938d8b90388ebe2"}
+{"slug": "writing-pedagogy-katz", "title": "From Novice to Apprentice: A Pedagogy of \"Academic Discourse\" (Adam Katz)", "date": "", "source": "pdf", "layer": "core", "contentHash": "083a6119d14fb1ff"}
+{"slug": "esthetic-sacred-originary-modernity", "title": "The Esthetic, the Sacred, and Originary Modernity (Adam Katz)", "date": "", "source": "pdf", "layer": "core", "contentHash": "15c5d74519c2170b"}
+{"slug": "mimesis-center-auto-immunology", "title": "Mimesis, the Center and Auto-Immunology: A Review of Psychopolitical Anaphylaxis (Adam Katz)", "date": "", "source": "pdf", "layer": "core", "contentHash": "71cd0174ead8a364"}
+{"slug": "event-origin-center", "title": "Event, Origin, Center (Adam Katz)", "date": "", "source": "pdf", "layer": "core", "contentHash": "d3ff90338983cd40"}

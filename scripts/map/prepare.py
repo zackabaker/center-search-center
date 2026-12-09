@@ -45,9 +45,19 @@ if __name__ == '__main__':
         mid = [p for p in posts if 700 <= len(p['content'].split()) <= 4500]
         step = len(mid) / trial
         pick = [mid[int(i * step)] for i in range(trial)]
-    size = 15
-    for b in range(0, len(pick), size):
-        rows = [{'slug': p['slug'], 'title': p['title'], 'date': p.get('date') or '', 'source': p['source'],
-                 'content': p['content']} for p in pick[b:b + size]]
-        json.dump(rows, open(f'{work}/batch-{b // size:02d}.json', 'w'), ensure_ascii=False, indent=1)
-    print(len(posts), 'core texts;', len(pick), 'picked;', (len(pick) + size - 1) // size, 'batches;', len(seed()), 'seed concepts')
+    # Batches by length (about 28,000 words each), one folder per batch with a
+    # manifest and one plain-text file per text, so a reader opens them one at a time.
+    budget, batches, cur, words = 28000, [], [], 0
+    for p in pick:
+        w = len(p['content'].split())
+        if cur and words + w > budget: batches.append(cur); cur, words = [], 0
+        cur.append(p); words += w
+    if cur: batches.append(cur)
+    for b, rows in enumerate(batches):
+        d = f'{work}/b{b:02d}'; os.makedirs(d, exist_ok=True)
+        man = []
+        for i, p in enumerate(rows):
+            open(f'{d}/t{i:02d}.txt', 'w').write(p['content'])
+            man.append({'slug': p['slug'], 'title': p['title'], 'date': p.get('date') or '', 'words': len(p['content'].split()), 'file': f'{d}/t{i:02d}.txt'})
+        json.dump(man, open(f'{d}/manifest.json', 'w'), ensure_ascii=False, indent=1)
+    print(len(posts), 'core texts;', len(pick), 'picked;', len(batches), 'batches;', len(seed()), 'seed concepts')
