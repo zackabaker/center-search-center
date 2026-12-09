@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "kind": "Center Study reader-authored reading",
+  "exportedAt": "2026-12-09T18:24:01.997Z",
+  "edition": {
+    "mapDate": "2026-12-08",
+    "mappedTexts": 708,
+    "extensionTexts": 10
+  },
+  "id": "reading-mxggiwn5-xwzke",
+  "title": "When does a payment create another claim?",
+  "pins": [
+    {
+      "sourceId": "s-f8663d24d578ae4ee0d1",
+      "slug": "tokenization",
+      "title": "Tokenization",
+      "author": "Dennis Bouvard Substack",
+      "date": "Dec 12, 2023",
+      "source": "substack",
+      "paragraph": 8,
+      "quotation": "We’d have to see writing as a kind of “ledgering.”",
+      "bodySha256": "8f72dac58fa8a0ad0c83cb6fd900a80e12eef795d41cbe0a561462f373ca4136",
+      "start": 4335,
+      "end": 4385,
+      "url": "https://center.study/post/tokenization#p-8",
+      "caption": "Passage for comparison",
+      "annotation": "Look for the transfer to a new counterparty.",
+      "pinnedAt": "2026-12-09T18:24:01.994Z"
+    },
+    {
+      "sourceId": "s-fac1a1f68c778f302aa0",
+      "slug": "tokenizing-succession",
+      "title": "Tokenizing Succession",
+      "author": "Dennis Bouvard Substack",
+      "date": "Jul 15, 2026",
+      "source": "substack",
+      "paragraph": 1,
+      "quotation": "We can compress the hyperstitching of soliciting the center with prolonging the imperative (credit/ledgering with scenic design) by defining money as options on succession—that is, credit determined by the likelihood of one or another change in occupancy of the center.",
+      "bodySha256": "6a72f3bc72bc3c9bad24cfccc48eb892aed24921ea6c9595fb1cc7dfb23da5fc",
+      "start": 0,
+      "end": 269,
+      "url": "https://center.study/post/tokenizing-succession#p-1",
+      "caption": "Passage for comparison",
+      "annotation": "Ask what succession guarantees.",
+      "pinnedAt": "2026-12-09T18:24:01.996Z"
+    }
+  ],
+  "notes": "Demonstration reading. Compare what the two passages say a record makes possible.",
+  "compare": [
+    "s-f8663d24d578ae4ee0d1",
+    "s-fac1a1f68c778f302aa0"
+  ]
+}
