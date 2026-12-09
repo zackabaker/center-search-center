@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/scholar-orbit.yml'
       - 'research/corpus-orbit/build.py'
+      - 'research/corpus-orbit/layout.json'
       - 'research/corpus-orbit/orbit.html'
       - 'research/corpus-orbit/orbit.js'
       - 'research/corpus-orbit/qa.cjs'
@@ -31,6 +32,8 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/orbit-tools" --no-audit --no-fund tsx@4.21.0 playwright@1.56.1
           "$RUNNER_TEMP/orbit-tools/node_modules/.bin/tsx" scripts/generate-posts-cache.ts
+          curl -fLsS --retry 3 --retry-all-errors --max-time 120 'https://center.study/api/download?sources=substack&format=json' -o "$RUNNER_TEMP/live-substack.json"
+          python3 research/scholar-workbench/tools/prepare_release.py --repo . --live "$RUNNER_TEMP/live-substack.json" --temp "$RUNNER_TEMP/edition" --manifest "$RUNNER_TEMP/edition-sources.json"
           mkdir -p "$BASE/release"
           python3 "$BASE/build.py" --output "$BASE/release/corpus-in-motion.html"
       - name: Exercise both viewport sizes and photograph the map
@@ -40,7 +43,7 @@ jobs:
           else
             "$RUNNER_TEMP/orbit-tools/node_modules/.bin/playwright" install --with-deps --only-shell chromium
           fi
-          NODE_PATH="$RUNNER_TEMP/orbit-tools/node_modules" node "$BASE/qa.cjs" "$BASE/release/corpus-in-motion.html" "$BASE/release"
+          NODE_PATH="$RUNNER_TEMP/orbit-tools/node_modules" node "$BASE/qa.cjs" "$BASE/release/corpus-in-motion.html" "$BASE/release" research/scholar-workbench/release/workbench.html
       - uses: actions/upload-artifact@v4
         if: always()
         with:

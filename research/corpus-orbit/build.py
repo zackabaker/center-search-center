@@ -60,7 +60,7 @@ def occurrences(text,trie):
             branch=branch.get(tokens[j][0]) if j<len(tokens) else None
 
 
-def compile_data(desk,cache,delta,positions):
+def compile_data(desk,cache,delta,positions,anchors):
     source = re.search(r'<script id="payload"[^>]*>(.*?)</script>',desk.read_text(),re.S)
     edition=json.loads(gzip.decompress(base64.b64decode(source[1])))
     raw=json.loads(cache.read_text())
@@ -128,7 +128,7 @@ def compile_data(desk,cache,delta,positions):
         xy=[locations[docs[i]["slug"]] for i in sorted(focus) if docs[i]["slug"] in locations]
         seed=int(sha256(c["id"].encode()).hexdigest()[:12],16)/16**12
         angle=math.atan2(sum(y for _,y in xy),sum(x for x,_ in xy)) if xy else math.tau*seed
-        c["angle"]=round(angle,5);c["seed"]=round(seed,7)
+        c["angle"]=anchors.get(c["id"],round(angle,5));c["seed"]=round(seed,7)
     return dict(docs=docs,concepts=concepts,spans=spans,edges=edges,cross=cross)
 
 
@@ -137,10 +137,14 @@ if __name__=="__main__":
     cli.add_argument("--repo",type=Path,default=Path.cwd())
     cli.add_argument("--desk",type=Path)
     cli.add_argument("--delta",type=Path)
+    cli.add_argument("--layout",type=Path,default=HERE/"layout.json")
+    cli.add_argument("--save-layout",action="store_true",help="Preserve the coordinates of newly introduced entries")
     cli.add_argument("--output",type=Path,required=True)
     args=cli.parse_args()
     root=args.repo/"research/scholar-workbench"
-    data=compile_data(args.desk or root/"release/workbench.html",args.repo/"src/data/posts-cache.json",args.delta or root/"data/edition-delta.json",args.repo/"src/data/map/positions.json")
+    data=compile_data(args.desk or root/"release/workbench.html",args.repo/"src/data/posts-cache.json",args.delta or root/"data/edition-delta.json",args.repo/"src/data/map/positions.json",json.loads(args.layout.read_text()) if args.layout.exists() else {})
+    if args.save_layout:
+        args.layout.write_text(json.dumps({c["id"]:c["angle"] for c in data["concepts"]},sort_keys=True,indent=1,ensure_ascii=False)+"\n")
     packed=gzip.compress(json.dumps(data,ensure_ascii=False,separators=(",",":")).encode(),compresslevel=7,mtime=0)
     html=(HERE/"orbit.html").read_text().replace("__CORPUS_PAYLOAD__",base64.b64encode(packed).decode()).replace("__ORBIT_SCRIPT__",(HERE/"orbit.js").read_text())
     args.output.parent.mkdir(parents=True,exist_ok=True)

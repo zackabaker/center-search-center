@@ -68,10 +68,10 @@ function draw(){
  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H);const proj=camera();pickGrid.clear();named=[];projected=[];
  const night="#91a9b6";ctx.font="10px "+getComputedStyle(document.body).fontFamily;
  // The rings share the radial publication-time scale of every thread.
- for(const year of [2006,2010,2015,2020,2026]){const m=Math.max(first,Math.min(last,year*12)),u=(m-first)/(last-first),r=.055+.945*u;ctx.beginPath();
+ for(const year of axisYears()){const m=Math.max(first,Math.min(last,year*12)),u=(m-first)/(last-first),r=.055+.945*u;ctx.beginPath();
   for(let j=0;j<=120;j++){const a=j*Math.PI/60,p=proj([r*Math.cos(a),r*Math.sin(a),.11*(u-.5)]);if(j)ctx.lineTo(p[0],p[1]);else ctx.moveTo(p[0],p[1])}
   ctx.strokeStyle="rgba(137,164,186,.13)";ctx.lineWidth=.65;ctx.stroke();
-  const p=proj([r*Math.cos(2.3-yaw),r*Math.sin(2.3-yaw),.11*(u-.5)]);ctx.fillStyle="rgba(162,181,194,.65)";if(W>600||year===2006||year===2026)ctx.fillText(year,p[0]-12,p[1]+12)}
+  const p=proj([r*Math.cos(2.3-yaw),r*Math.sin(2.3-yaw),.11*(u-.5)]);ctx.fillStyle="rgba(162,181,194,.65)";if(W>600||year===Math.floor(first/12)||year===Math.floor(last/12))ctx.fillText(year,p[0]-12,p[1]+12)}
  const threshold=cut-first;const batch=new Map(),stars=new Map(),focused=selected>=0||doc>=0||pinned.size>0;
  const docset=doc>=0?new Set([...byText[doc]].filter(([,v])=>layer==="both"||(layer==="literal"?v[0]:v[1])).map(([i])=>i)):null;
  const peers=new Set();if(selected>=0&&layer!=="literal")for(const eid of C[selected].edges){const e=E[eid];if(inTime(S[e[2]][0]))peers.add(e[0]===selected?e[1]:e[0])}
@@ -241,11 +241,12 @@ document.addEventListener("pointerdown",e=>{if(!e.target.closest(".searchbox"))c
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("guide").open){closeSearch();clearFocus()}});
 $("more").onclick=()=>zoomBy(1.28);$("less").onclick=()=>zoomBy(1/1.28);$("reset").onclick=reset;$("help").onclick=()=>{$("guide").showModal()};$("dismiss").onclick=()=>$("guide").close();
 $("time").oninput=()=>{stop();setCut(Number($("time").value))};$("play").onclick=play;$("scope").onchange=changeScope;$("layer").onchange=changeScope;
+function axisYears(){const years=[Math.floor(first/12)];for(let y=Math.ceil((years[0]+1)/5)*5;y<Math.floor(last/12)-1;y+=5)years.push(y);if(years[0]!==Math.floor(last/12))years.push(Math.floor(last/12));return years}
 async function main(){
  const bytes=Uint8Array.from(atob($("packed").textContent.trim()),c=>c.charCodeAt(0));D=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
  C=D.concepts;T=D.docs;S=D.spans;E=D.edges;const dates=T.map(t=>t.month).filter(d=>d>=0);first=Math.min(...dates);last=Math.max(...dates);cut=last;
  $("time").min=first;$("time").max=last;$("time").value=last;$("cutdate").textContent=dateName(last);$("time").setAttribute("aria-valuetext",dateName(last));
- for(const y of [Math.floor(first/12),2010,2015,2020,Math.floor(last/12)])$("ticks").append(node("span",String(y)));
+ document.querySelector("#intro .kicker").textContent=Math.floor(first/12)+" — "+Math.floor(last/12);for(const y of axisYears())$("ticks").append(node("span",String(y)));
  initIndexes();rebuild();$("scopeNote").textContent=fmt(C.length)+" catalog entries in "+T.length+" texts. "+(T.length-dates.length)+" undated texts remain searchable and available from each thread. Coarse dates retain their source labels; a year-only or season-only date is placed at January for plotting. Wording matches whole tokens, ignoring case and spacing. Bibliographic references, citations and reviewed concepts retain their source wording.";
  $("loading").hidden=true;new ResizeObserver(size).observe(canvas);size();document.body.dataset.ready="true";
 }

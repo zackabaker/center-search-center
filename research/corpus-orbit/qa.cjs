@@ -2,8 +2,11 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const {chromium}=require('playwright');
+const {gunzipSync}=require('node:zlib');
 async function main(){
- const [file,out]=process.argv.slice(2);
+ const [file,out,desk]=process.argv.slice(2);
+ const packed=fs.readFileSync(desk,'utf8').match(/<script id="payload"[^>]*>(.*?)<\/script>/s)[1];
+ const source=JSON.parse(gunzipSync(Buffer.from(packed,'base64')));
  const browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--no-sandbox'],headless:true});
  try{
  for(const [name,width,height] of [['desktop',1440,940],['phone',390,844]]){
@@ -12,7 +15,7 @@ async function main(){
   await page.waitForSelector('body[data-ready="true"]');await page.waitForFunction(()=>document.querySelector('#mapstatus').textContent.includes('active'));
   await page.screenshot({path:path.join(out,name+'.png')});
   const overview=await page.evaluate(()=>({catalog:C.length,texts:T.length,count:series.filter(x=>x.docs).length,edge:E.length,word:C.reduce((n,c)=>n+c.literal.length,0)}));console.log(name,overview);
-  if(overview.catalog!==2144||overview.texts!==718||overview.word!==136660)throw Error('Corpus count mismatch');
+  if(overview.catalog!==source.concepts.length||overview.texts!==Object.keys(source.texts).length||overview.word<=0)throw Error('Corpus count mismatch');
   const cv=page.locator('#canvas');const bb=await cv.boundingBox();const x=bb.x+bb.width*.53,y=bb.y+bb.height*.52;
   const old=await page.evaluate(()=>yaw);await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+55,y+24,{steps:4});await page.mouse.up();
   if(await page.evaluate(()=>yaw)===old)throw Error('Rotation failed');
