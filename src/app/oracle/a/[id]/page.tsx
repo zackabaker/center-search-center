@@ -31,7 +31,7 @@ export default async function KeptAnswerPage({ params }: Props) {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 pt-8 pb-24 sm:pt-12">
       <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
-        <Link href="/oracle" className="hover:underline">The Center Study tutor</Link> · AI
+        <Link href="/oracle" className="hover:underline">The Center Study tutor</Link>{' '}· AI
       </p>
       <h1 className="mt-2 text-2xl font-semibold tracking-tight text-gray-900 dark:text-gray-100">{kept.q}</h1>
       <div className="mt-6">

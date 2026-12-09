@@ -304,7 +304,7 @@ export default function OracleClient() {
           </div>
           {!signedIn && (
             <p className="mx-auto mt-1.5 max-w-3xl text-xs text-gray-500 dark:text-gray-400">
-              A couple of questions a day are open to everyone. <a href={signInUrl('/oracle')} className="underline">Sign in with Google</a> for more.
+              A couple of questions a day are open to everyone. <a href={signInUrl('/oracle')} className="underline">Sign in with Google</a>{' '}for more.
             </p>
           )}
           {turns.length > 0 && !busy && (
