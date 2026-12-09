@@ -385,8 +385,8 @@ function historyPanel(box, docs, seq) {
   const firstYear=Math.floor(first/12),lastYear=Math.floor(cut/12),peak=Math.max(...years.values());
   const chart=node("div",undefined,"year-bars");chart.setAttribute("role","group");chart.setAttribute("aria-label","Distinct texts by year");
   const info=node("div",undefined,"year-info");
-  const peakYear=[...years].sort((a,b)=>b[1]-a[1]||a[0]-b[0])[0][0];
-  info.textContent="Peak: "+peak+" "+(peak===1?"text":"texts")+" in "+peakYear;
+  const peakYears=[...years].filter(([,count])=>count===peak).map(([year])=>year).sort((a,b)=>a-b);
+  info.textContent=peak+" "+(peak===1?"text":"texts")+" at peak · "+peakYears.join(", ");
   for(let year=firstYear;year<=lastYear;year++){
    const count=years.get(year)||0;
    const label=year+" · "+count+(count===1?" text":" texts");
@@ -421,6 +421,23 @@ function historyPanel(box, docs, seq) {
    const b=button(C[other].name+" · "+n,()=>{relationPeer=other;tab="ties";page=0;detail();$("detail").scrollTop=0},"neighbor");b.title="Read the relationship evidence for "+C[other].name;row.append(b)
   }
   view.append(row)
+ }
+ const dated=ties.filter(e=>T[S[e[2]][0]].month>=0).sort((a,b)=>textOrder(S[a[2]][0],S[b[2]][0]));
+ if(dated.length>1){
+  const yearsWithLinks=new Set(dated.map(e=>Math.floor(T[S[e[2]][0]].month/12)));
+  if(yearsWithLinks.size>1){
+   view.append(node("h3","Relationships across the years"));
+   const samples=[dated[0],dated[Math.floor((dated.length-1)/2)],dated.at(-1)];
+   const used=new Set();
+   for(const edge of samples){
+    const span=S[edge[2]],di=span[0];
+    if(used.has(di))continue;
+    used.add(di);
+    const entry=node("details",undefined,"relation-year");
+    const heading=node("summary");heading.append(node("small",T[di].date+" · "),node("span",C[edge[0]].name+" "+edge[3]+" "+C[edge[1]].name));entry.append(heading);
+    article(entry,di,span,edge[4]);view.append(entry)
+   }
+  }
  }
  const seen=new Set();
  function excerpt(s,role,caption){
