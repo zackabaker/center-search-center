@@ -47,11 +47,13 @@ async function main(){
   const rotationStart=await page.evaluate(()=>yaw);
   await page.locator('#spin').click();await page.waitForFunction(start=>Math.abs(yaw-start)>.008,rotationStart);await page.locator('#spin').click();
   await page.locator('#home').click();
-  const endpoint=await page.evaluate(()=>handles.find(h=>h.k>4&&h.y>110&&h.y<H-60&&h.x>30&&h.x<W-30));
+  await page.waitForFunction(()=>!dirty&&!spinning&&!inspectorOpen&&zoom===1);
+  const bounds=await cv.boundingBox();
+  const endpoint=await page.evaluate(()=>{const r=canvas.getBoundingClientRect();return handles.find(h=>h.k>4&&h.y>45&&h.y<H-40&&h.x>20&&h.x<W-20&&document.elementFromPoint(r.left+h.x,r.top+h.y)===canvas)});
   if(!endpoint)throw Error('No visible thread end to pull');
-  await page.mouse.move(bb.x+endpoint.x,bb.y+endpoint.y);await page.mouse.down();
-  await page.mouse.move(bb.x+endpoint.x+(endpoint.x>bb.width/2?-74:74),bb.y+endpoint.y,{steps:6});
-  const drawn=await page.evaluate(()=>tug&&tug.moved&&tug.index<tug.k);if(!drawn)throw Error('Pull failed to trace toward earlier evidence');
+  await page.mouse.move(bounds.x+endpoint.x,bounds.y+endpoint.y);await page.mouse.down();
+  await page.mouse.move(bounds.x+endpoint.x+(endpoint.x>bounds.width/2?-74:74),bounds.y+endpoint.y,{steps:6});
+  const drawn=await page.evaluate(()=>tug&&tug.moved&&tug.index<tug.k);if(!drawn)throw Error('Pull failed '+JSON.stringify({endpoint,bounds,state:await page.evaluate(()=>({tug,dragged,pointers:pointers.size,yaw,tilt,handles:handles.slice(0,2)}))}));
   await page.mouse.up();await page.waitForFunction(id=>selected===id,endpoint.ci);
   if(await page.evaluate(()=>focusMonth) >= endpoint.m)throw Error('Tug did not open earlier source');
   await page.locator('#detail a.source').first().waitFor();
