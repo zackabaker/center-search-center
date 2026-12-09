@@ -50,6 +50,7 @@ const nextConfig: NextConfig = {
     "/api/semantic": ["./vectors/**"],
     // The archive map reads its flat tables with fs at request time.
     "/map": ["./src/data/map/**"],
+    "/map/orbit": ["./research/corpus-orbit/release/corpus-in-motion.html"],
     "/map/**": ["./src/data/map/**"],
     // The tutor's paragraph vectors (~27 MB), read at runtime from a path
     // tracing can't see — bundled only into the tutor's own functions.
