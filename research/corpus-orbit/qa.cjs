@@ -35,6 +35,27 @@ async function main(){
   await select('Deferral');await page.getByRole('button',{name:'Pin thread',exact:true}).click();if(await page.locator('#pins button').count()!==2)throw Error('Multi-selection failed');
   await page.locator('#detail .source').first().waitFor();if(!/center\.study\/post\/.+#p-\d+/.test(await page.locator('#detail .source').first().getAttribute('href')))throw Error('Invalid paragraph target');
   await page.locator('#layer').selectOption('literal');await page.locator('#scope').selectOption('katz');await page.getByRole('button',{name:'Earliest mark'}).click();if(await page.evaluate(()=>cut===last))throw Error('Earliest use navigation failed');
+  await page.locator('#home').click();
+  await page.waitForFunction(()=>!inspectorOpen&&selected===-1&&pinned.size===0&&cut===last&&scope==='all'&&layer==='both'&&zoom===1);
+  await page.locator('#core').click();
+  await page.getByRole('heading',{name:'The Center',exact:true}).waitFor();
+  if(!await page.evaluate(()=>position(centerId,first)[0]===0&&position(centerId,last)[1]===0&&position(centerId,last)[2]>position(centerId,first)[2]&&centerNeighbors().size>0))throw Error('Center axis or evidence missing');
+  await page.getByRole('button',{name:'Latest mark',exact:true}).click();
+  await page.locator('#detail a.source').first().waitFor();
+  await page.keyboard.press('Escape');
+  await page.locator('#angle').selectOption('side');await page.waitForFunction(()=>tilt>1.4);
+  const rotationStart=await page.evaluate(()=>yaw);
+  await page.locator('#spin').click();await page.waitForFunction(start=>Math.abs(yaw-start)>.008,rotationStart);await page.locator('#spin').click();
+  await page.locator('#home').click();
+  const endpoint=await page.evaluate(()=>handles.find(h=>h.k>4&&h.y>110&&h.y<H-60&&h.x>30&&h.x<W-30));
+  if(!endpoint)throw Error('No visible thread end to pull');
+  await page.mouse.move(bb.x+endpoint.x,bb.y+endpoint.y);await page.mouse.down();
+  await page.mouse.move(bb.x+endpoint.x+(endpoint.x>bb.width/2?-74:74),bb.y+endpoint.y,{steps:6});
+  const drawn=await page.evaluate(()=>tug&&tug.moved&&tug.index<tug.k);if(!drawn)throw Error('Pull failed to trace toward earlier evidence');
+  await page.mouse.up();await page.waitForFunction(id=>selected===id,endpoint.ci);
+  if(await page.evaluate(()=>focusMonth) >= endpoint.m)throw Error('Tug did not open earlier source');
+  await page.locator('#detail a.source').first().waitFor();
+  await page.getByRole('button',{name:'Return to all concepts'}).click();await page.waitForFunction(()=>!inspectorOpen&&pinned.size===0);
   const dimensions=await page.evaluate(()=>[innerWidth,document.documentElement.scrollWidth]);if(dimensions[1]>dimensions[0]+1||errors.length)throw Error(JSON.stringify({dimensions,errors}));
   await page.close();
  }

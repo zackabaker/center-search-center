@@ -9,7 +9,8 @@ const rgb=(c,a=1)=>"rgba("+c.join(",")+","+a+")";
 let D,C,T,S,E,first,last,cut,full,byText,citesIn,citesOut,series=[],counts=[],rank=[],scope="all",layer="both";
 const pinned=new Set();let panX=0,panY=0;
 let focusMonth=null,selected=-1,doc=-1,tab="uses",page=0,filterDoc=-1,undated=false,inspectorOpen=false;
-let yaw=-.50,tilt=.86,roll=-.17,zoom=1,W=1,H=1,cx,cy,scale,ratio,dirty=true,frame=0,playing=false,clock=0;
+let yaw=-.50,tilt=.88,roll=-.13,zoom=1,W=1,H=1,cx,cy,scale,ratio,dirty=true,frame=0,playing=false,clock=0;
+let centerId=-1,spinning=false,lastMotion=0,handles=[],coreHit=null,tug=null;
 let labelRank=[];let projected=[],pickGrid=new Map(),named=[],hit=null,sourceFocus=-1,focusedEvidence=null;
 const okDoc=i=>scope==="all"||T[i].katz;
 const inTime=i=>okDoc(i)&&(T[i].month<0?undated:T[i].month<=cut);
@@ -18,6 +19,7 @@ function rawSpan(s){return Array.from(T[s[0]].p[s[1]]).slice(s[2],s[3]).join("")
 function urlAt(i,p){return "https://center.study/post/"+encodeURIComponent(T[i].slug)+"#p-"+(p+1)}
 function addSet(map,k,v){if(!map.has(k))map.set(k,new Set());map.get(k).add(v)}
 function initIndexes(){
+ centerId=C.findIndex(c=>c.id==="the-center");if(centerId<0)throw Error("Missing The Center in this edition");
   byText=T.map(()=>new Map());full=C.map(()=>new Map());counts=C.map(()=>[0,0]);citesIn=T.map(()=>[]);citesOut=T.map(()=>[]);
   function increase(ci,di,kind,n=1){let m=full[ci].get(di);if(!m){m=[0,0];full[ci].set(di,m);byText[di].set(ci,m)}m[kind]+=n;counts[ci][kind]+=n}
   C.forEach((c,i)=>{for(const [d] of c.literal)increase(i,d,0);for(const [sid] of c.mapped)increase(i,S[sid][0],1);
@@ -27,10 +29,81 @@ function initIndexes(){
   labelRank=C.map((_,i)=>i).filter(i=>C[i].kind==="concept").sort((a,b)=>counts[b][1]-counts[a][1]);
  for(const link of D.cross){citesOut[link[0]].push(link);if(link[1]>=0)citesIn[link[1]].push(link)}
 }
+function elevation(u){return .80*(u-.43)}
 function position(i,m){
- const c=C[i],u=Math.max(0,Math.min(1,(m-first)/(last-first))),r=.055+.945*u;
- const angle=c.angle+(c.seed-.5)*.76+5.48*u+.16*Math.sin(6.5*u+c.seed*4.7);
- return [r*Math.cos(angle),r*Math.sin(angle),r*(.11*Math.sin(c.seed*6.28+1.4*u)+.056*Math.sin(2*angle+u))+.11*(u-.5)];
+ const c=C[i],u=Math.max(0,Math.min(1,(m-first)/(last-first)));
+ if(i===centerId)return [0,0,elevation(u)];
+ const r=.14+.86*u,angle=c.angle+(c.seed-.5)*.76+5.48*u+.16*Math.sin(6.5*u+c.seed*4.7);
+ const relief=.23*Math.sin(angle*2+c.seed*3.1)+.12*Math.sin(angle-5*c.seed);
+ return [r*Math.cos(angle),r*Math.sin(angle),elevation(u)+r*relief]
+}
+function setSpin(on){
+ spinning=on;lastMotion=0;$("spin").setAttribute("aria-pressed",String(on));$("spin").textContent=on?"Ⅱ Hold":"↻ Rotate";requestDraw()
+}
+function applyAngle(mode){
+ setSpin(false);yaw=-.5;roll=-.13;tilt={orbit:.88,top:0,side:1.48}[mode]??tilt;
+ $("angle").value=mode;requestDraw()
+}
+function returnToArchive(){
+ stop();setSpin(false);pinned.clear();pinButtons();clearFocus();undated=false;closeSearch();$("query").value="";
+ if(scope!=="all"||layer!=="both"){scope="all";layer="both";$("scope").value=scope;$("layer").value=layer;rebuild()}
+ reset();setCut(last);$("home").focus({preventScroll:true})
+}
+function centerNeighbors(){
+ const out=new Set();
+ for(const eid of C[centerId].edges){const e=E[eid];if(inTime(S[e[2]][0]))out.add(e[0]===centerId?e[1]:e[0])}
+ out.delete(centerId);return out
+}
+function drawCore(proj,labels){
+ const base=proj([0,0,0]),low=proj([0,0,elevation(0)]),high=proj([0,0,elevation(1)]);
+ ctx.save();ctx.setLineDash([2,5]);ctx.lineWidth=1;ctx.strokeStyle="rgba(166,223,231,.5)";
+ ctx.beginPath();ctx.moveTo(low[0],low[1]);ctx.lineTo(high[0],high[1]);ctx.stroke();ctx.setLineDash([]);
+ const events=series[centerId].events.filter(e=>e.m<=cut);
+ if(events.length){
+  const a=proj(events[0].xyz),b=proj(events[events.length-1].xyz);
+  ctx.strokeStyle="#92cfdb";ctx.lineWidth=2.1;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+  for(const e of events){const q=proj(e.xyz);ctx.fillStyle=e.n?"#c8eef1":"#729aa5";ctx.fillRect(q[0]-2.2,q[1],4.4,1)}
+ }
+ const [x,y]=base;const glow=ctx.createRadialGradient(x,y,1,x,y,22);
+ glow.addColorStop(0,"rgba(167,233,236,.47)");glow.addColorStop(1,"rgba(110,195,219,0)");
+ ctx.fillStyle=glow;ctx.fillRect(x-22,y-22,44,44);ctx.strokeStyle="#b1e1e4";ctx.lineWidth=1.1;
+ ctx.beginPath();ctx.arc(x,y,7,0,2*Math.PI);ctx.stroke();ctx.fillStyle="#e8f6f0";ctx.beginPath();ctx.arc(x,y,2,0,2*Math.PI);ctx.fill();
+ ctx.font=(W<=720?"12px":"15px")+" Georgia";ctx.lineWidth=4;ctx.strokeStyle="#0b1924";ctx.strokeText("The Center",x+12,y-6);ctx.fillStyle="#e6f6ed";ctx.fillText("The Center",x+12,y-6);
+ const w=ctx.measureText("The Center").width;labels.push([x+12,y-6,w]);coreHit={x,y,w};ctx.restore()
+}
+function drawEnds(proj,labels){
+ handles=[];const focused=selected>=0||doc>=0||pinned.size>0;
+ const candidates=focused?[...new Set([selected,...pinned])]:labelRank;
+ for(const i of candidates){if(i<0||(!focused&&i===centerId))continue;
+  const seq=series[i].events;let k=seq.length-1;while(k>=0&&seq[k].m>cut)k--;if(k<0)continue;
+  const [x,y]=proj(seq[k].xyz);if(x<8||x>W-8||y<14||y>H-24)continue;
+  let dx=x-cx,dy=y-cy;const len=Math.hypot(dx,dy)||1;dx/=len;dy/=len;
+  const hx=x+dx*(W<=720?14:23),hy=y+dy*(W<=720?14:23);
+  if(!focused&&(hx<8||hx>W-10||hy<16||hy>H-38||handles.some(h=>Math.hypot(h.x-hx,h.y-hy)<(W<=720?31:47))))continue;
+  const h={ci:i,x:hx,y:hy,m:seq[k].m,k};handles.push(h);
+  ctx.save();ctx.strokeStyle=focused?"#f1c38c":"#ccab80";ctx.fillStyle="#112432";ctx.lineWidth=1.3;
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(hx,hy);ctx.stroke();ctx.beginPath();ctx.moveTo(hx,hy-4);ctx.lineTo(hx+4,hy);ctx.lineTo(hx,hy+4);ctx.lineTo(hx-4,hy);ctx.closePath();ctx.fill();ctx.stroke();
+  if(i===selected){const a=proj(seq[0].xyz);ctx.beginPath();ctx.arc(a[0],a[1],4.7,0,Math.PI*2);ctx.strokeStyle="#abe5e9";ctx.stroke();
+    ctx.font="11px "+getComputedStyle(document.body).fontFamily;ctx.lineWidth=3;ctx.strokeStyle="#101c27";const text=dateName(seq[0].m);ctx.strokeText(text,a[0]+7,a[1]+13);ctx.fillStyle="#c6edef";ctx.fillText(text,a[0]+7,a[1]+13);
+    if(k>0){const t=dateName(seq[k].m);ctx.strokeText(t,hx+8,hy+3);ctx.fillStyle="#f2d0a3";ctx.fillText(t,hx+8,hy+3)}
+  }
+  ctx.restore();if(!focused&&handles.length>=(W<=720?5:11))break
+ }
+}
+function handleAt(x,y){return handles.find(h=>Math.hypot(h.x-x,h.y-y)<(W<=720?11:9))}
+function tugUpdate(x,y){
+ if(!tug)return;
+ const seq=series[tug.ci].events,dist=Math.hypot(x-tug.sx,y-tug.sy);
+ tug.x=x;tug.y=y;tug.moved=tug.moved||dist>5;
+ const reach=Math.max(85,Math.min(W,H)*.35);
+ tug.index=Math.max(0,tug.k-Math.round(Math.min(1,dist/reach)*tug.k));requestDraw()
+}
+function drawTug(proj){
+ if(!tug?.moved)return;
+ const seq=series[tug.ci].events,e=seq[tug.index],q=proj(e.xyz);
+ ctx.save();ctx.strokeStyle="#ffce91";ctx.lineWidth=2;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.quadraticCurveTo(tug.x,q[1],tug.x,tug.y);ctx.stroke();ctx.setLineDash([]);
+ ctx.beginPath();ctx.arc(q[0],q[1],6,0,Math.PI*2);ctx.stroke();ctx.restore();
+ const tip=$("hover");tip.textContent=C[tug.ci].name+" · "+dateName(e.m)+" · release to read";tip.style.left=Math.max(4,Math.min(W-200,tug.x+12))+"px";tip.style.top=Math.max(4,tug.y-35)+"px";tip.hidden=false
 }
 function rebuild(){
  series=C.map((c,i)=>{const times=new Map();let docs=0;
@@ -46,9 +119,9 @@ function camera(){
  const narrow=W<=720,open=inspectorOpen&&!narrow;
  cx=(open?(W-Math.min(320,W*.33)-38)*.50:W*.51)+panX;
  cy=H*(narrow?(inspectorOpen?.43:.57):.53)+panY;
- scale=Math.min((open?W-Math.min(320,W*.33)-62:W)*.445,H*(narrow?.62:.61))*zoom;
+ scale=Math.min((open?W-Math.min(320,W*.33)-62:W)*.445,H*(narrow?.53:.54))*zoom;
  const a=Math.cos(yaw),b=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt),cr=Math.cos(roll),sr=Math.sin(roll);
- return ([x,y,z])=>{let u=x*a-y*b,v=x*b+y*a;let h=v*ct-z*st,depth=v*st+z*ct,p=1/(1-.12*depth);
+ return ([x,y,z])=>{let u=x*a-y*b,v=x*b+y*a;let h=v*ct-z*st,depth=v*st+z*ct,p=1/(1-.23*depth);
   return [cx+(u*cr-h*sr)*scale*p,cy+(u*sr+h*cr)*scale*p,depth]}
 }
 function gridKey(x,y){return (x>>4)+","+(y>>4)}
@@ -62,17 +135,18 @@ function size(){
 }
 function requestDraw(){dirty=true;if(!frame)frame=requestAnimationFrame(render)}
 function render(now){frame=0;
+ if(spinning){if(lastMotion)yaw+=Math.min(now-lastMotion,100)*.00019;lastMotion=now;dirty=true}
  if(playing){if(clock&&now-clock>=120/Number($("speed").value)){const step=Math.max(1,Math.floor((now-clock)*Number($("speed").value)/120));setCut(Math.min(last,cut+step),false);clock=now;if(cut>=last)stop()}else if(!clock)clock=now}
- if(dirty){dirty=false;draw()}if(playing&&!frame)frame=requestAnimationFrame(render)
+ if(dirty){dirty=false;draw()}if((playing||spinning)&&!frame)frame=requestAnimationFrame(render)
 }
 function draw(){
  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H);const proj=camera();pickGrid.clear();named=[];projected=[];
  const night="#91a9b6";ctx.font="10px "+getComputedStyle(document.body).fontFamily;
  // The rings share the radial publication-time scale of every thread.
- for(const year of axisYears()){const m=Math.max(first,Math.min(last,year*12)),u=(m-first)/(last-first),r=.055+.945*u;ctx.beginPath();
-  for(let j=0;j<=120;j++){const a=j*Math.PI/60,p=proj([r*Math.cos(a),r*Math.sin(a),.11*(u-.5)]);if(j)ctx.lineTo(p[0],p[1]);else ctx.moveTo(p[0],p[1])}
+ for(const year of axisYears()){const m=Math.max(first,Math.min(last,year*12)),u=(m-first)/(last-first),r=.14+.86*u;ctx.beginPath();
+  for(let j=0;j<=120;j++){const a=j*Math.PI/60,p=proj([r*Math.cos(a),r*Math.sin(a),elevation(u)]);if(j)ctx.lineTo(p[0],p[1]);else ctx.moveTo(p[0],p[1])}
   ctx.strokeStyle="rgba(137,164,186,.13)";ctx.lineWidth=.65;ctx.stroke();
-  const p=proj([r*Math.cos(2.3-yaw),r*Math.sin(2.3-yaw),.11*(u-.5)]);ctx.fillStyle="rgba(162,181,194,.65)";if(W>600||year===Math.floor(first/12)||year===Math.floor(last/12))ctx.fillText(year,p[0]-12,p[1]+12)}
+  const p=proj([r*Math.cos(2.3-yaw),r*Math.sin(2.3-yaw),elevation(u)]);ctx.fillStyle="rgba(162,181,194,.65)";if(W>600||year===Math.floor(first/12)||year===Math.floor(last/12))ctx.fillText(year,p[0]-12,p[1]+12)}
  const threshold=cut-first;const batch=new Map(),stars=new Map(),focused=selected>=0||doc>=0||pinned.size>0;
  const docset=doc>=0?new Set([...byText[doc]].filter(([,v])=>layer==="both"||(layer==="literal"?v[0]:v[1])).map(([i])=>i)):null;
  const peers=new Set();if(selected>=0&&layer!=="literal")for(const eid of C[selected].edges){const e=E[eid];if(inTime(S[e[2]][0]))peers.add(e[0]===selected?e[1]:e[0])}
@@ -84,19 +158,21 @@ function draw(){
  const c=C[i],isFocus=i===selected||pinned.has(i)||docset?.has(i),isPeer=peers.has(i),tier=isFocus?4:isPeer?3:v.docs>=34?2:v.docs>=5?1:0;
  const alpha=focused?(isFocus?.95:isPeer?.25:.055):[.12,.21,.44][tier];
  const color= i===selected?[174,246,222]:c.tint, key=color.join()+":"+tier;
- const trail=pathBucket(key,rgb(color,alpha),isFocus?2.4:isPeer?1.12:tier===2?.95:.64);let lastP=null;
+ let lastP=null,prevBand=-1;
  for(const p of v.trail){if(p[0]>cut)break;const q=proj([p[1],p[2],p[3]]);
-  if(!lastP)trail.moveTo(q[0],q[1]);else trail.lineTo(q[0],q[1]);lastP=q}
+  const band=Math.max(0,Math.min(4,Math.floor((q[2]+1)*2.5)));
+  const trail=pathBucket(band+"/"+key,rgb(color,Math.min(1,alpha*(.54+.19*band))),(isFocus?2.4:isPeer?1.12:tier===2?.95:.64)*(.77+.10*band));
+  if(lastP){if(prevBand!==band)trail.moveTo(lastP[0],lastP[1]);trail.lineTo(q[0],q[1])}else trail.moveTo(q[0],q[1]);lastP=q;prevBand=band}
  let lastMark=null;
  for(const e of v.events){if(e.m>cut)break;const p=proj(e.xyz);lastMark=[...p,e.m];const mapped=e.n>0;
   const a=focused?(isFocus?1:isPeer?.54:.085):(mapped?(tier===2?.78:.61):.22);
-  const r=(isFocus?2.4:mapped?1.02:.65)+Math.min(.95,Math.log1p(mapped?e.n:e.l)*.18);
+  const r=((isFocus?2.4:mapped?1.02:.65)+Math.min(.95,Math.log1p(mapped?e.n:e.l)*.18))*(.96+.18*p[2]);
   const dots=spots(key+":"+mapped,rgb(color,a));arc(dots,p[0],p[1],r);
   registerPoint(p[0],p[1],i,e.m,isFocus?45:mapped?10:0);
  }
  if(lastMark)projected[i]=lastMark;
  }
- for(const s of [...batch.values()].reverse()){ctx.strokeStyle=s.col;ctx.lineWidth=s.width;ctx.stroke(s.path)}
+ for(const [,s] of [...batch].reverse().sort(([a],[b])=>Number(a[0])-Number(b[0]))){ctx.strokeStyle=s.col;ctx.lineWidth=s.width;ctx.stroke(s.path)}
  for(const s of [...stars.values()].reverse()){ctx.fillStyle=s.col;ctx.fill(s.path)}
  function bridge(i,j,m,otherMonth,color,width,bend){
   const p=proj(position(i,m)),q=proj(position(j,otherMonth)),dx=q[0]-p[0],dy=q[1]-p[1];
@@ -117,8 +193,9 @@ function draw(){
  if(doc>=0&&T[doc].month>=0&&inTime(doc))for(const i of docset){const q=proj(position(i,T[doc].month));ctx.beginPath();ctx.arc(q[0],q[1],3.1,0,Math.PI*2);ctx.strokeStyle="#ffcf91";ctx.stroke()}
  ctx.font=(W<600?"11px":"13px")+" Georgia";
  const labels=[],limit=focused?Math.ceil(6*zoom):Math.ceil((W<600?5:14)*Math.max(1,zoom));
+ drawCore(proj,labels);
  const priority=[selected,...pinned,...(peers.size?[...peers].sort((a,b)=>series[b].docs-series[a].docs):[]),...labelRank];
- const unique=new Set();for(const i of priority){if(i<0||unique.has(i))continue;unique.add(i);let p=projected[i];if(!p||labels.length>=limit)continue;
+ const unique=new Set();for(const i of priority){if(i<0||i===centerId||unique.has(i))continue;unique.add(i);let p=projected[i];if(!p||labels.length>=limit)continue;
   if(!focused){const active=series[i].events.filter(e=>e.m<=cut&&e.n);if(active.length){const e=active[Math.floor((.28+.65*C[i].seed)*(active.length-1))];p=[...proj(e.xyz),e.m]}}
   if(focused&&i!==selected&&!pinned.has(i)&&!peers.has(i)&&!docset?.has(i))continue;
   const name=C[i].name;if(name.length>32&&i!==selected)continue;
@@ -143,6 +220,7 @@ function draw(){
  if(focusedEvidence&&inTime(focusedEvidence.di)&&T[focusedEvidence.di].month>=0){
   const q=proj(position(focusedEvidence.ci,T[focusedEvidence.di].month));ctx.beginPath();ctx.arc(q[0],q[1],6,0,Math.PI*2);ctx.strokeStyle="#fff1c4";ctx.lineWidth=1.9;ctx.stroke()
  }
+ drawEnds(proj,labels);drawTug(proj);
  $("mapstatus").textContent=fmt(visible)+" active threads · "+(W<650?"Drag to turn":"Drag to rotate · Scroll to zoom")
 }
 function stop(){playing=false;clock=0;$("play").textContent="▶";$("play").setAttribute("aria-label","Play time lapse")}
@@ -157,7 +235,7 @@ let lastPanel=0;function nowPanelReady(){if(performance.now()-lastPanel>500){las
 function play(){if(playing){stop();return}if(cut>=last)setCut(selected>=0?(series[selected].events[0]?.m??first):first);playing=true;clock=0;$("play").textContent="Ⅱ";$("play").setAttribute("aria-label","Pause time lapse");requestDraw()}
 function changeScope(){scope=$("scope").value;layer=$("layer").value;filterDoc=-1;page=0;
  if(doc>=0&&!okDoc(doc))clearFocus();rebuild();if(inspectorOpen)detail()}
-function openPanel(){inspectorOpen=true;$("detail").hidden=false;$("intro").classList.add("compact");requestDraw()}
+function openPanel(){setSpin(false);$("detail").scrollTop=0;inspectorOpen=true;$("detail").hidden=false;$("intro").classList.add("compact");requestDraw()}
 function clearFocus(){focusMonth=null;selected=-1;doc=-1;focusedEvidence=null;filterDoc=-1;inspectorOpen=false;page=0;$("detail").hidden=true;$("intro").classList.remove("compact");requestDraw()}
 function closeSearch(){$("hits").hidden=true}
 function chooseConcept(ci,di=-1,atMonth=null){
@@ -181,7 +259,7 @@ function search(){
  for(const [t,i] of texts){const b=button("",()=>chooseText(i),"hit");b.append(node("span",t.title),node("small","Text"));box.append(b)}
  if(!box.childElementCount)box.append(node("small","No matching entry or title."));box.hidden=false
 }
-function titleLine(box,title,kind){box.append(button("×",clearFocus,"close"),node("div",kind,"kicker"),node("h2",title))}
+function titleLine(box,title,kind){const close=button("×",returnToArchive,"close");close.setAttribute("aria-label","Return to all concepts");box.append(close,button("← All concepts",returnToArchive,"backlink"),node("div",kind,"kicker"),node("h2",title))}
 function tabs(box,options){const row=node("div",undefined,"tabbar");for(const [key,label] of options){const b=button(label,()=>{tab=key;page=0;filterDoc=-1;detail()},"");b.setAttribute("aria-pressed",String(tab===key));row.append(b)}box.append(row)}
 function article(box,di,s,label){
  const t=T[di],part=node("article",undefined,"card");part.append(node("div",(t.date||"Undated")+" · "+label,"minor"));
@@ -205,12 +283,22 @@ function conceptPanel(box){
  const c=C[selected],allDocs=[...full[selected]].filter(([di,v])=>okDoc(di)&&(layer==="both"||v[layer==="literal"?0:1]>0)).map(([di])=>di),docs=allDocs.filter(inTime).sort(textOrder);
  const seq=series[selected].events;titleLine(box,c.name,c.kind);
  const keep=button(pinned.has(selected)?"Unpin thread":"Pin thread",()=>{if(pinned.has(selected))pinned.delete(selected);else pinned.add(selected);pinButtons();detail()});box.append(keep);
- if(pinned.size>1||pinned.size===1&&!pinned.has(selected)){const shared=docs.filter(di=>[...pinned].every(i=>{const v=full[i].get(di);return v&&(layer==="both"||v[layer==="literal"?0:1])}));box.append(node("div",shared.length+" texts shared with all pinned threads","minor"));if(shared.length>0&&pinned.size>1)box.append(button("Open shared text",()=>chooseText(shared[0])))}
+ if(pinned.size>1||pinned.size===1&&!pinned.has(selected)){const shared=docs.filter(di=>[...pinned].every(i=>{const v=full[i].get(di);return v&&(layer==="both"||v[layer==="literal"?0:1])}));box.append(node("div",shared.length+" texts shared with all pinned threads","minor"));if(shared.length){const choose=node("select");choose.setAttribute("aria-label","Open a shared text");const start=node("option","Browse shared texts…");start.value="";choose.append(start);for(const di of shared){const opt=node("option",(T[di].date||"Undated")+" · "+T[di].title);opt.value=di;choose.append(opt)}choose.onchange=()=>{if(choose.value!=="")chooseText(Number(choose.value))};box.append(choose)}}
  const nUndated=allDocs.filter(di=>T[di].month<0).length;
  box.append(node("p",fmt(docs.length)+" texts in view"+(seq.length?" · "+dateName(seq[0].m)+" onward":""),"minor"));
- if(seq.length){const row=node("div");row.append(button("Earliest mark",()=>goToMark(seq[0].m)),button("‹ Earlier",()=>{const q=seq.filter(e=>e.m<cut).pop();if(q)goToMark(q.m)}),button("Later ›",()=>{const q=seq.find(e=>e.m>cut);if(q)goToMark(q.m)}));box.append(row)}
+ if(seq.length){
+  const endpoints=node("div",undefined,"focus-range");
+  for(const [caption,e] of [["Earliest mark",seq[0]],["Latest mark",seq[seq.length-1]]]){
+   const b=button("",()=>goToMark(e.m),"");b.setAttribute("aria-label",caption);b.append(node("small",caption),node("strong",dateName(e.m)));endpoints.append(b)
+  }
+  box.append(endpoints);
+  const row=node("div");row.append(button("‹ Earlier",()=>{const q=seq.filter(e=>e.m<(focusMonth??cut)).pop();if(q)goToMark(q.m)}),button("Later ›",()=>{const q=seq.find(e=>e.m>(focusMonth??cut));if(q)goToMark(q.m)}));box.append(row)
+ }
+ if(selected===centerId)box.append(node("p",centerNeighbors().size+" directly linked entries in the current date and corpus selection.","minor"));
  if(nUndated){const b=button((undated?"Hide":"Include")+" undated ("+nUndated+")",()=>{undated=!undated;page=0;detail()});box.append(b)}
- tabs(box,[["uses","Passages"],["ties","Concept links"],["returns","Text returns"]]);
+ const sections=[["uses","Passages"],["ties","Concept links"],["returns","Text returns"]];
+ if(selected!==centerId&&c.edges.some(id=>E[id][0]===centerId||E[id][1]===centerId))sections.push(["axis","With The Center"]);
+ tabs(box,sections);
  if(tab==="uses"){
   if(focusMonth!==null){box.append(node("div","Selected mark · "+dateName(focusMonth),"yearmark"),button("Show all dates",()=>{focusMonth=null;filterDoc=-1;page=0;detail()}))}
   const options=node("select");options.setAttribute("aria-label","Filter passages by text");const any=node("option","All texts in view");any.value="-1";options.append(any);
@@ -219,8 +307,8 @@ function conceptPanel(box){
   if(layer!=="literal"){for(const [sid,r,v] of c.mapped)add(S[sid],r+(v?" · "+v:""));for(const eid of c.edges){const e=E[eid];add(S[e[2]],C[e[0]].name+" "+e[3]+" "+C[e[1]].name)}}
   if(layer!=="mapped")for(const h of c.literal)add(h,"Wording · "+rawSpan(h));
   entries.sort(([a],[b])=>textOrder(a[0],b[0])||a[1]-b[1]||a[2]-b[2]);box.append(node("h3",fmt(entries.length)+" passage records"));paged(box,entries,([s,role])=>article(box,s[0],s,role))
- }else if(tab==="ties"){
-  const ties=c.edges.map(k=>E[k]).filter(e=>inTime(S[e[2]][0])).sort((a,b)=>textOrder(S[a[2]][0],S[b[2]][0]));
+ }else if(tab==="ties"||tab==="axis"){
+  const ties=c.edges.map(k=>E[k]).filter(e=>inTime(S[e[2]][0])&&(tab!=="axis"||e[0]===centerId||e[1]===centerId)).sort((a,b)=>textOrder(S[a[2]][0],S[b[2]][0]));
   box.append(node("p","Each connection has a cited passage. Follow a neighbor to change the highlighted thread.","minor"));
   paged(box,ties,e=>{const other=e[0]===selected?e[1]:e[0];const row=node("div");row.append(node("h3",C[e[0]].name+" "+e[3]+" "+C[e[1]].name),button("Follow "+C[other].name,()=>chooseConcept(other)));box.append(row);article(box,S[e[2]][0],S[e[2]],e[4]+(e[5]?" · "+e[5]:""))},5)
  }else{
@@ -244,22 +332,28 @@ function textPanel(box){
 function detail(){if(!inspectorOpen)return;const box=$("detail"),scroll=box.scrollTop;box.replaceChildren();if(selected>=0)conceptPanel(box);else if(doc>=0)textPanel(box);box.scrollTop=scroll;requestDraw()}
 const pointers=new Map();let dragged=false,pinch=0;
 function loc(ev){const r=canvas.getBoundingClientRect();return [ev.clientX-r.left,ev.clientY-r.top]}
-function pointAt(x,y){const label=named.find(n=>x>=n[0]-2&&x<=n[0]+n[2]&&Math.abs(y-n[1]+4)<9);return label?[x,y,label[3],label[4],0,label[5]]:pick(x,y)}
+function pointAt(x,y){if(coreHit&&(Math.hypot(x-coreHit.x,y-coreHit.y)<9||(x>coreHit.x+10&&x<coreHit.x+15+coreHit.w&&y>coreHit.y-22&&y<coreHit.y-3)))return [x,y,centerId,null,0];
+ const label=named.find(n=>x>=n[0]-2&&x<=n[0]+n[2]&&Math.abs(y-n[1]+4)<9);return label?[x,y,label[3],label[4],0,label[5]]:pick(x,y)}
 function zoomBy(f,x=cx,y=cy){const old=zoom;zoom=Math.min(5.6,Math.max(.47,zoom*f));const k=zoom/old;panX+=(x-cx)*(1-k);panY+=(y-cy)*(1-k);requestDraw()}
-function reset(){panX=0;panY=0;zoom=1;yaw=-.5;tilt=.86;requestDraw()}
-canvas.onpointerdown=e=>{const [x,y]=loc(e);pointers.set(e.pointerId,{x,y,sx:x,sy:y});canvas.setPointerCapture(e.pointerId);if(pointers.size===1)dragged=false;else{dragged=true;const [a,b]=[...pointers.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}$("hover").hidden=true};
-canvas.onpointermove=e=>{const [x,y]=loc(e),p=pointers.get(e.pointerId);if(!p){const h=pointAt(x,y);if(h){const tip=$("hover");tip.textContent=C[h[2]].name+" · "+dateName(h[3]);tip.style.left=Math.max(2,Math.min(W-164,x+12))+"px";tip.style.top=Math.max(3,y-29)+"px";tip.hidden=false;canvas.style.cursor="pointer"}else{$("hover").hidden=true;canvas.style.cursor="grab"}return}
- const dx=x-p.x,dy=y-p.y;p.x=x;p.y=y;
+function reset(){panX=0;panY=0;zoom=1;applyAngle("orbit")}
+canvas.onpointerdown=e=>{const [x,y]=loc(e);setSpin(false);
+ const h=handleAt(x,y);if(h&&!pointers.size){stop();tug={...h,sx:x,sy:y,x,y,index:h.k,moved:false}}else if(pointers.size)tug=null;
+ pointers.set(e.pointerId,{x,y,sx:x,sy:y});canvas.setPointerCapture(e.pointerId);if(pointers.size===1)dragged=false;else{dragged=true;const [a,b]=[...pointers.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}$("hover").hidden=true};
+canvas.onpointermove=e=>{const [x,y]=loc(e),p=pointers.get(e.pointerId);if(!p){const edge=handleAt(x,y);if(edge){const tip=$("hover");tip.textContent=C[edge.ci].name+" · pull to trace";tip.style.left=Math.max(3,Math.min(W-175,x+11))+"px";tip.style.top=Math.max(4,y-30)+"px";tip.hidden=false;canvas.style.cursor="grab";return}const h=pointAt(x,y);if(h){const tip=$("hover");tip.textContent=C[h[2]].name+(h[3]===null?" · explore axis":" · "+dateName(h[3]));tip.style.left=Math.max(2,Math.min(W-164,x+12))+"px";tip.style.top=Math.max(3,y-29)+"px";tip.hidden=false;canvas.style.cursor="pointer"}else{$("hover").hidden=true;canvas.style.cursor="grab"}return}
+ const dx=x-p.x,dy=y-p.y;p.x=x;p.y=y;if(tug){tugUpdate(x,y);return}
  if(pointers.size>1){const [a,b]=[...pointers.values()];const dist=Math.hypot(a.x-b.x,a.y-b.y);if(pinch>0&&dist>0)zoomBy(dist/pinch,(a.x+b.x)/2,(a.y+b.y)/2);panX+=dx/2;panY+=dy/2;pinch=dist;dragged=true}
- else if(dragged||Math.abs(x-p.sx)+Math.abs(y-p.sy)>4){dragged=true;if(e.shiftKey){panX+=dx;panY+=dy}else{yaw+=dx*.007;tilt=Math.max(-1.45,Math.min(1.45,tilt+dy*.007))}requestDraw()}
+ else if(dragged||Math.abs(x-p.sx)+Math.abs(y-p.sy)>4){dragged=true;if(e.shiftKey){panX+=dx;panY+=dy}else{$("angle").value="free";yaw+=dx*.008;tilt+=dy*.008}requestDraw()}
 };
-canvas.onpointerup=e=>{const [x,y]=loc(e);pointers.delete(e.pointerId);if(!dragged&&!pointers.size){const h=pointAt(x,y);if(h){const ci=h[2],m=h[3];if(h[5]!==undefined){chooseConcept(ci,h[5],m);return}chooseConcept(ci,-1,m);const ds=[...full[ci]].filter(([di,v])=>T[di].month===m&&okDoc(di)&&(layer==="both"||v[layer==="literal"?0:1]));if(ds.length===1){filterDoc=ds[0][0];focusedEvidence={ci,di:filterDoc};detail()}else if(ds.length){focusedEvidence={ci,di:ds[0][0]};requestDraw()}}}
-};canvas.onpointercancel=e=>{pointers.delete(e.pointerId);dragged=true};canvas.onpointerleave=()=>{$("hover").hidden=true};
+canvas.onpointerup=e=>{const [x,y]=loc(e);pointers.delete(e.pointerId);if(tug){const held=tug;tug=null;$("hover").hidden=true;const m=series[held.ci].events[held.index].m;chooseConcept(held.ci,-1,m);requestDraw();return}
+ if(!dragged&&!pointers.size){const h=pointAt(x,y);if(!h&&inspectorOpen){returnToArchive();return}if(h){const ci=h[2],m=h[3];if(m===null){chooseConcept(ci);return}if(h[5]!==undefined){chooseConcept(ci,h[5],m);return}chooseConcept(ci,-1,m);const ds=[...full[ci]].filter(([di,v])=>T[di].month===m&&okDoc(di)&&(layer==="both"||v[layer==="literal"?0:1]));if(ds.length===1){filterDoc=ds[0][0];focusedEvidence={ci,di:filterDoc};detail()}else if(ds.length){focusedEvidence={ci,di:ds[0][0]};requestDraw()}}}
+};canvas.onpointercancel=e=>{pointers.delete(e.pointerId);tug=null;dragged=true;$("hover").hidden=true;requestDraw()};canvas.onpointerleave=()=>{$("hover").hidden=true};
 canvas.addEventListener("wheel",e=>{e.preventDefault();zoomBy(Math.exp(-.0014*e.deltaY),...loc(e))},{passive:false});
-canvas.onkeydown=e=>{const dir={ArrowLeft:[-.13,0],ArrowRight:[.13,0],ArrowUp:[0,-.13],ArrowDown:[0,.13]}[e.key];if(dir){e.preventDefault();yaw+=dir[0];tilt=Math.max(-1.45,Math.min(1.45,tilt+dir[1]));requestDraw()}else if(e.key==="+"||e.key==="=")zoomBy(1.2);else if(e.key==="-")zoomBy(1/1.2);else if(e.key===" "){e.preventDefault();play()}};
+canvas.onkeydown=e=>{const dir={ArrowLeft:[-.13,0],ArrowRight:[.13,0],ArrowUp:[0,-.13],ArrowDown:[0,.13]}[e.key];if(dir){e.preventDefault();setSpin(false);$("angle").value="free";yaw+=dir[0];tilt+=dir[1];requestDraw()}else if(e.key==="+"||e.key==="=")zoomBy(1.2);else if(e.key==="-")zoomBy(1/1.2);else if(e.key===" "){e.preventDefault();play()}};
 $("query").oninput=search;$("query").onfocus=()=>{if(C)search()};$("query").onkeydown=e=>{if(e.key==="Escape"){closeSearch();$("query").blur()}if(e.key==="ArrowDown"){$("hits").querySelector("button")?.focus();e.preventDefault()}if(e.key==="Enter"){$("hits").querySelector("button")?.click()}};
 document.addEventListener("pointerdown",e=>{if(!e.target.closest(".searchbox"))closeSearch()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("guide").open){closeSearch();clearFocus()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("guide").open){returnToArchive()}});
+$("home").onclick=returnToArchive;$("core").onclick=()=>{if(centerId>=0)chooseConcept(centerId)};
+$("angle").onchange=()=>applyAngle($("angle").value);$("spin").onclick=()=>setSpin(!spinning);
 $("more").onclick=()=>zoomBy(1.28);$("less").onclick=()=>zoomBy(1/1.28);$("reset").onclick=reset;$("help").onclick=()=>{$("guide").showModal()};$("dismiss").onclick=()=>$("guide").close();
 $("time").oninput=()=>{stop();setCut(Number($("time").value))};$("play").onclick=play;$("scope").onchange=changeScope;$("layer").onchange=changeScope;
 function axisYears(){const years=[Math.floor(first/12)];for(let y=Math.ceil((years[0]+1)/5)*5;y<Math.floor(last/12)-1;y+=5)years.push(y);if(years[0]!==Math.floor(last/12))years.push(Math.floor(last/12));return years}
