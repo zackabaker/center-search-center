@@ -1,0 +1,228 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>The Reading Desk · Center Study</title>
+<style>
+:root{--paper:#f7f5ee;--panel:#fffdf7;--ink:#242820;--green:#254c3c;--pine:#193c31;--muted:#596257;--pale:#e6ecdf;--line:#d2d1c4;--rust:#9b482c;--mist:#ede2cf;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:10px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit;color:inherit}button,select,summary{cursor:pointer}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:3px}button{background:transparent}h1,h2,h3,h4,p,blockquote{margin:0}h1,h2,h3,h4{font-family:var(--serif);font-weight:normal;letter-spacing:-.035em}h1{font-size:clamp(38px,4.2vw,68px);line-height:1.06}h2{font-size:clamp(26px,2.6vw,40px);line-height:1.1}h3{font-size:23px;line-height:1.2}h4{font-size:20px;line-height:1.2}.shell{max-width:1530px;margin:auto;padding:0 clamp(14px,2.6vw,42px)}.mast{background:var(--pine);color:#fffaf1}.mast .shell{display:flex;gap:25px;align-items:center;justify-content:space-between;min-height:62px}.brand{display:flex;align-items:baseline;gap:14px;white-space:nowrap}.brand a{color:inherit;text-decoration:none;font:24px var(--serif);letter-spacing:-.055em}.brand span{color:#d5dfd3;font-size:13px}.tabs{display:flex;align-self:stretch;gap:16px}.tabs button{border:0;border-bottom:3px solid transparent;color:#d7e3d7;font-size:14px;padding:7px 3px 4px}.tabs button[aria-current=page]{color:#fff;border-color:#d2ae76}.tabs button:hover{color:white}.layout{display:grid;grid-template-columns:minmax(170px,225px) minmax(0,1fr);gap:clamp(20px,2.6vw,46px);align-items:start}.rail{position:sticky;top:0;padding:24px 14px 28px 0;border-right:1px solid var(--line);height:100dvh;display:flex;flex-direction:column;min-height:420px}.rail h2{font-size:25px}.subtle,.meta,.role,.edge-count,.byline,footer,.mini,.caption{font-size:12px;color:var(--muted)}.kicker{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--green)}.rail input,.rail select{width:100%;margin:10px 0 0}.rail select{margin:6px 0 0}.rail .subtle{margin:9px 0 5px}.rail nav{overflow:auto;flex:1;min-height:105px}.entry{display:block;width:100%;padding:8px 7px;text-align:left;border:0;border-bottom:1px solid #dedfd1;font-size:14px;line-height:1.27}.entry[aria-current=true]{background:var(--pale);color:var(--pine);box-shadow:inset 3px 0 #3b684f;font-weight:700}.entry:hover{background:#ebece0}.loadrail{border:0;text-decoration:underline;color:var(--green);padding:8px;text-align:left;font-size:13px}.railsum{display:none}input,textarea,select{border:1px solid #a8afa0;border-radius:4px;background:var(--panel);font-size:14px;padding:8px 10px;min-width:0}.main{min-width:0;padding:25px 0 40px}.hero{padding:5px 0 18px;border-bottom:1px solid var(--line)}.hero h1{margin:5px 0}.hero p{max-width:88ch}.lede{font:clamp(17px,1.4vw,20px)/1.5 var(--serif);color:#424a3f}.meta{margin:7px 0 0}.hero-def{border-left:2px solid #9eae99;margin:15px 0 5px;padding-left:14px;font:clamp(17px,1.5vw,22px)/1.45 var(--serif);max-width:82ch}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spaced{justify-content:space-between}.sectiontop{margin:20px 0 8px}.controls{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}label{display:grid;gap:3px;font-size:12px;font-weight:600;color:var(--muted)}.controls select{font-size:13px;padding:6px 8px}.btn,.linkbtn{font-size:13px;font-weight:500;border-radius:4px}.btn{border:1px solid #a3ad9e;padding:5px 9px;min-height:32px;background:var(--panel)}.btn:hover,.btn[aria-pressed=true]{background:var(--pale);color:var(--pine)}.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}.linkbtn{border:0;padding:2px 0;color:var(--green);text-decoration:underline;text-underline-offset:3px}.reading-cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(230px,.85fr);gap:clamp(18px,2.6vw,42px)}.neighbors{border-left:1px solid var(--line);padding-left:clamp(12px,2vw,32px)}.timeline{margin:8px 0 14px}.witness{padding:15px 0;border-top:1px solid var(--line);min-width:0}.witness h3{font-size:clamp(18px,1.5vw,23px);margin:3px 0}.witness blockquote,.pinnedquote{font:clamp(16px,1.2vw,19px)/1.55 var(--serif);margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.witness footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.witness .btn{font-size:12px;padding:3px 7px;min-height:26px}.byline{margin:2px 0}.role{font-size:11px;letter-spacing:.035em;color:#3b5b42;font-weight:650}.quotecontext,.origin{margin:8px 0;font-size:13px;color:var(--muted)}.quotecontext summary,.origin summary{color:var(--green)}.quotecontext p,.origin p{margin:6px 0}.para{padding:9px 13px;background:#efeee4;font:16px/1.55 var(--serif);color:var(--ink);white-space:pre-wrap}.para mark{background:#e8dbb5;color:inherit}.review-note{font-size:13px;background:#f1e9d7;border-left:3px solid #a07844;padding:8px 10px;margin:6px 0}.review-note[data-status=rejected]{background:#f4e4dc;border-color:var(--rust)}.review-note[data-status=accepted]{background:var(--pale);border-color:#5a795f}.neighbor-block{padding:10px 0;border-bottom:1px solid var(--line)}.neighbor-block summary{color:var(--green);font-size:14px;font-weight:650}.neighbor{padding:9px 0;border-top:1px dotted #c5c9ba}.neighbor:first-of-type{border:0}.neighbor p{font-size:14px;line-height:1.4}.neighbor .role{font-weight:500}.mini{line-height:1.4}.empty{padding:16px 0;color:var(--muted);font-size:14px}.timeline-axis{display:flex;gap:2px;align-items:end;height:36px;max-width:640px;border-bottom:1px solid var(--line);margin:12px 0 3px}.timeline-axis button{flex:1;min-width:0;background:#668a71;border:0;border-radius:2px 2px 0 0}.timeline-axis button:focus,.timeline-axis button:hover{background:var(--pine)}.range-label{display:flex;justify-content:space-between;max-width:640px;font-size:11px;color:var(--muted)}.cases-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}.case-card{padding:15px;border:1px solid var(--line);background:var(--panel);border-radius:3px}.case-card h3{margin:6px 0}.case-card .btn{margin-top:10px}.case-details{padding:14px 0}.case-details .sectiontop{margin-top:22px}.case-details .witness{max-width:850px}.note-label{margin:9px 0 15px}.notebook-tools{margin:14px 0}.notebook-tools label{flex:1}.notebook-tools input{min-width:170px}.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.compare>div{padding:14px;border:1px solid var(--line);background:var(--panel)}.saved{padding:14px 0;border-top:1px solid var(--line)}.saved textarea{width:min(100%,760px);min-height:66px}.saved label{margin:10px 0}.labeltab{font-size:11px;color:var(--rust);font-weight:650}.intro-note{max-width:83ch;margin:8px 0;color:var(--muted)}details{min-width:0}summary{overflow-wrap:anywhere}.status{position:fixed;right:16px;bottom:14px;z-index:9;max-width:min(440px,90vw);font-size:13px;padding:8px 13px;background:var(--pine);color:white;border-radius:3px}.status:empty{display:none}[hidden]{display:none!important}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:6px;z-index:30;background:white;padding:7px}.source-note{margin-top:22px;padding-top:8px;border-top:1px solid var(--line)}.source-note p{max-width:80ch;margin:8px 0}.source-note summary{font-size:13px;color:var(--green)}.scopebar{padding:7px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}.case-role{font-weight:650}.case-controls{margin:12px 0}#contextTitle{max-width:100%;overflow-wrap:anywhere}.meter{font-size:11px;color:var(--muted)}@media(max-width:1050px){.layout{grid-template-columns:minmax(150px,190px) minmax(0,1fr)}.reading-cols{grid-template-columns:minmax(0,1.6fr) minmax(190px,.85fr)}.brand span{display:none}}@media(max-width:800px){.reading-cols{display:block}.neighbors{border:0;border-top:1px solid var(--line);padding:5px 0 0}.layout{grid-template-columns:155px minmax(0,1fr);gap:15px}.cases-grid{grid-template-columns:1fr}.shell{padding-left:14px;padding-right:14px}.mast .shell{gap:8px}.tabs{gap:8px}}@media(max-width:600px){.layout{display:block}.mast .shell{display:block;padding-top:10px}.tabs{min-height:36px;gap:16px}.tabs button{min-height:38px}.brand span{display:inline}.rail{display:none;position:static;height:auto;min-height:0;border-right:0;border-bottom:1px solid var(--line);padding:8px 0 12px}.rail[data-mobile=open]{display:flex}.rail nav{max-height:240px}.railsum{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);padding:10px 0;color:var(--green);font-weight:650;font-size:14px}.main{padding-top:12px}.compare{grid-template-columns:1fr}.controls{gap:5px}.controls select{max-width:160px}.case-card{padding:11px}.notebook-tools{align-items:flex-end}.scopebar{font-size:11px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><a class="skip" href="#main">Skip to reading</a>
+<header class="mast"><div class="shell"><div class="brand"><a href="https://center.study/">Center Study</a><span>The Reading Desk</span></div><nav class="tabs" aria-label="Desk views"><button id="tab-reader">Concept reader</button><button id="tab-cases">Research cases</button><button id="tab-notes">My reading</button></nav></div></header>
+<div class="shell"><div class="scopebar" id="scope">Opening the archive…</div><button class="railsum" id="railToggle" aria-expanded="false">Browse the index</button><div class="layout">
+<aside class="rail" id="rail" aria-label="Concept and reference index"><h2>Index</h2><label for="search">Find a concept, author or work</label><input id="search" type="search" placeholder="Search the map…" autocomplete="off"><label for="kind" hidden>Entry kind</label><select id="kind" aria-label="Entry kind"></select><p class="subtle" id="indexCount"></p><nav id="index" aria-label="Index results"></nav><button id="loadIndex" class="loadrail" hidden>Show more entries</button></aside>
+<main class="main" id="main" tabindex="-1"><section id="reader"></section><section id="cases" hidden></section><section id="notes" hidden></section><details class="source-note"><summary>Sources and editorial method</summary><p id="method"></p><p>Roles and predicates come from the archive map and are interpretive classifications. A quotation verifies wording. Review notes identify proposed corrections. Research cases belong to their analysts, and notes saved under My reading belong to you.</p></details></main></div></div><div role="status" aria-live="polite" id="status" class="status"></div>
+<script id="payload" type="application/octet-stream">__PACKED_DESK__</script><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const el=(tag,cls="",text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
+const append=(host,...nodes)=>{for(const n of nodes)if(n)host.append(n);return host};
+const opt=(value,title)=>{const o=el("option","",title);o.value=value;return o};
+function button(text,action,cls="btn"){const b=el("button",cls,text);b.type="button";b.onclick=action;return b}
+function link(text,url){const a=el("a","",text);a.href=url;a.target="_blank";a.rel="noopener";return a}
+const format=n=>Number(n).toLocaleString("en-US");
+const pretty=s=>s?String(s)[0].toUpperCase()+String(s).slice(1):"";
+const venues={gablog:"GABlog",substack:"Substack",pdf:"Essay / PDF",book:"Book",chronicle:"Chronicles",ap:"Anthropoetics"};
+const dateNo=t=>{const y=(t?.date||"").match(/\b(?:19|20)\d\d\b/);return y?+y[0]:0};
+function dateSort(t){const ms=Date.parse(t?.date||"");return Number.isFinite(ms)?ms:Number.MAX_SAFE_INTEGER}
+function phrase(mark,text,begin,end){const chars=Array.from(text);mark.append(document.createTextNode(chars.slice(0,begin).join("")),el("mark","",chars.slice(begin,end).join("")),document.createTextNode(chars.slice(end).join("")))}
+const safeSlug=slug=>"https://center.study/post/"+encodeURIComponent(slug);
+const state={view:"reader",concept:"deferral",term:"",kind:"",railLimit:80,role:"",source:"",period:"",sort:"early",count:6,caseId:"",edgeKind:"",pickedEdge:"",echoLimit:8};
+let D,C,neighbors,allConcepts,readingBook,storeError=false,notice;
+function status(msg){$("status").textContent=msg;clearTimeout(notice);notice=setTimeout(()=>{$("status").textContent=""},3400)}
+const storageKey="center-study.scholar-readings.v1";
+function emptyReading(){return {id:"reading-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7),title:"Untitled reading",pins:[],notes:"",compare:["",""]}}
+function readBook(){try{const saved=JSON.parse(localStorage.getItem(storageKey)||"null");if(saved?.version===1&&Array.isArray(saved.readings)&&saved.readings.some(r=>r.id===saved.active&&Array.isArray(r.pins)))return saved}catch(e){storeError=true}const r=emptyReading();return {version:1,active:r.id,readings:[r]}}
+function current(){return readingBook.readings.find(r=>r.id===readingBook.active)}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(readingBook));return true}catch(e){storeError=true;return false}}
+function updateCount(){const n=current().pins.length;$("tab-notes").textContent="My reading"+(n?" ("+n+")":"")}
+function cite(sid){
+ const e=D.evidence[sid];if(!e)return null;const t=D.texts[e.slug]||{};
+ return {sourceId:e.id,slug:e.slug,title:t.title||e.slug,author:t.author||"",date:t.date||"",source:t.source||"",paragraph:e.paragraph||null,quotation:e.quote,bodySha256:t.bodyHash||null,start:e.bodyStart??null,end:e.bodyEnd??null,url:safeSlug(e.slug)+(e.paragraph?"#p-"+e.paragraph:"")};
+}
+function pin(sid,caption){
+ const r=current(),c=cite(sid);if(!c)return;
+ if(r.pins.some(p=>p.sourceId===sid)){showView("notes");return}
+ r.pins.push({...c,caption,annotation:"",pinnedAt:new Date().toISOString()});
+ const saved=persist();updateCount();status(saved?"Passage pinned to "+r.title:"Pinned in this session. Export to keep your reading.");renderCurrent();
+}
+function sourceCard(sid,caption,review,extra){
+ const evidence=D.evidence[sid],c=cite(sid);if(!evidence||!c)return null;
+ const a=el("article","witness"), meta=el("div","row spaced");append(meta,el("span","role",caption||"Passage"),el("span","byline",c.date||"Undated"));
+ const h=el("h3");h.append(link(c.title,c.url));a.append(meta,h,el("p","byline",[venues[c.source]||c.source,c.author].filter(Boolean).join(" · ")));
+ if(review){const note=el("div","review-note");note.dataset.status=review.verdict;note.append(el("strong","",pretty(review.verdict)+" in claim review"),el("p","",review.reason||review.reading));if(review.reading&&review.reason!==review.reading){const d=el("details");d.append(el("summary","","Reviewer’s reading"),el("p","",review.reading));note.append(d)}a.append(note)}
+ if(extra)a.append(el("p","mini",extra));
+ a.append(el("blockquote","",c.quotation));
+ const foot=el("footer"), saved=current().pins.some(p=>p.sourceId===sid);
+ const pb=button(saved?"Pinned · view reading":"Pin passage",()=>pin(sid,caption));pb.setAttribute("aria-pressed",String(saved));foot.append(pb,link(c.paragraph?"Open ¶"+c.paragraph:"Open source post",c.url));
+ if(!c.paragraph)foot.append(el("span","mini","Paragraph match unresolved"));
+ a.append(foot);
+ const full=D.paragraphs[c.slug+"#p-"+c.paragraph];
+ if(full){const d=el("details","quotecontext"),p=el("p","para");phrase(p,full,evidence.start,evidence.end);d.append(el("summary","","Read the whole paragraph"),p,el("p","mini","Source ID "+sid));a.append(d)}
+ return a;
+}
+function roleText(row){
+ if(row.supplement)return "Candidate role · "+row.role;
+ if(row.ref?.[0]==="r")return "Mapped reference · "+row.role;
+ return "Map role · "+row.role;
+}
+function setConcept(id){if(!C.has(id))return;state.concept=id;Object.assign(state,{role:"",source:"",period:"",count:6,edgeKind:"",pickedEdge:""});if(window.matchMedia("(max-width:600px)").matches){$("rail").dataset.mobile="";$("railToggle").setAttribute("aria-expanded","false")}showView("reader");renderIndex();window.scrollTo({top:0,behavior:"instant"})}
+function showView(name){state.view=name;for(const id of ["reader","cases","notes"]){$(id).hidden=id!==name;$("tab-"+id).setAttribute("aria-current",id===name?"page":"false")}renderCurrent()}
+function renderCurrent(){if(state.view==="reader")renderReader();else if(state.view==="cases")renderCases();else renderNotes();updateCount()}
+function norm(s){return (s||"").normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim()}
+function renderIndex(){
+ const query=norm(state.term),terms=query.split(/\s+/).filter(Boolean);
+ const hits=allConcepts.filter(c=>(!state.kind||state.kind===c.kind)&&terms.every(t=>c.searchKey.includes(t)));
+ if(query)hits.sort((a,b)=>Number(norm(b.name)===query)-Number(norm(a.name)===query)||Number(norm(b.name).startsWith(query))-Number(norm(a.name).startsWith(query))||b.roles.length-a.roles.length||a.name.localeCompare(b.name));
+ $("indexCount").textContent=format(hits.length)+(query?" matching entries":" entries");
+ $("index").replaceChildren(...hits.slice(0,state.railLimit).map(c=>{const b=button(c.name,()=>setConcept(c.id),"entry");b.setAttribute("aria-current",String(state.concept===c.id));return b}));
+ if(!hits.length)$("index").append(el("p","empty","No matching entry. Try a shorter spelling or another kind."));
+ $("loadIndex").hidden=hits.length<=state.railLimit;
+}
+function control(label,options,value,action){const l=el("label","",label),s=el("select");for(const [id,name] of options)s.append(opt(id,name));s.value=value;s.onchange=()=>action(s.value);l.append(s);return l}
+function docFor(row){return D.texts[D.evidence[row.sid]?.slug]||{}}
+function inScope(t){if(state.source&&t.source!==state.source)return false;if(!state.period)return true;return state.period==="undated"?!dateNo(t):String(dateNo(t))===state.period}
+function name(id){return C.get(id)?.name||id}
+function resetFilters(){Object.assign(state,{role:"",source:"",period:"",sort:"early",count:6,edgeKind:"",pickedEdge:""});renderReader()}
+function renderReader(){
+ const c=C.get(state.concept),host=$("reader");if(!c)return;
+ host.replaceChildren();const head=el("header","hero"),kind=c.supplement?"Candidate extension · "+c.kind:pretty(c.kind);
+ append(head,el("p","kicker",kind),el("h1","",c.name));
+ if(c.spellings?.length)head.append(el("p","mini","Also indexed as "+c.spellings.join(", ")));
+ const rows=c.roles||[],allEdges=neighbors.get(c.id)||[];
+ const docs=new Set([...rows.map(r=>D.evidence[r.sid]?.slug),...allEdges.map(r=>D.evidence[r.sid]?.slug)].filter(Boolean));
+ head.append(el("p","meta",format(docs.size)+" source posts · "+format(rows.length)+" coded passages · "+format(allEdges.length)+" relational claims"));
+ if(c.definition){const d=cite(c.definition);if(d){head.append(el("blockquote","hero-def",d.quotation));const actions=el("p","row");actions.append(link(d.title+(d.paragraph?" · ¶"+d.paragraph:""),d.url),button(current().pins.some(p=>p.sourceId===c.definition)?"Pinned definition":"Pin definition",()=>pin(c.definition,"Map-selected definition"),"linkbtn"));head.append(actions)}}
+ host.append(head);
+ const origin=D.origins[c.id];
+ if(origin||c.firstUse){const box=el("details","origin");box.append(el("summary","",origin?.evidence?.length?"Earlier textual evidence and the map’s first-use claim":"First use recorded by the map"));if(c.firstUse)box.append(sourceCard(c.firstUse,"Map-designated first use"));if(origin){box.append(el("p","",origin.review?"The usage judgment below applies to its individual witness.":"Earlier wording was found by lookup. Its meaning needs a passage-level reading."));for(const w of origin.evidence||[]){if(w.sid)append(box,sourceCard(w.sid,"Earlier wording"+(w.author?" · "+w.author:""),w.review?{verdict:w.review.status,reason:w.review.rationale}:null));else box.append(link((D.texts[w.slug]?.title||w.slug)+" · "+(w.date||"undated"),safeSlug(w.slug)))}}host.append(box)}
+ const allDocs=[...docs].map(s=>D.texts[s]).filter(Boolean),yearset=[...new Set(allDocs.map(dateNo).filter(Boolean))].sort((a,b)=>a-b);
+ const controls=el("div","controls");const change=(k,v)=>{state[k]=v;state.count=6;state.pickedEdge="";renderReader()};
+ controls.append(control("Publication",[["","All sources"],...[...new Set(allDocs.map(t=>t.source))].map(s=>[s,venues[s]||s])],state.source,v=>change("source",v)),control("Year",[["","All dates"],...yearset.map(y=>[y,y]),...(allDocs.some(t=>!dateNo(t))?[["undated","Undated"]]:[])],state.period,v=>change("period",v)),control("Passage role",[["","All roles"],...[...new Set(rows.map(r=>r.role))].sort().map(r=>[r,pretty(r)])],state.role,v=>change("role",v)),control("Order",[["early","Earliest first"],["late","Latest first"]],state.sort,v=>change("sort",v)));
+ if(state.role||state.source||state.period||state.sort!=="early")controls.append(button("Reset",resetFilters,"linkbtn"));host.append(controls);
+ const layout=el("div","reading-cols"),left=el("section"),right=el("aside","neighbors");layout.append(left,right);host.append(layout);
+ const scoped=rows.filter(r=>inScope(docFor(r))&&(!state.role||r.role===state.role));
+ scoped.sort((a,b)=>{const x=dateSort(docFor(a)),y=dateSort(docFor(b));if(x===Number.MAX_SAFE_INTEGER||y===Number.MAX_SAFE_INTEGER)return x-y;return (state.sort==="late"?-1:1)*(x-y)||a.sid.localeCompare(b.sid)});
+ const title=el("div","sectiontop row spaced");title.append(el("h2","","Passage history"),el("span","meter",format(scoped.length)+" records"));left.append(title);
+ if(yearset.length>1){
+   const trend=el("div","timeline-axis"),counts=new Map();
+   rows.filter(r=>(!state.source||docFor(r).source===state.source)&&(!state.role||r.role===state.role)).forEach(r=>{const y=dateNo(docFor(r));if(y)counts.set(y,(counts.get(y)||0)+1)});
+   const max=Math.max(...counts.values(),1);
+   for(let y=yearset[0];y<=yearset[yearset.length-1];y++){const n=counts.get(y)||0,b=button("",()=>change("period",String(y)),"");b.style.height=(n?10+90*n/max:4)+"%";b.title=y+" · "+n+" mapped passages";b.setAttribute("aria-label",b.title);if(!n)b.disabled=true;if(String(y)===state.period)b.style.background="var(--rust)";trend.append(b)}
+   const line=el("div","range-label");line.append(el("span","",yearset[0]),el("span","","Coded passages per year"),el("span","",yearset[yearset.length-1]));left.append(trend,line)
+ }
+ if(!scoped.length)left.append(el("p","empty",rows.length?"No passage matches these filters. Clear the year, publication or role.":"No passage roles are indexed for this entry. Check its relational claims and source links."));
+ const list=el("div","timeline");for(const r of scoped.slice(0,state.count))append(list,sourceCard(r.sid,roleText(r),r.review,r.supplement?"Extension reading · awaiting editorial review":""));left.append(list);
+ if(scoped.length>state.count)left.append(button("Show "+Math.min(8,scoped.length-state.count)+" more passages",()=>{state.count+=8;renderReader()}));
+ renderNeighbors(right,c,allEdges);const related=D.hypotheses.filter(h=>(h.conceptIds||[]).includes(c.id));
+ if(related.length){right.append(el("h3","sectiontop","Research questions"));for(const h of related)right.append(button(h.title,()=>{state.caseId=h.id;showView("cases")},"linkbtn"))}
+}
+function renderNeighbors(host,c,allEdges){
+ const scoped=allEdges.filter(r=>inScope(docFor(r)));const head=el("div","sectiontop row spaced");head.append(el("h2","","Relations"),el("span","meter",format(scoped.length)+" claims"));host.append(head);
+ if(!scoped.length){host.append(el("p","empty","No mapped concept pair meets this source and date selection."));return}
+ const group=new Map();for(const r of scoped){if(!group.has(r.kind))group.set(r.kind,[]);group.get(r.kind).push(r)}
+ host.append(el("p","mini","Read predicates from left to right. Each row preserves the map’s direction."));
+ for(const [kind,records] of [...group].sort((a,b)=>b[1].length-a[1].length)){const d=el("details","neighbor-block");d.open=state.edgeKind===kind;d.ontoggle=()=>{if(d.open)state.edgeKind=kind};d.append(el("summary","",pretty(kind)+" · "+records.length));
+ const sorted=records.slice().sort((a,b)=>Number(!!b.review)-Number(!!a.review)||dateSort(docFor(a))-dateSort(docFor(b)));
+ for(const r of sorted){const other=r.a===c.id?r.b:r.a;const panel=el("div","neighbor"),words=el("p");words.append(document.createTextNode(name(r.a)+" "),el("em","",kind),document.createTextNode(" "+name(r.b)));panel.append(words);
+ if(r.review){const lab=el("div","review-note",pretty(r.review.verdict)+" · "+r.review.reason);lab.dataset.status=r.review.verdict;panel.append(lab)}else panel.append(el("p","mini",r.supplement?"Extension candidate · awaiting review":"Map-coded · no individual verdict"));
+ const rec=el("details","quotecontext");rec.append(el("summary","","Inspect passage · "+(docFor(r).date||"undated")));let built=false;rec.ontoggle=()=>{if(rec.open&&!built){built=true;append(rec,sourceCard(r.sid,name(r.a)+" "+kind+" "+name(r.b),r.review,r.qualification))}};
+ panel.append(rec,button("Trace "+name(other),()=>setConcept(other),"linkbtn"));d.append(panel)}
+ host.append(d)}
+}
+function block(host,title,body){if(body){host.append(el("h3","sectiontop",title));host.append(el("p","intro-note",typeof body==="string"?body:JSON.stringify(body)))}}
+function challengeBlock(host,id){
+ for(const c of D.challenges||[])if(c.hypothesisId===id){
+  const panel=el("section","case-details");panel.append(el("p","kicker sectiontop","Independent challenge"),el("h2","",c.title),el("p","labeltab",c.verdict));
+  block(panel,"Assessment",c.conclusion);block(panel,"Alternative",c.alternative);block(panel,"Next test",c.test);
+  for(const w of c.evidence||[])append(panel,sourceCard(w.sid,pretty(w.role),null,w.reading?"Reviewer’s interpretation · "+w.reading:""));host.append(panel);
+ }
+}
+function renderProposal(host,c){
+ host.append(button("← All research cases",()=>{state.caseId="";renderCases()},"linkbtn"),el("p","kicker sectiontop","Editorial proposal · review only"),el("h1","",c.name),el("p","meta",c.attribution||"Analyst-nominated concept"));
+ block(host,"Proposed definition",c.definition);block(host,"Include",c.include);block(host,"Exclude",c.exclude);
+ if(c.closestExisting?.concept){host.append(el("h3","sectiontop","Closest existing concept"),button(c.closestExisting.concept.name,()=>setConcept(c.closestExisting.concept.id),"linkbtn"));block(host,"Overlap",c.closestExisting.overlap);block(host,"Difference",c.closestExisting.difference)}
+ for(const w of c.witnesses||[])append(host,sourceCard(w.sid,"Editorial witness · "+w.role,null,w.note));
+ for(const w of c.falsePositives||[])append(host,sourceCard(w.sid,"Negative control · "+w.role,null,w.note));
+ block(host,"Decision test",c.decisionTest);
+}
+function renderCases(){
+ const host=$("cases");host.replaceChildren();const hero=el("header","hero");
+ const proposal=(D.editorial||[]).find(x=>x.id===state.caseId);if(proposal){renderProposal(host,proposal);return}
+ const focused=state.caseId==="casefile"?D.casefile:[...D.hypotheses,...(D.candidates||[])].find(h=>h.id===state.caseId);
+ if(focused&&focused.id){
+  hero.append(button("← All research cases",()=>{state.caseId="";renderCases()},"linkbtn"),el("p","kicker sectiontop",state.caseId==="casefile"?"Editorial reading":focused.status||"Research hypothesis"),el("h1","",focused.title||focused.labels?.join(" → ")));
+  host.append(hero);
+  if(state.caseId==="casefile"){
+   const f=focused;host.append(el("p","meta",f.author),el("p","intro-note",f.introduction));for(const p of f.passages||[])append(host,sourceCard(p.sid,p.role,null,p.note));
+   if(f.questions?.length){host.append(el("h3","sectiontop","Questions to bring back to the text"));const ul=el("ul");for(const q of f.questions)ul.append(el("li","",q));host.append(ul)}
+   if(f.blindTest?.prompt){block(host,"Blind reading test",f.blindTest.prompt);if(f.blindTest.answer){const d=el("details","quotecontext");d.append(el("summary","","Compare with the editor’s reading"),el("p","",f.blindTest.answer));host.append(d)}}
+  }else{
+   block(host,"Question",focused.question);block(host,"Analyst’s hypothesis",focused.hypothesis);block(host,"Competing reading",focused.alternative);block(host,"How to test it",focused.test);
+   if(focused.baseline)host.append(el("p","mini",focused.baseline));
+   for(const w of focused.witnesses||[])append(host,sourceCard(w.sid,pretty(w.role)+" evidence",findWitnessReview(w),w.a&&w.b?name(w.a)+" "+w.kind+" "+name(w.b):""));
+  }
+  challengeBlock(host,focused.id);return;
+ }
+ hero.append(el("p","kicker","Reading and testing"),el("h1","","Research cases"),el("p","lede","Compare the passages that support a proposed reading with the passages that could overturn it."));host.append(hero);
+ if(D.casefile?.id){const c=el("article","case-card sectiontop");c.append(el("p","kicker","Editorial reading sequence"),el("h2","",D.casefile.title),el("p","meta",(D.casefile.passages||[]).length+" passages · "+(D.casefile.author||"Editorial reading")),button("Open reading sequence",()=>{state.caseId="casefile";renderCases()}));host.append(c)}
+ const grid=el("div","cases-grid");for(const h of D.hypotheses){const card=el("article","case-card");card.append(el("p","labeltab","Research hypothesis"),el("h3","",h.title),el("p","meta",(h.witnesses||[]).length+" cited passages"),el("p","intro-note",h.question),button("Examine evidence",()=>{state.caseId=h.id;renderCases()}));grid.append(card)}host.append(grid);
+ if(D.editorial?.length){host.append(el("h2","sectiontop","Proposed concepts"),el("p","intro-note","Editorial names for patterns in the archive. Each proposal includes a boundary case and a test."));const proposals=el("div","cases-grid");for(const c of D.editorial){const card=el("article","case-card");card.append(el("p","labeltab","Review-only proposal"),el("h3","",c.name),el("p","intro-note",c.definition),button("Review proposal",()=>{state.caseId=c.id;renderCases()}));proposals.append(card)}host.append(proposals)}
+ if(D.candidates?.length){const d=el("details","origin sectiontop");d.append(el("summary","","Unreviewed paths · "+D.candidates.length));d.append(el("p","","Each path joins two observed relationships. The endpoint relationship remains an open question."));for(const c of D.candidates){const r=el("p");r.append(button(c.labels.join(" → "),()=>{state.caseId=c.id;renderCases()},"linkbtn"));d.append(r)}host.append(d)}
+ if(D.echoes?.length){host.append(el("h2","sectiontop","Textual echoes"),el("p","intro-note","Wording shared across independent posts. Repetition can mark a continuation, quotation or formula."));for(const e of D.echoes.slice(0,state.echoLimit)){const d=el("details","origin");d.append(el("summary","",(typeof e.words==="string"?e.words:Array.isArray(e.words)?e.words.join(" "):String(e.words)+" shared words")+" · "+e.left.date+" / "+e.right.date));append(d,sourceCard(e.left.sid,"Earlier occurrence"),sourceCard(e.right.sid,"Later occurrence"));host.append(d)}if(state.echoLimit<D.echoes.length)host.append(button("More echoes",()=>{state.echoLimit+=8;renderCases()}))}
+ if(!D.hypotheses.length&&!D.casefile?.id)host.append(el("p","empty","This edition has no analyst cases."));
+}
+function findWitnessReview(w){return D.links.find(r=>r.a===w.a&&r.b===w.b&&r.kind===w.kind&&r.sid===w.sid)?.review||null}
+function exportReading(format){
+ const r=current(),now=new Date().toISOString();const packet={schemaVersion:1,kind:"Center Study reader-authored reading",exportedAt:now,edition:{mapDate:D.mapDate,mappedTexts:D.mappedCount,extensionTexts:D.supplement},...r};
+ let body=JSON.stringify(packet,null,2),mime="application/json";
+ if(format==="md"){
+  const rows=["# "+r.title,"","Reader-authored reading · exported "+now,"","## Reader notes","",r.notes||"(none)",""];
+  for(const [i,p] of r.pins.entries()){rows.push("## "+(i+1)+". "+p.title,"",p.author+" · "+p.date,"","> "+p.quotation.replace(/\n/g,"\n> "),"","Source: "+p.url,"Source ID: "+p.sourceId,"Edition body SHA256: "+(p.bodySha256||"unavailable"),"","Reader annotation: "+(p.annotation||"(none)"),"")}body=rows.join("\n");mime="text/markdown"
+ }
+ const blob=new Blob([body],{type:mime+";charset=utf-8"}),url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download=(norm(r.title).replace(/ /g,"-")||"center-study-reading")+"."+format;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);status("Exported "+r.pins.length+" pinned passages.");
+}
+async function importReading(file){
+ try{
+  const src=JSON.parse(await file.text());
+  if(src.schemaVersion!==1||src.kind!=="Center Study reader-authored reading"||!Array.isArray(src.pins))throw Error("Select an exported reading JSON.");
+  const copy=emptyReading(),seen=new Set();copy.title=String(src.title||"Imported reading");copy.notes=String(src.notes||"");
+  for(const p of src.pins){
+   if(typeof p.sourceId!=="string"||typeof p.slug!=="string"||typeof p.quotation!=="string"||typeof p.title!=="string")throw Error("The reading has an invalid source record.");
+   if(seen.has(p.sourceId))continue;seen.add(p.sourceId);
+   const paragraph=Number.isInteger(p.paragraph)&&p.paragraph>0?p.paragraph:null;
+   copy.pins.push({sourceId:p.sourceId,slug:p.slug,title:p.title,author:String(p.author||""),date:String(p.date||""),source:String(p.source||""),paragraph,quotation:p.quotation,bodySha256:String(p.bodySha256||""),start:p.start??null,end:p.end??null,url:safeSlug(p.slug)+(paragraph?"#p-"+paragraph:""),caption:String(p.caption||""),annotation:String(p.annotation||""),pinnedAt:String(p.pinnedAt||"")});
+  }
+  readingBook.readings.push(copy);readingBook.active=copy.id;persist();renderNotes();updateCount();status("Imported "+copy.pins.length+" passages as a new reading.");
+ }catch(e){status("Import failed. "+e.message)}
+}
+function renderNotes(){
+ const host=$("notes"),r=current();host.replaceChildren();const hero=el("header","hero");hero.append(el("p","kicker","Your notebook"),el("h1","","My reading"),el("p","lede","Pin source passages, compare their wording, and keep your own interpretation alongside them."));host.append(hero);
+ const picker=el("div","row notebook-tools");picker.append(control("Open reading",readingBook.readings.map(x=>[x.id,x.title]),r.id,id=>{readingBook.active=id;persist();renderNotes()}),button("New reading",()=>{const n=emptyReading();readingBook.active=n.id;readingBook.readings.push(n);persist();renderNotes();updateCount()}));const file=el("input");file.type="file";file.accept=".json,application/json";file.hidden=true;file.onchange=()=>{if(file.files[0])importReading(file.files[0])};picker.append(button("Import reading JSON",()=>file.click()),file);host.append(picker);
+ const controls=el("div","row notebook-tools"),l=el("label","","Reading title"),nm=el("input");nm.value=r.title;nm.maxLength=180;nm.onchange=()=>{r.title=nm.value.trim()||"Untitled reading";persist();renderNotes()};l.append(nm);controls.append(l,button("Export JSON",()=>exportReading("json")),button("Export Markdown",()=>exportReading("md")));host.append(controls);
+ host.append(el("p","mini",storeError?"Browser storage is unavailable. Export to preserve this reading.":"Saved in this browser. Export a copy to keep or share."));
+ const n=el("label","note-label","Your reading notes"),area=el("textarea");area.rows=3;area.value=r.notes||"";area.placeholder="Write your interpretation or question…";area.oninput=()=>{r.notes=area.value;persist()};n.append(area);host.append(n);
+ const pins=r.pins;host.append(el("h2","sectiontop","Compare passages"));
+ if(pins.length<2)host.append(el("p","empty","Pin two passages from the concept reader or research cases to compare them side by side."));
+ else{
+  if(!Array.isArray(r.compare))r.compare=["",""];
+  for(let i=0;i<2;i++)if(!pins.some(p=>p.sourceId===r.compare[i]))r.compare[i]=pins.find(p=>p.sourceId!==r.compare[1-i]).sourceId;
+  const cmp=el("div","compare");for(let i=0;i<2;i++){const col=el("div"),p=pins.find(x=>x.sourceId===r.compare[i]);col.append(control(i?"Right passage":"Left passage",pins.map((p,j)=>[p.sourceId,(j+1)+". "+p.title]),p.sourceId,id=>{if(r.compare[1-i]===id)r.compare[1-i]=r.compare[i];r.compare[i]=id;persist();renderNotes()}),el("p","byline",p.date+" · "+p.author),el("blockquote","pinnedquote",p.quotation),link(p.paragraph?"Source ¶"+p.paragraph:"Source post",p.url));if(p.annotation)col.append(el("p","meta","Your note · "+p.annotation));cmp.append(col)}host.append(cmp)
+ }
+ host.append(el("h2","sectiontop","Pinned passages · "+pins.length));
+ if(!pins.length)host.append(el("p","empty","Use “Pin passage” beside any quotation to start this reading."));
+ for(const [i,p] of pins.entries()){const item=el("article","saved"),top=el("div","row spaced"),h=el("h3");h.append(link(p.title,p.url));top.append(h,button("Remove",()=>{r.pins=r.pins.filter(v=>v.sourceId!==p.sourceId);persist();renderNotes();updateCount()},"linkbtn"));item.append(top,el("p","meta",[p.date,p.author,p.paragraph?"¶"+p.paragraph:"",p.sourceId].filter(Boolean).join(" · ")),el("blockquote","pinnedquote",p.quotation));
+ const lab=el("label","","Your annotation"),note=el("textarea");note.value=p.annotation||"";note.setAttribute("aria-label","Your annotation for passage "+(i+1));note.oninput=()=>{p.annotation=note.value;persist()};lab.append(note);item.append(lab);host.append(item)}
+}
+async function startDesk(){
+ const bytes=Uint8Array.from(atob($("payload").textContent.trim()),c=>c.charCodeAt(0));
+ D=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+ C=new Map(D.concepts.map(c=>[c.id,c]));neighbors=new Map();for(const c of D.concepts){neighbors.set(c.id,[]);c.searchKey=norm([c.name,c.id,...(c.spellings||[])].join(" "))}
+ for(const e of D.links){neighbors.get(e.a)?.push(e);if(e.b!==e.a)neighbors.get(e.b)?.push(e)}
+ allConcepts=[...D.concepts].sort((a,b)=>b.roles.length-a.roles.length||a.name.localeCompare(b.name));
+ readingBook=readBook();if(!C.has(state.concept))state.concept=allConcepts[0].id;
+ $("scope").textContent=format(C.size)+" index entries · "+format(D.mappedCount)+" mapped texts"+(D.supplement?" + "+D.supplement+" extension texts":"")+" · "+format(D.links.length)+" relational claims";
+ $("method").textContent="Map edition "+D.mapDate+". "+format(D.coverage.verified)+" of "+format(D.coverage.evidence)+" distinct cited excerpts were located in a single source paragraph in this edition. The map includes multiple venues and authors. Each passage identifies its source and available byline.";
+ $("kind").replaceChildren(opt("","All entry kinds"),...[...new Set(D.concepts.map(c=>c.kind))].sort().map(k=>opt(k,pretty(k))));
+ for(const tab of ["reader","cases","notes"])$("tab-"+tab).onclick=()=>showView(tab);
+ $("railToggle").onclick=()=>{const open=$("rail").dataset.mobile!=="open";$("rail").dataset.mobile=open?"open":"";$("railToggle").setAttribute("aria-expanded",String(open));if(open)$("search").focus()};
+ $("search").oninput=()=>{state.term=$("search").value;state.railLimit=80;renderIndex()};$("search").onkeydown=e=>{if(e.key==="Enter")$("index").querySelector("button")?.click()};
+ $("kind").onchange=()=>{state.kind=$("kind").value;state.railLimit=80;renderIndex()};$("loadIndex").onclick=()=>{state.railLimit+=100;renderIndex()};
+ renderIndex();showView("reader");
+}
+startDesk().catch(e=>{$("scope").textContent="This browser could not open the embedded edition. Use a current browser with gzip stream support. "+String(e.message||e)});
+</script></body></html>
