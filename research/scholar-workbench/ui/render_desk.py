@@ -91,7 +91,10 @@ def build(args):
             elif len(byline)==1:author="GABlog byline · "+next(iter(byline))
         if not author and t["source"]=="substack":author="Dennis Bouvard Substack"
         t["author"]=author or "Per-post attribution unavailable"
+        byline=handles.get(t["title"],set())
+        t["matrixEligible"]=(t["source"]=="gablog" and byline=={"adam"} and (not doc.get("author") or doc["author"]=="Adam Katz")) or (t["source"]=="substack" and (not doc.get("author") or doc["author"] in {"Adam Katz","Dennis Bouvard"}))
         body = doc.get("content","")
+        t["literalResentment"]=bool(t["matrixEligible"] and re.search(r"(?<!\w)resentment(?!\w)",body,re.I))
         sha = digest(body) if body else ""
         edition = t.get("contentHash","")
         t["bodyHash"]=sha
@@ -217,7 +220,7 @@ def main():
     if template.count("__PACKED_DESK__")!=1:raise ValueError("Dataset placeholder missing")
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(template.replace("__PACKED_DESK__",packed))
-    print(compact({"mappedConcepts":len(data["concepts"]),"mapTexts":data["mappedCount"],"supplement":data["supplement"],"reviewed":data["reviews"],"attachedReviews":sum(bool(r.get("review")) for c in data["concepts"] for r in c["roles"])+sum(bool(r.get("review")) for r in data["links"]),"origins":len(data["origins"]),"casefilePassages":len(data["casefile"].get("passages",[])),"echoes":len(data["echoes"]),"editorialCandidates":len(data["editorial"]),"independentChallenges":len(data["challenges"]),"machineCandidates":len(data["candidates"]),"hypotheses":len(data["hypotheses"]),**data["coverage"],"bytes":args.output.stat().st_size}))
+    print(compact({"mappedConcepts":len(data["concepts"]),"mapTexts":data["mappedCount"],"supplement":data["supplement"],"reviewed":data["reviews"],"attachedReviews":sum(bool(r.get("review")) for c in data["concepts"] for r in c["roles"])+sum(bool(r.get("review")) for r in data["links"]),"origins":len(data["origins"]),"casefilePassages":len(data["casefile"].get("passages",[])),"matrixEligibleWorks":len({t["bodyHash"] or t["slug"] for t in data["texts"].values() if t.get("matrixEligible")}),"echoes":len(data["echoes"]),"editorialCandidates":len(data["editorial"]),"independentChallenges":len(data["challenges"]),"machineCandidates":len(data["candidates"]),"hypotheses":len(data["hypotheses"]),**data["coverage"],"bytes":args.output.stat().st_size}))
 
 
 if __name__=="__main__":
