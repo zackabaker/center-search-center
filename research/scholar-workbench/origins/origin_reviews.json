@@ -1,0 +1,592 @@
+{
+  "black-box": {
+    "slug": "literature-as-para-data-and-intelligence-exchange-with-the-center",
+    "paragraph": 15,
+    "bodyHash": "7c0a23b8b6ecabe3d489f6270cc0f87bd522b1259da20cce38630daa3eb7aae3",
+    "matchedText": "black box",
+    "status": "same-sense",
+    "rationale": "The first passage explicitly calls language the black box. The mapped passage asks how a theory of learning language changes the interpretation of the black box.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "central-intelligence": {
+    "slug": "hunters-and-craftsmen",
+    "paragraph": 25,
+    "bodyHash": "5c2d953a156fcac85c55d1725acc37e5e64ecc3a2be364f469f955e85d0b19c4",
+    "matchedText": "central intelligence",
+    "status": "sense-undecided",
+    "rationale": "Both passages name a coordinating center. A center issuing a rule does not by itself establish the later, specifically interoperable organization of practices.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "central-power": {
+    "slug": "economism",
+    "paragraph": 4,
+    "bodyHash": "2e4cf855a61d3aaeb39380cc148162f44d4001990712acef321d4154b930ec5e",
+    "matchedText": "central power",
+    "status": "sense-undecided",
+    "rationale": "The earlier empire incorporates its margins; the mapped passage derives central power from the practices of rational agreement. The same political vocabulary allows more than one account.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "chain-of-command": {
+    "slug": "the-9-11-event",
+    "paragraph": 11,
+    "bodyHash": "48c79750c3d7238a41fd97bd27cb65eca6eb57aaf620c3506581b4bb585a02f7",
+    "matchedText": "chain of command",
+    "status": "sense-undecided",
+    "rationale": "Individual responsibility for one's link and protection against external demands both concern hierarchies. This evidence does not show that the later normative account was already developed.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "common-sense": {
+    "slug": "victimary-statements-statements-of-the-center",
+    "paragraph": 4,
+    "bodyHash": "670f468459141a708a562a83ad47a3893cb401c200a787ad79cf4803eac2547c",
+    "matchedText": "common sense",
+    "status": "wording-only",
+    "rationale": "The earlier example imitates an academic disclaimer. It does not define common sense as a calculus of resentment.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "converting-assets-into-data": {
+    "slug": "data-as-currency",
+    "paragraph": 24,
+    "bodyHash": "9247a6bc90399f1b00dfa3b088d39cbb1360887dc8152b582770db509349cd3a",
+    "matchedText": "Converting assets into data",
+    "status": "same-sense",
+    "rationale": "Both passages treat converting assets into data as a practical transformation of exchange. The later passage itself acknowledges the earlier formulation.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "critical-thinking": {
+    "slug": "double-helix-v2-tomasello-review",
+    "paragraph": 5,
+    "bodyHash": "27712b8377d2ee42a1b28fd6a793bf86449f349d4d54580e9f14b9ff1c51c7e3",
+    "matchedText": "critical thinking",
+    "status": "sense-undecided",
+    "rationale": "The earlier review names a field of pedagogy. The mapped review offers a particular constraint-based definition that the earlier sentence does not specify.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "data-security": {
+    "slug": "revivalistics",
+    "paragraph": 12,
+    "bodyHash": "0ee5256eae052cf9ee12ba9b64927723036a32013f9f315a4b7d6414fa1d2e76",
+    "matchedText": "data security",
+    "status": "same-sense",
+    "rationale": "The earlier post makes data security a general principle of political order and equates it with intelligence. The later post also turns the term into a political formula.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "debt-enforcement-and-forgiveness": {
+    "slug": "idioms-as-operationalized-samples",
+    "paragraph": 8,
+    "bodyHash": "7bbab0b048a26f3dfe5737c5e66fab648ddedc84adb301f54ed7d57cf072fb70",
+    "matchedText": "debt enforcement and forgiveness",
+    "status": "same-sense",
+    "rationale": "Both accounts frame juridical decisions in terms of enforcing or forgiving debts. The earlier passage already extends this to criminal sentencing.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "declarative-order": {
+    "slug": "political-syntax-i-mythical-and-legal-declaratives",
+    "paragraph": 1,
+    "bodyHash": "27568719faf7ba71d52899dccddca60b3b10aa28e6ca266ea76fee5c1a9f2923",
+    "matchedText": "declarative order",
+    "status": "same-sense",
+    "rationale": "The early account of legal evidence locates imperative–ostensive articulations beneath a declarative order. The mapped text makes the dependence of the declarative on the imperative explicit.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "divine-kingship": {
+    "slug": "the-architecture-of-the-center",
+    "paragraph": 11,
+    "bodyHash": "0d05432b593c8bcfd7ca2543674f5e607d62821a870464c3423dea8130d7c743",
+    "matchedText": "divine kingship",
+    "status": "same-sense",
+    "rationale": "Both passages discuss an institution of sovereign kingship with expanded powers of violence. Katz explicitly invokes David Graeber in the earlier passage.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "expected-future-earnings": {
+    "slug": "power-and-capital",
+    "paragraph": 7,
+    "bodyHash": "806c9432e01239e1b49f6a09f5aee847b2deb2cd37f439ce94f3fde970c1cfb1",
+    "matchedText": "expected future earnings",
+    "status": "same-sense",
+    "rationale": "Both passages use expected future earnings in the financial sense of capitalization through discounting. Here earlier use establishes use of shared technical vocabulary.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "free-speech": {
+    "slug": "the-free-exchange-of-ideas",
+    "paragraph": 2,
+    "bodyHash": "108d25cabcb4bf3c1f0bde040736ad3d67e44d7cf3d83441532109db0e35c617",
+    "matchedText": "free speech",
+    "status": "sense-undecided",
+    "rationale": "The earlier source reproduces school officials' position on academic freedom under another GABlog byline. Its presence cannot date a Katz argument about speech rules.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "gift-economy": {
+    "slug": "the-economic-imperative",
+    "paragraph": 1,
+    "bodyHash": "4596fa37c324c5002ee5ff1c896f2a4b6bd7f7adea303a3029650bc6be31a0c0",
+    "matchedText": "gift economy",
+    "status": "sense-undecided",
+    "rationale": "The earliest passage situates the market and bureaucracy after the gift economy. The mapped account treats representational exchange as continuing across all social life.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "high-culture": {
+    "slug": "the-global-civil-war-of-position",
+    "paragraph": 20,
+    "bodyHash": "48e01661c21fed2d4694f71951c83e9f16f36ae7800922b6a8d2c3594577ed14",
+    "matchedText": "high culture",
+    "status": "sense-undecided",
+    "rationale": "High culture is one domain of discourse in the earlier text. The mapped argument gives it a role in deferring scapegoating.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "honor-system": {
+    "slug": "civilization-violence-oblivion",
+    "paragraph": 4,
+    "bodyHash": "f0dbdfc0ce30ff1c0eba60e5023fda19b3c23fb77697745e1b0a8bc55db4d150",
+    "matchedText": "honor system",
+    "status": "same-sense",
+    "rationale": "Both passages treat honor as a social institution organizing protection or retaliation, rather than using the phrase for informal trust.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "hostage-taking": {
+    "slug": "the-9-11-event",
+    "paragraph": 24,
+    "bodyHash": "48c79750c3d7238a41fd97bd27cb65eca6eb57aaf620c3506581b4bb585a02f7",
+    "matchedText": "hostage taking",
+    "status": "sense-undecided",
+    "rationale": "The early example concerns armed groups and countermeasures. The later passage interprets the practice through gift, honor and shame.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "human-sciences": {
+    "slug": "classicism-romanticism-and-marginalism-problems-in-the-concept-of-imitation",
+    "paragraph": 9,
+    "bodyHash": "83ea217671f62e9c845e428d09a51696713256de6f06a72171d7d1f7d94eeca9",
+    "matchedText": "human sciences",
+    "status": "sense-undecided",
+    "rationale": "A description of work done by scholars across disciplines precedes a claim about a specifically originary human science. A shared field name alone cannot settle continuity.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "imperative-order": {
+    "slug": "originary-grammar-and-political-transparency",
+    "paragraph": 4,
+    "bodyHash": "c10996fd681c482dddbbea64ce176ccd538dc8c04e30375d3c8823228502fc50",
+    "matchedText": "imperative order",
+    "status": "sense-undecided",
+    "rationale": "Both passages refer to orders and the imperative, but one develops grammatical relations and the other describes political marginalism. Further comparison is required.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "inappropriate-imperative": {
+    "slug": "cognition-as-originary-memory",
+    "paragraph": 11,
+    "bodyHash": "f8c980c963668579799ad8a28d4a30360847badcdb76fa751cf6f9fac3d49667",
+    "matchedText": "inappropriate imperative",
+    "status": "same-sense",
+    "rationale": "In both accounts an unfulfillable imperative motivates the emergence of the declarative. The later passage explicitly qualifies the attribution of the term to Gans.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "intelligence-agencies": {
+    "slug": "the-future-must-not-belong-to-those-who-slander-the-prophet-of-islam-president-b",
+    "paragraph": 5,
+    "bodyHash": "9fd0955fadeb82afa67f3ed7e15783bdf1dc4c636c96733196ff964979290a4c",
+    "matchedText": "intelligence agencies",
+    "status": "wording-only",
+    "rationale": "The early example names concrete agencies assisting the police. It offers no account of intelligence agencies' structural relation to centralized power and turnover.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "language-learning": {
+    "slug": "anthropoetics-redemption-of-hostages",
+    "paragraph": 69,
+    "bodyHash": "73c786ee8c5fffd05f76f5ec4b9dd5eb25054da9b62f17e7a41ea9fff2af9802",
+    "matchedText": "language learning",
+    "status": "sense-undecided",
+    "rationale": "One passage generalizes a situation of language learning; the mapped passage describes ethics through learning an emergent idiom. A shared referent is plausible but insufficient.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "liberal-democracy": {
+    "slug": "the-bush-doctrine-r-i-p",
+    "paragraph": 16,
+    "bodyHash": "47e090afa7a0139792b1d31299c29e044ea158d96933570ae201087de08a2009",
+    "matchedText": "liberal democracy",
+    "status": "same-sense",
+    "rationale": "Both passages examine liberal democracy as a form of political order with prerequisites or constitutive values. The later equality–freedom argument is more specific.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "listening-to-the-center": {
+    "slug": "the-discourse-of-the-center",
+    "paragraph": 22,
+    "bodyHash": "4d39c2f63db82d67d7440b34ba4271e6a73e219ac4b2b18d9cd7207566c7724a",
+    "matchedText": "listening to the center",
+    "status": "same-sense",
+    "rationale": "Both passages use the phrase as a named practice of attending to central imperatives. The later passage explicitly points back to earlier discussions.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "marginalist-politics": {
+    "slug": "anthropoetics-marginalist-politics",
+    "paragraph": 39,
+    "bodyHash": "a8a5fb9b0e44ad5bc595b6d42158d1572a1c3a95700d6294055d1bfb22eacc5b",
+    "matchedText": "marginalist politics",
+    "status": "same-sense",
+    "rationale": "The earlier passage explicitly defines marginalist politics through experimentation, obedience and imperative centers. The later passage reuses it as a political proposal.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "moral-model": {
+    "slug": "anti-semitism",
+    "paragraph": 12,
+    "bodyHash": "ed2ee227a5a00572feea182c81bc8c2cbdd1754d038297e44aa8cb8a034e18fc",
+    "matchedText": "moral model",
+    "status": "sense-undecided",
+    "rationale": "The first passage concerns identification with victims as a moral model. The second uses the term for minimal co-presence and reciprocal acknowledgement.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "name-of-god": {
+    "slug": "imperativity",
+    "paragraph": 14,
+    "bodyHash": "d37aeb0396f1f6c73d04ed7bf42a152e1b6ecf86a91136027086edf219f633b2",
+    "matchedText": "name of God",
+    "status": "same-sense",
+    "rationale": "Both passages locate the name of God in a Judaic revelation interpreted through Gans. The later author characterizes his further claim as an addition.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "negative-ostensive": {
+    "slug": "originary-grammar-and-political-transparency",
+    "paragraph": 7,
+    "bodyHash": "c10996fd681c482dddbbea64ce176ccd538dc8c04e30375d3c8823228502fc50",
+    "matchedText": "negative ostensive",
+    "status": "same-sense",
+    "rationale": "Both passages refer to the grammatical stage between imperative and declarative. The mapped passage identifies the negative ostensive as Gans's term.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "originary-debt": {
+    "slug": "debts-and-deferences-gablog",
+    "paragraph": 11,
+    "bodyHash": "8abc8e34e456dc162fc8d5dfc9ba3842e851dd54f1639bcaa5e655fea9320b6a",
+    "matchedText": "originary debt",
+    "status": "wording-only",
+    "rationale": "The matcher stops inside “originary debt-free condition.” This is a claim that an initial state lacked debt, whereas the mapped passage asserts a positive original debt. See the separate later witness.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09",
+    "additionalWitnesses": [
+      {
+        "slug": "data-as-currency-and-the-debt-to-the-center",
+        "paragraph": 2,
+        "bodyHash": "8cbd141da8e5ce38a9ce227f5db505a0936cb78898a7d185191fe9e790ccf7d0",
+        "matchedText": "originary debt",
+        "status": "same-sense",
+        "rationale": "The April 2023 passage explicitly describes an unpayable originary debt that requires repeated installments, in the argument about debt to the center. This establishes earlier positive use without relying on the 2017 hyphenated false match."
+      }
+    ]
+  },
+  "originary-media": {
+    "slug": "media-as-scene-gablog",
+    "paragraph": 3,
+    "bodyHash": "490458de6a142fdbb22a794c3bb607e9487c86d3e41338430a0e3c7f91636794",
+    "matchedText": "originary media",
+    "status": "same-sense",
+    "rationale": "The earlier passage explicitly names the reciprocal originary scene as the model for subsequent media. The mapped passage places media in the same relation to an originary model.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "paradox-of-power": {
+    "slug": "power-and-paradox-gablog",
+    "paragraph": 6,
+    "bodyHash": "06df50debee6fddc5ea8b83c1af7b3dd90c47077dfed96c465171faafd19b384",
+    "matchedText": "paradox of power",
+    "status": "same-sense",
+    "rationale": "Both passages identify the dependence of concentrated power upon recognition by others. They formulate different aspects of that dependence.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "political-correctness": {
+    "slug": "basics",
+    "paragraph": 8,
+    "bodyHash": "e575e997c0724f2faa2ee912f406c6c5387197bf489c74f0ae3ac955bd8555e0",
+    "matchedText": "PC",
+    "status": "wording-only",
+    "rationale": "Here the alias PC follows TV set in a list of household purchases. It refers to a personal computer. A separate earlier witness contains the full political term.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09",
+    "additionalWitnesses": [
+      {
+        "slug": "the-holy-grammar-of-presence",
+        "paragraph": 15,
+        "bodyHash": "231d0efc0b088f327e03e4dc78141f949e5eb24bdc0ae1487ba76dc1ad3f49ad",
+        "matchedText": "political correctness",
+        "status": "same-sense",
+        "rationale": "This earlier GABlog passage spells out political correctness in a discussion of victimary claims and their relation to language. It provides substantive evidence after the ambiguity of the PC alias."
+      }
+    ]
+  },
+  "popular-culture": {
+    "slug": "reality-and-its-constructions",
+    "paragraph": 12,
+    "bodyHash": "b34c382d06c9250eaa3d29297cebc9ad3c0093e25e3f82ba8154039dfde0abff",
+    "matchedText": "popular culture",
+    "status": "sense-undecided",
+    "rationale": "The earlier passage describes an institutional relation between high and popular culture. It does not yet define popular culture through freely iterated models.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "scenic-thinking": {
+    "slug": "hypothesizing-the-present",
+    "paragraph": 3,
+    "bodyHash": "9c6d55065721a82e29fe22da53082989f8e98b7f596699f001c90688ca3c30b0",
+    "matchedText": "Scenic thinking",
+    "status": "sense-undecided",
+    "rationale": "“Big Scenic thinking” is an object of criticism in the early passage. The later formulation defines scenic thinking through the reflexive inclusion of the thinker.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "search-term": {
+    "slug": "after-memory",
+    "paragraph": 8,
+    "bodyHash": "317fe0bbdeb039591f7c9dac1716f355a97c3fc224b057081d27fdde191767ef",
+    "matchedText": "search term",
+    "status": "wording-only",
+    "rationale": "The earlier example concerns a literal search for a reference about Christianity. It does not develop the later application of search-term refinement to political argument.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "singularized-succession": {
+    "slug": "staged-succession-marginalizing-the-victimary-and-scapegoating-in-a-single-move",
+    "paragraph": 17,
+    "bodyHash": "6cf59dbc18a0bb4e6b7bf7e5f80243ad74cbe720334215e4d50a49acde4d811e",
+    "matchedText": "singularized succession",
+    "status": "same-sense",
+    "rationale": "The 2021 passage explicitly names a model of singularized succession in perpetuity and relates it to programs for appropriating power. The 2023 coauthored paper uses singularized succession to identify institutional responsibility. The 2021 passage establishes earlier conceptual use in this snapshot, without establishing coinage.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "spontaneous-organization": {
+    "slug": "the-grammar-of-the-political-economy-of-media",
+    "paragraph": 13,
+    "bodyHash": "2f83bb7f2b075f6e1e4a44036e8e6f0c5a2e505b1818630780910e56ad70617c",
+    "matchedText": "spontaneous organization",
+    "status": "sense-undecided",
+    "rationale": "The early passage entertains spontaneous competition among media. The mapped sentence argues that sovereign power depends on prior decisions; the polarity and domain differ.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "stack-of-scenes": {
+    "slug": "idiomatic-intelligence-as-register",
+    "paragraph": 15,
+    "bodyHash": "49e8ad0103683aef8dce26b42dae94ba48d0722b6c557793f5dd4f4bad9814b6",
+    "matchedText": "stack of scenes",
+    "status": "same-sense",
+    "rationale": "Both passages use the stack for multiple organized scenes in which practices can be situated. The later passage gives this account a distinct application to technology and labor.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "succession-rituals": {
+    "slug": "there-is-no-economy-pdf",
+    "paragraph": 48,
+    "bodyHash": "c7b1590e5f627d4e050cf0f55565b28ac1bebdcfa639c15b428ad8bbf980ee47",
+    "matchedText": "succession rituals",
+    "status": "same-sense",
+    "rationale": "Both accounts treat accession to a humanly occupied center as a ritual of political succession. The early evidence comes from a coauthored text.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "tacit-knowledge": {
+    "slug": "ending-white-guilt",
+    "paragraph": 12,
+    "bodyHash": "a71a56dc5061ee714eeedf0c46349b470e2ca00adf9b082563dc4c5922fae7ce",
+    "matchedText": "tacit knowledge",
+    "status": "wording-only",
+    "rationale": "A Gans reprint uses the phrase for assumed impunity. It supplies neither a Katz byline nor an explicit use of Polanyi's account of tacit knowing.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "the-human": {
+    "slug": "the-9-11-event",
+    "paragraph": 21,
+    "bodyHash": "48c79750c3d7238a41fd97bd27cb65eca6eb57aaf620c3506581b4bb585a02f7",
+    "matchedText": "the human",
+    "status": "wording-only",
+    "rationale": "The early match belongs to the larger noun phrase “the human rights groups.” Its referent is organizations, unlike the mapped definition of the human species.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "the-left": {
+    "slug": "hostages",
+    "paragraph": 7,
+    "bodyHash": "ec2cd3ac39b04d3d1ee6a49c59b06430aece24542478c71b83188a23e721a092",
+    "matchedText": "The left",
+    "status": "same-sense",
+    "rationale": "Both passages treat the political Left following the collapse of Communism as reorganized around victimization or white guilt. This is an earlier application, not an origin for a conventional political term.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "the-middle": {
+    "slug": "how-the-west-was-lost",
+    "paragraph": 6,
+    "bodyHash": "708d5e0a5d3eed7c7c30af618dd2693e9260fdb2441b0a3c654926c92e347f59",
+    "matchedText": "the Middle",
+    "status": "wording-only",
+    "rationale": "The earlier words belong to the place name Middle East in another author's post. They cannot document Katz's political category of the middle.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "the-normal": {
+    "slug": "on-conversion",
+    "paragraph": 2,
+    "bodyHash": "247f5b54a0791ce270ea63cb2feca3eeb69dac57eacb97c8b63c0ba028d46d17",
+    "matchedText": "the normal",
+    "status": "wording-only",
+    "rationale": "In the early wording “normal” modifies “bourgeois world.” The mapped wording tests “the normal” as a substantive category opposed to “the victimary.”",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "the-passion": {
+    "slug": "the-coming-sparagmos",
+    "paragraph": 12,
+    "bodyHash": "992313342128b2a4ca90b202b600759b0cad18addbfb248e57261bbf3bd5e6d7",
+    "matchedText": "the passion",
+    "status": "wording-only",
+    "rationale": "The early text describes the emotional intensity of a sparagmos. The later post discusses the Passion of Christ in Girard's argument.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "the-same": {
+    "slug": "quantity",
+    "paragraph": 10,
+    "bodyHash": "ffc3d91f50a75e34ab4a48482c5c81be761edd422dc0a1e0eee7f831e8f6efec",
+    "matchedText": "the same",
+    "status": "wording-only",
+    "rationale": "The early passage says that the same people hold two attitudes. It does not analyze how an institution or sign maintains identity over time.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "the-same-sample": {
+    "slug": "scenic-design-practices",
+    "paragraph": 21,
+    "bodyHash": "d258c740b7749b935323b8166efc2de495421605061da74c86a8baf7d7c1cb91",
+    "matchedText": "the same sample",
+    "status": "same-sense",
+    "rationale": "The early passage proposes holding an utterance constant as a sample across different spaces. The mapped text also treats the utterance as the same sample across uses.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "the-same-sentence": {
+    "slug": "speaking-your-mind-minding-your-speech",
+    "paragraph": 19,
+    "bodyHash": "9c34b44167e1b2320f0f4700a2c712ee32c946faf0c283554153b9d226d2de19",
+    "matchedText": "the same sentence",
+    "status": "wording-only",
+    "rationale": "The early post uses the ordinary expression for putting two things in one sentence. It does not link continuing a sentence to a dialectic of demand and command.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "the-state": {
+    "slug": "the-9-11-event",
+    "paragraph": 25,
+    "bodyHash": "48c79750c3d7238a41fd97bd27cb65eca6eb57aaf620c3506581b4bb585a02f7",
+    "matchedText": "the State",
+    "status": "wording-only",
+    "rationale": "The early match is inside the proper name State Department. The mapped passage questions which activities the state as a political institution must perform.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "third-party": {
+    "slug": "political-syntax-i-mythical-and-legal-declaratives",
+    "paragraph": 18,
+    "bodyHash": "27568719faf7ba71d52899dccddca60b3b10aa28e6ca266ea76fee5c1a9f2923",
+    "matchedText": "third party",
+    "status": "sense-undecided",
+    "rationale": "The early third party verifies compliance with imperatives. The mapped third party adjudicates between rivals, a distinct function whose relation needs further evidence.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "third-person": {
+    "slug": "political-marginalism-originary-grammar-cultural-generativity",
+    "paragraph": 13,
+    "bodyHash": "51fca59c732fa416f1594e66adbf4cf2735978d6cdf45ede130a31c6b9619b2d",
+    "matchedText": "third person",
+    "status": "wording-only",
+    "rationale": "The early passage uses grammatical person. The mapped passage explicitly identifies the internal third person with Adam Smith's impartial spectator.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "this-is-the-same": {
+    "slug": "the-problem-and-possible-necessity-of-politics",
+    "paragraph": 7,
+    "bodyHash": "d86ab60628015f348cf4e1f97c202e82d559eb4c85d9d78da8d04423ddd09a5b",
+    "matchedText": "This is the same",
+    "status": "wording-only",
+    "rationale": "An ordinary comparison between critiques precedes the later treatment of “this is the same” as a formula of tokenizable deferral.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "thought-experiment": {
+    "slug": "on-conversion",
+    "paragraph": 4,
+    "bodyHash": "247f5b54a0791ce270ea63cb2feca3eeb69dac57eacb97c8b63c0ba028d46d17",
+    "matchedText": "thought experiment",
+    "status": "sense-undecided",
+    "rationale": "The early passage calls a political proposal a thought experiment. It does not explicitly assign thought experiments the role later described in originary grammar.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "tributary-order": {
+    "slug": "media-as-ritual",
+    "paragraph": 10,
+    "bodyHash": "09a3a054409f1c3fc5d02bb79edab68b760b08fa01fb4f4cc7b5d11ce4831eb8",
+    "matchedText": "tributary order",
+    "status": "same-sense",
+    "rationale": "Both passages propose a future economy organized by a center through data exchange, distribution or debt. The earlier passage already names a tributary order.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "victimary-blackmail": {
+    "slug": "the-bush-doctrine-r-i-p",
+    "paragraph": 5,
+    "bodyHash": "47e090afa7a0139792b1d31299c29e044ea158d96933570ae201087de08a2009",
+    "matchedText": "victimary blackmail",
+    "status": "same-sense",
+    "rationale": "Both passages name a mechanism whereby appeals to victims authorize threats or concessions. The mapped passage formulates marginalism as a refusal of that mechanism.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "voice-of-god": {
+    "slug": "anthropoetics-redemption-of-hostages",
+    "paragraph": 54,
+    "bodyHash": "73c786ee8c5fffd05f76f5ec4b9dd5eb25054da9b62f17e7a41ea9fff2af9802",
+    "matchedText": "voice of God",
+    "status": "sense-undecided",
+    "rationale": "The earlier voice is toneless and transportable across rites. The mapped voice depends on a third scene that identifies an utterance across other scenes.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  },
+  "wild-hypothesis": {
+    "slug": "double-helix-v1-farmer-review",
+    "paragraph": 17,
+    "bodyHash": "c9204c52c5716179c7f3b3c2bbbb6460a641697b82e99a5c4302bf43dfc58d0e",
+    "matchedText": "wild hypothesis",
+    "status": "same-sense",
+    "rationale": "Both passages justify speculative hypotheses by their capacity to generate inquiry in future disciplinary settings or scenes.",
+    "reviewer": "Codex corpus audit",
+    "date": "2026-12-09"
+  }
+}
