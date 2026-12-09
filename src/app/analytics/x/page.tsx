@@ -256,7 +256,7 @@ export default async function XPage({ searchParams }: { searchParams: Promise<{ 
       {live && (
         <p className="mt-3 text-sm text-gray-600 dark:text-gray-300">
           <a href="/api/analytics/x-sync?back=1" className="underline">Refresh the newest posts now</a>
-          {!snap.meta.fullAt && <> · <a href="/api/analytics/x-sync?full=1&back=1" className="underline">Fetch every post back to the first</a> (reads each post once)</>}
+          {!snap.meta.fullAt && <> · <a href="/api/analytics/x-sync?full=1&back=1" className="underline">Fetch every post back to the first</a>{' '}(reads each post once)</>}
         </p>
       )}
     </>
