@@ -38,7 +38,7 @@ export default function SiteNav() {
   const links = [
     ...NAV_LINKS,
     ...(signedIn ? [{ href: '/idioms', label: 'Idiom Archive' }] : []),
-    ...(owner ? [{ href: '/analytics', label: 'Analytics' }] : []),
+    ...(owner ? [{ href: '/corpus', label: 'Corpus' }, { href: '/analytics', label: 'Analytics' }] : []),
   ];
 
   // ⌘K opens the global command palette (mounted in the layout).
@@ -71,7 +71,7 @@ export default function SiteNav() {
                 key={href}
                 href={href}
                 aria-current={isActive ? 'page' : undefined}
-                className={`text-sm font-medium whitespace-nowrap transition-colors hidden sm:flex items-center h-[47px] ${
+                className={`text-sm font-medium whitespace-nowrap transition-colors ${href === '/corpus' ? 'flex' : 'hidden sm:flex'} items-center h-[47px] ${
                   isActive
                     ? 'text-gray-900 dark:text-white shadow-[inset_0_-3px_0_var(--foreground)]'
                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
