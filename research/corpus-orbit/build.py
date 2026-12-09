@@ -146,7 +146,17 @@ if __name__=="__main__":
     if args.save_layout:
         args.layout.write_text(json.dumps({c["id"]:c["angle"] for c in data["concepts"]},sort_keys=True,indent=1,ensure_ascii=False)+"\n")
     packed=gzip.compress(json.dumps(data,ensure_ascii=False,separators=(",",":")).encode(),compresslevel=7,mtime=0)
+    notices = [(HERE/"fonts"/filename).read_text() for filename in ("archivo-OFL.txt","source-serif-OFL.txt")]
+    fonts = ["/*"+"\n".join(notices)+"*/"]
+    for filename, family, style in [
+        ("archivo-regular", "Archivo", "normal"),
+        ("source-serif-regular", "Source Serif 4", "normal"),
+        ("source-serif-italic", "Source Serif 4", "italic"),
+    ]:
+        encoded = base64.b64encode((HERE / "fonts" / (filename + ".woff2")).read_bytes()).decode()
+        fonts.append(f'@font-face{{font-family:"{family}";font-style:{style};font-weight:200 900;font-display:swap;src:url(data:font/woff2;base64,{encoded}) format("woff2")}}')
     html=(HERE/"orbit.html").read_text().replace("__CORPUS_PAYLOAD__",base64.b64encode(packed).decode()).replace("__ORBIT_SCRIPT__",(HERE/"orbit.js").read_text())
+    html=html.replace("__ORBIT_FONTS__", "\n".join(fonts)).replace("__ORBIT_STYLE__", (HERE/"orbit.css").read_text())
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(html)
     print(json.dumps(dict(texts=len(data["docs"]),undated=sum(t["month"]<0 for t in data["docs"]),entries=len(data["concepts"]),literalOccurrences=sum(len(c["literal"]) for c in data["concepts"]),relationships=len(data["edges"]),textLinks=len(data["cross"]),bytes=args.output.stat().st_size)))

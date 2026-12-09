@@ -4,7 +4,34 @@ const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefi
 const button=(label,fn,cls="pill")=>{const b=node("button",label,cls);b.type="button";b.onclick=fn;return b};
 const months="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 const dateName=m=>months[m%12]+" "+Math.floor(m/12), fmt=n=>n.toLocaleString("en-US");
-const colors=[[124,217,207],[128,189,224],[168,163,228],[214,148,169],[231,178,121],[197,196,148],[100,199,184],[137,200,218]];
+const lightTones=[[27,79,110],[63,63,59],[42,101,133],[79,79,75],[76,94,100],[57,75,84]];
+const nightTones=[[134,179,201],[200,200,194],[152,187,202],[166,166,160],[136,151,157],[192,196,194]];
+let tones, ink, secondaryInk, paper, accent, accentRGB;
+function readPalette() {
+ const root = document.documentElement;
+ const theme = getComputedStyle(root);
+ const value = key => theme.getPropertyValue(key).trim();
+ ink=value('--foreground'); secondaryInk=value('--ink-2'); paper=value('--background'); accent=value('--accent');
+ tones=root.dataset.readingMode==='night'?nightTones:lightTones;
+ accentRGB=tones[0];
+ if(C)requestDraw();
+}
+function matchReadingMode(){
+ const root=document.documentElement, mode=$('reading-mode');
+ if(root.classList.contains('embedded')){
+  const outer=parent.document.documentElement;
+  const sync=()=>{root.dataset.readingMode=outer.dataset.readingMode||'normal';
+   const theme=parent.getComputedStyle(outer);
+   for(const key of ['--background','--foreground','--accent','--hairline','--ink-2'])root.style.setProperty(key,theme.getPropertyValue(key));
+   readPalette()};
+  new MutationObserver(sync).observe(outer,{attributes:true,attributeFilter:['class','data-reading-mode','style']});
+  sync();
+ }else{
+  mode.value=root.dataset.readingMode||'normal';
+  mode.onchange=()=>{root.dataset.readingMode=mode.value;try{localStorage.setItem('csc-reading-mode',mode.value)}catch{}readPalette()};
+  readPalette();
+ }
+}
 const rgb=(c,a=1)=>"rgba("+c.join(",")+","+a+")";
 let D,C,T,S,E,first,last,cut,full,byText,citesIn,citesOut,series=[],counts=[],rank=[],scope="all",layer="both";
 const pinned=new Set();let panX=0,panY=0;
@@ -24,7 +51,7 @@ function initIndexes(){
   function increase(ci,di,kind,n=1){let m=full[ci].get(di);if(!m){m=[0,0];full[ci].set(di,m);byText[di].set(ci,m)}m[kind]+=n;counts[ci][kind]+=n}
   C.forEach((c,i)=>{for(const [d] of c.literal)increase(i,d,0);for(const [sid] of c.mapped)increase(i,S[sid][0],1);
     for(const e of c.edges)increase(i,S[E[e][2]][0],1);
-    c.tint=colors[Math.floor((((c.angle/Math.PI/2+1.5)%1)*colors.length))%colors.length];
+    c.tone=Math.floor(((c.angle/Math.PI/2+1.5)%1)*tones.length)%tones.length;
     c.find=[c.name,...c.aliases].join(" ").toLowerCase()});
   labelRank=C.map((_,i)=>i).filter(i=>C[i].kind==="concept").sort((a,b)=>counts[b][1]-counts[a][1]);
  for(const link of D.cross){citesOut[link[0]].push(link);if(link[1]>=0)citesIn[link[1]].push(link)}
@@ -38,7 +65,7 @@ function position(i,m){
  return [r*Math.cos(angle),r*Math.sin(angle),elevation(u)+r*relief]
 }
 function setSpin(on){
- spinning=on;lastMotion=0;$("spin").setAttribute("aria-pressed",String(on));$("spin").textContent=on?"Ⅱ Hold":"↻ Rotate";requestDraw()
+ spinning=on;lastMotion=0;$("spin").setAttribute("aria-pressed",String(on));$("spin").textContent=on?"Pause rotation":"Rotate";requestDraw()
 }
 function applyAngle(mode){
  setSpin(false);yaw=-.5;roll=-.13;tilt={orbit:.88,top:0,side:1.48}[mode]??tilt;
@@ -56,19 +83,20 @@ function centerNeighbors(){
 }
 function drawCore(proj,labels){
  const base=proj([0,0,0]),low=proj([0,0,elevation(0)]),high=proj([0,0,elevation(1)]);
- ctx.save();ctx.setLineDash([2,5]);ctx.lineWidth=1;ctx.strokeStyle="rgba(166,223,231,.5)";
+ ctx.save();ctx.setLineDash([2,5]);ctx.lineWidth=1;ctx.strokeStyle=rgb(accentRGB,.45);
  ctx.beginPath();ctx.moveTo(low[0],low[1]);ctx.lineTo(high[0],high[1]);ctx.stroke();ctx.setLineDash([]);
  const events=series[centerId].events.filter(e=>e.m<=cut);
  if(events.length){
   const a=proj(events[0].xyz),b=proj(events[events.length-1].xyz);
-  ctx.strokeStyle="#92cfdb";ctx.lineWidth=2.1;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
-  for(const e of events){const q=proj(e.xyz);ctx.fillStyle=e.n?"#c8eef1":"#729aa5";ctx.fillRect(q[0]-2.2,q[1],4.4,1)}
+  ctx.strokeStyle=accent;ctx.lineWidth=2.1;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+  for(const e of events){const q=proj(e.xyz);ctx.fillStyle=e.n?ink:secondaryInk;ctx.fillRect(q[0]-2.2,q[1],4.4,1)}
  }
- const [x,y]=base;const glow=ctx.createRadialGradient(x,y,1,x,y,22);
- glow.addColorStop(0,"rgba(167,233,236,.47)");glow.addColorStop(1,"rgba(110,195,219,0)");
- ctx.fillStyle=glow;ctx.fillRect(x-22,y-22,44,44);ctx.strokeStyle="#b1e1e4";ctx.lineWidth=1.1;
- ctx.beginPath();ctx.arc(x,y,7,0,2*Math.PI);ctx.stroke();ctx.fillStyle="#e8f6f0";ctx.beginPath();ctx.arc(x,y,2,0,2*Math.PI);ctx.fill();
- ctx.font=(W<=720?"12px":"15px")+" Georgia";ctx.lineWidth=4;ctx.strokeStyle="#0b1924";ctx.strokeText("The Center",x+12,y-6);ctx.fillStyle="#e6f6ed";ctx.fillText("The Center",x+12,y-6);
+ const [x,y]=base;
+ ctx.fillStyle=paper;ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle=secondaryInk;
+ for(let step=0;step<8;step++){const angle=Math.PI*step/4;ctx.beginPath();ctx.arc(x+7.6*Math.sin(angle),y+7.6*Math.cos(angle),1.4,0,Math.PI*2);ctx.fill()}
+ ctx.fillStyle='#d97706';ctx.beginPath();ctx.arc(x,y,2.2,0,Math.PI*2);ctx.fill();
+ ctx.font='600 16px "Source Serif 4", Georgia, serif';ctx.lineWidth=4;ctx.strokeStyle=paper;ctx.strokeText("The Center",x+12,y-6);ctx.fillStyle=ink;ctx.fillText("The Center",x+12,y-6);
  const w=ctx.measureText("The Center").width;labels.push([x+12,y-6,w]);coreHit={x,y,w};ctx.restore()
 }
 function drawEnds(proj,labels){
@@ -81,11 +109,11 @@ function drawEnds(proj,labels){
   const hx=x+dx*(W<=720?14:23),hy=y+dy*(W<=720?14:23);
   if(!focused&&(hx<8||hx>W-10||hy<16||hy>H-38||handles.some(h=>Math.hypot(h.x-hx,h.y-hy)<(W<=720?31:47))))continue;
   const h={ci:i,x:hx,y:hy,m:seq[k].m,k};handles.push(h);
-  ctx.save();ctx.strokeStyle=focused?"#f1c38c":"#ccab80";ctx.fillStyle="#112432";ctx.lineWidth=1.3;
+  ctx.save();ctx.strokeStyle=focused?accent:secondaryInk;ctx.fillStyle=paper;ctx.lineWidth=1.3;
   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(hx,hy);ctx.stroke();ctx.beginPath();ctx.moveTo(hx,hy-4);ctx.lineTo(hx+4,hy);ctx.lineTo(hx,hy+4);ctx.lineTo(hx-4,hy);ctx.closePath();ctx.fill();ctx.stroke();
-  if(i===selected){const a=proj(seq[0].xyz);ctx.beginPath();ctx.arc(a[0],a[1],4.7,0,Math.PI*2);ctx.strokeStyle="#abe5e9";ctx.stroke();
-    ctx.font="11px "+getComputedStyle(document.body).fontFamily;ctx.lineWidth=3;ctx.strokeStyle="#101c27";const text=dateName(seq[0].m);ctx.strokeText(text,a[0]+7,a[1]+13);ctx.fillStyle="#c6edef";ctx.fillText(text,a[0]+7,a[1]+13);
-    if(k>0){const t=dateName(seq[k].m);ctx.strokeText(t,hx+8,hy+3);ctx.fillStyle="#f2d0a3";ctx.fillText(t,hx+8,hy+3)}
+  if(i===selected){const a=proj(seq[0].xyz);ctx.beginPath();ctx.arc(a[0],a[1],4.7,0,Math.PI*2);ctx.strokeStyle=accent;ctx.stroke();
+    ctx.font="13px "+getComputedStyle(document.body).fontFamily;ctx.lineWidth=3;ctx.strokeStyle=paper;const text=dateName(seq[0].m);ctx.strokeText(text,a[0]+7,a[1]+13);ctx.fillStyle=ink;ctx.fillText(text,a[0]+7,a[1]+13);
+    if(k>0){const t=dateName(seq[k].m);ctx.strokeText(t,hx+8,hy+3);ctx.fillStyle=ink;ctx.fillText(t,hx+8,hy+3)}
   }
   ctx.restore();if(!focused&&handles.length>=(W<=720?5:11))break
  }
@@ -101,7 +129,7 @@ function tugUpdate(x,y){
 function drawTug(proj){
  if(!tug?.moved)return;
  const seq=series[tug.ci].events,e=seq[tug.index],q=proj(e.xyz);
- ctx.save();ctx.strokeStyle="#ffce91";ctx.lineWidth=2;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.quadraticCurveTo(tug.x,q[1],tug.x,tug.y);ctx.stroke();ctx.setLineDash([]);
+ ctx.save();ctx.strokeStyle=accent;ctx.lineWidth=2;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.quadraticCurveTo(tug.x,q[1],tug.x,tug.y);ctx.stroke();ctx.setLineDash([]);
  ctx.beginPath();ctx.arc(q[0],q[1],6,0,Math.PI*2);ctx.stroke();ctx.restore();
  const tip=$("hover");tip.textContent=C[tug.ci].name+" · "+dateName(e.m)+" · release to read";tip.style.left=Math.max(4,Math.min(W-200,tug.x+12))+"px";tip.style.top=Math.max(4,tug.y-35)+"px";tip.hidden=false
 }
@@ -141,12 +169,12 @@ function render(now){frame=0;
 }
 function draw(){
  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H);const proj=camera();pickGrid.clear();named=[];projected=[];
- const night="#91a9b6";ctx.font="10px "+getComputedStyle(document.body).fontFamily;
+ ctx.font="13px "+getComputedStyle(document.body).fontFamily;
  // The rings share the radial publication-time scale of every thread.
  for(const year of axisYears()){const m=Math.max(first,Math.min(last,year*12)),u=(m-first)/(last-first),r=.14+.86*u;ctx.beginPath();
   for(let j=0;j<=120;j++){const a=j*Math.PI/60,p=proj([r*Math.cos(a),r*Math.sin(a),elevation(u)]);if(j)ctx.lineTo(p[0],p[1]);else ctx.moveTo(p[0],p[1])}
-  ctx.strokeStyle="rgba(137,164,186,.13)";ctx.lineWidth=.65;ctx.stroke();
-  const p=proj([r*Math.cos(2.3-yaw),r*Math.sin(2.3-yaw),elevation(u)]);ctx.fillStyle="rgba(162,181,194,.65)";if(W>600||year===Math.floor(first/12)||year===Math.floor(last/12))ctx.fillText(year,p[0]-12,p[1]+12)}
+  ctx.strokeStyle=rgb(accentRGB,.2);ctx.lineWidth=.65;ctx.stroke();
+  const p=proj([r*Math.cos(2.3-yaw),r*Math.sin(2.3-yaw),elevation(u)]);ctx.fillStyle=secondaryInk;if(W>600||year===Math.floor(first/12)||year===Math.floor(last/12))ctx.fillText(year,p[0]-12,p[1]+12)}
  const threshold=cut-first;const batch=new Map(),stars=new Map(),focused=selected>=0||doc>=0||pinned.size>0;
  const docset=doc>=0?new Set([...byText[doc]].filter(([,v])=>layer==="both"||(layer==="literal"?v[0]:v[1])).map(([i])=>i)):null;
  const peers=new Set();if(selected>=0&&layer!=="literal")for(const eid of C[selected].edges){const e=E[eid];if(inTime(S[e[2]][0]))peers.add(e[0]===selected?e[1]:e[0])}
@@ -157,7 +185,7 @@ function draw(){
  for(const i of rank){const v=series[i];if(!v.events.length||v.events[0].m>cut)continue;visible++;
  const c=C[i],isFocus=i===selected||pinned.has(i)||docset?.has(i),isPeer=peers.has(i),tier=isFocus?4:isPeer?3:v.docs>=34?2:v.docs>=5?1:0;
  const alpha=focused?(isFocus?.95:isPeer?.25:.055):[.12,.21,.44][tier];
- const color= i===selected?[174,246,222]:c.tint, key=color.join()+":"+tier;
+ const color= i===selected?accentRGB:tones[c.tone], key=color.join()+":"+tier;
  let lastP=null,prevBand=-1;
  for(const p of v.trail){if(p[0]>cut)break;const q=proj([p[1],p[2],p[3]]);
   const band=Math.max(0,Math.min(4,Math.floor((q[2]+1)*2.5)));
@@ -173,25 +201,29 @@ function draw(){
  if(lastMark)projected[i]=lastMark;
  }
  for(const [,s] of [...batch].reverse().sort(([a],[b])=>Number(a[0])-Number(b[0]))){ctx.strokeStyle=s.col;ctx.lineWidth=s.width;ctx.stroke(s.path)}
- for(const s of [...stars.values()].reverse()){ctx.fillStyle=s.col;ctx.fill(s.path)}
+ for(const [key,s] of [...stars].reverse()){if(key.endsWith(":true")){ctx.fillStyle=s.col;ctx.fill(s.path)}else{ctx.strokeStyle=s.col;ctx.lineWidth=.7;ctx.stroke(s.path)}}
  function bridge(i,j,m,otherMonth,color,width,bend){
   const p=proj(position(i,m)),q=proj(position(j,otherMonth)),dx=q[0]-p[0],dy=q[1]-p[1];
   ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.quadraticCurveTo((p[0]+q[0])/2-dy*bend,(p[1]+q[1])/2+dx*bend,q[0],q[1]);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()
  }
  if(layer!=="literal"){
+  ctx.setLineDash([4,3]);
   // Keep every dated relation addressable. The overview uses a faint stroke.
   for(let k=0;k<E.length;k++){const e=E[k],di=S[e[2]][0],m=T[di].month;if(m<0||m>cut||!okDoc(di))continue;
    const hot=selected>=0&&(e[0]===selected||e[1]===selected)||doc===di||pinned.has(e[0])&&pinned.has(e[1]);
    if(focused&&!hot)continue;
-   bridge(e[0],e[1],m,m,hot?"rgba(243,186,112,.53)":"rgba(228,179,116,.049)",hot?1.15:.62,.15)
+   bridge(e[0],e[1],m,m,hot?rgb(accentRGB,.68):rgb(accentRGB,.05),hot?1.15:.62,.15)
   }
  }
+ ctx.setLineDash([]);
  if(selected>=0&&layer!=="literal"){
+  ctx.setLineDash([1,3]);
   for(const link of D.cross){const [from,to]=link;if(to<0||!inTime(from)||!inTime(to)||T[from].month<0||T[to].month<0)continue;
-   if(full[selected].has(from)&&full[selected].has(to))bridge(selected,selected,T[from].month,T[to].month,"rgba(193,162,243,.8)",1.5,-.32)}
+   if(full[selected].has(from)&&full[selected].has(to))bridge(selected,selected,T[from].month,T[to].month,secondaryInk,1.5,-.32)}
  }
- if(doc>=0&&T[doc].month>=0&&inTime(doc))for(const i of docset){const q=proj(position(i,T[doc].month));ctx.beginPath();ctx.arc(q[0],q[1],3.1,0,Math.PI*2);ctx.strokeStyle="#ffcf91";ctx.stroke()}
- ctx.font=(W<600?"11px":"13px")+" Georgia";
+ ctx.setLineDash([]);
+ if(doc>=0&&T[doc].month>=0&&inTime(doc))for(const i of docset){const q=proj(position(i,T[doc].month));ctx.beginPath();ctx.arc(q[0],q[1],3.1,0,Math.PI*2);ctx.strokeStyle=accent;ctx.stroke()}
+ ctx.font='14px "Source Serif 4", Georgia, serif' ;
  const labels=[],limit=focused?Math.ceil(6*zoom):Math.ceil((W<600?5:14)*Math.max(1,zoom));
  drawCore(proj,labels);
  const priority=[selected,...pinned,...(peers.size?[...peers].sort((a,b)=>series[b].docs-series[a].docs):[]),...labelRank];
@@ -200,25 +232,25 @@ function draw(){
   if(focused&&i!==selected&&!pinned.has(i)&&!peers.has(i)&&!docset?.has(i))continue;
   const name=C[i].name;if(name.length>32&&i!==selected)continue;
   const x=p[0]+7,y=p[1]-5,width=ctx.measureText(name).width+6;
-  if((x<6||x+width>W-4||y<18||y>H-22)||(x<Math.min(300,W*.65)&&y<98)||(inspectorOpen&&W>720&&x>W-Math.min(320,W*.33)-60))continue;
+  if((x<6||x+width>W-4||y<18||y>H-22)||(x<110&&y<32)||(inspectorOpen&&W>720&&x>W-Math.min(320,W*.33)-60))continue;
   if(labels.some(b=>x<b[0]+b[2]&&x+width>b[0]&&Math.abs(y-b[1])<16))continue;
   labels.push([x,y,width]);named.push([x,y,width,i,p[3]]);
-  ctx.lineWidth=4;ctx.strokeStyle="rgba(6,13,21,.95)";ctx.strokeText(name,x,y);ctx.fillStyle=i===selected?"#d1ffef":"#d6e0dc";ctx.fillText(name,x,y)
+  ctx.lineWidth=4;ctx.strokeStyle=paper;ctx.strokeText(name,x,y);ctx.fillStyle=i===selected?accent:ink;ctx.fillText(name,x,y)
  }
  // At close scale the same geometry carries publication titles next to actual uses.
  if(zoom>1.28){
   const threads=selected>=0?[selected,...pinned]:rank.slice(0,18),used=new Set();let textLabels=0;
-  ctx.font="italic 12px Georgia";
+  ctx.font='italic 13px "Source Serif 4", Georgia, serif' ;
   for(const ci of threads){for(const [di,amount] of full[ci]){const t=T[di];if(used.has(di)||!inTime(di)||t.month<0||(!amount[1]&&selected<0))continue;
-    const q=proj(position(ci,t.month)),x=q[0]+7,y=q[1]+13;if(x<15||x>W-150||y<108||y>H-35||(inspectorOpen&&W>720&&x>W-Math.min(320,W*.33)-75))continue;
+    const q=proj(position(ci,t.month)),x=q[0]+7,y=q[1]+13;if(x<15||x>W-150||y<35||y>H-35||(inspectorOpen&&W>720&&x>W-Math.min(320,W*.33)-75))continue;
     const short=t.title.length>30?t.title.slice(0,29)+"…":t.title,tag=short+" · "+Math.floor(t.month/12),w=ctx.measureText(tag).width;
     if(x+w>W||labels.some(b=>x<b[0]+b[2]+5&&x+w>b[0]&&Math.abs(y-b[1])<22))continue;
-    ctx.strokeStyle="rgba(5,10,16,.95)";ctx.lineWidth=3;ctx.strokeText(tag,x,y);ctx.fillStyle="#b5c5c9";ctx.fillText(tag,x,y);labels.push([x,y,w]);named.push([x,y,w,ci,t.month,di]);used.add(di);
+    ctx.strokeStyle=paper;ctx.lineWidth=3;ctx.strokeText(tag,x,y);ctx.fillStyle=secondaryInk;ctx.fillText(tag,x,y);labels.push([x,y,w]);named.push([x,y,w,ci,t.month,di]);used.add(di);
     if(++textLabels>=Math.ceil(zoom*(W<600?2:5)))break
   }if(textLabels>=Math.ceil(zoom*(W<600?2:5)))break}
  }
  if(focusedEvidence&&inTime(focusedEvidence.di)&&T[focusedEvidence.di].month>=0){
-  const q=proj(position(focusedEvidence.ci,T[focusedEvidence.di].month));ctx.beginPath();ctx.arc(q[0],q[1],6,0,Math.PI*2);ctx.strokeStyle="#fff1c4";ctx.lineWidth=1.9;ctx.stroke()
+  const q=proj(position(focusedEvidence.ci,T[focusedEvidence.di].month));ctx.beginPath();ctx.arc(q[0],q[1],6,0,Math.PI*2);ctx.strokeStyle=accent;ctx.lineWidth=1.9;ctx.stroke()
  }
  drawEnds(proj,labels);drawTug(proj);
  $("mapstatus").textContent=fmt(visible)+" active threads · "+(W<650?"Drag to turn":"Drag to rotate · Scroll to zoom")
@@ -312,7 +344,7 @@ function conceptPanel(box){
   box.append(node("p","Each connection has a cited passage. Follow a neighbor to change the highlighted thread.","minor"));
   paged(box,ties,e=>{const other=e[0]===selected?e[1]:e[0];const row=node("div");row.append(node("h3",C[e[0]].name+" "+e[3]+" "+C[e[1]].name),button("Follow "+C[other].name,()=>chooseConcept(other)));box.append(row);article(box,S[e[2]][0],S[e[2]],e[4]+(e[5]?" · "+e[5]:""))},5)
  }else{
-  const set=new Set(docs);const returns=D.cross.filter(([a,b])=>b>=0&&set.has(a)&&set.has(b));box.append(node("p","A return joins two texts on this thread when the map records a reference from one to the other. Violet arcs locate dated returns.","minor"));paged(box,returns,c=>citationCard(box,c),5)
+  const set=new Set(docs);const returns=D.cross.filter(([a,b])=>b>=0&&set.has(a)&&set.has(b));box.append(node("p","A return joins two texts on this thread when the map records a reference from one to the other. Dotted arcs locate dated returns.","minor"));paged(box,returns,c=>citationCard(box,c),5)
  }
 }
 function citationCard(box,c){
@@ -358,10 +390,12 @@ $("more").onclick=()=>zoomBy(1.28);$("less").onclick=()=>zoomBy(1/1.28);$("reset
 $("time").oninput=()=>{stop();setCut(Number($("time").value))};$("play").onclick=play;$("scope").onchange=changeScope;$("layer").onchange=changeScope;
 function axisYears(){const years=[Math.floor(first/12)];for(let y=Math.ceil((years[0]+1)/5)*5;y<Math.floor(last/12)-1;y+=5)years.push(y);if(years[0]!==Math.floor(last/12))years.push(Math.floor(last/12));return years}
 async function main(){
+ matchReadingMode();
  const bytes=Uint8Array.from(atob($("packed").textContent.trim()),c=>c.charCodeAt(0));D=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
  C=D.concepts;T=D.docs;S=D.spans;E=D.edges;const dates=T.map(t=>t.month).filter(d=>d>=0);first=Math.min(...dates);last=Math.max(...dates);cut=last;
  $("time").min=first;$("time").max=last;$("time").value=last;$("cutdate").textContent=dateName(last);$("time").setAttribute("aria-valuetext",dateName(last));
  document.querySelector("#intro .kicker").textContent=Math.floor(first/12)+" — "+Math.floor(last/12);for(const y of axisYears())$("ticks").append(node("span",String(y)));
+ await Promise.all([document.fonts.load('14px Archivo'),document.fonts.load('14px "Source Serif 4"')]);
  initIndexes();rebuild();$("scopeNote").textContent=fmt(C.length)+" catalog entries in "+T.length+" texts. "+(T.length-dates.length)+" undated texts remain searchable and available from each thread. Coarse dates retain their source labels; a year-only or season-only date is placed at January for plotting. Wording matches whole tokens, ignoring case and spacing. Bibliographic references, citations and reviewed concepts retain their source wording.";
  $("loading").hidden=true;new ResizeObserver(size).observe(canvas);size();document.body.dataset.ready="true";
 }

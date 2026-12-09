@@ -8,6 +8,8 @@ on:
       - 'research/corpus-orbit/layout.json'
       - 'research/corpus-orbit/orbit.html'
       - 'research/corpus-orbit/orbit.js'
+      - 'research/corpus-orbit/orbit.css'
+      - 'research/corpus-orbit/fonts/**'
       - 'research/corpus-orbit/qa.cjs'
       - 'research/scholar-workbench/release/workbench.html'
 permissions:

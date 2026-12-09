@@ -13,6 +13,11 @@ async function main(){
   const page=await browser.newPage({viewport:{width,height},offline:true,deviceScaleFactor:1});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(pathToFileURL(path.resolve(file)).href);
   await page.waitForSelector('body[data-ready="true"]');await page.waitForFunction(()=>document.querySelector('#mapstatus').textContent.includes('active'));
+  for(const [mode,paperColor] of [['night','#111110'],['sepia','#f7f3ea'],['normal','#f8f8f5']]){
+   await page.locator('#reading-mode').selectOption(mode);
+   await page.waitForFunction(value=>paper===value&&!dirty,paperColor);
+  }
+  if(!await page.evaluate(()=>document.fonts.check('16px Archivo')&&document.fonts.check('16px "Source Serif 4"')))throw Error('Reading fonts missing');
   await page.screenshot({path:path.join(out,name+'.png')});
   const overview=await page.evaluate(()=>({catalog:C.length,texts:T.length,count:series.filter(x=>x.docs).length,edge:E.length,word:C.reduce((n,c)=>n+c.literal.length,0)}));console.log(name,overview);
   if(overview.catalog!==source.concepts.length||overview.texts!==Object.keys(source.texts).length||overview.word<=0)throw Error('Corpus count mismatch');
