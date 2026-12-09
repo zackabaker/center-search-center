@@ -1,0 +1,209 @@
+{
+  "id": "succession-and-prolongation",
+  "title": "Does prolonging an imperative mean choosing a successor?",
+  "subtitle": "A reading in six passages, June 2020–July 2026",
+  "author": "Center Study research team · AI-assisted editorial reading",
+  "introduction": "In June 2026 Katz calls prolonging an imperative another way of speaking about succession. His next paragraph describes a unity that political action still has to achieve. Follow the two formulations backward to a ruler designating a successor and forward to a company authenticating events. Decide how far the equivalence travels.",
+  "passages": [
+    {
+      "id": "office",
+      "slug": "the-imperative-of-the-occupant-of-the-center",
+      "title": "The Imperative of the Occupant of the Center",
+      "source": "gablog",
+      "date": "Jun 2020",
+      "paragraph": 4,
+      "quote": "the present occupant of the center chooses his successor.",
+      "role": "A decision at the center",
+      "note": "Who has standing to choose? Katz argues that an independent succession rule gives its interpreter the decisive authority. The act has a chooser, a person chosen and an office that changes hands.",
+      "url": "https://center.study/post/the-imperative-of-the-occupant-of-the-center#p-4",
+      "start": 1947,
+      "end": 2004,
+      "bodySha256": "1fe197c5679a4b7ba36b0b456682742f8ff8a2f887e9965acc8237c18388e822",
+      "paragraphSha256": "ec3d88839bb69f2c18f705310c5d31ea5d25026ece146b3979732250cdef14f3",
+      "coordinateSystem": "Unicode code points, zero-based, end exclusive, relative to this edition’s parsed content",
+      "edition": "December 8 parsed corpus"
+    },
+    {
+      "id": "unanticipated",
+      "slug": "the-same-sample",
+      "title": "The Same Sample",
+      "source": "substack",
+      "date": "Jul 23, 2021",
+      "paragraph": 18,
+      "quote": "our successors of whom all we could know is that we were a necessary presupposition.",
+      "role": "A successor one cannot name",
+      "note": "Technological practice leaves future practitioners possibilities the earlier practitioner cannot anticipate. Compare this inheritance with the named officeholder. The question here is what a practice makes possible for a successor.",
+      "url": "https://center.study/post/the-same-sample#p-18",
+      "start": 13010,
+      "end": 13094,
+      "bodySha256": "544de779de54f7a84c8e2de5effc90a6fc2d2c987eb9842beec142025e4d967b",
+      "paragraphSha256": "3c24380578b52fb4e9442651cd23e774cc0e2b9edfe944b28c7cddcd3ecee8a9",
+      "coordinateSystem": "Unicode code points, zero-based, end exclusive, relative to this edition’s parsed content",
+      "edition": "December 8 parsed corpus"
+    },
+    {
+      "id": "degree",
+      "slug": "the-sufficiency-of-singularized-succession-in-perpetuity",
+      "title": "The Sufficiency of Singularized Succession in Perpetuity",
+      "source": "substack",
+      "date": "Nov 07, 2022",
+      "paragraph": 4,
+      "quote": "the imperative gap is closed to the extent that each of us contributes to singularized succession in perpetuity.",
+      "role": "A relation that admits degrees",
+      "note": "“To the extent” supplies a condition. The next sentence still discusses selecting someone able to select a successor. Test whether contributions to succession can vary while an office continues to pass from person to person.",
+      "url": "https://center.study/post/the-sufficiency-of-singularized-succession-in-perpetuity#p-4",
+      "start": 2460,
+      "end": 2572,
+      "bodySha256": "2b9b89dbfc1e256471c3a174e1dbf6639f65174b11fac25691e475ede501694d",
+      "paragraphSha256": "f3b979339a34db79bbdbf4bafdb29eec5533bb6df14a09e215c0eda96e84f3cd",
+      "coordinateSystem": "Unicode code points, zero-based, end exclusive, relative to this edition’s parsed content",
+      "edition": "December 8 parsed corpus"
+    },
+    {
+      "id": "identity",
+      "slug": "hyperstitching-the-soliciting-of-the-center-and-the-prolonging-of-the-imperative",
+      "title": "Hyperstitching the Soliciting of the Center and the Prolonging of the Imperative",
+      "source": "substack",
+      "date": "Jun 15, 2026",
+      "paragraph": 7,
+      "quote": "The prolonging of the imperative is another way of speaking of succession",
+      "role": "The strongest case for equivalence",
+      "note": "Fable classifies this as identity. Read past the semicolon in the source. Katz says what the second formulation lets him do: connect succession to the perfecting of the imperative, his vocabulary for technology. Both the equivalence and the reason for the redescription matter.",
+      "url": "https://center.study/post/hyperstitching-the-soliciting-of-the-center-and-the-prolonging-of-the-imperative#p-7",
+      "start": 4661,
+      "end": 4734,
+      "bodySha256": "414d397fd5412c0d139199b822c183593b0a1ee5c760edaa778f3af79748c745",
+      "paragraphSha256": "be7fea8b6df538744dbe261c64f3cefd4bfccee258c096351b6ad0b4a27b0a77",
+      "coordinateSystem": "Unicode code points, zero-based, end exclusive, relative to this edition’s parsed content",
+      "edition": "December 8 parsed corpus",
+      "originalUrl": "https://dennisbouvard.substack.com/p/hyperstitching-the-soliciting-of"
+    },
+    {
+      "id": "modality",
+      "slug": "hyperstitching-the-soliciting-of-the-center-and-the-prolonging-of-the-imperative",
+      "title": "Hyperstitching the Soliciting of the Center and the Prolonging of the Imperative",
+      "source": "substack",
+      "date": "Jun 15, 2026",
+      "paragraph": 8,
+      "quote": "should all be one thing",
+      "role": "The next paragraph changes the claim",
+      "note": "The subject now includes solicitation and perfection as well as succession and prolongation. Their unity is a political aim; the next sentence describes their historical dispersion. This is the strongest local evidence against treating every use as interchangeable. The extra terms leave room for a narrower equivalence between the original two.",
+      "url": "https://center.study/post/hyperstitching-the-soliciting-of-the-center-and-the-prolonging-of-the-imperative#p-8",
+      "start": 5456,
+      "end": 5479,
+      "bodySha256": "414d397fd5412c0d139199b822c183593b0a1ee5c760edaa778f3af79748c745",
+      "paragraphSha256": "71c7aacfb7ce8a0a7743227ec0f84067898aed7dd596f869cc90baa88838da04",
+      "coordinateSystem": "Unicode code points, zero-based, end exclusive, relative to this edition’s parsed content",
+      "edition": "December 8 parsed corpus",
+      "originalUrl": "https://dennisbouvard.substack.com/p/hyperstitching-the-soliciting-of"
+    },
+    {
+      "id": "test",
+      "slug": "tokenizing-succession",
+      "title": "Tokenizing Succession",
+      "source": "substack",
+      "date": "Jul 15, 2026",
+      "paragraph": 7,
+      "quote": "one of gathering and preserving data, creating platforms with layers of authentication",
+      "role": "A practical test one month later",
+      "note": "What would count as prolongation here? The technical task is authenticating data about events. Paragraph 1 still makes future changes in occupancy central to the argument. The paragraph gives each vocabulary a different job, while the essay asks how the jobs can be joined.",
+      "url": "https://center.study/post/tokenizing-succession#p-7",
+      "start": 4766,
+      "end": 4852,
+      "bodySha256": "6a72f3bc72bc3c9bad24cfccc48eb892aed24921ea6c9595fb1cc7dfb23da5fc",
+      "paragraphSha256": "703ce7990967722f5b5b732055586672168682ebd5b4473e21db7c1ab1382322",
+      "coordinateSystem": "Unicode code points, zero-based, end exclusive, relative to this edition’s parsed content",
+      "edition": "December 9 edition delta",
+      "originalUrl": "https://dennisbouvard.substack.com/p/tokenizing-succession"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "interchangeable",
+      "claim": "Across the argument, succession and prolonging the imperative name a single process. Either term can replace the other without changing the inference.",
+      "support": [
+        "identity"
+      ],
+      "challenge": [
+        "office",
+        "modality",
+        "test"
+      ]
+    },
+    {
+      "id": "two-descriptions",
+      "claim": "Katz describes the continuity he wants from two positions. Succession asks how authority passes; prolongation asks how a command remains actionable. In his projected order they converge.",
+      "support": [
+        "unanticipated",
+        "degree",
+        "modality",
+        "test"
+      ],
+      "challenge": [
+        "identity"
+      ],
+      "status": "Provisional editorial preference"
+    },
+    {
+      "id": "local-equivalence",
+      "claim": "The two formulations can be equivalent in the theory of transmission defended in June, while the broader unity of solicitation, succession, prolongation and perfection remains an aspiration.",
+      "support": [
+        "identity",
+        "modality"
+      ],
+      "challenge": [
+        "test"
+      ],
+      "status": "Live alternative. Paragraph 8 changes the number of terms in play."
+    }
+  ],
+  "edge": {
+    "source": "src/data/map/concept-links.jsonl",
+    "physicalLine": 2177,
+    "datasetSha256": "2e2774dfde6c539c3a855ca0ae161fa93a908010ba2560afacc1a7d227522403",
+    "a": "prolonging-the-imperative",
+    "b": "succession",
+    "kind": "is the same as",
+    "how": "stated",
+    "slug": "hyperstitching-the-soliciting-of-the-center-and-the-prolonging-of-the-imperative",
+    "matchedParagraph": 7,
+    "method": "Exact sentence-level model record. Its supplied text ends before the explanatory clause following the semicolon.",
+    "querySelection": {
+      "a": [
+        "singularized-succession-in-perpetuity",
+        "succession"
+      ],
+      "b": [
+        "imperative",
+        "imperative-gap",
+        "perfecting-the-imperative",
+        "prolonging-the-imperative"
+      ],
+      "directions": "either",
+      "matchedRecords": 4,
+      "lines": [
+        1583,
+        1597,
+        1764,
+        2177
+      ],
+      "totalFileRows": 2289
+    }
+  },
+  "strongestCounterexample": {
+    "toGlobalIdentity": "modality",
+    "toEditorialPreference": "identity",
+    "caveat": "Paragraph 8 introduces a four-part unity. Its normative verb alone cannot disprove equivalence of the original pair in paragraph 7."
+  },
+  "readingMethod": "Interpretation and hypotheses are the editorial team’s. Katz wrote the source passages. Fable supplied the relationship label. Selected passages illustrate competing readings; this sequence does not estimate prevalence.",
+  "questions": [
+    "In the June essay, which words establish equivalence, which explain why Katz changes vocabulary, and which project a desired political order?",
+    "Does authenticating a record in July 2026 count as choosing a successor? What additional premise would make that inference valid?",
+    "What would distinguish the claim that the terms coincide throughout Katz’s writing from the claim that they converge under identifiable institutional conditions?"
+  ],
+  "decisionRule": "Read independent texts containing either term and publish evidence for both sides. For each, record who or what is transmitted; who selects, preserves, or obeys; whether both vocabularies work in that passage; and the exact words licensing substitution. Repeated explicit substitutions across political and technical cases support broad identity. Cases where the specified action requires a different agent, object or success criterion support two descriptions. If substitution is licensed chiefly within the June argument, retain a local equivalence. Silence alone is inconclusive.",
+  "blindTest": {
+    "prompt": "Hold this reading and Fable’s labels back from a second reader. Give them randomized paragraphs from two unseen essays and two controls. Ask them to specify the agent, object, test of success and any warrant for replacing “succession” with “prolongation.” Have them mark indeterminate cases and supply the clause that decided each judgment. Reveal titles and dates only after coding.",
+    "answer": "Start with June 17, 2025, Nomos and Transfer Translation §§4–5, and March 31, 2026, Perfecting the Imperative and Imperative Exchange §9. Use Language Inquiry §9 and Perfecting the Imperative §3 as controls for a succession of forms and a technical practice. These are proposed challenge materials. No blinded reader has scored them; report an independent judgment and any disagreement."
+  }
+}
