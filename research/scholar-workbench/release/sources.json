@@ -1,0 +1,15 @@
+{
+  "baseTexts": 708,
+  "baseSubstackTexts": 181,
+  "extensionTexts": 10,
+  "publicSubstackTextsAtBuild": 191,
+  "sourceDownload": "https://center.study/api/download?sources=substack&format=json",
+  "downloadExported": "2026-12-09T18:28:09.840Z",
+  "baseBodiesRecoveredFromPublicExport": [
+    "hyperstitching-the-soliciting-of-the-center-and-the-prolonging-of-the-imperative",
+    "paradox-and-post-dox"
+  ],
+  "publishedSubstackOutsideEdition": [],
+  "baseLedgerSha256": "6d3fb44a7b822fff751512c200f5e1cea4a233314341958dffa1a19b50d5f6d6",
+  "overlaySha256": "9f2c9554bd96347201d61a8020901f73618b2410b1d94ed493b876776af27c04"
+}

@@ -1,0 +1,56 @@
+{
+  "browser": "Chromium 158.0.8127.88",
+  "sourceCommit": "32f9c6898bd5fda3196fc3fea8f0c95ccdb3e90d",
+  "results": [
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "offline": true,
+      "checks": [
+        "period denominator and share",
+        "literal-vs-coded calibration",
+        "matrix drill-through and source link",
+        "concept index",
+        "source filter",
+        "paragraph expansion",
+        "two distinct source pins",
+        "reading sequence",
+        "competing interpretation",
+        "JSON and Markdown downloads",
+        "notebook persistence",
+        "comparison",
+        "horizontal layout",
+        "no JavaScript exceptions",
+        "blind rating before dated-source reveal"
+      ]
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "offline": true,
+      "checks": [
+        "period denominator and share",
+        "literal-vs-coded calibration",
+        "matrix drill-through and source link",
+        "concept index",
+        "source filter",
+        "paragraph expansion",
+        "two distinct source pins",
+        "reading sequence",
+        "competing interpretation",
+        "JSON and Markdown downloads",
+        "notebook persistence",
+        "comparison",
+        "horizontal layout",
+        "no JavaScript exceptions",
+        "blind rating before dated-source reveal"
+      ]
+    }
+  ]
+}
