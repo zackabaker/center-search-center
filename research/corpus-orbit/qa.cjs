@@ -66,6 +66,22 @@ async function main(){
   const dimensions=await page.evaluate(()=>[innerWidth,document.documentElement.scrollWidth]);if(dimensions[1]>dimensions[0]+1||errors.length)throw Error(JSON.stringify({dimensions,errors}));
   await page.close();
  }
+ const embed=await browser.newPage({viewport:{width:390,height:844}});
+ const origin='https://atlas.test';
+ const figure=fs.readFileSync(file,'utf8');
+ await embed.route(origin+'/**',route=>{
+  const parentPage='<html data-reading-mode="normal" style="--background:#f8f8f5;--foreground:#141414;--ink-2:#4f4f4b;--accent:#1b4f6e;--hairline:#d8d8d4"><body><iframe title="Corpus map" style="width:100%;height:700px;border:0" src="/figure"></iframe></body></html>';
+  return route.fulfill({contentType:'text/html',body:route.request().url()===origin+'/figure'?figure:parentPage});
+ });
+ await embed.goto(origin+'/map');
+ const paperFrame=embed.frameLocator('iframe');
+ await paperFrame.getByText(/active threads/).waitFor();
+ if(await paperFrame.locator('.site-top').isVisible())throw Error('Duplicate masthead in the site layout');
+ await embed.evaluate(()=>{document.documentElement.style.setProperty('--background','#111110');document.documentElement.dataset.readingMode='night'});
+ await embed.frames()[1].waitForFunction(()=>paper==='#111110'&&tones===nightTones);
+ await paperFrame.getByRole('button',{name:'The Center',exact:true}).click();
+ await paperFrame.getByRole('heading',{name:'The Center'}).waitFor();
+ await embed.close();
  }finally{await browser.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1});

@@ -147,7 +147,7 @@ function camera(){
  const narrow=W<=720,open=inspectorOpen&&!narrow;
  cx=(open?(W-Math.min(320,W*.33)-38)*.50:W*.51)+panX;
  cy=H*(narrow?(inspectorOpen?.43:.57):.53)+panY;
- scale=Math.min((open?W-Math.min(320,W*.33)-62:W)*.445,H*(narrow?.53:.54))*zoom;
+ scale=Math.min((open?W-Math.min(320,W*.33)-62:W)*.395,H*(narrow?.46:.47))*zoom;
  const a=Math.cos(yaw),b=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt),cr=Math.cos(roll),sr=Math.sin(roll);
  return ([x,y,z])=>{let u=x*a-y*b,v=x*b+y*a;let h=v*ct-z*st,depth=v*st+z*ct,p=1/(1-.23*depth);
   return [cx+(u*cr-h*sr)*scale*p,cy+(u*sr+h*cr)*scale*p,depth]}
