@@ -2,7 +2,7 @@
 
 Download [the Reading Desk](release/workbench.html) and open the HTML in a modern browser. It carries its evidence with it and works offline. Start with **Succession**, open the casebook, compare the June and July passages, then pin evidence for your own reading. For an independent exercise, download [Blind passage comparison](blind/index.html). It reveals the dates and works after you record your judgment.
 
-[Scholarly design, precedents and future editions](DESIGN.md) · [Six-passage opening reading](readings/METHODS.md) · [Research branch](https://github.com/zackabaker/center-search-center/tree/research/scholar-workbench)
+[Six visual studies and illustrated gallery](visuals/README.md) · [Scholarly design, precedents and future editions](DESIGN.md) · [Six-passage opening reading](readings/METHODS.md) · [Research branch](https://github.com/zackabaker/center-search-center/tree/research/scholar-workbench)
 
 ## Contents and denominators
 
