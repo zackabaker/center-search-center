@@ -17,7 +17,7 @@ concurrency:
 jobs:
   review:
     if: github.ref == 'refs/heads/research/scholar-workbench'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       BASE: research/scholar-workbench
