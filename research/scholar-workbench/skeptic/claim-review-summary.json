@@ -1,0 +1,86 @@
+{
+  "edition": "24522b17cf1c040c1d133eaf76106fb6e8fb6d9c",
+  "reviewDate": "2026-12-09",
+  "sampleSeed": "center-study-fable-direction-review-20261209-v1",
+  "reviewer": "single AI close-reader; independent of originating map records; no human adjudication",
+  "unit": "one surviving map record; the identity predicate is symmetric; coinage is a post-to-term attribution",
+  "offsets": "zero-based half-open Unicode code points in raw posts-cache content",
+  "sourceFiles": [
+    "src/data/map/concept-links.jsonl",
+    "src/data/map/mentions.jsonl",
+    "src/data/map/texts.jsonl",
+    "src/data/posts-cache.json"
+  ],
+  "sampleAlgorithm": "Within each exact kind (coinage is mention role), ascending lexicographic SHA256(seed + NUL + original JSON row serialized with sort_keys=True, ensure_ascii=False and separators=(comma,colon)); first ten. No sample replacement. No removal for book, PDF, date or assessment.",
+  "strata": {
+    "follows from": {
+      "population": 375,
+      "sample": 10,
+      "verdicts": {
+        "accepted": 4,
+        "qualified": 5,
+        "rejected": 1,
+        "uncertain": 0
+      }
+    },
+    "replaces": {
+      "population": 87,
+      "sample": 10,
+      "verdicts": {
+        "accepted": 1,
+        "qualified": 5,
+        "rejected": 4,
+        "uncertain": 0
+      }
+    },
+    "is the same as": {
+      "population": 96,
+      "sample": 10,
+      "verdicts": {
+        "accepted": 5,
+        "qualified": 3,
+        "rejected": 2,
+        "uncertain": 0
+      }
+    },
+    "coins": {
+      "population": 773,
+      "sample": 10,
+      "verdicts": {
+        "accepted": 2,
+        "qualified": 3,
+        "rejected": 2,
+        "uncertain": 3
+      }
+    }
+  },
+  "totalSample": 40,
+  "uniqueTexts": 38,
+  "sourceCounts": {
+    "gablog": 19,
+    "book": 3,
+    "substack": 14,
+    "pdf": 4
+  },
+  "totals": {
+    "accepted": 12,
+    "qualified": 16,
+    "rejected": 9,
+    "uncertain": 3
+  },
+  "unmatchedEvidence": 0,
+  "nonUniqueSourceMatches": 0,
+  "cautions": [
+    "Post-strike retained records only. Rows outside the four kinds were ineligible.",
+    "Equal allocation across different stratum sizes. Combined proportions are descriptive of this sample, not corpus-weighted estimates.",
+    "One AI reviewer. Scope and identity judgments warrant adjudication. The sample supports error discovery, not production precision or recall claims.",
+    "Local naming can be supported; no global historical priority is established. Undated records were eligible and marked null."
+  ],
+  "rubric": {
+    "accepted": "The named participants and their relation are directly supported in this text. For coins, the author explicitly performs a local naming act. Acceptance is source-scoped.",
+    "qualified": "A closely related assertion is supported, but the recorded edge drops a consequential restriction such as mechanism, participant, scope, point of view, or the difference between a proposed name and an identity.",
+    "rejected": "The source assigns different endpoints, type of relation or direction; or direct counterevidence contradicts the attribution.",
+    "uncertain": "The available text supports usage but offers insufficient positive or contrary evidence for the specific claim. Absence of a recorded earlier use cannot prove coinage."
+  },
+  "evidenceProtocol": "Read the matched span in its source paragraph and adjoining argument. For disputed naming, also inspect same-work occurrences and any earlier exact-term uses in the four mapped source types. Verify raw span number and Unicode offsets against the mapped content hash; paragraph numbers follow the reader splitter. Ten records include separate consequential context, including a dated prior use."
+}
