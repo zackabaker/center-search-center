@@ -29,6 +29,20 @@ async function exercise(browser, mobile) {
   let overflow = await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
   assert.equal(overflow,false,name+' reader has horizontal overflow');
   await page.screenshot({path:path.join(directory,name+'.png'),animations:'disabled'});
+  await page.locator('#tab-period').click();
+  await page.locator('#periodMatrix').waitFor();
+  assert.match(await page.locator('#periodStats').innerText(),/611 eligible works/);
+  assert.match(await page.locator('#periodLiteral').textContent(),/17 of 47.*while 0 have/);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth),false,name+' heatmap overflows page');
+  await page.screenshot({path:path.join(directory,name+'-matrix.png'),animations:'disabled'});
+  await page.locator('#periodSearch').fill('succession');
+  const heatCell=page.locator('#periodMatrix button[data-concept="succession"][data-total="175"]');
+  assert.equal(await heatCell.getAttribute('data-count'),'46');
+  assert.equal(await heatCell.innerText(),'26.3%');
+  await heatCell.click();
+  assert.match(await page.locator('#periodDetail').innerText(),/46 of 175 eligible works/);
+  assert(await page.locator('#periodDetail a[href*="#p-"]').count()>0);
+  await page.getByRole('button',{name:'Open concept reader',exact:true}).click();
   if (mobile) {
     await page.locator('#railToggle').click();
     assert.equal(await page.locator('#railToggle').getAttribute('aria-expanded'),'true');
@@ -37,7 +51,7 @@ async function exercise(browser, mobile) {
   await page.locator('#index').getByRole('button',{name:'Succession',exact:true}).click();
   await page.getByRole('heading',{name:'Succession',exact:true}).first().waitFor();
   if(mobile) assert.equal(await page.locator('#railToggle').getAttribute('aria-expanded'),'false');
-  await page.getByLabel('Publication',{exact:true}).selectOption('substack');
+  await page.locator('#reader .controls select').filter({has:page.locator('option[value="substack"]')}).selectOption('substack');
   const cards=page.locator('#reader .witness:visible');
   await cards.first().waitFor();
   assert((await cards.count())>=2,'Expected at least two succession passages in Substack');
@@ -67,7 +81,7 @@ async function exercise(browser, mobile) {
   await page.reload(); await page.locator('#reader h1').waitFor();
   await page.locator('#tab-notes').click();
   assert.equal(await page.getByLabel('Your reading notes',{exact:true}).inputValue(),'Research desk persistence check.');
-  assert.notEqual(await page.getByLabel('Left passage',{exact:true}).inputValue(),await page.getByLabel('Right passage',{exact:true}).inputValue());
+  assert.notEqual(await page.locator('#notes .compare select').nth(0).inputValue(),await page.locator('#notes .compare select').nth(1).inputValue());
   overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
   assert.equal(overflow,false,name+' notebook has horizontal overflow');
   if(blind) {
@@ -81,7 +95,7 @@ async function exercise(browser, mobile) {
   }
   assert.deepEqual(errors,[]);
   await context.close();
-  return {device:name,viewport,offline:true,checks:['concept index','source filter','paragraph expansion','two distinct source pins','reading sequence','competing interpretation','JSON and Markdown downloads','notebook persistence','comparison','horizontal layout','no JavaScript exceptions',...(blind?['blind rating before dated-source reveal']:[])]};
+  return {device:name,viewport,offline:true,checks:['period denominator and share','literal-vs-coded calibration','matrix drill-through and source link','concept index','source filter','paragraph expansion','two distinct source pins','reading sequence','competing interpretation','JSON and Markdown downloads','notebook persistence','comparison','horizontal layout','no JavaScript exceptions',...(blind?['blind rating before dated-source reveal']:[])]};
 }
 (async()=>{
   await fs.mkdir(directory,{recursive:true});
