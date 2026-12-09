@@ -1,0 +1,57 @@
+name: Build and check the visual studies
+on:
+  push:
+    branches: [research/scholar-workbench]
+    paths:
+      - '.github/workflows/scholar-visual-studies.yml'
+      - 'research/scholar-workbench/visuals/build_gallery.py'
+      - 'research/scholar-workbench/visuals/gallery.template.html'
+      - 'research/scholar-workbench/visuals/check_gallery.cjs'
+      - 'research/scholar-workbench/visuals/panels/*.html'
+permissions:
+  contents: write
+concurrency:
+  group: scholar-visual-studies-branch
+  cancel-in-progress: true
+jobs:
+  gallery:
+    if: github.ref == 'refs/heads/research/scholar-workbench'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      VIS: research/scholar-workbench/visuals
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Assemble the six offline studies
+        run: |
+          mkdir -p "$VIS/release"
+          python3 "$VIS/build_gallery.py" --output "$VIS/release/visual-studies.html"
+      - name: Test desktop and mobile, then capture the six views
+        run: |
+          npm install --prefix "$RUNNER_TEMP/gallery-tools" --no-audit --no-fund playwright@1.56.1
+          if command -v google-chrome >/dev/null; then
+            export BROWSER_EXECUTABLE="$(command -v google-chrome)"
+          else
+            "$RUNNER_TEMP/gallery-tools/node_modules/.bin/playwright" install --with-deps --only-shell chromium
+          fi
+          NODE_PATH="$RUNNER_TEMP/gallery-tools/node_modules" node "$VIS/check_gallery.cjs" "$VIS/release/visual-studies.html" "$VIS/release"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: center-study-visual-studies
+          path: research/scholar-workbench/visuals/release/
+          retention-days: 30
+      - name: Save the reviewed visual studies
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$VIS/release/visual-studies.html" "$VIS/release/six-studies.png" "$VIS/release/mobile.png" "$VIS/release/browser-check.json" "$VIS/release/origins.png" "$VIS/release/neighbors.png" "$VIS/release/voices.png" "$VIS/release/echoes.png" "$VIS/release/anatomy.png" "$VIS/release/arguments.png"
+          if ! git diff --cached --quiet; then
+            git commit -m 'Preserve six verified, passage-linked visualizations'
+            git pull --rebase origin research/scholar-workbench
+            git push origin HEAD:refs/heads/research/scholar-workbench
+          fi

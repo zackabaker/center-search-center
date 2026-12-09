@@ -6,6 +6,7 @@ on:
       - '.github/workflows/scholar-workbench-review.yml'
       - 'research/scholar-workbench/**'
       - '!research/scholar-workbench/release/**'
+      - '!research/scholar-workbench/visuals/**'
       - '!research/scholar-workbench/**/*.md'
       - 'src/data/map/**'
       - 'src/data/ga_context.txt'
