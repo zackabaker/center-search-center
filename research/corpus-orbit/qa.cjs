@@ -1,0 +1,34 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const {chromium}=require('playwright');
+async function main(){
+ const [file,out]=process.argv.slice(2);
+ const browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--no-sandbox'],headless:true});
+ try{
+ for(const [name,width,height] of [['desktop',1440,940],['phone',390,844]]){
+  const page=await browser.newPage({viewport:{width,height},offline:true,deviceScaleFactor:1});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(pathToFileURL(path.resolve(file)).href);
+  await page.waitForSelector('body[data-ready="true"]');await page.waitForFunction(()=>document.querySelector('#mapstatus').textContent.includes('active'));
+  await page.screenshot({path:path.join(out,name+'.png')});
+  const overview=await page.evaluate(()=>({catalog:C.length,texts:T.length,count:series.filter(x=>x.docs).length,edge:E.length,word:C.reduce((n,c)=>n+c.literal.length,0)}));console.log(name,overview);
+  if(overview.catalog!==2144||overview.texts!==718||overview.word!==136660)throw Error('Corpus count mismatch');
+  const cv=page.locator('#canvas');const bb=await cv.boundingBox();const x=bb.x+bb.width*.53,y=bb.y+bb.height*.52;
+  const old=await page.evaluate(()=>yaw);await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+55,y+24,{steps:4});await page.mouse.up();
+  if(await page.evaluate(()=>yaw)===old)throw Error('Rotation failed');
+  await page.locator('#more').click();if(await page.evaluate(()=>zoom)<=1)throw Error('Zoom failed');await page.locator('#reset').click();
+  await page.locator('#play').click();await page.waitForFunction(()=>cut>first&&cut<last);await page.locator('#play').click();
+  await page.locator('#time').focus();await page.keyboard.press('End');await page.waitForFunction(()=>cut===last);
+  const select=async(s)=>{await page.locator('#query').fill(s);await page.locator('#query').press('Enter');await page.getByRole('heading',{name:s,exact:true}).waitFor()};
+  await select('Succession');await page.getByRole('button',{name:'Pin thread',exact:true}).click();
+  await page.getByRole('button',{name:'Concept links',exact:true}).click();if(!await page.locator('#detail a.source').count())throw Error('Relationship evidence missing');
+  await page.screenshot({path:path.join(out,name+'-focus.png')});
+  await select('Deferral');await page.getByRole('button',{name:'Pin thread',exact:true}).click();if(await page.locator('#pins button').count()!==2)throw Error('Multi-selection failed');
+  await page.locator('#detail .source').first().waitFor();if(!/center\.study\/post\/.+#p-\d+/.test(await page.locator('#detail .source').first().getAttribute('href')))throw Error('Invalid paragraph target');
+  await page.locator('#layer').selectOption('literal');await page.locator('#scope').selectOption('katz');await page.getByRole('button',{name:'Earliest mark'}).click();if(await page.evaluate(()=>cut===last))throw Error('Earliest use navigation failed');
+  const dimensions=await page.evaluate(()=>[innerWidth,document.documentElement.scrollWidth]);if(dimensions[1]>dimensions[0]+1||errors.length)throw Error(JSON.stringify({dimensions,errors}));
+  await page.close();
+ }
+ }finally{await browser.close()}
+}
+main().catch(e=>{console.error(e);process.exitCode=1});
