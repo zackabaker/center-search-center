@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blind passage comparison · Center Study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202c36;background:#f7f5ee;font:16px/1.55 system-ui,sans-serif}header,main{max-width:1080px;margin:auto;padding:16px 4vw}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ccc6b9;color:#254e66}h1,h2,blockquote{font-family:Georgia,serif}h1{font-size:clamp(2.25rem,6vw,4rem);line-height:1.04;margin:24px 0 12px}h2{font-weight:normal;margin:0 0 12px}p{max-width:74ch}.witnesses{display:grid;grid-template-columns:1fr 1fr;gap:1rem}article{border-top:3px solid #285368;background:white;padding:1rem 1.3rem;min-width:0}blockquote{margin:0;font-size:1.15rem;line-height:1.55}fieldset{border:0;padding:0;margin:20px 0 8px}legend,label{font-weight:600}fieldset label{display:inline-block;font-weight:normal;padding:.42rem .55rem;margin:3px;background:white;border:1px solid #ccc6b9}textarea{display:block;width:min(100%,720px);min-height:60px;padding:.5rem;font:inherit}button{font:inherit;cursor:pointer;border:1px solid #285368;padding:.45rem .85rem;color:#19394b;background:transparent;margin:8px 8px 8px 0}button.primary{background:#204a61;color:white}button:disabled{opacity:.6}small{color:#505659}a{color:#225571}summary{cursor:pointer}.notes{background:#eaf0ee;padding:1rem}.kicker{font-size:.77rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#30576a}hr{margin:24px 0;border:0;border-top:1px solid #ccc6b9}@media(max-width:650px){.witnesses{grid-template-columns:1fr}header{flex-wrap:wrap}article{padding:.8rem}button{min-height:44px}}
+</style><header><strong>Center Study</strong><span>Scholars’ workbench</span></header>
+<main><p class="kicker">Usage study</p><h1>Blind passage comparison</h1><p>Read two uses of a term. How closely does its meaning carry from one passage to the other? Record your judgment to reveal the dates, works and source paragraphs. The study mixes comparisons within an era and across eras.</p>
+<section id="study" aria-live="polite"></section><hr><label>Reader name <input id="reviewer" autocomplete="off" placeholder="Optional"></label> <button id="export">Export judgments</button><p id="persist"><small>Judgments are stored in this browser when storage is available. Export a copy to keep or share.</small></p>
+<details><summary>How the passages were chosen</summary><p>Each concept contributes eight distinct posts from the original Fable map, drawn from dated GABlog entries attributable to Adam and the Bouvard Substack. The four earliest and four latest eligible posts supply two within-era pairs and two cross-era pairs. Every excerpt contains the catalog name and matches the versioned source paragraph exactly. Pairs and sides appear in randomized order. This small, deliberately selected study tests how consistently readers identify a use. Its scores cannot estimate change across the entire corpus.</p></details></main>
+<script type="application/json" id="source">__STUDY__</script><script>
+"use strict";
+const data=JSON.parse(document.getElementById("source").textContent);
+const pairs=new Map(data.pairs.map(p=>[p.id,p])),root=document.querySelector("#study"),key=data.version;
+const scores=["Distinct meanings","Mostly different","Mostly similar","Equivalent here","Insufficient context"];
+function shuffled(list){const a=list.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fresh(){return {version:key,order:shuffled([...pairs.keys()]),swaps:Object.fromEntries([...pairs.keys()].map(k=>[k,Math.random()<.5])),cursor:0,name:"",decisions:{}}}
+let state;try{state=JSON.parse(localStorage.getItem(key))}catch{}
+if(!state||!Array.isArray(state.order)||state.order.length!==pairs.size||state.order.some(id=>!pairs.has(id)))state=fresh();
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{document.querySelector("#persist").textContent="This session is in memory. Export your judgments before closing."}}
+function el(tag,txt,cls){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}
+function button(label,fn){const b=el("button",label,"primary");b.type="button";b.onclick=fn;return b}
+const nameInput=document.querySelector("#reviewer");nameInput.value=state.name;nameInput.oninput=()=>{state.name=nameInput.value;save()};
+function render(){
+ root.replaceChildren();
+ if(state.cursor>=state.order.length){root.append(el("h2","Study complete"),el("p","Your judgments are ready to export. The file includes the source versions and exact witnesses for independent comparison."));return}
+ const p=pairs.get(state.order[state.cursor]),decision=state.decisions[p.id];
+ const sources=state.swaps[p.id]?p.witnesses.slice().reverse():p.witnesses;
+ root.append(el("p","Pair "+(state.cursor+1)+" of "+state.order.length+" · "+p.concept,"kicker"));
+ const columns=el("div",undefined,"witnesses");sources.forEach((w,i)=>{const a=el("article");a.append(el("h2","Passage "+(i?"B":"A")),el("blockquote",w.quote));
+ if(decision){const link=el("a",w.title+" · "+w.date+" · ¶"+w.paragraph);link.href=w.url;link.target="_blank";link.rel="noopener";const where=el("p");where.append(link);const d=el("details");d.append(el("summary","Read source paragraph"),el("p",w.context));a.append(where,d)}
+ columns.append(a)});root.append(columns);
+ if(decision){const box=el("p",decision.label+" · "+p.stratum,"notes");root.append(box);if(decision.reason)root.append(el("p",decision.reason));root.append(button("Continue",()=>{state.cursor++;save();render();root.scrollIntoView({block:"start"})}));return}
+ const form=el("form"),set=el("fieldset");set.append(el("legend","How similar is the use?"));scores.forEach((s,i)=>{const o=el("input");o.type="radio";o.name="rating";o.value=String(i);o.required=true;const label=el("label");label.append(o,document.createTextNode(" "+s));set.append(label)});
+ const reason=el("textarea");reason.id="why";const l=el("label","What in the wording led you there? (optional)");l.htmlFor=reason.id;const submit=el("button","Record and reveal","primary");form.append(set,l,reason,submit);
+ form.onsubmit=ev=>{ev.preventDefault();const v=Number(new FormData(form).get("rating"));state.decisions[p.id]={label:scores[v],score:v===4?null:v+1,reason:reason.value,recordedAt:new Date().toISOString(),order:sources.map(w=>w.slug)};save();render()};root.append(form)
+}
+document.querySelector("#export").onclick=()=>{const decisions=Object.entries(state.decisions).map(([id,d])=>({...pairs.get(id),judgment:d}));const blob=new Blob([JSON.stringify({study:key,reader:state.name,exportedAt:new Date().toISOString(),decisions},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download=key+"-judgments.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)};
+save();render();
+</script></html>
