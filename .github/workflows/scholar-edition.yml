@@ -1,0 +1,24 @@
+name: Capture scholar review edition
+on:
+  push:
+    branches: [research/scholar-workbench]
+    paths: [.github/workflows/scholar-edition.yml]
+permissions:
+  contents: write
+jobs:
+  edition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Capture public additions for editorial review
+        run: |
+          curl -fsSL --retry 2 --max-time 90 'https://center.study/api/download?sources=substack&format=json' -o /tmp/substack.json
+          python3 research/scholar-workbench/collect_edition.py /tmp/substack.json research/scholar-workbench/data/edition-delta.json
+          git add -- research/scholar-workbench/data/edition-delta.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'Center Study archive'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Capture public Substack additions for the scholar review edition'
+            git push origin HEAD:research/scholar-workbench
+          fi
