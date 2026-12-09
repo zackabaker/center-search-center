@@ -1,0 +1,1056 @@
+{
+ "schemaVersion": 1,
+ "coverage": {
+  "eligiblePosts": 611,
+  "candidatePassagePairs": 81,
+  "distinctPostPairs": 36,
+  "displayedPairs": 36
+ },
+ "pairs": [
+  {
+   "id": "echo-a63feed38ec0101b7275",
+   "words": 35,
+   "distinctiveWords": 8,
+   "left": {
+    "slug": "anti-semitism",
+    "title": "Anti-Semitism",
+    "date": "Aug 2010",
+    "paragraph": 9,
+    "source": "gablog",
+    "url": "https://center.study/post/anti-semitism#p-9",
+    "exact": "The spread of monotheism, already inscribed in its universalistic origin, could hardly take place other than through resentment towards those who both gave this God to humanity and “selfishly” claimed an exclusive relation to Him",
+    "startInParagraph": 693,
+    "endInParagraph": 922,
+    "bodySha256": "ed2ee227a5a00572feea182c81bc8c2cbdd1754d038297e44aa8cb8a034e18fc"
+   },
+   "right": {
+    "slug": "anti-semitism-and-the-victimary-era",
+    "title": "Anti-semitism and the Victimary Era",
+    "date": "May 2010",
+    "paragraph": 4,
+    "source": "gablog",
+    "url": "https://center.study/post/anti-semitism-and-the-victimary-era#p-4",
+    "exact": "The spread of monotheism, already inscribed in its universalistic origin, could hardly take place other than through resentment towards those who both gave this God to humanity and “selfishly” claimed an exclusive relation to Him",
+    "startInParagraph": 0,
+    "endInParagraph": 229,
+    "bodySha256": "1a92e4dd931ffdbd8d6eb32c10d5343ee05edc9d0835ce946406b371bf2d8510"
+   }
+  },
+  {
+   "id": "echo-79b94eec89b6df5036f3",
+   "words": 68,
+   "distinctiveWords": 20,
+   "left": {
+    "slug": "random-political-indexes",
+    "title": "Random Political Indexes",
+    "date": "Feb 2015",
+    "paragraph": 4,
+    "source": "gablog",
+    "url": "https://center.study/post/random-political-indexes#p-4",
+    "exact": "Yet, if God wills that it continue until all the wealth piled by the bondsman’s two hundred and fifty years of unrequited toil shall be sunk, and until every drop of blood drawn with the lash shall be paid by another drawn with the sword, as was said three thousand years ago, so still it must be said “the judgments of the Lord are true and righteous altogether",
+    "startInParagraph": 0,
+    "endInParagraph": 362,
+    "bodySha256": "17da0cc1f3178bfff4d6a41b579f9400868e86838618a32d08dae98d55c2f63d"
+   },
+   "right": {
+    "slug": "the-victimary-bambina",
+    "title": "The Victimary Bambina",
+    "date": "Feb 2014",
+    "paragraph": 12,
+    "source": "gablog",
+    "url": "https://center.study/post/the-victimary-bambina#p-12",
+    "exact": "Yet, if God wills that it continue until all the wealth piled by the bondsman’s two hundred and fifty years of unrequited toil shall be sunk, and until every drop of blood drawn with the lash shall be paid by another drawn with the sword, as was said three thousand years ago, so still it must be said “the judgments of the Lord are true and righteous altogether",
+    "startInParagraph": 662,
+    "endInParagraph": 1024,
+    "bodySha256": "aba8fc00035f0541a3b47d09177e716502548467465bb7f9a3b7692ff20b73bb"
+   }
+  },
+  {
+   "id": "echo-133cfac433dc7cc7eb1b",
+   "words": 119,
+   "distinctiveWords": 22,
+   "left": {
+    "slug": "revised-version-of-high-point-paper",
+    "title": "Revised version of High Point paper",
+    "date": "May 2015",
+    "paragraph": 2,
+    "source": "gablog",
+    "url": "https://center.study/post/revised-version-of-high-point-paper#p-2",
+    "exact": "Pressure on the category of the “human” comes from two directions, what we might call the “analytic” and the “synthetic.” What I mean by the “analytic” dismantling of the human is our capability and propensity to break the human down into a set of probabilities, with ever more subtle gradations: physically, we are all aggregations of DNA manifesting itself through interactions with an environment whose effects we are rapidly acquiring knowledge over—it will soon be, if it isn’t already, to treat a single individual as the predictable result of a history of activity, diet, genetic predispositions, places of residence, etc., and as a body whose future is equally predictable, given the known, and to some extent chosen, variables",
+    "startInParagraph": 0,
+    "endInParagraph": 735,
+    "bodySha256": "34f25d79470d812249a8d17b3514c146b290442229f7a73a9e95000890b08652"
+   },
+   "right": {
+    "slug": "the-digitized-prefixed-being-humanization-and-rehumanaturization",
+    "title": "The Digitized, Prefixed Being: Humanization and Rehumanaturization",
+    "date": "May 2015",
+    "paragraph": 2,
+    "source": "gablog",
+    "url": "https://center.study/post/the-digitized-prefixed-being-humanization-and-rehumanaturization#p-2",
+    "exact": "Pressure on the category of the “human” comes from two directions, what we might call the “analytic” and the “synthetic.” What I mean by the “analytic” dismantling of the human is our capability and propensity to break the human down into a set of probabilities, with ever more subtle gradations: physically, we are all aggregations of DNA manifesting itself through interactions with an environment whose effects we are rapidly acquiring knowledge over—it will soon be, if it isn’t already, to treat a single individual as the predictable result of a history of activity, diet, genetic predispositions, places of residence, etc., and as a body whose future is equally predictable, given the known, and to some extent chosen, variables",
+    "startInParagraph": 0,
+    "endInParagraph": 735,
+    "bodySha256": "5685bc230177073ee59b6d563cc410c71bfd1cc46ea066b96090199399c11160"
+   }
+  },
+  {
+   "id": "echo-024c584b5fcc164d8c37",
+   "words": 44,
+   "distinctiveWords": 12,
+   "left": {
+    "slug": "the-alt-right-nationalism-and-absolute-reaction",
+    "title": "The Alt-Right, Nationalism and Absolute Reaction",
+    "date": "Aug 2016",
+    "paragraph": 3,
+    "source": "gablog",
+    "url": "https://center.study/post/the-alt-right-nationalism-and-absolute-reaction#p-3",
+    "exact": "the rule or domination of any native ethnic group by another, particularly in the sovereign homelands of the dominated peoples. The Alt Right is opposed to any non-native ethnic group obtaining excessive influence in any society through nepotism, tribalism, or any other means",
+    "startInParagraph": 28,
+    "endInParagraph": 304,
+    "bodySha256": "2f4c2d280ce851a439a2a42a700b32bcd57dcaabdf757fa597bc683aebd14c47"
+   },
+   "right": {
+    "slug": "the-alt-right-s-coming-out",
+    "title": "The Alt-Right’s Coming Out",
+    "date": "Aug 2016",
+    "paragraph": 6,
+    "source": "gablog",
+    "url": "https://center.study/post/the-alt-right-s-coming-out#p-6",
+    "exact": "the rule or domination of any native ethnic group by another, particularly in the sovereign homelands of the dominated peoples. The Alt Right is opposed to any non-native ethnic group obtaining excessive influence in any society through nepotism, tribalism, or any other means",
+    "startInParagraph": 304,
+    "endInParagraph": 580,
+    "bodySha256": "552848d6c40a6e1f1773d81741a14742cf2eeed0858df0fc069e0183d54a17e7"
+   }
+  },
+  {
+   "id": "echo-2da8fba0f1dac0eab8c8",
+   "words": 153,
+   "distinctiveWords": 15,
+   "left": {
+    "slug": "the-rights-of-the-anyown-1-a-politics-of-redemption",
+    "title": "The Rights of the Anyown 1: A Politics of Redemption",
+    "date": "Nov 2010",
+    "paragraph": 21,
+    "source": "gablog",
+    "url": "https://center.study/post/the-rights-of-the-anyown-1-a-politics-of-redemption#p-21",
+    "exact": "If a politics of redemption is a defense of the rights of the anyown, then it is a defense of the right of the anyown to spend money as anyown sees fit; but, then, that must also be a right to use whatever form of money the participants in an exchange agree to. Regarding the right of the anyown, fiat money is the first expropriation. It’s hard to imagine the titanic struggle that would be required to overturn the regime of fiat money. But it might be much easier to imagine directing attention to all the favors and gestures that we will never know but might have been exchanged, all the means that might have been created, if not for the systematic expropriations that are only possible because of fiat money—because the government can take money away from productive citizens by creating more money to give as largesse to their favored constituents",
+    "startInParagraph": 0,
+    "endInParagraph": 854,
+    "bodySha256": "a00fcce8394568f94e02c9a262595c3f802048fb5a1a94fd7842966ed330379c"
+   },
+   "right": {
+    "slug": "the-rights-of-the-anyown-2-the-idioms-of-the-anyown",
+    "title": "The Rights of the Anyown 2: The Idioms of the Anyown",
+    "date": "Nov 2010",
+    "paragraph": 32,
+    "source": "gablog",
+    "url": "https://center.study/post/the-rights-of-the-anyown-2-the-idioms-of-the-anyown#p-32",
+    "exact": "If a politics of redemption is a defense of the rights of the anyown, then it is a defense of the right of the anyown to spend money as anyown sees fit; but, then, that must also be a right to use whatever form of money the participants in an exchange agree to. Regarding the right of the anyown, fiat money is the first expropriation. It’s hard to imagine the titanic struggle that would be required to overturn the regime of fiat money. But it might be much easier to imagine directing attention to all the favors and gestures that we will never know but might have been exchanged, all the means that might have been created, if not for the systematic expropriations that are only possible because of fiat money—because the government can take money away from productive citizens by creating more money to give as largesse to their favored constituents",
+    "startInParagraph": 0,
+    "endInParagraph": 854,
+    "bodySha256": "2d7563984e82b099333ee7adeb853beaa36049cf22c791eff7a5bf274d9b7639"
+   }
+  },
+  {
+   "id": "echo-71e50fb03eb9634980e5",
+   "words": 37,
+   "distinctiveWords": 6,
+   "left": {
+    "slug": "ergodism",
+    "title": "Ergodism",
+    "date": "Nov 04, 2021",
+    "paragraph": 14,
+    "source": "substack",
+    "url": "https://center.study/post/ergodism#p-14",
+    "exact": "relating to or denoting systems or processes with the property that, given sufficient time, they include or impinge on all points in a given space and can be represented statistically by a reasonably large selection of points",
+    "startInParagraph": 74,
+    "endInParagraph": 299,
+    "bodySha256": "3880fa63a3e29f64c90e3b5b7ee094cce8d500ff5aa2991389826e4dd3181f46"
+   },
+   "right": {
+    "slug": "toward-a-media-moral-synthesis",
+    "title": "Toward a Media-Moral Synthesis",
+    "date": "Jun 2020",
+    "paragraph": 2,
+    "source": "gablog",
+    "url": "https://center.study/post/toward-a-media-moral-synthesis#p-2",
+    "exact": "relating to or denoting systems or processes with the property that, given sufficient time, they include or impinge on all points in a given space and can be represented statistically by a reasonably large selection of points",
+    "startInParagraph": 0,
+    "endInParagraph": 225,
+    "bodySha256": "84b0fe67bc98eb92c8e043b9385e1fa1b87f78b34f5a9d97507c904a6d1c3337"
+   }
+  },
+  {
+   "id": "echo-9779c055538c3cdce89c",
+   "words": 30,
+   "distinctiveWords": 5,
+   "left": {
+    "slug": "market-capillarism-gablog",
+    "title": "Market Capillarism",
+    "date": "May 2019",
+    "paragraph": 1,
+    "source": "gablog",
+    "url": "https://center.study/post/market-capillarism-gablog#p-1",
+    "exact": "what people without direct authority for maintaining the social center do with knowledge, information and skills when they are being protected and bounded but not directly supervised by such authorities",
+    "startInParagraph": 112,
+    "endInParagraph": 314,
+    "bodySha256": "33990ffbd309d2bde3465ee35189758a035d2b7185845139c0935db5686ecc2e"
+   },
+   "right": {
+    "slug": "the-event-of-technology-gablog",
+    "title": "The Event of Technology",
+    "date": "May 2019",
+    "paragraph": 14,
+    "source": "gablog",
+    "url": "https://center.study/post/the-event-of-technology-gablog#p-14",
+    "exact": "what people without direct authority for maintaining the social center do with knowledge, information and skills when they are being protected and bounded but not directly supervised by such authorities",
+    "startInParagraph": 411,
+    "endInParagraph": 613,
+    "bodySha256": "c98d413f02b0ec0fdad17b2b264bb1945c4ad8cc45e2d653cf01436d7b71da2e"
+   }
+  },
+  {
+   "id": "echo-ede212ad65fe1371ccf2",
+   "words": 25,
+   "distinctiveWords": 4,
+   "left": {
+    "slug": "meritocracy-yes-but",
+    "title": "Meritocracy, yes, but…",
+    "date": "Sep 2015",
+    "paragraph": 1,
+    "source": "gablog",
+    "url": "https://center.study/post/meritocracy-yes-but#p-1",
+    "exact": "The more an institution converges towards the highest abstract standard of social and distributive justice, the less it is able to perform its primary function",
+    "startInParagraph": 321,
+    "endInParagraph": 480,
+    "bodySha256": "a9d161471e23eba0ef43e5be386212e61b84bc5b61a11f0f9a9e0a66396f564e"
+   },
+   "right": {
+    "slug": "up-from-victimhood",
+    "title": "Up from Victimhood",
+    "date": "Sep 2015",
+    "paragraph": 14,
+    "source": "gablog",
+    "url": "https://center.study/post/up-from-victimhood#p-14",
+    "exact": "The more an institution converges towards the highest abstract standard of social and distributive justice, the less it is able to perform its primary function",
+    "startInParagraph": 719,
+    "endInParagraph": 878,
+    "bodySha256": "7dc7801f1b26010bb55bb1076c9ded6972712be660136442823766108c38a31c"
+   }
+  },
+  {
+   "id": "echo-13acb683e89d7ce85cef",
+   "words": 20,
+   "distinctiveWords": 6,
+   "left": {
+    "slug": "after-all",
+    "title": "After All",
+    "date": "Jun 2012",
+    "paragraph": 2,
+    "source": "gablog",
+    "url": "https://center.study/post/after-all#p-2",
+    "exact": "Nations and women are not forgiven the unguarded hour in which the first adventurer who came along could violate them",
+    "startInParagraph": 674,
+    "endInParagraph": 791,
+    "bodySha256": "8319213c9b02d64e31f2bfad056801b395c114c893f1c36833ffe7fb5be35040"
+   },
+   "right": {
+    "slug": "some-thoughts-on-the-democrats-victory-on-health-care-with-obama-s-intifada-agai",
+    "title": "Some thoughts on the Democrats’ victory on health care (with Obama’s intifada against Israel in mind as well)",
+    "date": "Mar 2010",
+    "paragraph": 1,
+    "source": "gablog",
+    "url": "https://center.study/post/some-thoughts-on-the-democrats-victory-on-health-care-with-obama-s-intifada-agai#p-1",
+    "exact": "Nations and women are not forgiven the unguarded hour in which the first adventurer who came along could violate them",
+    "startInParagraph": 82,
+    "endInParagraph": 199,
+    "bodySha256": "ec42dbde18b6dfcecaff76942f09ed29a4f7365fae03bb4cc6b7efd88a65bef4"
+   }
+  },
+  {
+   "id": "echo-11429a93f3362d989877",
+   "words": 20,
+   "distinctiveWords": 6,
+   "left": {
+    "slug": "debits-and-credits",
+    "title": "Debits and Credits",
+    "date": "Nov 22, 2023",
+    "paragraph": 1,
+    "source": "substack",
+    "url": "https://center.study/post/debits-and-credits#p-1",
+    "exact": "and my [“There is No Economy But Only the Debt to the Center”](https://anthropoetics.ucla.edu/ap2802/ap2802katzbaker",
+    "startInParagraph": 26,
+    "endInParagraph": 142,
+    "bodySha256": "2520f68d9e8b6457a060f0571154ffc24141fe40992a73079d604cc44a7f85f2"
+   },
+   "right": {
+    "slug": "designing-idioms-for-data-treatment",
+    "title": "Designing Idioms for Data Treatment",
+    "date": "Aug 13, 2023",
+    "paragraph": 7,
+    "source": "substack",
+    "url": "https://center.study/post/designing-idioms-for-data-treatment#p-7",
+    "exact": "and my “[There is No Economy But Only the Debt to the Center](https://anthropoetics.ucla.edu/ap2802/ap2802katzbaker",
+    "startInParagraph": 397,
+    "endInParagraph": 512,
+    "bodySha256": "37861c412fdadae6dbc03724e2b44282f49d1072283f0facf4b420f622816e74"
+   }
+  },
+  {
+   "id": "echo-f4a464b452b070e8973f",
+   "words": 18,
+   "distinctiveWords": 6,
+   "left": {
+    "slug": "debits-and-credits",
+    "title": "Debits and Credits",
+    "date": "Nov 22, 2023",
+    "paragraph": 1,
+    "source": "substack",
+    "url": "https://center.study/post/debits-and-credits#p-1",
+    "exact": "There is No Economy But Only the Debt to the Center”](https://anthropoetics.ucla.edu/ap2802/ap2802katzbaker",
+    "startInParagraph": 35,
+    "endInParagraph": 142,
+    "bodySha256": "2520f68d9e8b6457a060f0571154ffc24141fe40992a73079d604cc44a7f85f2"
+   },
+   "right": {
+    "slug": "debt-and-the-stack",
+    "title": "Debt and the Stack",
+    "date": "Apr 25, 2024",
+    "paragraph": 1,
+    "source": "substack",
+    "url": "https://center.study/post/debt-and-the-stack#p-1",
+    "exact": "There is No Economy But Only the Debt to the Center](https://anthropoetics.ucla.edu/ap2802/ap2802katzbaker",
+    "startInParagraph": 453,
+    "endInParagraph": 559,
+    "bodySha256": "ba680f087ca83208153f1afaec37b5db5bdd97557d12c4a304916c7949d44699"
+   }
+  },
+  {
+   "id": "echo-52d21fa96046c9393873",
+   "words": 18,
+   "distinctiveWords": 6,
+   "left": {
+    "slug": "debt-and-the-stack",
+    "title": "Debt and the Stack",
+    "date": "Apr 25, 2024",
+    "paragraph": 1,
+    "source": "substack",
+    "url": "https://center.study/post/debt-and-the-stack#p-1",
+    "exact": "There is No Economy But Only the Debt to the Center](https://anthropoetics.ucla.edu/ap2802/ap2802katzbaker",
+    "startInParagraph": 453,
+    "endInParagraph": 559,
+    "bodySha256": "ba680f087ca83208153f1afaec37b5db5bdd97557d12c4a304916c7949d44699"
+   },
+   "right": {
+    "slug": "designing-idioms-for-data-treatment",
+    "title": "Designing Idioms for Data Treatment",
+    "date": "Aug 13, 2023",
+    "paragraph": 7,
+    "source": "substack",
+    "url": "https://center.study/post/designing-idioms-for-data-treatment#p-7",
+    "exact": "There is No Economy But Only the Debt to the Center](https://anthropoetics.ucla.edu/ap2802/ap2802katzbaker",
+    "startInParagraph": 406,
+    "endInParagraph": 512,
+    "bodySha256": "37861c412fdadae6dbc03724e2b44282f49d1072283f0facf4b420f622816e74"
+   }
+  },
+  {
+   "id": "echo-6ad45781bd6b90a0bab1",
+   "words": 16,
+   "distinctiveWords": 3,
+   "left": {
+    "slug": "originary-leftism-revisited",
+    "title": "Originary Leftism, revisited",
+    "date": "Jul 2016",
+    "paragraph": 2,
+    "source": "gablog",
+    "url": "https://center.study/post/originary-leftism-revisited#p-2",
+    "exact": "The Left is obedience to the imperative to expose the products of discipline as stolen centrality",
+    "startInParagraph": 0,
+    "endInParagraph": 97,
+    "bodySha256": "d1f23192ac200e099a230ef8f7e43cd2ffe92ee609d000c4cde44e02d4c7b8a4"
+   },
+   "right": {
+    "slug": "toward-a-unified-field-theory-of-the-left",
+    "title": "Toward a Unified Field Theory of the Left",
+    "date": "Jun 2015",
+    "paragraph": 29,
+    "source": "gablog",
+    "url": "https://center.study/post/toward-a-unified-field-theory-of-the-left#p-29",
+    "exact": "The Left is obedience to the imperative to expose the products of discipline as stolen centrality",
+    "startInParagraph": 0,
+    "endInParagraph": 97,
+    "bodySha256": "bdadb92a79a3dfe948440d8a4ff036be999f0491d84c68fb83229601a47a684e"
+   }
+  },
+  {
+   "id": "echo-02a9548b206aed03b52e",
+   "words": 15,
+   "distinctiveWords": 5,
+   "left": {
+    "slug": "modeling-thirdness",
+    "title": "Modeling Thirdness",
+    "date": "Feb 15, 2024",
+    "paragraph": 5,
+    "source": "substack",
+    "url": "https://center.study/post/modeling-thirdness#p-5",
+    "exact": "a [new model of power](https://dennisbouvard.substack.com/p/a-new-model-of-power",
+    "startInParagraph": 31,
+    "endInParagraph": 111,
+    "bodySha256": "46ed80e352d284ca6b320dc34650a76cd2350710e3cfe3055185c9d05314d22d"
+   },
+   "right": {
+    "slug": "the-tokenization-of-resentment",
+    "title": "The Tokenization of Resentment",
+    "date": "Jun 03, 2024",
+    "paragraph": 10,
+    "source": "substack",
+    "url": "https://center.study/post/the-tokenization-of-resentment#p-10",
+    "exact": "A New Model of Power”](https://dennisbouvard.substack.com/p/a-new-model-of-power",
+    "startInParagraph": 874,
+    "endInParagraph": 954,
+    "bodySha256": "eec24e0e5bb1def9628539d7260862dc183ebd505742a87293bb8bc37036b49b"
+   }
+  },
+  {
+   "id": "echo-386cca30fb68f11554c9",
+   "words": 15,
+   "distinctiveWords": 3,
+   "left": {
+    "slug": "debt-and-the-stack",
+    "title": "Debt and the Stack",
+    "date": "Apr 25, 2024",
+    "paragraph": 1,
+    "source": "substack",
+    "url": "https://center.study/post/debt-and-the-stack#p-1",
+    "exact": "Zack Baker’s and mine [There is No Economy But Only the Debt to the Center",
+    "startInParagraph": 430,
+    "endInParagraph": 504,
+    "bodySha256": "ba680f087ca83208153f1afaec37b5db5bdd97557d12c4a304916c7949d44699"
+   },
+   "right": {
+    "slug": "thirdness",
+    "title": "Thirdness",
+    "date": "Dec 02, 2023",
+    "paragraph": 10,
+    "source": "substack",
+    "url": "https://center.study/post/thirdness#p-10",
+    "exact": "Zack Baker’s and mine “There is No Economy But Only the Debt to the Center",
+    "startInParagraph": 633,
+    "endInParagraph": 707,
+    "bodySha256": "c1946800fe3c046b78e37c9f6ef356f72b015e5008a0665290d2910dd336e038"
+   }
+  },
+  {
+   "id": "echo-e4f89f7d4a9d58cf2258",
+   "words": 15,
+   "distinctiveWords": 2,
+   "left": {
+    "slug": "debits-and-credits",
+    "title": "Debits and Credits",
+    "date": "Nov 22, 2023",
+    "paragraph": 1,
+    "source": "substack",
+    "url": "https://center.study/post/debits-and-credits#p-1",
+    "exact": "Zack Baker’s and my [“There is No Economy But Only the Debt to the Center",
+    "startInParagraph": 13,
+    "endInParagraph": 86,
+    "bodySha256": "2520f68d9e8b6457a060f0571154ffc24141fe40992a73079d604cc44a7f85f2"
+   },
+   "right": {
+    "slug": "the-scene-is-the-same",
+    "title": "The Scene is the Same",
+    "date": "Jul 03, 2023",
+    "paragraph": 8,
+    "source": "substack",
+    "url": "https://center.study/post/the-scene-is-the-same#p-8",
+    "exact": "Zack Baker’s and my “There is No Economy But Only the Debt to the Center",
+    "startInParagraph": 215,
+    "endInParagraph": 287,
+    "bodySha256": "482a75faa8797d2ebbe878a5442280e985e40609729bc86bb9736b655b486d23"
+   }
+  },
+  {
+   "id": "echo-424d62f4d00be610aaeb",
+   "words": 14,
+   "distinctiveWords": 5,
+   "left": {
+    "slug": "a-bit-more-granularity-for-a-cybernetics-of-judaism-and-thirdness",
+    "title": "A Bit More Granularity for a Cybernetics of Judaism and Thirdness",
+    "date": "Apr 14, 2024",
+    "paragraph": 17,
+    "source": "substack",
+    "url": "https://center.study/post/a-bit-more-granularity-for-a-cybernetics-of-judaism-and-thirdness#p-17",
+    "exact": "new model of power](https://dennisbouvard.substack.com/p/a-new-model-of-power",
+    "startInParagraph": 124,
+    "endInParagraph": 201,
+    "bodySha256": "9fb1a1b1523133f1b9b1d12e9f555b4bf8622ac046731ea0cfa71deb441f849c"
+   },
+   "right": {
+    "slug": "modeling-thirdness",
+    "title": "Modeling Thirdness",
+    "date": "Feb 15, 2024",
+    "paragraph": 5,
+    "source": "substack",
+    "url": "https://center.study/post/modeling-thirdness#p-5",
+    "exact": "new model of power](https://dennisbouvard.substack.com/p/a-new-model-of-power",
+    "startInParagraph": 34,
+    "endInParagraph": 111,
+    "bodySha256": "46ed80e352d284ca6b320dc34650a76cd2350710e3cfe3055185c9d05314d22d"
+   }
+  },
+  {
+   "id": "echo-2af12901d180b70e807c",
+   "words": 14,
+   "distinctiveWords": 5,
+   "left": {
+    "slug": "a-bit-more-granularity-for-a-cybernetics-of-judaism-and-thirdness",
+    "title": "A Bit More Granularity for a Cybernetics of Judaism and Thirdness",
+    "date": "Apr 14, 2024",
+    "paragraph": 17,
+    "source": "substack",
+    "url": "https://center.study/post/a-bit-more-granularity-for-a-cybernetics-of-judaism-and-thirdness#p-17",
+    "exact": "new model of power](https://dennisbouvard.substack.com/p/a-new-model-of-power",
+    "startInParagraph": 124,
+    "endInParagraph": 201,
+    "bodySha256": "9fb1a1b1523133f1b9b1d12e9f555b4bf8622ac046731ea0cfa71deb441f849c"
+   },
+   "right": {
+    "slug": "the-tokenization-of-resentment",
+    "title": "The Tokenization of Resentment",
+    "date": "Jun 03, 2024",
+    "paragraph": 10,
+    "source": "substack",
+    "url": "https://center.study/post/the-tokenization-of-resentment#p-10",
+    "exact": "New Model of Power”](https://dennisbouvard.substack.com/p/a-new-model-of-power",
+    "startInParagraph": 876,
+    "endInParagraph": 954,
+    "bodySha256": "eec24e0e5bb1def9628539d7260862dc183ebd505742a87293bb8bc37036b49b"
+   }
+  },
+  {
+   "id": "echo-a02f4a6f0a5d69ca3f39",
+   "words": 14,
+   "distinctiveWords": 5,
+   "left": {
+    "slug": "learning-discipline-and-the-thought-experiment",
+    "title": "Learning, Discipline and the Thought Experiment",
+    "date": "Jul 2018",
+    "paragraph": 4,
+    "source": "gablog",
+    "url": "https://center.study/post/learning-discipline-and-the-thought-experiment#p-4",
+    "exact": "might conceivably have practical bearings, we conceive the object of our conception to have",
+    "startInParagraph": 28,
+    "endInParagraph": 119,
+    "bodySha256": "564c0227bd03fe087106697cf88b5cf88f8f9ace44b8f6857f1f5b128a8ee82a"
+   },
+   "right": {
+    "slug": "semiotic-engineering-gablog",
+    "title": "Semiotic Engineering",
+    "date": "Nov 2017",
+    "paragraph": 14,
+    "source": "gablog",
+    "url": "https://center.study/post/semiotic-engineering-gablog#p-14",
+    "exact": "might conceivably have practical bearings, we conceive the object of our conception to have",
+    "startInParagraph": 644,
+    "endInParagraph": 735,
+    "bodySha256": "cca7c5101f3e829c7c3bf88b554482a1662d63630bdad3e57527c35d3be94f53"
+   }
+  },
+  {
+   "id": "echo-c800d6e97d5606c5d964",
+   "words": 14,
+   "distinctiveWords": 3,
+   "left": {
+    "slug": "making-a-difference-meta-politics-anti-politics-and-political-ontology",
+    "title": "Making a Difference: Meta-politics, Anti-politics and Political Ontology",
+    "date": "Dec 2015",
+    "paragraph": 16,
+    "source": "gablog",
+    "url": "https://center.study/post/making-a-difference-meta-politics-anti-politics-and-political-ontology#p-16",
+    "exact": "is obedience to the imperative to expose the products of discipline as stolen centrality",
+    "startInParagraph": 389,
+    "endInParagraph": 477,
+    "bodySha256": "641c8c2544235f956361db5df8bba46b3de7373921e28cba3dd6286951d83822"
+   },
+   "right": {
+    "slug": "originary-leftism-revisited",
+    "title": "Originary Leftism, revisited",
+    "date": "Jul 2016",
+    "paragraph": 2,
+    "source": "gablog",
+    "url": "https://center.study/post/originary-leftism-revisited#p-2",
+    "exact": "is obedience to the imperative to expose the products of discipline as stolen centrality",
+    "startInParagraph": 9,
+    "endInParagraph": 97,
+    "bodySha256": "d1f23192ac200e099a230ef8f7e43cd2ffe92ee609d000c4cde44e02d4c7b8a4"
+   }
+  },
+  {
+   "id": "echo-95a24da542eeea03ce2b",
+   "words": 14,
+   "distinctiveWords": 3,
+   "left": {
+    "slug": "making-a-difference-meta-politics-anti-politics-and-political-ontology",
+    "title": "Making a Difference: Meta-politics, Anti-politics and Political Ontology",
+    "date": "Dec 2015",
+    "paragraph": 16,
+    "source": "gablog",
+    "url": "https://center.study/post/making-a-difference-meta-politics-anti-politics-and-political-ontology#p-16",
+    "exact": "is obedience to the imperative to expose the products of discipline as stolen centrality",
+    "startInParagraph": 389,
+    "endInParagraph": 477,
+    "bodySha256": "641c8c2544235f956361db5df8bba46b3de7373921e28cba3dd6286951d83822"
+   },
+   "right": {
+    "slug": "toward-a-unified-field-theory-of-the-left",
+    "title": "Toward a Unified Field Theory of the Left",
+    "date": "Jun 2015",
+    "paragraph": 29,
+    "source": "gablog",
+    "url": "https://center.study/post/toward-a-unified-field-theory-of-the-left#p-29",
+    "exact": "is obedience to the imperative to expose the products of discipline as stolen centrality",
+    "startInParagraph": 9,
+    "endInParagraph": 97,
+    "bodySha256": "bdadb92a79a3dfe948440d8a4ff036be999f0491d84c68fb83229601a47a684e"
+   }
+  },
+  {
+   "id": "echo-61b5c745ae6758bfa451",
+   "words": 14,
+   "distinctiveWords": 2,
+   "left": {
+    "slug": "social-market-gablog",
+    "title": "Social Market",
+    "date": "Oct 2018",
+    "paragraph": 5,
+    "source": "gablog",
+    "url": "https://center.study/post/social-market-gablog#p-5",
+    "exact": "Eric Gans, in his reading of The Illiad in The End of Culture , identifies",
+    "startInParagraph": 0,
+    "endInParagraph": 74,
+    "bodySha256": "f8c6ac2aec1acbccfdc389214466f2838265b52033e8919b6e9b6b119eeee2e3"
+   },
+   "right": {
+    "slug": "the-constraints-of-sovereignty-value-and-order",
+    "title": "The Constraints of Sovereignty: Value and Order",
+    "date": "Oct 2016",
+    "paragraph": 1,
+    "source": "gablog",
+    "url": "https://center.study/post/the-constraints-of-sovereignty-value-and-order#p-1",
+    "exact": "Eric Gans, in his reading of the Illiad in The End of Culture , identifies",
+    "startInParagraph": 0,
+    "endInParagraph": 74,
+    "bodySha256": "4f138685cf184ca09759b4158e4b6c7df51831a4a14ef2216bc1bc67e71ad554"
+   }
+  },
+  {
+   "id": "echo-81dd3f3afdd77418183e",
+   "words": 13,
+   "distinctiveWords": 5,
+   "left": {
+    "slug": "learncoin",
+    "title": "Learncoin",
+    "date": "Mar 21, 2024",
+    "paragraph": 11,
+    "source": "substack",
+    "url": "https://center.study/post/learncoin#p-11",
+    "exact": "Charles Sanders Peirce’s assertion that we are each of us an insurance company",
+    "startInParagraph": 701,
+    "endInParagraph": 779,
+    "bodySha256": "e66ca0df20f24d125d5008f54da55f2948c587fb00f5b1d988a157198f7d5584"
+   },
+   "right": {
+    "slug": "power-and-capital",
+    "title": "Power and Capital",
+    "date": "Sep 2020",
+    "paragraph": 14,
+    "source": "gablog",
+    "url": "https://center.study/post/power-and-capital#p-14",
+    "exact": "Charles Sanders Peirce’s assertion that “we are each of us an insurance company",
+    "startInParagraph": 70,
+    "endInParagraph": 149,
+    "bodySha256": "806c9432e01239e1b49f6a09f5aee847b2deb2cd37f439ce94f3fde970c1cfb1"
+   }
+  },
+  {
+   "id": "echo-8f360af4422c3553ff53",
+   "words": 13,
+   "distinctiveWords": 4,
+   "left": {
+    "slug": "exodus-from-the-dead-end-of-history-2",
+    "title": "Exodus from the Dead End of History, 2",
+    "date": "Sep 2011",
+    "paragraph": 1,
+    "source": "gablog",
+    "url": "https://center.study/post/exodus-from-the-dead-end-of-history-2#p-1",
+    "exact": "as the novelist Ronald Sukenick said, if you don’t use your imagination someone",
+    "startInParagraph": 641,
+    "endInParagraph": 720,
+    "bodySha256": "c77c450cf7198aa3b1555ee9d3917dfc27384412a18f57c8d32a1f26beb5d562"
+   },
+   "right": {
+    "slug": "the-declarative-order-and-inquiry",
+    "title": "The Declarative Order and Inquiry",
+    "date": "Jan 2019",
+    "paragraph": 16,
+    "source": "gablog",
+    "url": "https://center.study/post/the-declarative-order-and-inquiry#p-16",
+    "exact": "as the novelist Ronald Sukenick said, if you don’t use your imagination, someone",
+    "startInParagraph": 645,
+    "endInParagraph": 725,
+    "bodySha256": "3418a3772fb9ce57ca00cd57496518bf72b5c176957637f7e150599b8446a513"
+   }
+  },
+  {
+   "id": "echo-ffdd9cf640ea94792f69",
+   "words": 13,
+   "distinctiveWords": 3,
+   "left": {
+    "slug": "making-a-difference-meta-politics-anti-politics-and-political-ontology",
+    "title": "Making a Difference: Meta-politics, Anti-politics and Political Ontology",
+    "date": "Dec 2015",
+    "paragraph": 16,
+    "source": "gablog",
+    "url": "https://center.study/post/making-a-difference-meta-politics-anti-politics-and-political-ontology#p-16",
+    "exact": "obedience to the imperative to expose the products of discipline as stolen centrality",
+    "startInParagraph": 392,
+    "endInParagraph": 477,
+    "bodySha256": "641c8c2544235f956361db5df8bba46b3de7373921e28cba3dd6286951d83822"
+   },
+   "right": {
+    "slug": "the-left-classical-and-contemporary-and-sovereignty",
+    "title": "The Left, Classical and Contemporary, and Sovereignty",
+    "date": "Jul 2016",
+    "paragraph": 1,
+    "source": "gablog",
+    "url": "https://center.study/post/the-left-classical-and-contemporary-and-sovereignty#p-1",
+    "exact": "obedience to the imperative to expose the products of discipline as stolen centrality",
+    "startInParagraph": 199,
+    "endInParagraph": 284,
+    "bodySha256": "a530ca380d8242a5bf76ed81f66b614e421854eb46d442b82750b80480b43d32"
+   }
+  },
+  {
+   "id": "echo-7cab1189807444315bfc",
+   "words": 13,
+   "distinctiveWords": 3,
+   "left": {
+    "slug": "originary-leftism-revisited",
+    "title": "Originary Leftism, revisited",
+    "date": "Jul 2016",
+    "paragraph": 2,
+    "source": "gablog",
+    "url": "https://center.study/post/originary-leftism-revisited#p-2",
+    "exact": "obedience to the imperative to expose the products of discipline as stolen centrality",
+    "startInParagraph": 12,
+    "endInParagraph": 97,
+    "bodySha256": "d1f23192ac200e099a230ef8f7e43cd2ffe92ee609d000c4cde44e02d4c7b8a4"
+   },
+   "right": {
+    "slug": "the-left-classical-and-contemporary-and-sovereignty",
+    "title": "The Left, Classical and Contemporary, and Sovereignty",
+    "date": "Jul 2016",
+    "paragraph": 1,
+    "source": "gablog",
+    "url": "https://center.study/post/the-left-classical-and-contemporary-and-sovereignty#p-1",
+    "exact": "obedience to the imperative to expose the products of discipline as stolen centrality",
+    "startInParagraph": 199,
+    "endInParagraph": 284,
+    "bodySha256": "a530ca380d8242a5bf76ed81f66b614e421854eb46d442b82750b80480b43d32"
+   }
+  },
+  {
+   "id": "echo-dab707f11e14512a3447",
+   "words": 13,
+   "distinctiveWords": 3,
+   "left": {
+    "slug": "the-left-classical-and-contemporary-and-sovereignty",
+    "title": "The Left, Classical and Contemporary, and Sovereignty",
+    "date": "Jul 2016",
+    "paragraph": 1,
+    "source": "gablog",
+    "url": "https://center.study/post/the-left-classical-and-contemporary-and-sovereignty#p-1",
+    "exact": "obedience to the imperative to expose the products of discipline as stolen centrality",
+    "startInParagraph": 199,
+    "endInParagraph": 284,
+    "bodySha256": "a530ca380d8242a5bf76ed81f66b614e421854eb46d442b82750b80480b43d32"
+   },
+   "right": {
+    "slug": "toward-a-unified-field-theory-of-the-left",
+    "title": "Toward a Unified Field Theory of the Left",
+    "date": "Jun 2015",
+    "paragraph": 29,
+    "source": "gablog",
+    "url": "https://center.study/post/toward-a-unified-field-theory-of-the-left#p-29",
+    "exact": "obedience to the imperative to expose the products of discipline as stolen centrality",
+    "startInParagraph": 12,
+    "endInParagraph": 97,
+    "bodySha256": "bdadb92a79a3dfe948440d8a4ff036be999f0491d84c68fb83229601a47a684e"
+   }
+  },
+  {
+   "id": "echo-73f1f857d333412c4013",
+   "words": 12,
+   "distinctiveWords": 6,
+   "left": {
+    "slug": "media-as-ritual",
+    "title": "Media as Ritual",
+    "date": "Oct 04, 2022",
+    "paragraph": 1,
+    "source": "substack",
+    "url": "https://center.study/post/media-as-ritual#p-1",
+    "exact": "discussion of media](https://dennisbouvard.substack.com/p/media-as-infrastructural-translation",
+    "startInParagraph": 39,
+    "endInParagraph": 133,
+    "bodySha256": "09a3a054409f1c3fc5d02bb79edab68b760b08fa01fb4f4cc7b5d11ce4831eb8"
+   },
+   "right": {
+    "slug": "through-and-out-of-politics",
+    "title": "Through and Out of Politics",
+    "date": "Sep 03, 2022",
+    "paragraph": 9,
+    "source": "substack",
+    "url": "https://center.study/post/through-and-out-of-politics#p-9",
+    "exact": "discussion of [“media”](https://dennisbouvard.substack.com/p/media-as-infrastructural-translation",
+    "startInParagraph": 222,
+    "endInParagraph": 319,
+    "bodySha256": "068591033d51de5c865bfb05189291ea9497e8dae084c5450f3cb3e15ef4b017"
+   }
+  },
+  {
+   "id": "echo-f518bb7031f9caf68a78",
+   "words": 12,
+   "distinctiveWords": 3,
+   "left": {
+    "slug": "inscription",
+    "title": "Inscription",
+    "date": "Mar 06, 2022",
+    "paragraph": 15,
+    "source": "substack",
+    "url": "https://center.study/post/inscription#p-15",
+    "exact": "The Writing of Spirit: Soul, System, and the Roots of Language Science",
+    "startInParagraph": 130,
+    "endInParagraph": 200,
+    "bodySha256": "ac777781f515fa60ebfe9908422053ad9a7f1a5272846f808f37c61023c5d47d"
+   },
+   "right": {
+    "slug": "intelligence-and-technics",
+    "title": "Intelligence and Technics",
+    "date": "Jan 22, 2022",
+    "paragraph": 12,
+    "source": "substack",
+    "url": "https://center.study/post/intelligence-and-technics#p-12",
+    "exact": "The Writing of Spirit: Soul, System, and the Roots of Language Science",
+    "startInParagraph": 631,
+    "endInParagraph": 701,
+    "bodySha256": "0be855aabf1a81b975f41c89ae8260b7e1be12e4f471dc00be3a76384c497341"
+   }
+  },
+  {
+   "id": "echo-c35871f145b5eb4a60de",
+   "words": 12,
+   "distinctiveWords": 2,
+   "left": {
+    "slug": "esthetic-oscillations",
+    "title": "Esthetic Oscillations",
+    "date": "Dec 2018",
+    "paragraph": 1,
+    "source": "gablog",
+    "url": "https://center.study/post/esthetic-oscillations#p-1",
+    "exact": "Gans’s location of the aesthetic on the originary scene in the oscillation",
+    "startInParagraph": 186,
+    "endInParagraph": 260,
+    "bodySha256": "2b8bbe1d4f10956ebf25425556b1d855e60a082391475105dc71c4ab229941d5"
+   },
+   "right": {
+    "slug": "fict-tech-tion-archae-tecture",
+    "title": "Fict-tech-tion;  Archae-tecture",
+    "date": "Apr 29, 2021",
+    "paragraph": 16,
+    "source": "substack",
+    "url": "https://center.study/post/fict-tech-tion-archae-tecture#p-16",
+    "exact": "Gans’s location of the aesthetic on the originary scene, in the oscillation",
+    "startInParagraph": 100,
+    "endInParagraph": 175,
+    "bodySha256": "c6887bca7cd67d203aa59e0ae6930d13a32c99c945a6a0bd2a7b123b44cd67f8"
+   }
+  },
+  {
+   "id": "echo-385b1c24d7cd0530fb57",
+   "words": 11,
+   "distinctiveWords": 6,
+   "left": {
+    "slug": "the-affordances-of-god-continued",
+    "title": "The Affordances of God, Continued",
+    "date": "May 02, 2023",
+    "paragraph": 1,
+    "source": "substack",
+    "url": "https://center.study/post/the-affordances-of-god-continued#p-1",
+    "exact": "https://dennisbouvard.substack.com/p/writing-as-the-programming-of-scenes",
+    "startInParagraph": 57,
+    "endInParagraph": 130,
+    "bodySha256": "62bb1dc4fe25e6fff994e85a87b5778d5ed9adb43a0e411ed9906433aa86a9fc"
+   },
+   "right": {
+    "slug": "will-have-been-the-same-future-perfectism-or-derivatives-of-the-tributary",
+    "title": "Will Have Been the Same: Future Perfectism, or Derivatives of the Tributary",
+    "date": "Oct 14, 2022",
+    "paragraph": 4,
+    "source": "substack",
+    "url": "https://center.study/post/will-have-been-the-same-future-perfectism-or-derivatives-of-the-tributary#p-4",
+    "exact": "https://dennisbouvard.substack.com/p/writing-as-the-programming-of-scenes",
+    "startInParagraph": 695,
+    "endInParagraph": 768,
+    "bodySha256": "29646570788a05859654caf3ba56f3624f3eec18fc7ffa37059db63d87bbdb40"
+   }
+  },
+  {
+   "id": "echo-7c6104e7f509d3b6df83",
+   "words": 11,
+   "distinctiveWords": 2,
+   "left": {
+    "slug": "center-and-origin-the-name-of-the-center-and-centered-names",
+    "title": "Center and Origin: The Name-of-the-Center and Centered Names",
+    "date": "Jun 2019",
+    "paragraph": 7,
+    "source": "gablog",
+    "url": "https://center.study/post/center-and-origin-the-name-of-the-center-and-centered-names#p-7",
+    "exact": "a gap between the imperative issued and the imperative obeyed, and",
+    "startInParagraph": 16,
+    "endInParagraph": 82,
+    "bodySha256": "89bded4eae770ccec75c9e095b20db075bb5aecfaf40992b2b5a9711d610dd8f"
+   },
+   "right": {
+    "slug": "moral-ethical-governance",
+    "title": "Moral, Ethical Governance",
+    "date": "Sep 2018",
+    "paragraph": 7,
+    "source": "gablog",
+    "url": "https://center.study/post/moral-ethical-governance#p-7",
+    "exact": "a gap between the imperative issued and the imperative obeyed and",
+    "startInParagraph": 182,
+    "endInParagraph": 247,
+    "bodySha256": "a50e9912b94063ceccb3c1c7f5570f6486f84130ddea1fa9a4873406d435722d"
+   }
+  },
+  {
+   "id": "echo-9c3f95bdfb9926605a4c",
+   "words": 11,
+   "distinctiveWords": 2,
+   "left": {
+    "slug": "queering-the-normal-norming-the-queer-taking-thought-before-the-lights-go-out",
+    "title": "Queering the Normal, Norming the Queer: Taking Thought before the Lights Go Out",
+    "date": "Jun 2015",
+    "paragraph": 1,
+    "source": "gablog",
+    "url": "https://center.study/post/queering-the-normal-norming-the-queer-taking-thought-before-the-lights-go-out#p-1",
+    "exact": "What is a man? What is a woman? What is marriage",
+    "startInParagraph": 0,
+    "endInParagraph": 48,
+    "bodySha256": "d0c9cffc74c97f87ec4aef6c4451b5308e618178c2ab4411f952c52466a5ea57"
+   },
+   "right": {
+    "slug": "victimary-perfect-storm-the-five-big-lies",
+    "title": "Victimary Perfect Storm: The Five Big Lies",
+    "date": "Jul 2015",
+    "paragraph": 22,
+    "source": "gablog",
+    "url": "https://center.study/post/victimary-perfect-storm-the-five-big-lies#p-22",
+    "exact": "what is a man? What is a woman? What is marriage",
+    "startInParagraph": 307,
+    "endInParagraph": 355,
+    "bodySha256": "91403f0bb7f38cd4f012ee5aa285266cc4fd43f5c8cd20ad10bb12f13c72beb7"
+   }
+  },
+  {
+   "id": "echo-4e27351c7a682e274a60",
+   "words": 10,
+   "distinctiveWords": 5,
+   "left": {
+    "slug": "originary-grammar-as-model-for-scenic-design-intelligence",
+    "title": "Originary Grammar as Model for Scenic Design Intelligence",
+    "date": "Sep 26, 2022",
+    "paragraph": 10,
+    "source": "substack",
+    "url": "https://center.study/post/originary-grammar-as-model-for-scenic-design-intelligence#p-10",
+    "exact": "a couple of posts back](https://dennisbouvard.substack.com/p",
+    "startInParagraph": 757,
+    "endInParagraph": 817,
+    "bodySha256": "90426701b0059ba848b95fb78577bcc1c7a075436e01920587fcc6d24e383e87"
+   },
+   "right": {
+    "slug": "the-sentence-as-metric",
+    "title": "The Sentence as Metric",
+    "date": "Apr 02, 2024",
+    "paragraph": 9,
+    "source": "substack",
+    "url": "https://center.study/post/the-sentence-as-metric#p-9",
+    "exact": "a couple of posts back](https://dennisbouvard.substack.com/p",
+    "startInParagraph": 92,
+    "endInParagraph": 152,
+    "bodySha256": "e330e1fc7a0f3dea8f462efa671f9aba694f67f692c4e342bc8319109639a083"
+   }
+  },
+  {
+   "id": "echo-a3c2d80e43dfb6b12ccd",
+   "words": 10,
+   "distinctiveWords": 2,
+   "left": {
+    "slug": "flipping-the-conference",
+    "title": "Flipping the Conference",
+    "date": "May 2013",
+    "paragraph": 7,
+    "source": "gablog",
+    "url": "https://center.study/post/flipping-the-conference#p-7",
+    "exact": "definition” of the human as the species that poses a",
+    "startInParagraph": 448,
+    "endInParagraph": 500,
+    "bodySha256": "ac62e276e15769be155e97a4b00e6ece0965c8fa16c75104d3220862847dde4b"
+   },
+   "right": {
+    "slug": "revised-version-of-high-point-paper",
+    "title": "Revised version of High Point paper",
+    "date": "May 2015",
+    "paragraph": 12,
+    "source": "gablog",
+    "url": "https://center.study/post/revised-version-of-high-point-paper#p-12",
+    "exact": "definition of the human as the species that poses a",
+    "startInParagraph": 35,
+    "endInParagraph": 86,
+    "bodySha256": "34f25d79470d812249a8d17b3514c146b290442229f7a73a9e95000890b08652"
+   }
+  },
+  {
+   "id": "echo-0fee55a1d6d7090a17e5",
+   "words": 10,
+   "distinctiveWords": 2,
+   "left": {
+    "slug": "flipping-the-conference",
+    "title": "Flipping the Conference",
+    "date": "May 2013",
+    "paragraph": 7,
+    "source": "gablog",
+    "url": "https://center.study/post/flipping-the-conference#p-7",
+    "exact": "definition” of the human as the species that poses a",
+    "startInParagraph": 448,
+    "endInParagraph": 500,
+    "bodySha256": "ac62e276e15769be155e97a4b00e6ece0965c8fa16c75104d3220862847dde4b"
+   },
+   "right": {
+    "slug": "the-digitized-prefixed-being-humanization-and-rehumanaturization",
+    "title": "The Digitized, Prefixed Being: Humanization and Rehumanaturization",
+    "date": "May 2015",
+    "paragraph": 13,
+    "source": "gablog",
+    "url": "https://center.study/post/the-digitized-prefixed-being-humanization-and-rehumanaturization#p-13",
+    "exact": "definition of the human as the species that poses a",
+    "startInParagraph": 25,
+    "endInParagraph": 76,
+    "bodySha256": "5685bc230177073ee59b6d563cc410c71bfd1cc46ea066b96090199399c11160"
+   }
+  }
+ ],
+ "method": "Deterministic one-quarter sample of 7-word seeds, expanded within both canonical paragraphs; at least 10 matching tokens, including two distinct words in at most a tenth of posts. Seeds occurring over nine times are skipped. One excerpt per pair of posts, first 120 by capped length and distinctiveness. Offsets are Unicode code points within the indicated paragraph. Shared wording can reflect quotation, a repeated formula or reprinting; ordering carries no assertion of influence."
+}
