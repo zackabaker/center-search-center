@@ -1,0 +1,5349 @@
+{
+ "hardCriteria": "The candidate's exact catalogued name or declared spelling, case and separator insensitive, occurs as a whole phrase in both title and body of a strict-scope GABlog/Substack text, with no mapped mention for this concept and slug. Prior struck rows are separate. A lexical match alone does not establish an interpretive role.",
+ "gaps": [
+  {
+   "slug": "data-as-currency",
+   "title": "Data as Currency",
+   "date": "Jun 8, 2021",
+   "source": "substack",
+   "conceptId": "data-as-currency",
+   "name": "data as currency",
+   "alias": "data as currency",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 26,
+    "anchor": "p-26",
+    "startCp": 17979,
+    "endCp": 17995,
+    "literal": "data as currency",
+    "context": "ou’d want to push things to the point where all practices participate in making data as currency—helping secure the majority in some state legislature would entitle one to credits to be used in stores that "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-grammar",
+   "title": "originary grammar",
+   "date": "Mar 2009",
+   "source": "gablog",
+   "conceptId": "originary-grammar",
+   "name": "Originary Grammar",
+   "alias": "Originary Grammar",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 29,
+    "endCp": 46,
+    "literal": "originary grammar",
+    "context": "Anyone interested in what my originary grammar is doing at the moment, here is my latest post on JCRT Live"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "programming",
+   "title": "Programming",
+   "date": "Mar 13, 2023",
+   "source": "substack",
+   "conceptId": "programming",
+   "name": "programming",
+   "alias": "programming",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 123,
+    "endCp": 134,
+    "literal": "programming",
+    "context": "he part of all is the same; doing and happening are the same. This is the basic programming language, which we can articulate with connectors like “such that,” “when,” “insofar as,” etc. Before and aft"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-sufficiency-of-singularized-succession-in-perpetuity",
+   "title": "The Sufficiency of Singularized Succession in Perpetuity",
+   "date": "Nov 07, 2022",
+   "source": "substack",
+   "conceptId": "singularized-succession-in-perpetuity",
+   "name": "singularized succession in perpetuity",
+   "alias": "singularized succession in perpetuity",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 25,
+    "endCp": 62,
+    "literal": "singularized succession in perpetuity",
+    "context": "I came by the concept of singularized succession in perpetuity in trying to think through the furthest implications of the absolutist politics I wanted to give some finishe"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-right-of-the-idiom-3",
+   "title": "The Right of the Idiom, 3",
+   "date": "Jul 2010",
+   "source": "gablog",
+   "conceptId": "right-of-the-idiom",
+   "name": "right of the idiom",
+   "alias": "right of the idiom",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 27,
+    "anchor": "p-27",
+    "startCp": 18595,
+    "endCp": 18613,
+    "literal": "right of the idiom",
+    "context": "couple of paragraphs, and laying a little groundwork from really getting to the right of the idiom next time."
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-right-of-the-idiom-yet-again",
+   "title": "The Right of the Idiom, Yet Again",
+   "date": "Sep 2010",
+   "source": "gablog",
+   "conceptId": "right-of-the-idiom",
+   "name": "right of the idiom",
+   "alias": "right of the idiom",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 17,
+    "anchor": "p-17",
+    "startCp": 13834,
+    "endCp": 13852,
+    "literal": "right of the idiom",
+    "context": "olable integrity; and, to return to the starting point of my discussion of the “right of the idiom,” the integration of rights within a legal and political system presupposes the existence of writing, at leas"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "scenic-design-practices-the-transfer-translation-of-events-into-scenes",
+   "title": "Scenic Design Practices: The Transfer Translation of Events into Scenes",
+   "date": "Dec 16, 2020",
+   "source": "substack",
+   "conceptId": "scenic-design-practices",
+   "name": "scenic design practices",
+   "alias": "scenic design practices",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2904,
+    "endCp": 2927,
+    "literal": "scenic design practices",
+    "context": "ule in modernity. Styles in art, thinking and writing are equally the result of scenic design practices translating events."
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "muffled-transmission-from-the-center-substack",
+   "title": "Muffled Transmission from the Center",
+   "date": "Jan 02, 2024",
+   "source": "substack",
+   "conceptId": "the-center",
+   "name": "The Center",
+   "alias": "The Center",
+   "matchesInParagraphs": 14,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 626,
+    "endCp": 636,
+    "literal": "the center",
+    "context": "porary condition, we can then ask, compared to what? Thinking always comes from the center, and the center, as the depository of converged and abstracted discourses mediated by various chains of comma"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "on-the-use-of-the-center-margin-model-to-displace-the-left-right-model",
+   "title": "On the Use of the Center-Margin Model to Displace the Left-Right Model",
+   "date": "Jun 2018",
+   "source": "gablog",
+   "conceptId": "the-center",
+   "name": "The Center",
+   "alias": "The Center",
+   "matchesInParagraphs": 10,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 808,
+    "endCp": 818,
+    "literal": "the center",
+    "context": "ory as a series of experiments regarding what kind of figure is to be placed at the center."
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-imperative-of-the-occupant-of-the-center",
+   "title": "The Imperative of the Occupant of the Center",
+   "date": "Jun 2020",
+   "source": "gablog",
+   "conceptId": "the-center",
+   "name": "The Center",
+   "alias": "The Center",
+   "matchesInParagraphs": 10,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 67,
+    "endCp": 77,
+    "literal": "the center",
+    "context": "To my knowledge, no one has ever placed the transition of power at the center of political theory—neither as an explanatory principle distinguishing regime forms from each other, nor in n"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-center-its-affordances-and-issuances-and-time",
+   "title": "The Center, its Affordances and Issuances, and Time.",
+   "date": "Jul 13, 2022",
+   "source": "substack",
+   "conceptId": "the-center",
+   "name": "The Center",
+   "alias": "The Center",
+   "matchesInParagraphs": 9,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 668,
+    "endCp": 678,
+    "literal": "the center",
+    "context": " everything we say. The first thing we nominated for sameness was the object at the center, and the maintenance of sameness is what Gans in _The Origin of Language_ calls “linguistic presence.”"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-disciplines-the-imperative-of-the-center-the-generative-thought-experiment",
+   "title": "The Disciplines, the Imperative of the Center, the Generative Thought Experiment",
+   "date": "Jul 2018",
+   "source": "gablog",
+   "conceptId": "the-center",
+   "name": "The Center",
+   "alias": "The Center",
+   "matchesInParagraphs": 9,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 268,
+    "endCp": 278,
+    "literal": "the center",
+    "context": " practices given these names are all representations by those on the margins of the center. The study of this practice of representation is what I have been calling, on occasion, “anthropomorphics.” T"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "data-as-currency-and-the-debt-to-the-center",
+   "title": "Data as Currency and the Debt to the Center",
+   "date": "Apr 04, 2023",
+   "source": "substack",
+   "conceptId": "the-center",
+   "name": "The Center",
+   "alias": "The Center",
+   "matchesInParagraphs": 8,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 42,
+    "endCp": 52,
+    "literal": "the center",
+    "context": "Since I’m now going to speak of a debt to the center, one extending from the originary event to the latest Quantitative Easing of the Fed, the question of data as"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "hyperstitching-the-soliciting-of-the-center-and-the-prolonging-of-the-imperative",
+   "title": "Hyperstitching the Soliciting of the Center and the Prolonging of the Imperative",
+   "date": "Jun 15, 2026",
+   "source": "substack",
+   "conceptId": "the-center",
+   "name": "The Center",
+   "alias": "The Center",
+   "matchesInParagraphs": 8,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 178,
+    "endCp": 188,
+    "literal": "the center",
+    "context": "e terms of center study means the articulation of succession, the soliciting of the center and the prolonging of the imperative. Succession has served as the center of thinking about sovereignty, unit"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "disciplinarity-and-the-center",
+   "title": "Disciplinarity and the Center",
+   "date": "May 13, 2022",
+   "source": "substack",
+   "conceptId": "the-center",
+   "name": "The Center",
+   "alias": "The Center",
+   "matchesInParagraphs": 7,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 492,
+    "endCp": 502,
+    "literal": "the center",
+    "context": "chnological scenes, to which pretty much all of our contemporary struggles over the center can be traced. In many ways, we already have a society of the disciplines, and the juridical has been signifi"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-same-sample",
+   "title": "The Same Sample",
+   "date": "Jul 23, 2021",
+   "source": "substack",
+   "conceptId": "the-same",
+   "name": "the same",
+   "alias": "the same",
+   "matchesInParagraphs": 7,
+   "firstOccurrence": {
+    "paragraph": 7,
+    "anchor": "p-7",
+    "startCp": 4472,
+    "endCp": 4480,
+    "literal": "the same",
+    "context": "scientific idioms and would translate the miraculousness of the utterance into “the same sample.” All utterances are samples, of course, but all samples are also utterances, insofar as we can only i"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "tagging-and-tracking-the-human",
+   "title": "Tagging and Tracking the Human",
+   "date": "Aug 14, 2025",
+   "source": "substack",
+   "conceptId": "the-human",
+   "name": "the human",
+   "alias": "the human",
+   "matchesInParagraphs": 6,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2781,
+    "endCp": 2790,
+    "literal": "the human",
+    "context": "e critique of humanism is that it is a vehicle and declaration of secularism—if the human is the center, or the measure, then God has been removed from the picture—and various political claims made f"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "debt-and-the-stack",
+   "title": "Debt and the Stack",
+   "date": "Apr 25, 2024",
+   "source": "substack",
+   "conceptId": "the-stack",
+   "name": "the Stack",
+   "alias": "the Stack",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 11,
+    "anchor": "p-11",
+    "startCp": 7378,
+    "endCp": 7387,
+    "literal": "the stack",
+    "context": "Modern technology, or the stack of scenes, where divisions of labor can be replicated and replaced by automated machinery, is born (such is t"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "singularized-succession-in-perpetuity",
+   "title": "Singularized Succession in Perpetuity",
+   "date": "Mar 09, 2024",
+   "source": "substack",
+   "conceptId": "singularized-succession",
+   "name": "singularized succession",
+   "alias": "singularized succession",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 83,
+    "endCp": 106,
+    "literal": "singularized-succession",
+    "context": "k to this concept (see <https://dennisbouvard.substack.com/p/the-sufficiency-of-singularized-succession>) in the light of recent thinking on debt and the center and their implications for thinking futurity. Origin"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-sufficiency-of-singularized-succession-in-perpetuity",
+   "title": "The Sufficiency of Singularized Succession in Perpetuity",
+   "date": "Nov 07, 2022",
+   "source": "substack",
+   "conceptId": "singularized-succession",
+   "name": "singularized succession",
+   "alias": "singularized succession",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 25,
+    "endCp": 48,
+    "literal": "singularized succession",
+    "context": "I came by the concept of singularized succession in perpetuity in trying to think through the furthest implications of the absolutist politics I wanted to giv"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "blockchaining-the-center",
+   "title": "Blockchaining the Center",
+   "date": "Oct 18, 2024",
+   "source": "substack",
+   "conceptId": "the-center",
+   "name": "The Center",
+   "alias": "The Center",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 3316,
+    "endCp": 3326,
+    "literal": "the center",
+    "context": "bts and dean of succession; the juridical; and the disciplines. The occupant of the center needs intelligence to make decisions on succession, and so the more questionable and arbitrary those decision"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "victimary-statements-statements-of-the-center",
+   "title": "Victimary Statements; Statements of the Center",
+   "date": "Oct 2007",
+   "source": "gablog",
+   "conceptId": "the-center",
+   "name": "The Center",
+   "alias": "The Center",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 5,
+    "anchor": "p-5",
+    "startCp": 2989,
+    "endCp": 2999,
+    "literal": "the center",
+    "context": "een more or less healthy declarative forms, between victimary ones and those of the center. Would more directly political and substantive declaratives like, say, “Capitalism is exploitation” and “Amer"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "literature-as-para-data-and-intelligence-exchange-with-the-center",
+   "title": "Literature as Para-Data and Intelligence Exchange with the Center",
+   "date": "Aug 24, 2022",
+   "source": "substack",
+   "conceptId": "the-center",
+   "name": "The Center",
+   "alias": "The Center",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 112,
+    "endCp": 122,
+    "literal": "the center",
+    "context": "revelation: scenes should be designed so as to maximize information coming from the center, which is to say anomalies generated by the selvings across those scenes. We create fields of likenesses, as "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-same-sentence",
+   "title": "The Same Sentence",
+   "date": "May 09, 2024",
+   "source": "substack",
+   "conceptId": "the-same",
+   "name": "the same",
+   "alias": "the same",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 6,
+    "anchor": "p-6",
+    "startCp": 3657,
+    "endCp": 3665,
+    "literal": "the same",
+    "context": "nd I’ve hypothesized in recent posts would also involve a process of continuing the same sentence, which has, after all, been initiated to institute that very dialectic. There is a single command to"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "beginnings-in-the-middle-presence-and-the-infinitesimal",
+   "title": "Beginnings in the Middle: Presence and the Infinitesimal",
+   "date": "Aug 2009",
+   "source": "gablog",
+   "conceptId": "the-middle",
+   "name": "the middle",
+   "alias": "the middle",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 7,
+    "anchor": "p-7",
+    "startCp": 4266,
+    "endCp": 4276,
+    "literal": "the middle",
+    "context": "The third, disciplinary, scene, then, has its beginning in the middle of the old scene, its middle on the boundary between the end of the old and the beginning of the new scene, a"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "notes-on-governance-and-center-study-politics",
+   "title": "Notes on Governance and Center Study Politics",
+   "date": "Sep 13, 2025",
+   "source": "substack",
+   "conceptId": "center-study",
+   "name": "Center Study",
+   "alias": "Center Study",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 5,
+    "anchor": "p-5",
+    "startCp": 3203,
+    "endCp": 3215,
+    "literal": "Center study",
+    "context": "f the outside spread and the emergence of the outside option can never be zero. Center study implies what I think is a unique politics: placing all the bets on a center or prospective or type of pointma"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "on-the-use-of-the-center-margin-model-to-displace-the-left-right-model",
+   "title": "On the Use of the Center-Margin Model to Displace the Left-Right Model",
+   "date": "Jun 2018",
+   "source": "gablog",
+   "conceptId": "the-left",
+   "name": "the Left",
+   "alias": "the Left",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 7,
+    "anchor": "p-7",
+    "startCp": 4759,
+    "endCp": 4767,
+    "literal": "the left",
+    "context": "dard right wing politics in the US, for example, which is set upon showing that the left is comprised of the “real” racists, misogynists, fascists, etc., is a replication of the same assumption. The"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "reflections-on-political-economy-from-firstness-to-thirdness",
+   "title": "Reflections on Political Economy from Firstness to Thirdness",
+   "date": "Nov 2009",
+   "source": "gablog",
+   "conceptId": "political-economy",
+   "name": "political economy",
+   "alias": "political economy",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 14,
+    "anchor": "p-14",
+    "startCp": 9471,
+    "endCp": 9488,
+    "literal": "political economy",
+    "context": "the acceleration of the law of diminishing terms in the financial sector of the political economy of the welfare/regulatory state feeds upon and encourages addictions lower down the food chain, as otherwise "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-thing-that-it-is-toward-a-curriculum-for-the-officer-class",
+   "title": "The Thing That It Is: Toward a Curriculum for the Officer Class",
+   "date": "Jan 3, 2025",
+   "source": "substack",
+   "conceptId": "officer-class",
+   "name": "officer class",
+   "alias": "officer class",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 118,
+    "endCp": 131,
+    "literal": "Officer Class",
+    "context": "in preceding posts and outline the program of a prospective Academy for the New Officer Class. I will reject liberal concepts like “disinterestedness” and “neutrality,” but without presupposing that, eve"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "thirdness-and-the-same-sentence",
+   "title": "Thirdness and the Same Sentence",
+   "date": "Jun 14, 2024",
+   "source": "substack",
+   "conceptId": "the-same",
+   "name": "the same",
+   "alias": "the same",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 10,
+    "anchor": "p-10",
+    "startCp": 6332,
+    "endCp": 6340,
+    "literal": "the same",
+    "context": "What I am describing here is a way of continuing the same sentence and providing the continual check that it is the same sentence; it is also a way of returning to the"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "toward-a-curriculum-for-the-new-officer-class-academy",
+   "title": "Toward a Curriculum for the New Officer Class Academy",
+   "date": "Mar 4, 2025",
+   "source": "substack",
+   "conceptId": "officer-class",
+   "name": "officer class",
+   "alias": "officer class",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 11,
+    "anchor": "p-11",
+    "startCp": 7371,
+    "endCp": 7384,
+    "literal": "Officer Class",
+    "context": "And so the curriculum of the proposed New Officer Class Academy is comprised of all of the documents tracing the various histories of the juridical order as inquirie"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "a-brief-addendum-to-the-mistake-of-liberal-democracy",
+   "title": "A Brief Addendum to “The Mistake of Liberal Democracy”",
+   "date": "Mar 2010",
+   "source": "gablog",
+   "conceptId": "liberal-democracy",
+   "name": "liberal democracy",
+   "alias": "liberal democracy",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 162,
+    "endCp": 179,
+    "literal": "Liberal Democracy",
+    "context": "mplete the articulation of liberty and equality I argued for in “The Mistake of Liberal Democracy,” and clarify the implications of their severing by liberal democracy. An obvious question regarding my claim"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "liberal-ga-reactionary-ga",
+   "title": "Liberal GA, Reactionary GA",
+   "date": "Aug 2016",
+   "source": "gablog",
+   "conceptId": "liberal-ga",
+   "name": "liberal GA",
+   "alias": "liberal GA",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 5,
+    "anchor": "p-5",
+    "startCp": 3275,
+    "endCp": 3285,
+    "literal": "liberal GA",
+    "context": "imes: the relation between “producer’s desire” and “consumer’s satisfaction.” A liberal GA sees a linear progression from the Judaic monotheistic revelation, on the one hand, and the invention of Gree"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "ostensive-imperative-generativity-and-scenic-design-practices",
+   "title": "Ostensive-Imperative Generativity and Scenic Design Practices",
+   "date": "Feb 25, 2021",
+   "source": "substack",
+   "conceptId": "scenic-design",
+   "name": "Scenic Design",
+   "alias": "Scenic Design",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 13,
+    "anchor": "p-13",
+    "startCp": 8400,
+    "endCp": 8413,
+    "literal": "scenic design",
+    "context": "which further imperatives can be elicited within a scene separate from imperial scenic design. It may have been necessary for liberalism to shatter the center and make explicit the struggle over distribu"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "queering-the-normal-norming-the-queer-taking-thought-before-the-lights-go-out",
+   "title": "Queering the Normal, Norming the Queer: Taking Thought before the Lights Go Out",
+   "date": "Jun 2015",
+   "source": "gablog",
+   "conceptId": "the-normal",
+   "name": "the normal",
+   "alias": "the normal",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 25,
+    "anchor": "p-25",
+    "startCp": 17209,
+    "endCp": 17220,
+    "literal": "the “normal",
+    "context": "What has been taken to be the “normal” way of “acquiring” children must be given no “privileges” over any other way of “acquiring” them, which mean"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "some-thoughts-on-the-democrats-victory-on-health-care-with-obama-s-intifada-agai",
+   "title": "Some thoughts on the Democrats’ victory on health care (with Obama’s intifada against Israel in mind as well)",
+   "date": "Mar 2010",
+   "source": "gablog",
+   "conceptId": "health-care",
+   "name": "health care",
+   "alias": "health care",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 6,
+    "anchor": "p-6",
+    "startCp": 2290,
+    "endCp": 2301,
+    "literal": "health care",
+    "context": "ncreasingly laser-like in its focus on this catastrophe. Despite the claim that health care bills “can’t” be repealed, the claim is obviously false—this is a hybrid, confused, maybe impossible law to i"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-grammar-of-the-political-economy-of-media",
+   "title": "The Grammar of the Political Economy of Media",
+   "date": "Jan 2010",
+   "source": "gablog",
+   "conceptId": "political-economy",
+   "name": "political economy",
+   "alias": "political economy",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 15,
+    "anchor": "p-15",
+    "startCp": 10318,
+    "endCp": 10335,
+    "literal": "political economy",
+    "context": "In the political economy of signs, then, we would perhaps look for which entrepreneurs can conquer territory within the division of la"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-political-economy-of-freedom-and-sovereignty",
+   "title": "The Political Economy of Freedom and Sovereignty",
+   "date": "Oct 2009",
+   "source": "gablog",
+   "conceptId": "political-economy",
+   "name": "political economy",
+   "alias": "political economy",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 9,
+    "anchor": "p-9",
+    "startCp": 5590,
+    "endCp": 5607,
+    "literal": "political economy",
+    "context": "So, an originary political economy would study the intersection of freedom and sovereignty in the way each of us articulates the imperatives sen"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-scene-is-the-same",
+   "title": "The Scene is the Same",
+   "date": "Jul 03, 2023",
+   "source": "substack",
+   "conceptId": "the-same",
+   "name": "the same",
+   "alias": "the same",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 641,
+    "endCp": 649,
+    "literal": "the same",
+    "context": "But the same question could be raised regarding this new scene of confirmation, which would therefore need a new confirmat"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "language-the-deepest-and-most-reliable-tradition",
+   "title": "Language, the Deepest and Most Reliable Tradition",
+   "date": "Jan 2017",
+   "source": "gablog",
+   "conceptId": "language",
+   "name": "language",
+   "alias": "language",
+   "matchesInParagraphs": 16,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 0,
+    "endCp": 8,
+    "literal": "Language",
+    "context": "Language is the best example of how, in Michael Polanyi’s words, “we know more than we can say.” Most of our linguisti"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-hypothesis-as-shared-source-and-target",
+   "title": "Originary Hypothesis as Shared Source and Target",
+   "date": "Dec 29, 2021",
+   "source": "substack",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 16,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 102,
+    "endCp": 111,
+    "literal": "originary",
+    "context": "hink about the political future is to figure out the various paths by which the originary hypothesis would be the unquestioned common sense of a new global order. “Representation is the deferral of v"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-political-infrastructure-of-judaism-the-inscription-of-the-reality-and-vanit",
+   "title": "The Political Infrastructure of Judaism: The Inscription of the Reality and Vanity of Empire",
+   "date": "Jul 19, 2024",
+   "source": "substack",
+   "conceptId": "empire",
+   "name": "empire",
+   "alias": "empire",
+   "matchesInParagraphs": 16,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 599,
+    "endCp": 605,
+    "literal": "empire",
+    "context": " discussion—questions I consider far downstream of Judaism’s unique relation to empire. I still maintain the position articulated in Anthropomorphics and quite a bit prior to that that we need to "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "transposing-the-scene",
+   "title": "Transposing the Scene",
+   "date": "Aug 2020",
+   "source": "gablog",
+   "conceptId": "scene",
+   "name": "Scene",
+   "alias": "Scene",
+   "matchesInParagraphs": 15,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 84,
+    "endCp": 89,
+    "literal": "Scene",
+    "context": " be coming back here to issues addressed in a post from April 9, 2019, “The Big Scene is the Anthropological Basis of Anarchist Ontology,” and which I can now place in the context of the conversi"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-hypothesis-as-mobius-strip",
+   "title": "Originary Hypothesis as Mobius Strip",
+   "date": "Oct 24, 2021",
+   "source": "substack",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 14,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 4,
+    "endCp": 13,
+    "literal": "originary",
+    "context": "The originary hypothesis repels the kind of initiatory revelatory “download” that is nevertheless the only way of understan"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "addressing-an-objection-to-the-originary-hypthesis",
+   "title": "Addressing an Objection to the Originary Hypthesis",
+   "date": "Oct 15, 2025",
+   "source": "substack",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 13,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 198,
+    "endCp": 207,
+    "literal": "originary",
+    "context": "ontal synthesis and the origins of the human,” which includes a critique of the originary hypothesis which should be addressed. I think the best way to approach it is to quote fairly extensively and "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "composition-pedagogy",
+   "title": "Composition Pedagogy",
+   "date": "Mar 2008",
+   "source": "gablog",
+   "conceptId": "composition",
+   "name": "composition",
+   "alias": "composition",
+   "matchesInParagraphs": 13,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 150,
+    "endCp": 161,
+    "literal": "Composition",
+    "context": "nglish Association Conference on Thursday in one of my academic “specialities,” Composition Pedagogy:"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "popular-culture",
+   "title": "Popular Culture",
+   "date": "Sep 2009",
+   "source": "gablog",
+   "conceptId": "culture",
+   "name": "Culture",
+   "alias": "Culture",
+   "matchesInParagraphs": 13,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 55,
+    "endCp": 62,
+    "literal": "culture",
+    "context": "I take Eric Gans’ distinction between popular and high culture as axiomatic: in popular culture, the audience identifies with the lynch mob, while in high culture they iden"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-big-scene-is-the-anthropological-basis-of-anarchist-ontology-gablog",
+   "title": "The Big Scene is the Anthropological Basis of Anarchist Ontology",
+   "date": "Apr 2019",
+   "source": "gablog",
+   "conceptId": "scene",
+   "name": "Scene",
+   "alias": "Scene",
+   "matchesInParagraphs": 13,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 177,
+    "endCp": 182,
+    "literal": "scene",
+    "context": " the response in the late middle ages in the West was to retrieve the originary scene. Going back to the scene is the only response to any social crisis: if the existing institutions and the tota"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-hypothesis-as-shared-source-and-target",
+   "title": "Originary Hypothesis as Shared Source and Target",
+   "date": "Dec 29, 2021",
+   "source": "substack",
+   "conceptId": "hypothesis",
+   "name": "hypothesis",
+   "alias": "hypothesis",
+   "matchesInParagraphs": 12,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 112,
+    "endCp": 122,
+    "literal": "hypothesis",
+    "context": " the political future is to figure out the various paths by which the originary hypothesis would be the unquestioned common sense of a new global order. “Representation is the deferral of violence” wo"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "partitioning-and-parceling-the-imperative",
+   "title": "Partitioning and Parceling the Imperative",
+   "date": "Dec 23, 2023",
+   "source": "substack",
+   "conceptId": "imperative",
+   "name": "Imperative",
+   "alias": "Imperative",
+   "matchesInParagraphs": 12,
+   "firstOccurrence": {
+    "paragraph": 3,
+    "anchor": "p-3",
+    "startCp": 1811,
+    "endCp": 1821,
+    "literal": "imperative",
+    "context": "but it is also the case that the debt to the center always takes the form of an imperative issued by the center and, in fact, the broadest of imperatives, the imperative to respect and protect the ori"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "perfecting-the-imperative-and-imperative-exchange-originary-fintech",
+   "title": "Perfecting the Imperative and Imperative Exchange: Originary FinTech",
+   "date": "Mar 31, 2026",
+   "source": "substack",
+   "conceptId": "imperative",
+   "name": "Imperative",
+   "alias": "Imperative",
+   "matchesInParagraphs": 12,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 34,
+    "endCp": 44,
+    "literal": "imperative",
+    "context": "I have been using “perfecting the imperative” as an idiom for technology for a while now and have started to pursue it further in some recent posts, in pa"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "scene-stacking",
+   "title": "Scene Stacking",
+   "date": "May 25, 2023",
+   "source": "substack",
+   "conceptId": "scene",
+   "name": "Scene",
+   "alias": "Scene",
+   "matchesInParagraphs": 12,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 1070,
+    "endCp": 1075,
+    "literal": "scene",
+    "context": "ved indebtedness to the Other. I know that all human interactions derive from a scene that can be dissected with such analytical precision as to evaporate all idealisms while at the same time kno"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-model-of-data",
+   "title": "The Model of Data",
+   "date": "Aug 2020",
+   "source": "gablog",
+   "conceptId": "model",
+   "name": "model",
+   "alias": "model",
+   "matchesInParagraphs": 12,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 91,
+    "endCp": 96,
+    "literal": "model",
+    "context": "t post on self-appification , I proposed that algorithmic inquiry begins with a model event on one side, and actual events on the other side, with the subsequent inquiry identifying markers of th"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-political-infrastructure-of-judaism-the-inscription-of-the-reality-and-vanit",
+   "title": "The Political Infrastructure of Judaism: The Inscription of the Reality and Vanity of Empire",
+   "date": "Jul 19, 2024",
+   "source": "substack",
+   "conceptId": "judaism",
+   "name": "Judaism",
+   "alias": "Judaism",
+   "matchesInParagraphs": 12,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 56,
+    "endCp": 63,
+    "literal": "Judaism",
+    "context": "This post is a further development of my Cybernetics of Judaism , and drawing out further implications of the hypothesis of J udaism as the longest, most convoluted, revised"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "digital-civilization-slouching-from-silicon-valley-to-be-born",
+   "title": "Digital Civilization, Slouching from Silicon Valley to be Born",
+   "date": "Apr 2015",
+   "source": "gablog",
+   "conceptId": "digital",
+   "name": "digital",
+   "alias": "digital",
+   "matchesInParagraphs": 11,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2096,
+    "endCp": 2103,
+    "literal": "digital",
+    "context": "We could see digital civilization as a qualitative shift in our relations to ostensivity. Vast swathes of social interaction that,"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "hostage-taking",
+   "title": "Hostage Taking",
+   "date": "Oct 10, 2023",
+   "source": "substack",
+   "conceptId": "hostage",
+   "name": "hostage",
+   "alias": "hostage",
+   "matchesInParagraphs": 11,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 187,
+    "endCp": 194,
+    "literal": "hostage",
+    "context": " the Hamas massacres would be to set a precedent for abolishing the politics of hostage taking. This would mean refusing both to be morally blackmailed by harm its policies do to Gazan civilians an"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "self-evidency",
+   "title": "Self-Evidency",
+   "date": "Oct 2010",
+   "source": "gablog",
+   "conceptId": "self",
+   "name": "self",
+   "alias": "self",
+   "matchesInParagraphs": 11,
+   "firstOccurrence": {
+    "paragraph": 6,
+    "anchor": "p-6",
+    "startCp": 4044,
+    "endCp": 4048,
+    "literal": "self",
+    "context": "ly in Descartes, but Locke’s empiricism is ultimately no less corrosive of such self-evidency, as Hume revealed and Reid so forcefully demonstrated."
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-political-infrastructure-of-judaism-the-inscription-of-the-reality-and-vanit",
+   "title": "The Political Infrastructure of Judaism: The Inscription of the Reality and Vanity of Empire",
+   "date": "Jul 19, 2024",
+   "source": "substack",
+   "conceptId": "reality",
+   "name": "reality",
+   "alias": "reality",
+   "matchesInParagraphs": 11,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2702,
+    "endCp": 2709,
+    "literal": "reality",
+    "context": "eems to me specific about the Jews within this constellation. Acknowledging the reality of empire probably doesn’t seem very exceptional—who doesn’t? Anyone, I would say, who grounds political legi"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "all-you-need-is-language",
+   "title": "All You Need Is Language",
+   "date": "Apr 17, 2025",
+   "source": "substack",
+   "conceptId": "language",
+   "name": "language",
+   "alias": "language",
+   "matchesInParagraphs": 10,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 164,
+    "endCp": 172,
+    "literal": "language",
+    "context": "ean, what allows us to reject nihilism, etc., I always fall back on the answer: language. Language is literally meaning, and if you think you can say there is no meaning that just means that languag"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "composition-pedagogy",
+   "title": "Composition Pedagogy",
+   "date": "Mar 2008",
+   "source": "gablog",
+   "conceptId": "pedagogy",
+   "name": "pedagogy",
+   "alias": "pedagogy",
+   "matchesInParagraphs": 10,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 162,
+    "endCp": 170,
+    "literal": "Pedagogy",
+    "context": "iation Conference on Thursday in one of my academic “specialities,” Composition Pedagogy:"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "exhaustive-imitation",
+   "title": "Exhaustive Imitation",
+   "date": "Oct 27, 2023",
+   "source": "substack",
+   "conceptId": "imitation",
+   "name": "imitation",
+   "alias": "imitation",
+   "matchesInParagraphs": 10,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 74,
+    "endCp": 83,
+    "literal": "imitation",
+    "context": "Working consistently with mimetic theory would assume everything we do is imitation and should therefore be described in those terms, or in terms that could readily be converted into mimetic on"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "sacral-kingship-and-after-preliminary-reflections",
+   "title": "Sacral Kingship and After: Preliminary Reflections",
+   "date": "Jun 2017",
+   "source": "gablog",
+   "conceptId": "kingship",
+   "name": "kingship",
+   "alias": "kingship",
+   "matchesInParagraphs": 10,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 7,
+    "endCp": 15,
+    "literal": "kingship",
+    "context": "Sacral kingship is the political commonsense of humankind, according to historian Francis Oakley. In his Kingship: The Politi"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-contingency-of-the-hypothesis",
+   "title": "The Contingency of the Hypothesis",
+   "date": "Sep 13, 2023",
+   "source": "substack",
+   "conceptId": "hypothesis",
+   "name": "hypothesis",
+   "alias": "hypothesis",
+   "matchesInParagraphs": 10,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 355,
+    "endCp": 365,
+    "literal": "hypothesis",
+    "context": "age origin in particular, that takes some time to address Eric Gans’s originary hypothesis. The book ultimately fleshes out and extends Girard’s idea that the remains of the victim of the lynching cau"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-originary-hypothesis-in-itself",
+   "title": "The Originary Hypothesis in Itself",
+   "date": "Jun 17, 2021",
+   "source": "substack",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 10,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 89,
+    "endCp": 98,
+    "literal": "originary",
+    "context": " to take a break from my regular programming (designing a totalizing version of originary thinking that can indelibly embed itself in the culture; more specifically, continuing the discussion of data"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "within-language",
+   "title": "Within Language",
+   "date": "Mar 2018",
+   "source": "gablog",
+   "conceptId": "language",
+   "name": "language",
+   "alias": "language",
+   "matchesInParagraphs": 10,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 991,
+    "endCp": 999,
+    "literal": "language",
+    "context": "The fish and water analogy can work here: we are so much within language, moving in it, “breathing” it, certainly thinking in it, that we don’t even notice it. Language is transparen"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "bio-politics",
+   "title": "Bio-Politics",
+   "date": "Feb 2015",
+   "source": "gablog",
+   "conceptId": "politics",
+   "name": "Politics",
+   "alias": "Politics",
+   "matchesInParagraphs": 9,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 264,
+    "endCp": 272,
+    "literal": "politics",
+    "context": "in the production of the population from birth (and even before) on up—when all politics becomes concerned with the health of the population, considered as a source of wealth. Foucault’s The Birth o"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "central-power-and-the-originary-configuration",
+   "title": "Central Power and the Originary Configuration",
+   "date": "Oct 2016",
+   "source": "gablog",
+   "conceptId": "power",
+   "name": "Power",
+   "alias": "Power",
+   "matchesInParagraphs": 9,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 582,
+    "endCp": 587,
+    "literal": "power",
+    "context": "new ideas are promoted by secessionist powers in their exploitation of unsecure power and as part of their own struggle to resecure power on their own terms."
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "cognition-as-originary-memory",
+   "title": "Cognition as Originary Memory",
+   "date": "Jun 2017",
+   "source": "gablog",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 9,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 163,
+    "endCp": 172,
+    "literal": "Originary",
+    "context": "Cognition as Originary Memory"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "language-the-ultimate-source-and-analysis-of-data",
+   "title": "Language, the Ultimate Source and Analysis of Data",
+   "date": "Jan 09, 2022",
+   "source": "substack",
+   "conceptId": "language",
+   "name": "language",
+   "alias": "language",
+   "matchesInParagraphs": 9,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2421,
+    "endCp": 2429,
+    "literal": "language",
+    "context": "hat can only be mastered on the scenes, which is to say you engage in perpetual language learning and facilitate the same for anyone who might be downstream of your utterances."
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-memory-and-delight",
+   "title": "Originary Memory and Delight",
+   "date": "Jun 2015",
+   "source": "gablog",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 9,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2126,
+    "endCp": 2135,
+    "literal": "originary",
+    "context": " seem to me selective ways, but the more important question is whether, from an originary perspective, we have any reason to dispute his claims; and, following up on that question, would it make any "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "perfecting-the-imperative-and-imperative-exchange-originary-fintech",
+   "title": "Perfecting the Imperative and Imperative Exchange: Originary FinTech",
+   "date": "Mar 31, 2026",
+   "source": "substack",
+   "conceptId": "exchange",
+   "name": "exchange",
+   "alias": "exchange",
+   "matchesInParagraphs": 9,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 207,
+    "endCp": 215,
+    "literal": "exchange",
+    "context": "in some recent posts, in part by refining it through the concept of “imperative exchange.” Imperative exchange is an extremely important concept for center study, as it, along with the ostensive-imp"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "presence-and-intention-in-sampling-as-currency",
+   "title": "Presence and Intention in Sampling as Currency",
+   "date": "Aug 03, 2023",
+   "source": "substack",
+   "conceptId": "currency",
+   "name": "currency",
+   "alias": "currency",
+   "matchesInParagraphs": 9,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 33,
+    "endCp": 41,
+    "literal": "currency",
+    "context": "Idioms as samples and samples as currency: that’s the marker I’m going to lay down here. Currency can certainly be organized around bets on the future:"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-originary-hypothesis-in-itself",
+   "title": "The Originary Hypothesis in Itself",
+   "date": "Jun 17, 2021",
+   "source": "substack",
+   "conceptId": "hypothesis",
+   "name": "hypothesis",
+   "alias": "hypothesis",
+   "matchesInParagraphs": 9,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 490,
+    "endCp": 500,
+    "literal": "hypothesis",
+    "context": " noticed that, with perhaps a few exceptions, not a one has taken the originary hypothesis as the basis of a self-contained “research project”—one that would engage other discourses and findings, but "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-prospects-of-the-hypothesis",
+   "title": "The Prospects of the Hypothesis",
+   "date": "Jun 25, 2021",
+   "source": "substack",
+   "conceptId": "hypothesis",
+   "name": "hypothesis",
+   "alias": "hypothesis",
+   "matchesInParagraphs": 9,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 103,
+    "endCp": 113,
+    "literal": "hypothesis",
+    "context": "cused on what might be entailed by acceptance of or resistance to the originary hypothesis; I’ll follow up on that now with the more blatantly marketing question, what can the originary hypothesis _do"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-rights-of-the-anyown-1-a-politics-of-redemption",
+   "title": "The Rights of the Anyown 1: A Politics of Redemption",
+   "date": "Nov 2010",
+   "source": "gablog",
+   "conceptId": "politics",
+   "name": "Politics",
+   "alias": "Politics",
+   "matchesInParagraphs": 9,
+   "firstOccurrence": {
+    "paragraph": 3,
+    "anchor": "p-3",
+    "startCp": 1778,
+    "endCp": 1786,
+    "literal": "politics",
+    "context": "efense, might be performed just as well, or better, by private enterprises. Any politics that seeks to chip away at the welfare state, first of all its excesses and most unsustainable elements, but "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-scene-on-which-you-find-yourself",
+   "title": "The Scene On Which You Find Yourself",
+   "date": "Dec 20, 2022",
+   "source": "substack",
+   "conceptId": "scene",
+   "name": "Scene",
+   "alias": "Scene",
+   "matchesInParagraphs": 9,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 63,
+    "endCp": 68,
+    "literal": "scene",
+    "context": "There is no inquiry that can’t be reduced to an utterance on a scene. The more you singularize the utterance the more you fill out the scene and filling out the scene evokes and "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "writing-as-technics",
+   "title": "Writing as Technics",
+   "date": "Apr 10, 2021",
+   "source": "substack",
+   "conceptId": "writing",
+   "name": "writing",
+   "alias": "writing",
+   "matchesInParagraphs": 9,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 308,
+    "endCp": 315,
+    "literal": "writing",
+    "context": "andias.” It’s not too much of a stretch to derive from this that the purpose of writing is to speak through inanimate objects. And the purpose of speaking through inanimate objects is to speak to e"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "data-exchange",
+   "title": "Data Exchange",
+   "date": "Sep 23, 2023",
+   "source": "substack",
+   "conceptId": "data",
+   "name": "data",
+   "alias": "data",
+   "matchesInParagraphs": 8,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 190,
+    "endCp": 194,
+    "literal": "data",
+    "context": "y constrained and purposeful, they will in effect be replaced. Money is already data, insofar as it provides us with information regarding relations of dependency and the capacity to mobilize re"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "digital-civilization-slouching-from-silicon-valley-to-be-born",
+   "title": "Digital Civilization, Slouching from Silicon Valley to be Born",
+   "date": "Apr 2015",
+   "source": "gablog",
+   "conceptId": "civilization",
+   "name": "civilization",
+   "alias": "civilization",
+   "matchesInParagraphs": 8,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2104,
+    "endCp": 2116,
+    "literal": "civilization",
+    "context": "We could see digital civilization as a qualitative shift in our relations to ostensivity. Vast swathes of social interaction that, within livin"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "idiomatic-intelligence-as-register",
+   "title": "Idiomatic Intelligence as Register",
+   "date": "Nov 17, 2022",
+   "source": "substack",
+   "conceptId": "intelligence",
+   "name": "intelligence",
+   "alias": "intelligence",
+   "matchesInParagraphs": 8,
+   "firstOccurrence": {
+    "paragraph": 8,
+    "anchor": "p-8",
+    "startCp": 5538,
+    "endCp": 5550,
+    "literal": "intelligence",
+    "context": "o capacities at the disposal of some state-capital project. In the process, the intelligence of the state, i.e., its spies, operations but also the need to take in as much information as possible, to ha"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "mimetic-culture-liminal-culture",
+   "title": "Mimetic Culture, Liminal Culture",
+   "date": "Apr 2014",
+   "source": "gablog",
+   "conceptId": "culture",
+   "name": "Culture",
+   "alias": "Culture",
+   "matchesInParagraphs": 8,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 473,
+    "endCp": 480,
+    "literal": "culture",
+    "context": "“axial age” moral innovations upward took place during the period of manuscript culture, where writing (and alphabetic writing, in particular, at least in the West) had been invented and was in use"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "more-problems-in-the-concept-of-imitation",
+   "title": "More problems in the concept of imitation",
+   "date": "Dec 2009",
+   "source": "gablog",
+   "conceptId": "imitation",
+   "name": "imitation",
+   "alias": "imitation",
+   "matchesInParagraphs": 8,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 231,
+    "endCp": 240,
+    "literal": "imitation",
+    "context": "hing a coconut with a stone and you are told by that to “do this.” This kind of imitation of individual moves would lead to local rather than cataclysmic conflicts."
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-grammar-as-model-for-scenic-design-intelligence",
+   "title": "Originary Grammar as Model for Scenic Design Intelligence",
+   "date": "Sep 26, 2022",
+   "source": "substack",
+   "conceptId": "intelligence",
+   "name": "intelligence",
+   "alias": "intelligence",
+   "matchesInParagraphs": 8,
+   "firstOccurrence": {
+    "paragraph": 7,
+    "anchor": "p-7",
+    "startCp": 5089,
+    "endCp": 5101,
+    "literal": "intelligence",
+    "context": "All we have is ourselves as ongoing intelligence operations taking in, sifting through, shaping and giving off data as it is distributed and weighed by the al"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "presence-and-intention-in-sampling-as-currency",
+   "title": "Presence and Intention in Sampling as Currency",
+   "date": "Aug 03, 2023",
+   "source": "substack",
+   "conceptId": "presence",
+   "name": "presence",
+   "alias": "presence",
+   "matchesInParagraphs": 8,
+   "firstOccurrence": {
+    "paragraph": 3,
+    "anchor": "p-3",
+    "startCp": 1678,
+    "endCp": 1686,
+    "literal": "presence",
+    "context": "e originary scene that is simultaneously an affirmation of its sameness, of its presence as a sample from this scene and as this scene as sample. This means we’re directly working on language as the"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "scenic-design-practices",
+   "title": "Scenic Design Practices",
+   "date": "Oct 2020",
+   "source": "gablog",
+   "conceptId": "design",
+   "name": "design",
+   "alias": "design",
+   "matchesInParagraphs": 8,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 939,
+    "endCp": 945,
+    "literal": "design",
+    "context": "sacralized and abstracted human practices, I would synthesize it all as “scenic design practices.” Every practice is designing a scene; or, really, redesigning a scene, or some portion of a scene,"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "singularized-succession-in-perpetuity",
+   "title": "Singularized Succession in Perpetuity",
+   "date": "Mar 09, 2024",
+   "source": "substack",
+   "conceptId": "succession",
+   "name": "Succession",
+   "alias": "Succession",
+   "matchesInParagraphs": 8,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 96,
+    "endCp": 106,
+    "literal": "succession",
+    "context": "cept (see <https://dennisbouvard.substack.com/p/the-sufficiency-of-singularized-succession>) in the light of recent thinking on debt and the center and their implications for thinking futurity. Origin"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "civilization-violence-oblivion",
+   "title": "Civilization, Violence, Oblivion",
+   "date": "Dec 2014",
+   "source": "gablog",
+   "conceptId": "violence",
+   "name": "violence",
+   "alias": "violence",
+   "matchesInParagraphs": 7,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 37,
+    "endCp": 45,
+    "literal": "violence",
+    "context": "Humanity presupposes the deferral of violence; society presupposes shared norms enhancing and regularizing the capacity to defer violence; civilization fur"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "data-exchange",
+   "title": "Data Exchange",
+   "date": "Sep 23, 2023",
+   "source": "substack",
+   "conceptId": "exchange",
+   "name": "exchange",
+   "alias": "exchange",
+   "matchesInParagraphs": 7,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 1039,
+    "endCp": 1047,
+    "literal": "exchange",
+    "context": "ht now, governments take our data and offer us, in theory at least, security in exchange; companies either give us nothing or allow us free use of apps and free access to sites. The exchanges with g"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "literature-as-para-data-and-intelligence-exchange-with-the-center",
+   "title": "Literature as Para-Data and Intelligence Exchange with the Center",
+   "date": "Aug 24, 2022",
+   "source": "substack",
+   "conceptId": "data",
+   "name": "data",
+   "alias": "data",
+   "matchesInParagraphs": 7,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2268,
+    "endCp": 2272,
+    "literal": "data",
+    "context": "raints on our deliberations and inquiries, making a defense of the integrity of data collection, preservation and analysis a defense of civilization. And what counts as “integrity” here is also "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-grammar-and-political-transparency",
+   "title": "Originary Grammar and Political Transparency",
+   "date": "Nov 2007",
+   "source": "gablog",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 7,
+   "firstOccurrence": {
+    "paragraph": 5,
+    "anchor": "p-5",
+    "startCp": 3187,
+    "endCp": 3196,
+    "literal": "originary",
+    "context": "n ostensive and imperative produces the possibility of something we might call “originary nihilism,” which is to say, a situation in which, due to colliding imperatives, or later imperatives that und"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-declarative-order-and-inquiry",
+   "title": "The Declarative Order and Inquiry",
+   "date": "Jan 2019",
+   "source": "gablog",
+   "conceptId": "order",
+   "name": "order",
+   "alias": "order",
+   "matchesInParagraphs": 7,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 3363,
+    "endCp": 3368,
+    "literal": "order",
+    "context": "you, I’m presupposing another scene in which someone found this out from you in order to convey it to me; and, either way, another scene upon which you heard from John)."
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-disciplines-the-imperative-of-the-center-the-generative-thought-experiment",
+   "title": "The Disciplines, the Imperative of the Center, the Generative Thought Experiment",
+   "date": "Jul 2018",
+   "source": "gablog",
+   "conceptId": "imperative",
+   "name": "Imperative",
+   "alias": "Imperative",
+   "matchesInParagraphs": 7,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2644,
+    "endCp": 2654,
+    "literal": "imperative",
+    "context": " guarantee their scenelessness is to saturate the scene, which then becomes the imperative governing prose."
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-economic-imperative",
+   "title": "The Economic Imperative",
+   "date": "Aug 2009",
+   "source": "gablog",
+   "conceptId": "imperative",
+   "name": "Imperative",
+   "alias": "Imperative",
+   "matchesInParagraphs": 7,
+   "firstOccurrence": {
+    "paragraph": 5,
+    "anchor": "p-5",
+    "startCp": 3286,
+    "endCp": 3296,
+    "literal": "imperative",
+    "context": "ization of the free market requires a class of “protectors,” located within the imperative order, whose values cannot be squared with the market. Soldiers can’t be given economic incentives to kill mo"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-imperative-constant",
+   "title": "The Imperative Constant",
+   "date": "Jul 2020",
+   "source": "gablog",
+   "conceptId": "imperative",
+   "name": "Imperative",
+   "alias": "Imperative",
+   "matchesInParagraphs": 7,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 1302,
+    "endCp": 1312,
+    "literal": "imperative",
+    "context": "tual arranges a gifting to the being at the center in such a way as to obey the imperative attached to the gift expected in return from the being at the center. A good ritual would be one that exclude"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-originary-hypothesis-and-reactionary-thinking",
+   "title": "The Originary Hypothesis and Reactionary Thinking",
+   "date": "Aug 2016",
+   "source": "gablog",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 7,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 888,
+    "endCp": 897,
+    "literal": "originary",
+    "context": "My purpose here is to show that the originary hypothesis can form the basis of reactionary political thinking, providing with a more powerful mode of theor"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-same-sample",
+   "title": "The Same Sample",
+   "date": "Jul 23, 2021",
+   "source": "substack",
+   "conceptId": "sample",
+   "name": "sample",
+   "alias": "sample",
+   "matchesInParagraphs": 7,
+   "firstOccurrence": {
+    "paragraph": 7,
+    "anchor": "p-7",
+    "startCp": 4481,
+    "endCp": 4487,
+    "literal": "sample",
+    "context": "c idioms and would translate the miraculousness of the utterance into “the same sample.” All utterances are samples, of course, but all samples are also utterances, insofar as we can only identify"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "thinking-only-through-models",
+   "title": "Thinking only through Models",
+   "date": "Aug 9, 2024",
+   "source": "substack",
+   "conceptId": "thinking",
+   "name": "Thinking",
+   "alias": "Thinking",
+   "matchesInParagraphs": 7,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 10,
+    "endCp": 18,
+    "literal": "thinking",
+    "context": "“Critical thinking” is an extremely popular phrase, not only in the academy, where it has been institutionalized as a kind of Ho"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "threading-through-history",
+   "title": "Threading through History",
+   "date": "Mar 02, 2023",
+   "source": "substack",
+   "conceptId": "history",
+   "name": "history",
+   "alias": "history",
+   "matchesInParagraphs": 7,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 1100,
+    "endCp": 1107,
+    "literal": "history",
+    "context": "ow terms on which such interrogations take place. But you do have to talk about history—the Russian Revolution definitely shouldn’t have happened; the French too—throw the American, and English rev"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "a-new-model-of-power",
+   "title": "A New Model of Power",
+   "date": "Nov 05, 2023",
+   "source": "substack",
+   "conceptId": "model",
+   "name": "model",
+   "alias": "model",
+   "matchesInParagraphs": 6,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 939,
+    "endCp": 944,
+    "literal": "model",
+    "context": "The gathering of these concepts into a new model of power confronts the supersovereignties even more directly by sharing its centering of the law. For liberal"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "be-an-interface-between-power-and-the-user",
+   "title": "Be an Interface Between Power and the User",
+   "date": "Mar 14, 2021",
+   "source": "substack",
+   "conceptId": "user",
+   "name": "user",
+   "alias": "user",
+   "matchesInParagraphs": 6,
+   "firstOccurrence": {
+    "paragraph": 9,
+    "anchor": "p-9",
+    "startCp": 5663,
+    "endCp": 5667,
+    "literal": "user",
+    "context": "g, nor are you “doing” anything. You’re just an interface between power and the user. You show the user of your “device” that space where power would hypothetically meet responsibility and the t"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "center-and-origin-the-name-of-the-center-and-centered-names",
+   "title": "Center and Origin: The Name-of-the-Center and Centered Names",
+   "date": "Jun 2019",
+   "source": "gablog",
+   "conceptId": "origin",
+   "name": "origin",
+   "alias": "origin",
+   "matchesInParagraphs": 6,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 41,
+    "endCp": 47,
+    "literal": "origin",
+    "context": "Any center is fit out with a link to the origin—therein lies its power. Even more, any center is itself an origin, an ever emergent origin. Any use of a sign"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "centrality-power-sovereignty",
+   "title": "Centrality, Power, Sovereignty",
+   "date": "Dec 2017",
+   "source": "gablog",
+   "conceptId": "centrality",
+   "name": "centrality",
+   "alias": "centrality",
+   "matchesInParagraphs": 6,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 17,
+    "endCp": 27,
+    "literal": "centrality",
+    "context": "We can model all centrality on the originary scene, where all participants constitute themselves as members by representing and imitating"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "data-as-currency",
+   "title": "Data as Currency",
+   "date": "Jun 8, 2021",
+   "source": "substack",
+   "conceptId": "currency",
+   "name": "currency",
+   "alias": "currency",
+   "matchesInParagraphs": 6,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 1463,
+    "endCp": 1471,
+    "literal": "currency",
+    "context": "data to those who will sell us things for money. So, data is already working as currency here, in a manner subordinated to the currency generated by state-bank interactions, meaning we can pose the "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "israel-as-model",
+   "title": "Israel as Model",
+   "date": "Apr 2016",
+   "source": "gablog",
+   "conceptId": "model",
+   "name": "model",
+   "alias": "model",
+   "matchesInParagraphs": 6,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 189,
+    "endCp": 194,
+    "literal": "model",
+    "context": ", partly enviously, partly mocking, always with some degree of resentment, as a model for what the US should do but is not “allowed” to do. The rich argumentative possibilities of this trope make"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "language-paradoxed",
+   "title": "Language Paradoxed",
+   "date": "Jul 2019",
+   "source": "gablog",
+   "conceptId": "language",
+   "name": "language",
+   "alias": "language",
+   "matchesInParagraphs": 6,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 1207,
+    "endCp": 1215,
+    "literal": "language",
+    "context": " him to be there. You can detect the “texture” of resentment in any “sample” of language, including, of course, this one—in this case, perhaps, toward all those maintaining centeredness through dist"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "language-policy",
+   "title": "Language Policy",
+   "date": "Jun 2019",
+   "source": "gablog",
+   "conceptId": "language",
+   "name": "language",
+   "alias": "language",
+   "matchesInParagraphs": 6,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2319,
+    "endCp": 2327,
+    "literal": "language",
+    "context": "These contending possibilities are not only in our language, they are our language. The conferral of an unhindered chain of imperatives upon a central authority is a res"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "ostensive-imperative-generativity-and-scenic-design-practices",
+   "title": "Ostensive-Imperative Generativity and Scenic Design Practices",
+   "date": "Feb 25, 2021",
+   "source": "substack",
+   "conceptId": "design",
+   "name": "design",
+   "alias": "design",
+   "matchesInParagraphs": 6,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 1244,
+    "endCp": 1250,
+    "literal": "design",
+    "context": "also means that in developing an analysis, like this one, for example, one must design ways of indicating the spread of the words one is using across the various technological media. This implies "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "political-marginalism-originary-grammar-cultural-generativity",
+   "title": "Political Marginalism, Originary Grammar, Cultural Generativity",
+   "date": "Nov 2009",
+   "source": "gablog",
+   "conceptId": "grammar",
+   "name": "grammar",
+   "alias": "grammar",
+   "matchesInParagraphs": 6,
+   "firstOccurrence": {
+    "paragraph": 8,
+    "anchor": "p-8",
+    "startCp": 5364,
+    "endCp": 5371,
+    "literal": "grammar",
+    "context": "we are suspended, infinitesimally, before each one? My answer is with originary grammar. The basic structure of the declarative sentence, the topic/comment relationship Gans works with in The Origi"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "political-syntax-iii-and-originary-thinking",
+   "title": "Political Syntax (III) and Originary Thinking",
+   "date": "Jan 2008",
+   "source": "gablog",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 6,
+   "firstOccurrence": {
+    "paragraph": 3,
+    "anchor": "p-3",
+    "startCp": 2280,
+    "endCp": 2289,
+    "literal": "originary",
+    "context": "ads one to posit a kind of internal, constitutive iteration, represented on the originary scene by the return of the sign to the first “signifier” so that he simultaneously acknowledges and forgets w"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "programming-power-and-declarative-culture",
+   "title": "Programming, Power and Declarative Culture",
+   "date": "Jan 2018",
+   "source": "gablog",
+   "conceptId": "power",
+   "name": "Power",
+   "alias": "Power",
+   "matchesInParagraphs": 6,
+   "firstOccurrence": {
+    "paragraph": 7,
+    "anchor": "p-7",
+    "startCp": 4961,
+    "endCp": 4966,
+    "literal": "power",
+    "context": "solute imperatives is posited, and this in turn allows for unlimited analytical power: just as any utterance, and therefore any “piece” of reality can be broken down into its smallest, most basic"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "scenic-design-practices-the-transfer-translation-of-events-into-scenes",
+   "title": "Scenic Design Practices: The Transfer Translation of Events into Scenes",
+   "date": "Dec 16, 2020",
+   "source": "substack",
+   "conceptId": "translation",
+   "name": "translation",
+   "alias": "translation",
+   "matchesInParagraphs": 6,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2611,
+    "endCp": 2622,
+    "literal": "translation",
+    "context": "ves constructing giant buildings, temples, dams, fighting wars and so on were a translation of the event of formation of the gigantic empires. In either case, a center is served, whether it be the divi"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "social-knowledge",
+   "title": "Social Knowledge",
+   "date": "Sep 2015",
+   "source": "gablog",
+   "conceptId": "knowledge",
+   "name": "knowledge",
+   "alias": "knowledge",
+   "matchesInParagraphs": 6,
+   "firstOccurrence": {
+    "paragraph": 5,
+    "anchor": "p-5",
+    "startCp": 2574,
+    "endCp": 2583,
+    "literal": "knowledge",
+    "context": "and we can’t know—part of the structure of a civilized order is to occlude such knowledge. Part of the morbid fascination with exceptional regimes, in particular authoritarian and totalitarian ones, "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-originary-hypothesis-and-reactionary-thinking",
+   "title": "The Originary Hypothesis and Reactionary Thinking",
+   "date": "Aug 2016",
+   "source": "gablog",
+   "conceptId": "thinking",
+   "name": "Thinking",
+   "alias": "Thinking",
+   "matchesInParagraphs": 6,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 22,
+    "endCp": 30,
+    "literal": "thinking",
+    "context": "Reactionary political thinking, which is characterized by the rejection of democracy and equality in favor of the promotion of and rule by t"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "way-way-after-sacral-kingship-gablog",
+   "title": "Way, Way, After Sacral Kingship",
+   "date": "Jul 2018",
+   "source": "gablog",
+   "conceptId": "kingship",
+   "name": "kingship",
+   "alias": "kingship",
+   "matchesInParagraphs": 6,
+   "firstOccurrence": {
+    "paragraph": 3,
+    "anchor": "p-3",
+    "startCp": 2263,
+    "endCp": 2271,
+    "literal": "kingship",
+    "context": "Sacral kingship was once such a novelty, as was the Big Man that preceded it. The Big Man is the first to usurp the center an"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "declarative-culture-properly-understood-gablog",
+   "title": "Declarative Culture, Properly Understood",
+   "date": "Mar 2020",
+   "source": "gablog",
+   "conceptId": "culture",
+   "name": "Culture",
+   "alias": "Culture",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 561,
+    "endCp": 568,
+    "literal": "culture",
+    "context": "of periodic feedback, which is an invitation, in a limited form, of declarative culture into the ostensive-imperative world. You could say that all of “politics” concerns the way this happens, and "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "family-resemblances",
+   "title": "Family Resemblances",
+   "date": "May 2016",
+   "source": "gablog",
+   "conceptId": "family",
+   "name": "family",
+   "alias": "family",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2100,
+    "endCp": 2106,
+    "literal": "family",
+    "context": "ndividualism but even much further back to medieval patterns of land ownership, family formation, and the relative weakness of the British monarchy. And, who knows, maybe even further back."
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "hyperstitching-the-soliciting-of-the-center-and-the-prolonging-of-the-imperative",
+   "title": "Hyperstitching the Soliciting of the Center and the Prolonging of the Imperative",
+   "date": "Jun 15, 2026",
+   "source": "substack",
+   "conceptId": "imperative",
+   "name": "Imperative",
+   "alias": "Imperative",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 215,
+    "endCp": 225,
+    "literal": "imperative",
+    "context": "iculation of succession, the soliciting of the center and the prolonging of the imperative. Succession has served as the center of thinking about sovereignty, uniting what Anthropomorphics calls the “"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "immigration-and-resentment-of-jewish-firstness",
+   "title": "Immigration and Resentment of Jewish Firstness",
+   "date": "Jan 2016",
+   "source": "gablog",
+   "conceptId": "immigration",
+   "name": "immigration",
+   "alias": "immigration",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 3,
+    "anchor": "p-3",
+    "startCp": 1649,
+    "endCp": 1660,
+    "literal": "immigration",
+    "context": "ive hypocrisy: while defending ethnic homogeneity for Israel, they promote mass immigration and all manner of “diversity” initiatives at home. Pushed even further, we get the following formulation: the"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "judaism-as-civilizational-blockchain",
+   "title": "Judaism as Civilizational Blockchain",
+   "date": "Jan 17, 2025",
+   "source": "substack",
+   "conceptId": "blockchain",
+   "name": "blockchain",
+   "alias": "blockchain",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 11,
+    "anchor": "p-11",
+    "startCp": 7994,
+    "endCp": 8004,
+    "literal": "blockchain",
+    "context": "emporary terms, this would mean that Jews should try to become a civilizational blockchain—recording social exchanges and disputes as objectively and permanently as we can. This seems to me an easy to"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "language-as-model-for-technics-literature-between-translation-and-transposition",
+   "title": "Language as Model for Technics: Literature Between Translation and Transposition",
+   "date": "May 19, 2021",
+   "source": "substack",
+   "conceptId": "translation",
+   "name": "translation",
+   "alias": "translation",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 15,
+    "anchor": "p-15",
+    "startCp": 9444,
+    "endCp": 9455,
+    "literal": "translation",
+    "context": "c. If we can posit one we can posit many, and we can then treat the sample as a translation of all of them into the existing parameters, as they are constructed by the translation itself. The first sig"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "media-technology-and-originary-grammar",
+   "title": "Media, Technology and Originary Grammar",
+   "date": "Jan 29, 2026",
+   "source": "substack",
+   "conceptId": "grammar",
+   "name": "grammar",
+   "alias": "grammar",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 10,
+    "endCp": 17,
+    "literal": "Grammar",
+    "context": "The last (Grammar of Technology) post suggests avenues of inquiry that would tie together on a higher level all the center stud"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "media-technology-and-originary-grammar",
+   "title": "Media, Technology and Originary Grammar",
+   "date": "Jan 29, 2026",
+   "source": "substack",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 247,
+    "endCp": 256,
+    "literal": "originary",
+    "context": "ew years. First of all, it opens the possibility of returning to the problem of originary grammar, a problem I never succeeded in solving, even though I began working on it back in 2007. I had essent"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "naming-origins-and-the-necessary-self-referentiality-of-social-order-gablog",
+   "title": "Naming, Origins and the Necessary Self-Referentiality of Social Order",
+   "date": "Nov 2018",
+   "source": "gablog",
+   "conceptId": "order",
+   "name": "order",
+   "alias": "order",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 5,
+    "anchor": "p-5",
+    "startCp": 3103,
+    "endCp": 3108,
+    "literal": "order",
+    "context": "with seemingly unresolvable difficulties. What is the “real” origin of a social order? For most societies, the answer lies back in times covered by myths and legends; the problems for a social or"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "notes-on-governance-and-center-study-politics",
+   "title": "Notes on Governance and Center Study Politics",
+   "date": "Sep 13, 2025",
+   "source": "substack",
+   "conceptId": "the-center",
+   "name": "The Center",
+   "alias": "Center",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 116,
+    "endCp": 122,
+    "literal": "center",
+    "context": " have a simple way of addressing the issue of obedience and disobedience to the center more minimally than I have done so far. Both my recent incorporation of “credit” idiomatically and the conseq"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-memory",
+   "title": "Originary Memory",
+   "date": "Feb 2014",
+   "source": "gablog",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 252,
+    "endCp": 261,
+    "literal": "originary",
+    "context": "plinarity, and what I called “upclining,” or the retrieval of the signs of more originary events through the signs of the present. All of that is fine, but it now strikes me that an even simpler, mor"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "paradox-discipline-imperative",
+   "title": "Paradox, Discipline, Imperative",
+   "date": "Feb 2019",
+   "source": "gablog",
+   "conceptId": "discipline",
+   "name": "discipline",
+   "alias": "discipline",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 6,
+    "anchor": "p-6",
+    "startCp": 4079,
+    "endCp": 4089,
+    "literal": "discipline",
+    "context": "ans to be clear, precise and all the rest depends upon the situation, i.e., the discipline."
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "political-marginalism-originary-grammar-cultural-generativity",
+   "title": "Political Marginalism, Originary Grammar, Cultural Generativity",
+   "date": "Nov 2009",
+   "source": "gablog",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 596,
+    "endCp": 605,
+    "literal": "originary",
+    "context": "ave eliminated c, d, e, and so on. This binarism derives from the binary on the originary scene: to continue reaching for the central object (to pursue the mimetic path of least resistance) or to imi"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "power-and-digital-order",
+   "title": "Power and Digital Order",
+   "date": "Oct 2017",
+   "source": "gablog",
+   "conceptId": "order",
+   "name": "order",
+   "alias": "order",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 1482,
+    "endCp": 1487,
+    "literal": "order",
+    "context": "n cultural solidarity. The Internet is maintained with terabytes of know-how in order to allow people to Tweet the crudest obscenities."
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "scenic-design-practices-the-transfer-translation-of-events-into-scenes",
+   "title": "Scenic Design Practices: The Transfer Translation of Events into Scenes",
+   "date": "Dec 16, 2020",
+   "source": "substack",
+   "conceptId": "design",
+   "name": "design",
+   "alias": "design",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 1993,
+    "endCp": 1999,
+    "literal": "design",
+    "context": "At a more concrete level, the history of design shows a continuing response to events. The spread and growing knowledge of infectious diseases, the “discover"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-central-imaginary-gablog",
+   "title": "The Central Imaginary",
+   "date": "Mar 2019",
+   "source": "gablog",
+   "conceptId": "imaginary",
+   "name": "imaginary",
+   "alias": "imaginary",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 56,
+    "endCp": 65,
+    "literal": "imaginary",
+    "context": "A while back I formulated the concept of the “sovereign imaginary.” This concept represents the assumption anyone makes who expresses a desire or some resentment, who says “we"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-mistake-of-liberal-democracy",
+   "title": "The Mistake of Liberal Democracy",
+   "date": "Feb 2010",
+   "source": "gablog",
+   "conceptId": "democracy",
+   "name": "democracy",
+   "alias": "democracy",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 8,
+    "endCp": 17,
+    "literal": "democracy",
+    "context": "Liberal democracy is constituted by the severing of equality and freedom, which become incommensurable “values” which need to b"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-rights-of-the-anyown-1-a-politics-of-redemption",
+   "title": "The Rights of the Anyown 1: A Politics of Redemption",
+   "date": "Nov 2010",
+   "source": "gablog",
+   "conceptId": "rights",
+   "name": "Rights",
+   "alias": "Rights",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 947,
+    "endCp": 953,
+    "literal": "rights",
+    "context": "I’m going to see if it works for describing and hypothesizing the rights of the anyown, the figure I am presenting as the basis of political thinking: the bearer of ownership rights "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "theory-of-language-as-theory-of-war",
+   "title": "Theory of Language as Theory of War",
+   "date": "Nov 2015",
+   "source": "gablog",
+   "conceptId": "language",
+   "name": "language",
+   "alias": "language",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 3211,
+    "endCp": 3219,
+    "literal": "language",
+    "context": ", by now tacitly by most participants, of a post-structuralist understanding of language. Judith Butler tied together Derridean and Foucauldian threads from French theory with the speech act theory "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "witness-protection-or-the-post-romantic-individual",
+   "title": "Witness Protection, or the Post Romantic Individual",
+   "date": "Oct 2007",
+   "source": "gablog",
+   "conceptId": "individual",
+   "name": "individual",
+   "alias": "individual",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 15,
+    "endCp": 25,
+    "literal": "individual",
+    "context": "To be a modern individual is to court, if only in the most distant, mild, or simulated way, the risk of being scapegoated. This is the "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "central-power-and-the-originary-configuration",
+   "title": "Central Power and the Originary Configuration",
+   "date": "Oct 2016",
+   "source": "gablog",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2367,
+    "endCp": 2376,
+    "literal": "originary",
+    "context": " the political are all bound up together in more primordial categories. For the originary hypothesis, this more primordial category is the sacred center. Humanity is founded around a sacred center, a"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "credit-idiom-imperative-perfection-expectant-scenes",
+   "title": "Credit-Idiom-Imperative Perfection: Expectant Scenes",
+   "date": "Feb 14, 2026",
+   "source": "substack",
+   "conceptId": "imperative",
+   "name": "Imperative",
+   "alias": "Imperative",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 6,
+    "anchor": "p-6",
+    "startCp": 3800,
+    "endCp": 3810,
+    "literal": "imperative",
+    "context": " of those constitutive relations, when a scene is constructed in accord with an imperative from the center, involving the imperative exchange between center and periphery issuing in a declarative orde"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "data-as-currency-and-the-debt-to-the-center",
+   "title": "Data as Currency and the Debt to the Center",
+   "date": "Apr 04, 2023",
+   "source": "substack",
+   "conceptId": "data",
+   "name": "data",
+   "alias": "data",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 155,
+    "endCp": 159,
+    "literal": "data",
+    "context": "e originary event to the latest Quantitative Easing of the Fed, the question of data as currency can be further clarified. That humanity is constituted in debt to the center is, first of all, a "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "declarative-culture-and-imperium-in-imperio-gablog",
+   "title": "Declarative Culture and Imperium in Imperio",
+   "date": "Mar 2018",
+   "source": "gablog",
+   "conceptId": "declarative",
+   "name": "Declarative",
+   "alias": "Declarative",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2766,
+    "endCp": 2777,
+    "literal": "declarative",
+    "context": " and the imperatives that logically follow from them. We are completely within ‘declarative culture” here, and declarative culture is predicated on the banishment of imperatives and ostensives that don"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "hypothesis-practice-vs-narrative-the-iterative-center-gablog",
+   "title": "Hypothesis/Practice Vs. Narrative: The Iterative Center",
+   "date": "Sep 2020",
+   "source": "gablog",
+   "conceptId": "the-center",
+   "name": "The Center",
+   "alias": "Center",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 3,
+    "anchor": "p-3",
+    "startCp": 1736,
+    "endCp": 1742,
+    "literal": "center",
+    "context": "ile, is stripped of any pretensions to imperative exchange: its relation to the center involves a higher form of reciprocity. A practice iterates the originary scene as a whole—the possibility of "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "hypothesizing-the-present",
+   "title": "Hypothesizing the Present",
+   "date": "Aug 2020",
+   "source": "gablog",
+   "conceptId": "present",
+   "name": "present",
+   "alias": "present",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 5,
+    "anchor": "p-5",
+    "startCp": 2887,
+    "endCp": 2894,
+    "literal": "present",
+    "context": "g but samples and are nothing but samples ourselves. We have to hypothesize the present out of a single sample, which in turn produces a new sample out of which one again hypothesizes the present. "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "idiomatic-intelligence-intelligent-idiomaticity",
+   "title": "Idiomatic Intelligence/Intelligent Idiomaticity",
+   "date": "Feb 14, 2021",
+   "source": "substack",
+   "conceptId": "intelligence",
+   "name": "intelligence",
+   "alias": "intelligence",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 17,
+    "anchor": "p-17",
+    "startCp": 11052,
+    "endCp": 11064,
+    "literal": "Intelligence",
+    "context": "“Intelligence” should work here (I’m not going to go through—assuming I could—the trial and error process of arriving at th"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "if-then-the-idiom-of-data-exchange-substack",
+   "title": "If… Then: The Idiom of Data Exchange",
+   "date": "Feb 03, 2024",
+   "source": "substack",
+   "conceptId": "exchange",
+   "name": "exchange",
+   "alias": "exchange",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 6,
+    "anchor": "p-6",
+    "startCp": 3592,
+    "endCp": 3600,
+    "literal": "exchange",
+    "context": "These reflections follow from the task of designing further the notion of “data exchange” which I’ve made central without fleshing out very much. “Data” relies upon, most obviously, juridical and di"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "language-as-model-for-technics-literature-between-translation-and-transposition",
+   "title": "Language as Model for Technics: Literature Between Translation and Transposition",
+   "date": "May 19, 2021",
+   "source": "substack",
+   "conceptId": "language",
+   "name": "language",
+   "alias": "language",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 12,
+    "anchor": "p-12",
+    "startCp": 7328,
+    "endCp": 7336,
+    "literal": "language",
+    "context": "But this is not the subject of this sample, except insofar as the insistence on language, and not “ideas,” “concepts” and “cognition” implies that we and all we do are samples of a “population” that"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "language-as-model-for-technics-literature-between-translation-and-transposition",
+   "title": "Language as Model for Technics: Literature Between Translation and Transposition",
+   "date": "May 19, 2021",
+   "source": "substack",
+   "conceptId": "model",
+   "name": "model",
+   "alias": "model",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 8,
+    "anchor": "p-8",
+    "startCp": 5400,
+    "endCp": 5405,
+    "literal": "model",
+    "context": "he originary scene, now entered upon as we have never been anywhere else, would model the perfection of human practices into gestures anticipating and preparing for the same and utterly other ges"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "language-inquiry",
+   "title": "Language, Inquiry",
+   "date": "Dec 2010",
+   "source": "gablog",
+   "conceptId": "language",
+   "name": "language",
+   "alias": "language",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 1437,
+    "endCp": 1445,
+    "literal": "language",
+    "context": "signified” and “referent.” First, I worked on developing a way of talking about language drawn exclusively from the succession of emergences of the ostensive, imperative, interrogative and declarati"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "liberal-democracy-is-the-concealment-of-power",
+   "title": "“Liberal Democracy” is the Concealment of Power",
+   "date": "Dec 2016",
+   "source": "gablog",
+   "conceptId": "democracy",
+   "name": "democracy",
+   "alias": "democracy",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 29,
+    "endCp": 38,
+    "literal": "democracy",
+    "context": "First of all, I put “liberal democracy” in scare quotes because I would like to defy anyone to give it a clear definition, and one that applies acro"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-zionism",
+   "title": "Originary Zionism",
+   "date": "Mar 2015",
+   "source": "gablog",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 14,
+    "anchor": "p-14",
+    "startCp": 9555,
+    "endCp": 9564,
+    "literal": "originary",
+    "context": "” often translated as “law,” really denotes a way of social life grounded in an originary land division, out of which, and for the preservation of which, political and legal institutions emerge. Inde"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "speech-and-sovereignty",
+   "title": "Speech and Sovereignty",
+   "date": "Dec 2016",
+   "source": "gablog",
+   "conceptId": "sovereignty",
+   "name": "Sovereignty",
+   "alias": "Sovereignty",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 5,
+    "anchor": "p-5",
+    "startCp": 3225,
+    "endCp": 3236,
+    "literal": "sovereignty",
+    "context": "dopt names and titles and duties ourselves. In the process we imagine a mode of sovereignty: a mode of sovereignty wherein the sovereign’s only interest is in a saturated realm of reciprocal obligation"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "stacking-against-the-big-scene",
+   "title": "Stacking Against the Big Scene",
+   "date": "Feb 02, 2021",
+   "source": "substack",
+   "conceptId": "scene",
+   "name": "Scene",
+   "alias": "Scene",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 1096,
+    "endCp": 1101,
+    "literal": "Scene",
+    "context": "ing here as a continuation of my breaking up of what I’ve been calling “the Big Scene”—that is, the representation of social reality (on any scale) modeled on a single scene with a divisible obje"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "techno-grammar",
+   "title": "Techno-Grammar",
+   "date": "Jun 04, 2023",
+   "source": "substack",
+   "conceptId": "grammar",
+   "name": "grammar",
+   "alias": "grammar",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 980,
+    "endCp": 987,
+    "literal": "grammar",
+    "context": "ng to be generated through verbal search terms. But I think a better account of grammar and language as a mode of inquiry can be provided than Roemelle does, so I’d like to begin by presenting an e"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-algorithm-as-originary-stack",
+   "title": "The Algorithm as Originary Stack",
+   "date": "Jan 23, 2021",
+   "source": "substack",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 6,
+    "anchor": "p-6",
+    "startCp": 3528,
+    "endCp": 3537,
+    "literal": "originary",
+    "context": "irtual condition is already inherent in the first act of shared deferral on the originary scene, which could no doubt be gamed out with probabilities determined for all the possible outcomes of the h"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-model-of-data",
+   "title": "The Model of Data",
+   "date": "Aug 2020",
+   "source": "gablog",
+   "conceptId": "data",
+   "name": "data",
+   "alias": "data",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 959,
+    "endCp": 963,
+    "literal": "data",
+    "context": "e, and bring it to the foreground as a way of engaging our present immersion in data without any nostalgia for a more “human” mode of being—which is to say, for a mode of the human modeled on ea"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-name-of-god-technomedia-and-the-model-of-the-work-of-art",
+   "title": "The Name of God, Technomedia, and the Model of the Work of Art",
+   "date": "Dec 2018",
+   "source": "gablog",
+   "conceptId": "model",
+   "name": "model",
+   "alias": "model",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 8,
+    "anchor": "p-8",
+    "startCp": 5128,
+    "endCp": 5133,
+    "literal": "model",
+    "context": "What this means, as per the Olsonian model I have adopted, is that more mediated forms of representation (where the poles of communication are separated"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-scene-is-the-same",
+   "title": "The Scene is the Same",
+   "date": "Jul 03, 2023",
+   "source": "substack",
+   "conceptId": "scene",
+   "name": "Scene",
+   "alias": "Scene",
+   "matchesInParagraphs": 4,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 106,
+    "endCp": 111,
+    "literal": "scene",
+    "context": " been making since I’ve taken up the originary hypothesis is that the originary scene has never closed. In other words, if we ask, when would the originary event be over and the scene complete, w"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "a-bit-more-granularity-for-a-cybernetics-of-judaism-and-thirdness",
+   "title": "A Bit More Granularity for a Cybernetics of Judaism and Thirdness",
+   "date": "Apr 14, 2024",
+   "source": "substack",
+   "conceptId": "cybernetics",
+   "name": "cybernetics",
+   "alias": "cybernetics",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 7,
+    "anchor": "p-7",
+    "startCp": 5206,
+    "endCp": 5217,
+    "literal": "cybernetics",
+    "context": ". That the Jews _are_ a kind of governance technology resonates deeply with the cybernetics of Judaism I outlined a few posts back and would help to explain much regarding the historical vicissitudes o"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "a-kind-of-apocalyptic-politics",
+   "title": "A Kind of Apocalyptic Politics",
+   "date": "Jan 2016",
+   "source": "gablog",
+   "conceptId": "politics",
+   "name": "Politics",
+   "alias": "Politics",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 21,
+    "endCp": 29,
+    "literal": "politics",
+    "context": "To replace victimary politics, without attempting to resuscitate liberal politics, I would propose a kind of apocalyptic politics. “Apocaly"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "absolutism-and-history-gablog",
+   "title": "Absolutism and History",
+   "date": "May 2017",
+   "source": "gablog",
+   "conceptId": "history",
+   "name": "history",
+   "alias": "history",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 7,
+    "endCp": 14,
+    "literal": "history",
+    "context": "Modern history begins with the first elites to use the high-low vs. the middle logic first deployed by the king to question "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "continuum-of-power",
+   "title": "Continuum of Power",
+   "date": "Aug 20, 2024",
+   "source": "substack",
+   "conceptId": "power",
+   "name": "Power",
+   "alias": "Power",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2887,
+    "endCp": 2892,
+    "literal": "power",
+    "context": "rom traditional monarchies with primogeniture on one end and rapid transfers of power from one figure to another based on the specific talents of particular candidates and functional necessities—"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "declarative-culture-and-imperium-in-imperio-gablog",
+   "title": "Declarative Culture and Imperium in Imperio",
+   "date": "Mar 2018",
+   "source": "gablog",
+   "conceptId": "culture",
+   "name": "Culture",
+   "alias": "Culture",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2778,
+    "endCp": 2785,
+    "literal": "culture",
+    "context": "eratives that logically follow from them. We are completely within ‘declarative culture” here, and declarative culture is predicated on the banishment of imperatives and ostensives that don’t “foll"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "designing-idioms-for-data-treatment",
+   "title": "Designing Idioms for Data Treatment",
+   "date": "Aug 13, 2023",
+   "source": "substack",
+   "conceptId": "data",
+   "name": "data",
+   "alias": "data",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 6,
+    "anchor": "p-6",
+    "startCp": 4512,
+    "endCp": 4516,
+    "literal": "data",
+    "context": "ntelligence—spreading such idioms is an intelligence gathering operation, and a data spread."
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "exodus-from-the-dead-end-of-history-2",
+   "title": "Exodus from the Dead End of History, 2",
+   "date": "Sep 2011",
+   "source": "gablog",
+   "conceptId": "history",
+   "name": "history",
+   "alias": "history",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 9,
+    "anchor": "p-9",
+    "startCp": 5305,
+    "endCp": 5312,
+    "literal": "history",
+    "context": "ces I would imagine as the first detachments of the exodus from the dead end of history I outlined in my previous post. They can take very simple forms. Imagine a town which has gone bankrupt and c"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "idioms-of-inquiry",
+   "title": "Idioms of Inquiry",
+   "date": "Jul 2009",
+   "source": "gablog",
+   "conceptId": "inquiry",
+   "name": "Inquiry",
+   "alias": "Inquiry",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 12,
+    "anchor": "p-12",
+    "startCp": 8493,
+    "endCp": 8500,
+    "literal": "inquiry",
+    "context": "t here for the generation of linguistically and semiotically grounded idioms of inquiry is part of my argument in my previous post for the sanctification of language in the post-millennial era. Usi"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "intelligence-and-technics",
+   "title": "Intelligence and Technics",
+   "date": "Jan 22, 2022",
+   "source": "substack",
+   "conceptId": "intelligence",
+   "name": "intelligence",
+   "alias": "intelligence",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 17,
+    "anchor": "p-17",
+    "startCp": 12146,
+    "endCp": 12158,
+    "literal": "intelligence",
+    "context": "and it will be a center predicated on the securing of data—it will be a central intelligence. The question is whether this center will continue the declarative utopian project of scenelessness, accompli"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "naming-origins-and-the-necessary-self-referentiality-of-social-order-gablog",
+   "title": "Naming, Origins and the Necessary Self-Referentiality of Social Order",
+   "date": "Nov 2018",
+   "source": "gablog",
+   "conceptId": "self",
+   "name": "self",
+   "alias": "self",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 12,
+    "anchor": "p-12",
+    "startCp": 7768,
+    "endCp": 7772,
+    "literal": "self",
+    "context": "named, that there are obvious, unquestioned ways of talking about everything is self-evidently part and parcel of the way the human world is organized. So, to attack the authorities, point out t"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "nominalization-imperativity-and-reading-quick-or-patient",
+   "title": "Nominalization, Imperativity and Reading, Quick or Patient",
+   "date": "Apr 2020",
+   "source": "gablog",
+   "conceptId": "reading",
+   "name": "reading",
+   "alias": "reading",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 10,
+    "anchor": "p-10",
+    "startCp": 6079,
+    "endCp": 6086,
+    "literal": "reading",
+    "context": "rn things in teaching is a bad teacher). A generative logic of translation is a reading and writing practice; more succinctly, a practice of literacy (“literacy” is ultimately a “re-nominalization”"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "nomos-and-transfer-translation",
+   "title": "Nomos and Transfer Translation",
+   "date": "Jun 17, 2025",
+   "source": "substack",
+   "conceptId": "translation",
+   "name": "translation",
+   "alias": "translation",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 16,
+    "anchor": "p-16",
+    "startCp": 12441,
+    "endCp": 12452,
+    "literal": "translation",
+    "context": "ack to basics post, so I’ll conclude with a revival of the concept of “transfer translation,” which I took over from Marcel Jousse, and which is ultimately a more historically specific way of speaking "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "options-on-succession",
+   "title": "Options on Succession",
+   "date": "Jan 31, 2023",
+   "source": "substack",
+   "conceptId": "succession",
+   "name": "Succession",
+   "alias": "Succession",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 181,
+    "endCp": 191,
+    "literal": "succession",
+    "context": "kes_ , is an extended discussion of the interlocking of problems of monarchical succession with monetary policy in medieval England. In his discussion of more central and more peripheral names of Engl"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "order-and-repetition",
+   "title": "Order and Repetition",
+   "date": "Jan 2018",
+   "source": "gablog",
+   "conceptId": "order",
+   "name": "order",
+   "alias": "order",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 10,
+    "anchor": "p-10",
+    "startCp": 6377,
+    "endCp": 6382,
+    "literal": "order",
+    "context": "on is also constitutive of the sign, which must be repeated as the same sign in order to have meaning, and which can never be repeated in the same way. We can then bring all our inquiry into the "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "order-and-repetition",
+   "title": "Order and Repetition",
+   "date": "Jan 2018",
+   "source": "gablog",
+   "conceptId": "repetition",
+   "name": "repetition",
+   "alias": "repetition",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 10,
+    "anchor": "p-10",
+    "startCp": 6264,
+    "endCp": 6274,
+    "literal": "repetition",
+    "context": "ays things get repeated; which is to say the fundamental object is differential repetition. Differential repetition is also constitutive of the sign, which must be repeated as the same sign in order t"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-grammar-and-post-sacrificial-semiotic-agency",
+   "title": "Originary Grammar and Post-Sacrificial Semiotic Agency",
+   "date": "Mar 2009",
+   "source": "gablog",
+   "conceptId": "grammar",
+   "name": "grammar",
+   "alias": "grammar",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 15,
+    "anchor": "p-15",
+    "startCp": 11225,
+    "endCp": 11232,
+    "literal": "grammar",
+    "context": "classroom in this way involves, first of all, using texts as models of an alien grammar and vocabulary of inquiry that students are required to construct—and, inevitably to err in the construction "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-grammar-and-post-sacrificial-semiotic-agency",
+   "title": "Originary Grammar and Post-Sacrificial Semiotic Agency",
+   "date": "Mar 2009",
+   "source": "gablog",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 3,
+    "anchor": "p-3",
+    "startCp": 936,
+    "endCp": 945,
+    "literal": "originary",
+    "context": " theory, scapegoating lies at the origin of language and the human: in Girard’s originary scene, a mimetic crisis within the group is resolved by singling out, arbitrarily, some member of the group, "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-grammar-as-model-for-scenic-design-intelligence",
+   "title": "Originary Grammar as Model for Scenic Design Intelligence",
+   "date": "Sep 26, 2022",
+   "source": "substack",
+   "conceptId": "design",
+   "name": "design",
+   "alias": "design",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 173,
+    "endCp": 179,
+    "literal": "design",
+    "context": "or technological and scientific inquiry. Let’s review: “technics” is the scenic design component of the constitution of the human; the human is scenic from the start, definitively, constitutively,"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-grammar-as-model-for-scenic-design-intelligence",
+   "title": "Originary Grammar as Model for Scenic Design Intelligence",
+   "date": "Sep 26, 2022",
+   "source": "substack",
+   "conceptId": "model",
+   "name": "model",
+   "alias": "model",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 86,
+    "endCp": 91,
+    "literal": "model",
+    "context": "ing to keep at this until I get it right; “this” being the use of language as a model for technological and scientific inquiry. Let’s review: “technics” is the scenic design component of the cons"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-memory-and-delight",
+   "title": "Originary Memory and Delight",
+   "date": "Jun 2015",
+   "source": "gablog",
+   "conceptId": "memory",
+   "name": "memory",
+   "alias": "memory",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 9,
+    "anchor": "p-9",
+    "startCp": 5732,
+    "endCp": 5738,
+    "literal": "memory",
+    "context": "he sign, and can’t imagine living and thinking otherwise. But we might have the memory of earthly delight inscribed in our language (language in the broadest sense, including gesture and shared fe"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "paradoxes-of-self-referentiality-as-algorithmic-practice",
+   "title": "Paradoxes of Self-Referentiality as Algorithmic Practice",
+   "date": "Mar 23, 2021",
+   "source": "substack",
+   "conceptId": "practice",
+   "name": "Practice",
+   "alias": "Practice",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 7,
+    "anchor": "p-7",
+    "startCp": 4978,
+    "endCp": 4986,
+    "literal": "practice",
+    "context": " (and thereby creating a shared) vocabulary, and keeping your mind alert and in practice. (Try it out on one of my own posts—I won’t mind.)"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "petitioning-technology",
+   "title": "Petitioning Technology",
+   "date": "Aug 13, 2021",
+   "source": "substack",
+   "conceptId": "petitioning",
+   "name": "petitioning",
+   "alias": "petitioning",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 11,
+    "anchor": "p-11",
+    "startCp": 8465,
+    "endCp": 8476,
+    "literal": "petitioning",
+    "context": " a challenge: to “install” the tradition of petitional refinement, or originary petitioning, in the perfection of the imperative that I have been identifying with the technical."
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "power-and-digital-order",
+   "title": "Power and Digital Order",
+   "date": "Oct 2017",
+   "source": "gablog",
+   "conceptId": "digital",
+   "name": "digital",
+   "alias": "digital",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 217,
+    "endCp": 224,
+    "literal": "digital",
+    "context": "e thus far. Gans has been emphasizing the enormous economic gulf created by the digital economy run by those capable of sophisticated forms of symbolic manipulations, since the reduction of product"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "programming-the-same",
+   "title": "Programming the Same",
+   "date": "Nov 29, 2022",
+   "source": "substack",
+   "conceptId": "programming",
+   "name": "programming",
+   "alias": "programming",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 23,
+    "endCp": 34,
+    "literal": "programming",
+    "context": "I am trying to provide programming language for bettering our relation to the center. Humans have never left the originary scene; rather, humani"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "promise-fraud-the-options-on-the-imperative-messiah",
+   "title": "Promise, Fraud, the Options on the Imperative, Messiah",
+   "date": "Mar 15, 2026",
+   "source": "substack",
+   "conceptId": "fraud",
+   "name": "fraud",
+   "alias": "fraud",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 1039,
+    "endCp": 1044,
+    "literal": "fraud",
+    "context": "as really been a way for those outlets to monopolize defamation, incitement and fraud, and now that that monopoly has been broken the main effect has been to distribute those forms of speech more"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "sampling-on-the-data-exchange",
+   "title": "Sampling on the Data Exchange",
+   "date": "Jan 4, 2021",
+   "source": "substack",
+   "conceptId": "sampling",
+   "name": "sampling",
+   "alias": "sampling",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 9,
+    "anchor": "p-9",
+    "startCp": 5295,
+    "endCp": 5303,
+    "literal": "sampling",
+    "context": "Another model of writing and thinking follows from language as sampling. Classic prose presupposes the existence of a scene, and a vantage point on it; language as sampling refuses "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "stacked-presencing",
+   "title": "Stacked Presencing",
+   "date": "Sep 24, 2024",
+   "source": "substack",
+   "conceptId": "presencing",
+   "name": "Presencing",
+   "alias": "Presencing",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 11,
+    "anchor": "p-11",
+    "startCp": 9489,
+    "endCp": 9499,
+    "literal": "presencing",
+    "context": " governing intentions (and all intentions are governing intentions) as “stacked presencing,” that is the work of maintaining presence across the stack of scenes and through the reverberations of that "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-event-of-technology-gablog",
+   "title": "The Event of Technology",
+   "date": "May 2019",
+   "source": "gablog",
+   "conceptId": "event",
+   "name": "Event",
+   "alias": "Event",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 989,
+    "endCp": 994,
+    "literal": "event",
+    "context": "hanged, and the ritual center reproduced as precisely as possible the originary event. But the sign deployed on the originary scene, along with the constraining structure of ritual, would be exte"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-grammar-of-desire-and-resentment",
+   "title": "The Grammar of Desire and Resentment",
+   "date": "Dec 2009",
+   "source": "gablog",
+   "conceptId": "grammar",
+   "name": "grammar",
+   "alias": "grammar",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 3,
+    "anchor": "p-3",
+    "startCp": 2098,
+    "endCp": 2105,
+    "literal": "grammar",
+    "context": "ough. What interests me in all this is thinking through the transition from the grammar of desire to the grammar of resentment, which is the process of meaning constitution."
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-originary-hypothesis-and-reactionary-thinking",
+   "title": "The Originary Hypothesis and Reactionary Thinking",
+   "date": "Aug 2016",
+   "source": "gablog",
+   "conceptId": "hypothesis",
+   "name": "hypothesis",
+   "alias": "hypothesis",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 898,
+    "endCp": 908,
+    "literal": "hypothesis",
+    "context": "My purpose here is to show that the originary hypothesis can form the basis of reactionary political thinking, providing with a more powerful mode of theorizing than "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-rights-of-the-anyown-2-the-idioms-of-the-anyown",
+   "title": "The Rights of the Anyown 2: The Idioms of the Anyown",
+   "date": "Nov 2010",
+   "source": "gablog",
+   "conceptId": "rights",
+   "name": "Rights",
+   "alias": "Rights",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 16,
+    "anchor": "p-16",
+    "startCp": 11390,
+    "endCp": 11396,
+    "literal": "rights",
+    "context": "ms out of the rules of grammar and language use itself. The anyown advances its rights by pressing such idioms and transforming the way anyone can talk about things. An idiom is created by identif"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "victimary-modernity-and-covenantal-modernity",
+   "title": "Victimary Modernity and Covenantal Modernity",
+   "date": "Nov 2008",
+   "source": "gablog",
+   "conceptId": "modernity",
+   "name": "modernity",
+   "alias": "modernity",
+   "matchesInParagraphs": 3,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 13,
+    "endCp": 22,
+    "literal": "modernity",
+    "context": "We could see modernity as a kind of swerve (a “clinamen,” in Harold Bloom’s taxonomy of influence, for all you former English grad s"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "a-bit-more-granularity-for-a-cybernetics-of-judaism-and-thirdness",
+   "title": "A Bit More Granularity for a Cybernetics of Judaism and Thirdness",
+   "date": "Apr 14, 2024",
+   "source": "substack",
+   "conceptId": "judaism",
+   "name": "Judaism",
+   "alias": "Judaism",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 7,
+    "anchor": "p-7",
+    "startCp": 5221,
+    "endCp": 5228,
+    "literal": "Judaism",
+    "context": " _are_ a kind of governance technology resonates deeply with the cybernetics of Judaism I outlined a few posts back and would help to explain much regarding the historical vicissitudes of this “nat"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "a-minimal-rule-for-political-discourse",
+   "title": "A Minimal Rule for Political Discourse",
+   "date": "Jan 2010",
+   "source": "gablog",
+   "conceptId": "discourse",
+   "name": "discourse",
+   "alias": "discourse",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 18,
+    "endCp": 27,
+    "literal": "discourse",
+    "context": "Exclude from your discourse all imperatives, implicit and explicit, to third parties. No “x must realize,” or “y needs finally to underst"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "back-to-grammar",
+   "title": "Back to Grammar",
+   "date": "Apr 15, 2023",
+   "source": "substack",
+   "conceptId": "grammar",
+   "name": "grammar",
+   "alias": "grammar",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 1158,
+    "endCp": 1165,
+    "literal": "grammar",
+    "context": "because I’m going to do some layering myself here by introducing the “originary grammar” I developed (not to perfection by any means) in _Anthropomorphics_ into the programming language I’ve been w"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "being-like-data-the-central-intelligence",
+   "title": "Being Like Data; the Central Intelligence",
+   "date": "Sep 04, 2021",
+   "source": "substack",
+   "conceptId": "like",
+   "name": "like",
+   "alias": "like",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 3,
+    "anchor": "p-3",
+    "startCp": 2457,
+    "endCp": 2461,
+    "literal": "like",
+    "context": " brings the US into conformity with less discreet security apparatus run states like the USSR and Nazi Germany—suggesting that this transformation might simply be the logic of centralization in "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "below-the-threshold",
+   "title": "Below the Threshold",
+   "date": "May 2009",
+   "source": "gablog",
+   "conceptId": "threshold",
+   "name": "threshold",
+   "alias": "threshold",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 13,
+    "anchor": "p-13",
+    "startCp": 9254,
+    "endCp": 9263,
+    "literal": "threshold",
+    "context": "So, I must be arguing for a politics that is largely below the threshold of visibility and publicity, and yet can cross that threshold on occasion–more precisely, on those occasions "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "conservative-rule-as-exceptionally-normal-and-normally-exceptional",
+   "title": "Conservative Rule as Exceptionally Normal and Normally Exceptional",
+   "date": "Nov 2008",
+   "source": "gablog",
+   "conceptId": "rule",
+   "name": "rule",
+   "alias": "rule",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 165,
+    "endCp": 169,
+    "literal": "rule",
+    "context": "ible are the worng ones to be having. Maybe some kind of more or less left-wing rule, antipathetic towards initative and success, sympathetic to those with even mildly plausible victimary claims"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "data-as-currency-and-the-debt-to-the-center",
+   "title": "Data as Currency and the Debt to the Center",
+   "date": "Apr 04, 2023",
+   "source": "substack",
+   "conceptId": "currency",
+   "name": "currency",
+   "alias": "currency",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 163,
+    "endCp": 171,
+    "literal": "currency",
+    "context": "ary event to the latest Quantitative Easing of the Fed, the question of data as currency can be further clarified. That humanity is constituted in debt to the center is, first of all, a consequentia"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "exodus-from-the-dead-end-of-history-2",
+   "title": "Exodus from the Dead End of History, 2",
+   "date": "Sep 2011",
+   "source": "gablog",
+   "conceptId": "exodus",
+   "name": "exodus",
+   "alias": "exodus",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 9,
+    "anchor": "p-9",
+    "startCp": 5277,
+    "endCp": 5283,
+    "literal": "exodus",
+    "context": "Such disciplinary spaces I would imagine as the first detachments of the exodus from the dead end of history I outlined in my previous post. They can take very simple forms. Imagine a town "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "judaism-as-civilizational-blockchain",
+   "title": "Judaism as Civilizational Blockchain",
+   "date": "Jan 17, 2025",
+   "source": "substack",
+   "conceptId": "judaism",
+   "name": "Judaism",
+   "alias": "Judaism",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 10,
+    "anchor": "p-10",
+    "startCp": 7368,
+    "endCp": 7375,
+    "literal": "Judaism",
+    "context": "of their fellow Jews, which would place all the pro-Palestinian Jews outside of Judaism—but I think that would require a bit of a legal revolution. A strict interpretation of “witnessing” would als"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "more-on-the-election-from-an-originary-thinker",
+   "title": "More on the Election from an Originary Thinker",
+   "date": "Nov 2008",
+   "source": "gablog",
+   "conceptId": "election",
+   "name": "election",
+   "alias": "election",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 24,
+    "endCp": 32,
+    "literal": "election",
+    "context": "One conclusion from the election results that conservatives seem to find comforting is that it still appears as if the U.S. is a “center-right"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "on-the-use-of-the-center-margin-model-to-displace-the-left-right-model",
+   "title": "On the Use of the Center-Margin Model to Displace the Left-Right Model",
+   "date": "Jun 2018",
+   "source": "gablog",
+   "conceptId": "model",
+   "name": "model",
+   "alias": "model",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 12,
+    "anchor": "p-12",
+    "startCp": 8715,
+    "endCp": 8720,
+    "literal": "model",
+    "context": "tions by reference to this this, more and more of its thisness comes out as the model or pattern of activity we follow as choreographed with other ever more present forms of activity by seeking o"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-grammar",
+   "title": "originary grammar",
+   "date": "Mar 2009",
+   "source": "gablog",
+   "conceptId": "grammar",
+   "name": "grammar",
+   "alias": "grammar",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 39,
+    "endCp": 46,
+    "literal": "grammar",
+    "context": "Anyone interested in what my originary grammar is doing at the moment, here is my latest post on JCRT Live"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-grammar",
+   "title": "originary grammar",
+   "date": "Mar 2009",
+   "source": "gablog",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 29,
+    "endCp": 38,
+    "literal": "originary",
+    "context": "Anyone interested in what my originary grammar is doing at the moment, here is my latest post on JCRT Live"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-grammar-and-political-transparency",
+   "title": "Originary Grammar and Political Transparency",
+   "date": "Nov 2007",
+   "source": "gablog",
+   "conceptId": "grammar",
+   "name": "grammar",
+   "alias": "grammar",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 13,
+    "anchor": "p-13",
+    "startCp": 8826,
+    "endCp": 8833,
+    "literal": "grammar",
+    "context": "Now, I would like to use this analysis of what I would call “originary grammar” to examine a problem posed by the “grammar” of politics in a free society. David Brin’s (still) neglected Th"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-grammar-as-model-for-scenic-design-intelligence",
+   "title": "Originary Grammar as Model for Scenic Design Intelligence",
+   "date": "Sep 26, 2022",
+   "source": "substack",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 6,
+    "anchor": "p-6",
+    "startCp": 4646,
+    "endCp": 4655,
+    "literal": "originary",
+    "context": "oject it back to the history of technics and technology, linking it back to the originary inscription, Stiegler’s tertiary retention, or commemoration. Ritual can help us think about technology in a "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-style",
+   "title": "Originary Style",
+   "date": "Apr 10, 2022",
+   "source": "substack",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 426,
+    "endCp": 435,
+    "literal": "originary",
+    "context": "approximation in any utterance or sample. ESTSTAEE is literally the case on the originary scene, even though it must have only been “posited” there—part of the paradox is that everyone is saying that"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "paradoxes-of-self-referentiality-as-algorithmic-practice",
+   "title": "Paradoxes of Self-Referentiality as Algorithmic Practice",
+   "date": "Mar 23, 2021",
+   "source": "substack",
+   "conceptId": "self",
+   "name": "self",
+   "alias": "self",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2029,
+    "endCp": 2033,
+    "literal": "self",
+    "context": "It’s not surprising, then, that self-referentiality yields meager results when applied to “do” but interesting results when applied to “make”: you"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "post-millennialism-and-originary-grammar",
+   "title": "Post-millennialism and Originary Grammar",
+   "date": "Jul 2011",
+   "source": "gablog",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 544,
+    "endCp": 553,
+    "literal": "originary",
+    "context": "societies, as Gans elsewhere suggests that private property can be sited on the originary scene itself, as in any scene of shared consumption—at the very least, that bit of food I am about to put int"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "programming-power-and-declarative-culture",
+   "title": "Programming, Power and Declarative Culture",
+   "date": "Jan 2018",
+   "source": "gablog",
+   "conceptId": "culture",
+   "name": "Culture",
+   "alias": "Culture",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2987,
+    "endCp": 2994,
+    "literal": "culture",
+    "context": "ves outside of the world—a fantasy that is implicit in a more fully declarative culture. The imperative channeled by the declarative is, first of all, “don’t fulfill your side of the imperative exc"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "property-and-pedagogy",
+   "title": "Property and Pedagogy",
+   "date": "Feb 2012",
+   "source": "gablog",
+   "conceptId": "pedagogy",
+   "name": "pedagogy",
+   "alias": "pedagogy",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 10,
+    "anchor": "p-10",
+    "startCp": 8130,
+    "endCp": 8138,
+    "literal": "pedagogy",
+    "context": "a commemoration, a hypothesis about future possibilities—all unilateral acts of pedagogy."
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "samples-of-originary-political-thinking-i-habits-and-maxims",
+   "title": "Samples of Originary Political Thinking I: Habits and Maxims",
+   "date": "Sep 2008",
+   "source": "gablog",
+   "conceptId": "thinking",
+   "name": "Thinking",
+   "alias": "Thinking",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 189,
+    "endCp": 197,
+    "literal": "thinking",
+    "context": "ic or paradoxical, sometimes exploratory, always compact “samples” of political thinking which we might call “originary” because they defer sacrifice and propose a political stance predicated upon s"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "sampling-on-the-data-exchange",
+   "title": "Sampling on the Data Exchange",
+   "date": "Jan 4, 2021",
+   "source": "substack",
+   "conceptId": "exchange",
+   "name": "exchange",
+   "alias": "exchange",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 6,
+    "anchor": "p-6",
+    "startCp": 3391,
+    "endCp": 3399,
+    "literal": "exchange",
+    "context": "lies or grounds this succession is the maintenance of “linguistic presence”—the exchange of assurances that we continue to interact on the same scene. So, the first imperative rushes to turn itself "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "scene-stacking",
+   "title": "Scene Stacking",
+   "date": "May 25, 2023",
+   "source": "substack",
+   "conceptId": "stacking",
+   "name": "stacking",
+   "alias": "stacking",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 3,
+    "anchor": "p-3",
+    "startCp": 1918,
+    "endCp": 1926,
+    "literal": "stacking",
+    "context": "that meets the demand for self-reflexivity imposed by the hypothesis, is “scene stacking.”"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-discourse-of-the-center",
+   "title": "The Discourse of the Center",
+   "date": "Apr 2018",
+   "source": "gablog",
+   "conceptId": "discourse",
+   "name": "discourse",
+   "alias": "discourse",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 13,
+    "anchor": "p-13",
+    "startCp": 8260,
+    "endCp": 8269,
+    "literal": "discourse",
+    "context": "ed instead is the imperative to distinguish metalanguage from language in one’s discourse. You can always do this, and you can always do more of it because you keep generating the distinction. And it"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-grammar-of-the-political-economy-of-media",
+   "title": "The Grammar of the Political Economy of Media",
+   "date": "Jan 2010",
+   "source": "gablog",
+   "conceptId": "grammar",
+   "name": "grammar",
+   "alias": "grammar",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 10,
+    "anchor": "p-10",
+    "startCp": 7160,
+    "endCp": 7167,
+    "literal": "grammar",
+    "context": "So, let’s turn inward, first, and apply Mc Luhan’s terms to originary grammar, and move outwards penetrating his analysis of the media with originary thinking. The content of the ostensiv"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-modernity-of-absolutism",
+   "title": "The Modernity of Absolutism",
+   "date": "Aug 2017",
+   "source": "gablog",
+   "conceptId": "modernity",
+   "name": "modernity",
+   "alias": "modernity",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 18,
+    "anchor": "p-18",
+    "startCp": 11442,
+    "endCp": 11451,
+    "literal": "modernity",
+    "context": "The modernity of absolutism lies in the imperative to make delegation increasingly precise. Responsibility can always be mo"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-right-of-the-idiom-3",
+   "title": "The Right of the Idiom, 3",
+   "date": "Jul 2010",
+   "source": "gablog",
+   "conceptId": "idiom",
+   "name": "Idiom",
+   "alias": "Idiom",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 6,
+    "anchor": "p-6",
+    "startCp": 3269,
+    "endCp": 3274,
+    "literal": "idiom",
+    "context": "nguage as the from which we attend to each other’s attending to. I am using the idiom of Michael Polanyi’s understanding of tacit knowledge, more specifically his The Tacit Dimension. According t"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-transdisciplinarity-of-the-hypothesis",
+   "title": "The Transdisciplinarity of the Hypothesis",
+   "date": "Jul 03, 2021",
+   "source": "substack",
+   "conceptId": "hypothesis",
+   "name": "hypothesis",
+   "alias": "hypothesis",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 17,
+    "anchor": "p-17",
+    "startCp": 13164,
+    "endCp": 13174,
+    "literal": "hypothesis",
+    "context": "al human problem of our time—only the mode of thinking enabled by the originary hypothesis helps us to identify these problems and provides us with the means of seeking solutions or transformations th"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "writing-as-the-programming-of-scenes-the-affordances-of-god",
+   "title": "Writing as the Programming of Scenes: The Affordances of God",
+   "date": "Jun 16, 2022",
+   "source": "substack",
+   "conceptId": "programming",
+   "name": "programming",
+   "alias": "programming",
+   "matchesInParagraphs": 2,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2642,
+    "endCp": 2653,
+    "literal": "programming",
+    "context": " can be pronounced. But writing is less a presentation of a shared scene than a programming of possible scenes: if someone were to write X then some implicated set of persons might be expected do Y ran"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "a-brief-addendum-to-the-mistake-of-liberal-democracy",
+   "title": "A Brief Addendum to “The Mistake of Liberal Democracy”",
+   "date": "Mar 2010",
+   "source": "gablog",
+   "conceptId": "democracy",
+   "name": "democracy",
+   "alias": "democracy",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 170,
+    "endCp": 179,
+    "literal": "Democracy",
+    "context": "he articulation of liberty and equality I argued for in “The Mistake of Liberal Democracy,” and clarify the implications of their severing by liberal democracy. An obvious question regarding my claim"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "a-brief-addendum-to-the-mistake-of-liberal-democracy",
+   "title": "A Brief Addendum to “The Mistake of Liberal Democracy”",
+   "date": "Mar 2010",
+   "source": "gablog",
+   "conceptId": "mistake",
+   "name": "mistake",
+   "alias": "mistake",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 151,
+    "endCp": 158,
+    "literal": "Mistake",
+    "context": "e” would complete the articulation of liberty and equality I argued for in “The Mistake of Liberal Democracy,” and clarify the implications of their severing by liberal democracy. An obvious questi"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "a-minimal-rule-for-political-discourse",
+   "title": "A Minimal Rule for Political Discourse",
+   "date": "Jan 2010",
+   "source": "gablog",
+   "conceptId": "rule",
+   "name": "rule",
+   "alias": "rule",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 481,
+    "endCp": 485,
+    "literal": "rule",
+    "context": "nd party, i.e., the reader or interlocutor, are perfectly acceptable under this rule—as long as the imperative is fulfilled in actions that can be taken by that interlocutor alone, like “exclude"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "a-sapir-katz-hypothesis",
+   "title": "A Sapir-Katz Hypothesis",
+   "date": "Oct 2010",
+   "source": "gablog",
+   "conceptId": "hypothesis",
+   "name": "hypothesis",
+   "alias": "hypothesis",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 34,
+    "endCp": 44,
+    "literal": "hypothesis",
+    "context": "We all know about the Sapir-Whorf hypothesis (and if you don’t, you can google it)—it’s really Whorf, who was a student of Sapir’s and greatly expanded a "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "autocracy-stalks-the-end-of-history",
+   "title": "Autocracy Stalks the End of History",
+   "date": "Oct 2017",
+   "source": "gablog",
+   "conceptId": "history",
+   "name": "history",
+   "alias": "history",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 5,
+    "anchor": "p-5",
+    "startCp": 2548,
+    "endCp": 2555,
+    "literal": "history",
+    "context": "Among the more striking facts of recent history is the ease with which central authorities perpetuate themselves unless toppled from without. Aristotle and M"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "cognition-as-originary-memory",
+   "title": "Cognition as Originary Memory",
+   "date": "Jun 2017",
+   "source": "gablog",
+   "conceptId": "memory",
+   "name": "memory",
+   "alias": "memory",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 173,
+    "endCp": 179,
+    "literal": "Memory",
+    "context": "Cognition as Originary Memory"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "covenant-zone",
+   "title": "Covenant Zone",
+   "date": "Jan 2008",
+   "source": "gablog",
+   "conceptId": "covenant",
+   "name": "covenant",
+   "alias": "covenant",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 41,
+    "endCp": 49,
+    "literal": "Covenant",
+    "context": "Another urgent post by truepeers over at Covenant Zone:"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "data-mining-the-sentence",
+   "title": "Data Mining the Sentence",
+   "date": "May 29, 2021",
+   "source": "substack",
+   "conceptId": "data",
+   "name": "data",
+   "alias": "data",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 13,
+    "anchor": "p-13",
+    "startCp": 8914,
+    "endCp": 8918,
+    "literal": "data",
+    "context": "round, powered by massive amounts of energy mined and transported, preserved in data farms soaking in huge pools of water, our words move across various jurisdictions, subject to ever changing t"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "deferral-and-appropriation-property-and-the-center",
+   "title": "Deferral and Appropriation; Property and the Center",
+   "date": "May 31, 2026",
+   "source": "substack",
+   "conceptId": "deferral",
+   "name": "Deferral",
+   "alias": "Deferral",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2506,
+    "endCp": 2514,
+    "literal": "deferral",
+    "context": "e conditions are established through the originary event itself, as the sign of deferral that stemmed the contagion of violence imminent on the scene is iterated throughout the act of appropriation,"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "demand-and-the-grammar-of-desire",
+   "title": "Demand and the Grammar of Desire",
+   "date": "Oct 8, 2024",
+   "source": "substack",
+   "conceptId": "grammar",
+   "name": "grammar",
+   "alias": "grammar",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 20,
+    "anchor": "p-20",
+    "startCp": 13169,
+    "endCp": 13176,
+    "literal": "grammar",
+    "context": "l and the disciplinary, will provide all of our vocabulary for articulating the grammar of demand-command conversion. The most parsimonious way of speaking about ritual is in terms of entering and "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "dismantling-the-victimocracy",
+   "title": "Dismantling the Victimocracy",
+   "date": "Sep 2015",
+   "source": "gablog",
+   "conceptId": "victimocracy",
+   "name": "victimocracy",
+   "alias": "victimocracy",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 10,
+    "anchor": "p-10",
+    "startCp": 7101,
+    "endCp": 7113,
+    "literal": "victimocracy",
+    "context": "semitism). This will clearly be a very new terrain, but we sworn enemies of the victimocracy must accept it. Jews are different as well, and so is Israel, and we will not be able to guarantee (why would"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "exodus-from-the-dead-end-of-history",
+   "title": "Exodus from the Dead End of History",
+   "date": "Sep 2011",
+   "source": "gablog",
+   "conceptId": "exodus",
+   "name": "exodus",
+   "alias": "exodus",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2683,
+    "endCp": 2689,
+    "literal": "Exodus",
+    "context": "en, will ultimately trace themselves back (in the best Western tradition of the Exodus and the Aeneid) to exiles and refugees who have left one place to establish a new order, and which will be co"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "fit-to-measure",
+   "title": "Fit to Measure",
+   "date": "Oct 03, 2023",
+   "source": "substack",
+   "conceptId": "measure",
+   "name": "measure",
+   "alias": "measure",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 8,
+    "anchor": "p-8",
+    "startCp": 4832,
+    "endCp": 4839,
+    "literal": "measure",
+    "context": "To measure is to assert two or more things are different in relation to the same: different lengths, different masses, d"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "from-consultative-stand-off-to-slush-funded-grants-of-bureaucratic-authority-mod",
+   "title": "From Consultative Stand-Off to Slush Funded Grants of Bureaucratic Authority: Modern Legislatures",
+   "date": "May 15, 2023",
+   "source": "substack",
+   "conceptId": "authority",
+   "name": "Authority",
+   "alias": "Authority",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 3,
+    "anchor": "p-3",
+    "startCp": 1579,
+    "endCp": 1588,
+    "literal": "authority",
+    "context": " its conclusion can “make law.” What modern legislatures do is create grants of authority to bureaucratic agencies along with money to service those agencies without the possibility of the “oversight"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "ga-as-the-thinking-of-the-center",
+   "title": "GA as the Thinking of the Center",
+   "date": "Jun 2006",
+   "source": "gablog",
+   "conceptId": "thinking",
+   "name": "Thinking",
+   "alias": "Thinking",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 14,
+    "anchor": "p-14",
+    "startCp": 9952,
+    "endCp": 9960,
+    "literal": "thinking",
+    "context": "d, much less seriously considered, much less adopted. But that’s the point of a thinking of the center: we occupy the position where no one is right now (there is no constituency for the center), an"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "generating-idiomatic-intelligences-and-translation-practices",
+   "title": "Generating Idiomatic Intelligences and Translation Practices",
+   "date": "Jul 02, 2022",
+   "source": "substack",
+   "conceptId": "translation",
+   "name": "translation",
+   "alias": "translation",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 19,
+    "anchor": "p-19",
+    "startCp": 14038,
+    "endCp": 14049,
+    "literal": "translation",
+    "context": "c) surroundings. “Idiomatic intelligence” has us keep in mind the resistance to translation the ongoing naming constitutive of any event-scene undergoes and the corresponding need for translation pract"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "god-s-eternal-word-is-human-freedom",
+   "title": "God’s Eternal Word is Human Freedom",
+   "date": "Oct 2007",
+   "source": "gablog",
+   "conceptId": "freedom",
+   "name": "Freedom",
+   "alias": "Freedom",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 343,
+    "endCp": 350,
+    "literal": "freedom",
+    "context": "http://covenantzone.blogspot.com/2007/10/gods-eternal-word-is-human-freedom.html"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "idiomatic-intelligence-and-the-black-box",
+   "title": "Idiomatic Intelligence and the Black Box",
+   "date": "Jun 12, 2023",
+   "source": "substack",
+   "conceptId": "intelligence",
+   "name": "intelligence",
+   "alias": "intelligence",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 18,
+    "anchor": "p-18",
+    "startCp": 11760,
+    "endCp": 11772,
+    "literal": "intelligence",
+    "context": "gement with other intelligences confirms or authenticates the human as the only intelligence that is always saying this sample is the same."
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "laws-of-probability",
+   "title": "Laws of Probability",
+   "date": "Oct 2015",
+   "source": "gablog",
+   "conceptId": "probability",
+   "name": "probability",
+   "alias": "probability",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2226,
+    "endCp": 2237,
+    "literal": "probability",
+    "context": "(That’s why we’re interested in probability in the first place.) But how theory and practice are mediated will depend solely on how we learn to speak abo"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "learning-discipline-and-the-thought-experiment",
+   "title": "Learning, Discipline and the Thought Experiment",
+   "date": "Jul 2018",
+   "source": "gablog",
+   "conceptId": "discipline",
+   "name": "discipline",
+   "alias": "discipline",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 10,
+    "anchor": "p-10",
+    "startCp": 6388,
+    "endCp": 6398,
+    "literal": "discipline",
+    "context": "s back into antiquity and is central to the founding of Christianity; moreover, discipline is simply a more deliberate form of deferral, so Peirce’s definition of the sign as, essentially, anything on"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "learning-discipline-and-the-thought-experiment",
+   "title": "Learning, Discipline and the Thought Experiment",
+   "date": "Jul 2018",
+   "source": "gablog",
+   "conceptId": "learning",
+   "name": "learning",
+   "alias": "learning",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 13,
+    "anchor": "p-13",
+    "startCp": 8541,
+    "endCp": 8549,
+    "literal": "learning",
+    "context": "d by such “procedures.” The trick of progressivism is to attribute this kind of learning to society as a whole, as represented by self-certifying experts, and the state that employs them."
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "liberal-ga-reactionary-ga",
+   "title": "Liberal GA, Reactionary GA",
+   "date": "Aug 2016",
+   "source": "gablog",
+   "conceptId": "reactionary",
+   "name": "Reactionary",
+   "alias": "Reactionary",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 101,
+    "endCp": 112,
+    "literal": "reactionary",
+    "context": "ral theoretical difference between GA as a liberal political theory and GA as a reactionary theory is that the former sees the marketplace as decentered and the latter contends that there are always ce"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "literature-as-para-data-and-intelligence-exchange-with-the-center",
+   "title": "Literature as Para-Data and Intelligence Exchange with the Center",
+   "date": "Aug 24, 2022",
+   "source": "substack",
+   "conceptId": "exchange",
+   "name": "exchange",
+   "alias": "exchange",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 22,
+    "anchor": "p-22",
+    "startCp": 16275,
+    "endCp": 16283,
+    "literal": "exchange",
+    "context": "ty,” for example, implicates us in juridical institutions dealing with economic exchange, administrative auditing and other very concrete practices of power and exchange with the center—but it is pr"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "literature-as-para-data-and-intelligence-exchange-with-the-center",
+   "title": "Literature as Para-Data and Intelligence Exchange with the Center",
+   "date": "Aug 24, 2022",
+   "source": "substack",
+   "conceptId": "intelligence",
+   "name": "intelligence",
+   "alias": "intelligence",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 1269,
+    "endCp": 1281,
+    "literal": "intelligence",
+    "context": " the process have set up a way of refining and updating that distinction as new intelligence comes in (having also set the same/other distinction to work in a field of likenesses such that it brings in "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "logocentrism-media-and-originary-satire",
+   "title": "Logocentrism, Media, and Originary Satire",
+   "date": "Nov 2018",
+   "source": "gablog",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 15,
+    "anchor": "p-15",
+    "startCp": 10672,
+    "endCp": 10681,
+    "literal": "originary",
+    "context": " master. These kinds of observations have sent me back, in recent posts, to the originary scene, and Eric Gans’s reflections on the origins of the aesthetic. Gans locates the aesthetic in the oscilla"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "moral-ethical-governance",
+   "title": "Moral, Ethical Governance",
+   "date": "Sep 2018",
+   "source": "gablog",
+   "conceptId": "governance",
+   "name": "governance",
+   "alias": "governance",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 8,
+    "anchor": "p-8",
+    "startCp": 4617,
+    "endCp": 4627,
+    "literal": "governance",
+    "context": "Moral, ethical governance involves protecting existing practices and disciplines, helping them to become more practice-like and discipl"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "notes-on-governance-and-center-study-politics",
+   "title": "Notes on Governance and Center Study Politics",
+   "date": "Sep 13, 2025",
+   "source": "substack",
+   "conceptId": "governance",
+   "name": "governance",
+   "alias": "governance",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 7,
+    "anchor": "p-7",
+    "startCp": 4567,
+    "endCp": 4577,
+    "literal": "governance",
+    "context": " succession practices is one, to idiomize another recent formulation, that sees governance as follows: everything everyone does can be traced back to an adjudicable command issued by the center. This "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-calculus",
+   "title": "Originary Calculus",
+   "date": "Apr 22, 2022",
+   "source": "substack",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 53,
+    "endCp": 62,
+    "literal": "originary",
+    "context": "We have an interesting paradox that follows from the originary hypothesis: we need to describe deferral, on the face of it a negation of action, as a mode of action, or age"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-debt-credit-succession",
+   "title": "Originary Debt, Credit, Succession",
+   "date": "Nov 19, 2025",
+   "source": "substack",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 21,
+    "anchor": "p-21",
+    "startCp": 14334,
+    "endCp": 14343,
+    "literal": "originary",
+    "context": "he community, and this becomes the ultimate source of value, the paying down of originary debt and it will now be elevated to the central source of prestige with its rewards."
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "originary-memory",
+   "title": "Originary Memory",
+   "date": "Feb 2014",
+   "source": "gablog",
+   "conceptId": "memory",
+   "name": "memory",
+   "alias": "memory",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 5,
+    "anchor": "p-5",
+    "startCp": 3080,
+    "endCp": 3086,
+    "literal": "memory",
+    "context": "Originary memory is taking care of language—by which I don’t mean trying to maintain it as a transparent vehicle of communicat"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "perfecting-the-imperative-and-imperative-exchange-originary-fintech",
+   "title": "Perfecting the Imperative and Imperative Exchange: Originary FinTech",
+   "date": "Mar 31, 2026",
+   "source": "substack",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 18,
+    "anchor": "p-18",
+    "startCp": 10881,
+    "endCp": 10890,
+    "literal": "originary",
+    "context": "urce of the exchange) and to solicit the nomos. The nomos, let’s recall, is the originary division of property, originally land, in accord with services rendered to the central commander (the centera"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "post-millennialism-and-originary-grammar",
+   "title": "Post-millennialism and Originary Grammar",
+   "date": "Jul 2011",
+   "source": "gablog",
+   "conceptId": "grammar",
+   "name": "grammar",
+   "alias": "grammar",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 15,
+    "anchor": "p-15",
+    "startCp": 11786,
+    "endCp": 11793,
+    "literal": "grammar",
+    "context": "t good? These questions could only be answered in specific situations—originary grammar can only give us the form."
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "power-and-digital-order",
+   "title": "Power and Digital Order",
+   "date": "Oct 2017",
+   "source": "gablog",
+   "conceptId": "power",
+   "name": "Power",
+   "alias": "Power",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 23,
+    "anchor": "p-23",
+    "startCp": 15022,
+    "endCp": 15027,
+    "literal": "power",
+    "context": "from everywhere and nowhere. This process is itself bound up with both imperial power and the resistance to it, with both the Greek city-states and the Jewish Commonwealth situated on the margins"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "promise-fraud-the-options-on-the-imperative-messiah",
+   "title": "Promise, Fraud, the Options on the Imperative, Messiah",
+   "date": "Mar 15, 2026",
+   "source": "substack",
+   "conceptId": "messiah",
+   "name": "Messiah",
+   "alias": "Messiah",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 19,
+    "anchor": "p-19",
+    "startCp": 13467,
+    "endCp": 13474,
+    "literal": "Messiah",
+    "context": "nking really begins, albeit paradoxically, with Messianic thinking, because the Messiah represents the end of history, thereby relegating all prior events to stages that serve as premonitions and p"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "rivalrous-order",
+   "title": "Rivalrous Order",
+   "date": "Oct 2015",
+   "source": "gablog",
+   "conceptId": "order",
+   "name": "order",
+   "alias": "order",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 52,
+    "endCp": 57,
+    "literal": "order",
+    "context": "Nationalism is where rivalries internal to a social order meet rivalries between social orders—where the internal rivalries are converted to and transcended by (origin"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "samples-of-originary-political-thinking-i-habits-and-maxims",
+   "title": "Samples of Originary Political Thinking I: Habits and Maxims",
+   "date": "Sep 2008",
+   "source": "gablog",
+   "conceptId": "originary",
+   "name": "originary",
+   "alias": "originary",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 219,
+    "endCp": 228,
+    "literal": "originary",
+    "context": "xploratory, always compact “samples” of political thinking which we might call “originary” because they defer sacrifice and propose a political stance predicated upon such deferral. Here is a well kn"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "search-term",
+   "title": "Search Term",
+   "date": "Apr 2016",
+   "source": "gablog",
+   "conceptId": "search",
+   "name": "search",
+   "alias": "search",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 9,
+    "anchor": "p-9",
+    "startCp": 6480,
+    "endCp": 6486,
+    "literal": "search",
+    "context": "g—the answer to invidious distinctions along race lines is to introduce another search term, to generate a new “sample” to measure against a new “whole.” White vs. black IQ—alright, that’s interes"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "secular-thinking",
+   "title": "Secular Thinking",
+   "date": "Jun 29, 2025",
+   "source": "substack",
+   "conceptId": "thinking",
+   "name": "Thinking",
+   "alias": "Thinking",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 9,
+    "anchor": "p-9",
+    "startCp": 5942,
+    "endCp": 5950,
+    "literal": "thinking",
+    "context": " originary hypothesis initiates another mode of secularization, first of all in thinking but ultimately in human ordering as well. This mode of secularization involves holding the thread of the cent"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "sovereignty-difference-reciprocity-nature-value",
+   "title": "Sovereignty, Difference, Reciprocity, Nature, Value",
+   "date": "Nov 2016",
+   "source": "gablog",
+   "conceptId": "difference",
+   "name": "difference",
+   "alias": "difference",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 4,
+    "anchor": "p-4",
+    "startCp": 2285,
+    "endCp": 2295,
+    "literal": "difference",
+    "context": "to military and/or ecclesiastical and/or feudal orders but distinguished by the difference required to make respect for dialogue and love of the truth stand out as values rather than military valor or"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "sovereignty-difference-reciprocity-nature-value",
+   "title": "Sovereignty, Difference, Reciprocity, Nature, Value",
+   "date": "Nov 2016",
+   "source": "gablog",
+   "conceptId": "value",
+   "name": "value",
+   "alias": "value",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 3,
+    "anchor": "p-3",
+    "startCp": 1710,
+    "endCp": 1715,
+    "literal": "value",
+    "context": "might have been useless or worse in the process of conquest. A new hierarchy of value emerges, and the problem for the sovereign is to institute that hierarchy on the new terms of preservation by"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-grammar-of-technology-gablog",
+   "title": "The Grammar of Technology",
+   "date": "Feb 2018",
+   "source": "gablog",
+   "conceptId": "grammar",
+   "name": "grammar",
+   "alias": "grammar",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 726,
+    "endCp": 733,
+    "literal": "grammar",
+    "context": "nt of technology, and ultimately contemporary technology, in terms of originary grammar. I touched a bit on this in a recent post ( Technology and Magic, Doings and Happenings ), but that is still "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-grammar-of-technology-substack",
+   "title": "The Grammar of Technology",
+   "date": "Jan 16, 2026",
+   "source": "substack",
+   "conceptId": "grammar",
+   "name": "grammar",
+   "alias": "grammar",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 14,
+    "anchor": "p-14",
+    "startCp": 9076,
+    "endCp": 9083,
+    "literal": "grammar",
+    "context": "perfected imperative introduce counter-imperatives (those that, in my originary grammar, are issued by “reality”) are in turn valuable feedback to those working on further perfections of the impera"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-political-infrastructure-of-judaism-the-inscription-of-the-reality-and-vanit",
+   "title": "The Political Infrastructure of Judaism: The Inscription of the Reality and Vanity of Empire",
+   "date": "Jul 19, 2024",
+   "source": "substack",
+   "conceptId": "infrastructure",
+   "name": "infrastructure",
+   "alias": "infrastructure",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 20,
+    "anchor": "p-20",
+    "startCp": 15532,
+    "endCp": 15546,
+    "literal": "infrastructure",
+    "context": "rograms for sustaining and creating forms of centered ordinality (the originary infrastructure of any order, including empire) that those given to complacency about empire could never imagine."
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "the-political-infrastructure-of-judaism-the-inscription-of-the-reality-and-vanit",
+   "title": "The Political Infrastructure of Judaism: The Inscription of the Reality and Vanity of Empire",
+   "date": "Jul 19, 2024",
+   "source": "substack",
+   "conceptId": "inscription",
+   "name": "inscription",
+   "alias": "inscription",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 10,
+    "anchor": "p-10",
+    "startCp": 5996,
+    "endCp": 6007,
+    "literal": "inscription",
+    "context": "The inscription of this articulation of the reality and vanity of empire is most important—again, I am not speaking of “belie"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "toward-a-media-moral-synthesis",
+   "title": "Toward a Media-Moral Synthesis",
+   "date": "Jun 2020",
+   "source": "gablog",
+   "conceptId": "media",
+   "name": "Media",
+   "alias": "Media",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 84,
+    "endCp": 89,
+    "literal": "media",
+    "context": " Saussy, in an excellent book on the relation between orality and literacy (and media history more generally), suggests a way of thinking about orality that reframes the whole question. Rather th"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "toward-a-unified-idiom",
+   "title": "Toward a Unified Idiom",
+   "date": "May 09, 2021",
+   "source": "substack",
+   "conceptId": "idiom",
+   "name": "Idiom",
+   "alias": "Idiom",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 1,
+    "anchor": "p-1",
+    "startCp": 30,
+    "endCp": 35,
+    "literal": "idiom",
+    "context": "I want to bring into a single idiom the discourse on “media” developed in _Anthropomorphics_ and the discourse on “technics” initiated there but "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "transfer-idiom-as-infra-program",
+   "title": "Transfer Idiom as Infra-program",
+   "date": "Feb 21, 2023",
+   "source": "substack",
+   "conceptId": "idiom",
+   "name": "Idiom",
+   "alias": "Idiom",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 15,
+    "anchor": "p-15",
+    "startCp": 10875,
+    "endCp": 10880,
+    "literal": "idiom",
+    "context": "Transfer idiom programming, then, generates platforms, whether as actual cases, thought experiments, artistic happenings, si"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "victimary-progressivism",
+   "title": "victimary progressivism",
+   "date": "Apr 2010",
+   "source": "gablog",
+   "conceptId": "progressivism",
+   "name": "progressivism",
+   "alias": "progressivism",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 2,
+    "anchor": "p-2",
+    "startCp": 146,
+    "endCp": 159,
+    "literal": "progressivism",
+    "context": "http://zombiecontentions.com/2010/04/18/how-about-victimary-progressivism/"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "virality-and-sovereignty",
+   "title": "Virality and Sovereignty",
+   "date": "Apr 2017",
+   "source": "gablog",
+   "conceptId": "virality",
+   "name": "virality",
+   "alias": "virality",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 14,
+    "anchor": "p-14",
+    "startCp": 10823,
+    "endCp": 10831,
+    "literal": "virality",
+    "context": "ff unanticipated examples. In a sense, one participates in and precipitates its virality. A funny thing happens when you deliberately repeat something over and over—it starts to become meaningless, "
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "wisdom-as-searching-the-central-intelligence",
+   "title": "Wisdom as Searching the Central Intelligence",
+   "date": "Oct 27, 2022",
+   "source": "substack",
+   "conceptId": "intelligence",
+   "name": "intelligence",
+   "alias": "intelligence",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 21,
+    "anchor": "p-21",
+    "startCp": 13418,
+    "endCp": 13430,
+    "literal": "intelligence",
+    "context": "me is the “conversation,” or scene/event that is to be inscribed on the central intelligence as a bias or attractor. To represent a scene of thinking so as to ensure it will have been the same scene acr"
+   },
+   "status": "candidate",
+   "previousStrike": null
+  },
+  {
+   "slug": "victimary-perfect-storm-the-five-big-lies",
+   "title": "Victimary Perfect Storm: The Five Big Lies",
+   "date": "Jul 2015",
+   "source": "gablog",
+   "conceptId": "big-lies",
+   "name": "Big Lies",
+   "alias": "Big Lies",
+   "matchesInParagraphs": 5,
+   "firstOccurrence": {
+    "paragraph": 10,
+    "anchor": "p-10",
+    "startCp": 1887,
+    "endCp": 1895,
+    "literal": "Big Lies",
+    "context": "Big Lies require All Lies All the Time. The large digital corporations, like Yahoo, Google, Apple, Amazon, Twitter and"
+   },
+   "status": "prior-strike",
+   "previousStrike": "'Big Lie' is an established idiom, not his coinage; only capitalized here"
+  },
+  {
+   "slug": "the-disciplines-the-imperative-of-the-center-the-generative-thought-experiment",
+   "title": "The Disciplines, the Imperative of the Center, the Generative Thought Experiment",
+   "date": "Jul 2018",
+   "source": "gablog",
+   "conceptId": "thought-experiment",
+   "name": "thought experiment",
+   "alias": "thought experiment",
+   "matchesInParagraphs": 1,
+   "firstOccurrence": {
+    "paragraph": 17,
+    "anchor": "p-17",
+    "startCp": 11492,
+    "endCp": 11510,
+    "literal": "thought experiment",
+    "context": "rk of imperatives, traceable to the center. This is the meaning of the kind of “thought experiment” proposed in my previous post: represent the participant on the scene as obeying, on the one hand, an extreme"
+   },
+   "status": "prior-strike",
+   "previousStrike": "explains what the previous post's thought experiment meant; clarifies, does not revise"
+  }
+ ],
+ "counts": {
+  "candidate": 265,
+  "prior-strike": 2
+ }
+}
