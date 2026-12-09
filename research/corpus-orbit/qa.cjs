@@ -46,6 +46,10 @@ async function main(){
   const observed=await page.locator('#detail .metrics dd').first().textContent();
   const expected=await page.evaluate(()=>[...full[selected]].filter(([di])=>inTime(di)).length);
   if(Number(observed.replaceAll(',',''))!==expected)throw Error('Wrong document frequency');
+  const datedRelation=page.locator('.relation-year').first();
+  await datedRelation.locator('summary').click();
+  await datedRelation.locator('blockquote').waitFor();
+  if(!await datedRelation.locator('a.source').isVisible())throw Error('Historical relation has no source');
   await page.locator('.year-bar:enabled').first().click();
   await page.locator('#detail .source').first().waitFor();
   if(!await page.evaluate(()=>historyYear!==null&&tab==='uses'))throw Error('Year did not return passages');

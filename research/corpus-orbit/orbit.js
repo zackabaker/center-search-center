@@ -435,7 +435,7 @@ function historyPanel(box, docs, seq) {
     used.add(di);
     const entry=node("details",undefined,"relation-year");
     const heading=node("summary");heading.append(node("small",T[di].date+" · "),node("span",C[edge[0]].name+" "+edge[3]+" "+C[edge[1]].name));entry.append(heading);
-    article(entry,di,span,edge[4]);view.append(entry)
+    entry.ontoggle=()=>{if(entry.open&&!entry.querySelector("article"))article(entry,di,span,edge[4])};view.append(entry)
    }
   }
  }
