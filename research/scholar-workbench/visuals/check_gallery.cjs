@@ -21,7 +21,7 @@ async function main() {
         console.log('Checking', device, id);
         const nav = page.locator('#views button').nth(index);
         await nav.click();
-        await page.waitForFunction(chosen => document.querySelector('#panel').dataset.ready === chosen, id);
+        await page.waitForFunction(chosen => document.querySelector('#panel').dataset.ready === chosen, id).catch(async err => { throw new Error('Could not open '+id+' on '+device+': '+await page.locator('#panel').getAttribute('data-ready')+' '+page.url()+' '+await page.locator('#description').textContent()+' / '+err.message); });
         const inner = page.frameLocator('#panel');
         const demo = inner.locator('html[data-visual-study='+id+'] [data-demo]:visible').first();
         await demo.waitFor();

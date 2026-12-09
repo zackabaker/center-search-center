@@ -25,6 +25,6 @@ function show(id){const record=items.find(v=>v.id===id)||items[0];if(selected?.i
  for(const [key,b] of buttons)b.setAttribute("aria-pressed",String(key===record.id));
  $("question").textContent=record.question;$("description").textContent=record.description;frame.title=record.name;
  frame.srcdoc=record.page.replace(/<html\b/i,'<html data-visual-study="'+record.id+'"');frame.dataset.ready=record.id;}
-for(const record of items){const b=item("button",record.name);b.type="button";b.onclick=()=>{location.hash=record.id};$("views").append(b);buttons.set(record.id,b)}
+for(const record of items){const b=item("button",record.name);b.type="button";b.onclick=()=>{show(record.id);try{history.replaceState(null,"","#"+record.id)}catch{}};$("views").append(b);buttons.set(record.id,b)}
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));renderBook();show(location.hash.slice(1));
 </script></body></html>
