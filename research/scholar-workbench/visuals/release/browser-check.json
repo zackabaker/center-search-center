@@ -1,0 +1,90 @@
+{
+  "browser": "158.0.8127.88",
+  "checks": [
+    {
+      "id": "origins",
+      "device": "desktop",
+      "viewport": 1314,
+      "content": 1314,
+      "passageSaved": true
+    },
+    {
+      "id": "neighbors",
+      "device": "desktop",
+      "viewport": 1314,
+      "content": 1314,
+      "passageSaved": true
+    },
+    {
+      "id": "voices",
+      "device": "desktop",
+      "viewport": 1314,
+      "content": 1314,
+      "passageSaved": true
+    },
+    {
+      "id": "echoes",
+      "device": "desktop",
+      "viewport": 1314,
+      "content": 1314,
+      "passageSaved": true
+    },
+    {
+      "id": "anatomy",
+      "device": "desktop",
+      "viewport": 1314,
+      "content": 1314,
+      "passageSaved": true
+    },
+    {
+      "id": "arguments",
+      "device": "desktop",
+      "viewport": 1314,
+      "content": 1314,
+      "passageSaved": true
+    },
+    {
+      "id": "origins",
+      "device": "mobile",
+      "viewport": 364,
+      "content": 364,
+      "passageSaved": true
+    },
+    {
+      "id": "neighbors",
+      "device": "mobile",
+      "viewport": 364,
+      "content": 364,
+      "passageSaved": true
+    },
+    {
+      "id": "voices",
+      "device": "mobile",
+      "viewport": 364,
+      "content": 364,
+      "passageSaved": true
+    },
+    {
+      "id": "echoes",
+      "device": "mobile",
+      "viewport": 364,
+      "content": 364,
+      "passageSaved": true
+    },
+    {
+      "id": "anatomy",
+      "device": "mobile",
+      "viewport": 364,
+      "content": 364,
+      "passageSaved": true
+    },
+    {
+      "id": "arguments",
+      "device": "mobile",
+      "viewport": 364,
+      "content": 364,
+      "passageSaved": true
+    }
+  ],
+  "exportAndReload": true
+}
