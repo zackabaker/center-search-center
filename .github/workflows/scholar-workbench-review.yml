@@ -1,0 +1,76 @@
+name: Build and check scholar workbench
+on:
+  push:
+    branches: [research/scholar-workbench]
+    paths:
+      - '.github/workflows/scholar-workbench-review.yml'
+      - 'research/scholar-workbench/**'
+      - '!research/scholar-workbench/release/**'
+      - '!research/scholar-workbench/**/*.md'
+      - 'src/data/map/**'
+      - 'src/data/ga_context.txt'
+permissions:
+  contents: write
+concurrency:
+  group: scholar-workbench-research-release
+  cancel-in-progress: true
+jobs:
+  review:
+    if: github.ref == 'refs/heads/research/scholar-workbench'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: research/scholar-workbench
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated build tools
+        run: npm install --prefix "$RUNNER_TEMP/workbench-tools" --no-audit --no-fund tsx@4.21.0 playwright@1.56.1
+      - name: Generate research-edition cache and fetch current public texts
+        run: |
+          "$RUNNER_TEMP/workbench-tools/node_modules/.bin/tsx" scripts/generate-posts-cache.ts
+          curl -fLsS --retry 3 --retry-all-errors --max-time 120 'https://center.study/api/download?sources=substack&format=json' -o "$RUNNER_TEMP/live-substack.json"
+          python3 "$BASE/tools/prepare_release.py" --repo . --live "$RUNNER_TEMP/live-substack.json" --temp "$RUNNER_TEMP/workbench" --manifest "$BASE/release/sources.json"
+      - name: Build the complete reading desk
+        run: |
+          gzip -cd "$BASE/origins/origins-2026-12-09.json.gz" > "$RUNNER_TEMP/workbench/origins.json"
+          python3 "$BASE/ui/render_desk.py" --repo . --posts src/data/posts-cache.json \
+            --reviews "$BASE/skeptic/claim-reviews.jsonl" --hypotheses "$BASE/discovery/hypotheses.json" \
+            --origins "$RUNNER_TEMP/workbench/origins.json" --overlay "$BASE/coverage/overlay.json" \
+            --overlay-posts "$RUNNER_TEMP/workbench/overlay-posts.json" --casefile "$BASE/readings/succession.json" \
+            --candidates "$BASE/readings/candidates.json" --challenges "$BASE/readings/challenges.json" \
+            --echoes "$BASE/echoes/echoes.json" --output "$BASE/release/workbench.html" | tee "$BASE/release/build.json"
+          python3 - "$BASE/release/build.json" <<'PY'
+          import json,sys
+          m=json.load(open(sys.argv[1]))
+          assert m["verified"] == m["evidence"] and m["evidence"] > 9000, m
+          assert m["attachedReviews"] == m["reviewed"] and m["reviewed"] >= 40, m
+          assert all(m.get(k,0)>0 for k in ("origins","casefilePassages","echoes","machineCandidates","hypotheses","editorialCandidates","independentChallenges","supplement")), m
+          PY
+      - name: Exercise desktop and mobile and photograph both views
+        run: |
+          "$RUNNER_TEMP/workbench-tools/node_modules/.bin/playwright" install --with-deps chromium
+          NODE_PATH="$RUNNER_TEMP/workbench-tools/node_modules" node "$BASE/tools/check_workbench.cjs" "$BASE/release/workbench.html" "$BASE/release" "$BASE/blind/index.html"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: center-study-scholar-workbench
+          path: research/scholar-workbench/release/
+          retention-days: 30
+      - name: Preserve verified files on the research branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$BASE/release/workbench.html" "$BASE/release/desktop.png" "$BASE/release/mobile.png" "$BASE/release/sources.json" "$BASE/release/build.json" "$BASE/release/browser-qa.json"
+          git diff --cached --quiet && exit 0
+          git commit -m "Build verified scholar workbench and browser previews"
+          git fetch origin "$GITHUB_REF_NAME"
+          if ! git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- "$BASE/ui" "$BASE/coverage" "$BASE/readings" "$BASE/origins" "$BASE/skeptic" "$BASE/discovery" "$BASE/echoes" "$BASE/tools" "$BASE/blind" src/data/map; then
+            echo "Inputs advanced during build; the newer branch run will publish."
+            exit 0
+          fi
+          git rebase FETCH_HEAD
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
