@@ -69,7 +69,7 @@ export async function POST(request: Request) {
   // "human" = the session's first real input (pointer, touch, wheel, key).
   // "stay:<seconds>" = time a search's results were in view (trail only).
   const ev =
-    typeof body.ev === 'string' && /^(follow|read|new|return|pick|human|stay|share|listen)(:[a-z0-9-]{1,20}){0,2}$/.test(body.ev)
+    typeof body.ev === 'string' && /^(follow|read|new|return|pick|human|stay|time|share|listen)(:[a-z0-9-]{1,20}){0,2}$/.test(body.ev)
       ? body.ev
       : undefined;
   // A page opened in a session already known to be human carries h:1; the
@@ -113,7 +113,7 @@ export async function POST(request: Request) {
     const pipe = kv.pipeline();
     pipe.lpush(LOG_KEY, entry);
     pipe.ltrim(LOG_KEY, 0, LOG_CAP - 1);
-    if (ev?.startsWith('stay')) {
+    if (ev?.startsWith('stay') || ev?.startsWith('time')) {
       /* trail only: no daily counter */
     } else if (ev === 'share' || ev === 'listen') {
       // Readers only: the owner's own shares stay in the trail, out of the counts.

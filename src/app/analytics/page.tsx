@@ -99,7 +99,7 @@ export default async function AnalyticsPage() {
           {freshInsights.length > 0 && <InsightList insights={freshInsights} />}
           {freshJourney && (
             <div className="mt-2.5 pt-2.5 border-t border-gray-100 dark:border-gray-800">
-              <p className="text-xs text-gray-400 mb-1">Longest engaged visit in the last day and a half. Minutes are per text; the last text of a visit reads low.</p>
+              <p className="text-xs text-gray-400 mb-1">Most engaged visit in the last day and a half. Minutes on each text are recorded from Dec 9; the total is first event to last, and includes time away.</p>
               <ol><VisitCard s={freshJourney} /></ol>
             </div>
           )}
@@ -130,7 +130,7 @@ export default async function AnalyticsPage() {
           <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Read most recently</h2>
           <Link href="/analytics/reading" className="text-xs text-gray-500 underline">reading →</Link>
         </div>
-        <p className="mt-1 text-xs text-gray-400">At least half the text and a minute and a half on it. Minutes are the time on that text; the time opens the visit.</p>
+        <p className="mt-1 text-xs text-gray-400">At least half the text and a minute and a half on it. Minutes actively on the text are shown from Dec 9. The time opens the visit.</p>
         <ol className="mt-2 text-sm">
           {data.recentReads.slice(0, 15).map((r, i) => {
             const visit = sessionHref(data, r.sid, r.t);
@@ -146,7 +146,7 @@ export default async function AnalyticsPage() {
                   {back && <span className="ml-2 text-xs font-medium text-emerald-700 dark:text-emerald-300">{back}</span>}
                   {others > 0 && <span className="ml-2 text-xs text-gray-500 dark:text-gray-400">{'+'}{others}{' more read'}</span>}
                 </span>
-                <span className="shrink-0 text-xs tabular-nums text-gray-500 dark:text-gray-400">{mine && mine.mins > 0 ? `${mine.mins} min` : ''}</span>
+                <span className="shrink-0 text-xs tabular-nums text-gray-500 dark:text-gray-400">{mine?.mins ? `${mine.mins} min` : ''}{mine?.depth === 100 ? ' · to the end' : ''}</span>
                 <span className="w-24 shrink-0 text-right text-xs tabular-nums text-gray-400">
                   {visit ? <Link href={visit} className="hover:underline">{timeET.format(r.t)}</Link> : timeET.format(r.t)}
                 </span>

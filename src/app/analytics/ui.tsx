@@ -227,30 +227,29 @@ export function JourneyCard({ s, gsc }: { s: SessionView; gsc?: GscSnapshot | nu
 
 
 /**
- * How long a visit spent on each text: from the moment the text was opened to
- * the next thing the reader did. The last text of a visit has no "next thing",
- * so its time runs to the visit's last recorded event and reads low. A gap
- * over 45 minutes is taken as the tab left open, and capped.
+ * How long a visit spent on each text, and how far down it got.
+ * Measured where the site recorded it (from 2026-12-09): seconds the reader
+ * was actively on the text, tab visible, with at most a minute counted between
+ * two touches or scrolls. Earlier visits have no such record; for those
+ * `mins` is null and only "read" (half the text, 90 seconds) is known.
  */
-export function textTimes(s: SessionView): { label: string; href?: string; mins: number; read: boolean; listened: boolean }[] {
-  const ev = [...s.events].sort((a, b) => a.t - b.t);
-  const rows = new Map<string, { label: string; href?: string; ms: number; read: boolean; listened: boolean }>();
-  const CAP = 45 * 60_000;
-  for (let i = 0; i < ev.length; i++) {
-    const e = ev[i];
+export function textTimes(s: SessionView): { label: string; href?: string; mins: number | null; depth: number | null; read: boolean; listened: boolean }[] {
+  const rows = new Map<string, { label: string; href?: string; read: boolean; listened: boolean }>();
+  for (const e of s.events) {
     if (!e.href?.startsWith('/post/')) continue;
-    const row = rows.get(e.href) ?? rows.set(e.href, { label: e.label, href: e.href, ms: 0, read: false, listened: false }).get(e.href)!;
+    const row = rows.get(e.href) ?? rows.set(e.href, { label: e.label, href: e.href, read: false, listened: false }).get(e.href)!;
     if (e.type === 'read') row.read = true;
     if (e.type === 'listen') row.listened = true;
-    const next = ev[i + 1]?.t ?? s.end;
-    row.ms += Math.min(CAP, Math.max(0, next - e.t));
   }
-  return [...rows.values()].map((r) => ({ label: r.label, href: r.href, mins: Math.round(r.ms / 60_000), read: r.read, listened: r.listened }));
+  return [...rows.values()].map((r) => {
+    const t = r.href ? s.times?.[r.href] : undefined;
+    return { ...r, mins: t ? Math.max(1, Math.round(t.secs / 60)) : null, depth: t ? t.depth : null };
+  });
 }
 
 /** One visit in plain words: when, who (new or back), and what they read for how long. */
 export function VisitCard({ s }: { s: SessionView }) {
-  const texts = textTimes(s).sort((a, b) => Number(b.read) - Number(a.read) || b.mins - a.mins);
+  const texts = textTimes(s).sort((a, b) => Number(b.read) - Number(a.read) || (b.mins ?? 0) - (a.mins ?? 0));
   const searches = [...new Set(s.events.filter((e) => e.type === 'search').map((e) => e.label))];
   const back = s.badges.find((b) => b.startsWith('returning'));
   const who = back ?? (s.badges.includes('first visit') ? 'first visit' : null);
@@ -268,11 +267,13 @@ export function VisitCard({ s }: { s: SessionView }) {
         <ul className="mt-1.5 space-y-0.5 text-sm">
           {texts.slice(0, 6).map((t, i) => (
             <li key={i} className="flex items-baseline gap-2">
-              <span className="w-14 shrink-0 text-right text-xs tabular-nums text-gray-500 dark:text-gray-400">{t.mins < 1 ? '<1 min' : `${t.mins} min`}</span>
+              <span className="w-14 shrink-0 text-right text-xs tabular-nums text-gray-500 dark:text-gray-400">{t.mins === null ? '' : `${t.mins} min`}</span>
               <span className={`min-w-0 break-words ${t.read ? 'text-gray-900 dark:text-gray-100' : 'text-gray-500 dark:text-gray-400'}`}>
                 {t.href ? <Link href={t.href} className="hover:underline">{t.label}</Link> : t.label}
               </span>
-              {t.read && <span className="text-xs text-emerald-700 dark:text-emerald-300">read</span>}
+              {t.depth === 100 ? <span className="text-xs font-medium text-emerald-700 dark:text-emerald-300">to the end</span>
+                : t.read ? <span className="text-xs text-emerald-700 dark:text-emerald-300">read</span>
+                : t.depth !== null && t.depth > 0 ? <span className="text-xs text-gray-400">{t.depth}%</span> : null}
               {t.listened && <span className="text-xs text-amber-700 dark:text-amber-300">sent to listen</span>}
             </li>
           ))}

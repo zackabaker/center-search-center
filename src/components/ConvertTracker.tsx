@@ -35,7 +35,7 @@ function send(payload: Record<string, unknown>) {
 // Mirror an engagement event into the session trail (/api/activity), so a
 // visit's timeline on /study shows texts actually read and follows clicked,
 // not just pages opened. Aggregate counting stays /api/convert's job.
-function sendTrailEvent(ev: string) {
+function sendTrailEvent(ev: string, path?: string) {
   try {
     const sid = getSid();
     if (!sid) return;
@@ -44,7 +44,7 @@ function sendTrailEvent(ev: string) {
     fetch('/api/activity', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ sid, path: location.pathname, ev, ...(mine ? { mine: true } : {}) }),
+      body: JSON.stringify({ sid, path: path ?? location.pathname, ev, ...(mine ? { mine: true } : {}) }),
       keepalive: true,
     }).catch(() => {});
   } catch {
@@ -218,6 +218,11 @@ export default function ConvertTracker() {
         if (!prior || d !== prior.d || t !== prior.t) {
           send({ event: 'depth', slug, d, t, ...(prior ? { pd: prior.d, pt: prior.t } : {}) });
         }
+        // The visit's trail gets the running total too ("time:<seconds>:<depth>"),
+        // so the console can say how long THIS reader was actively on THIS text.
+        // The path is passed in: on an in-site navigation this runs after the
+        // address bar has already moved on.
+        if (activeMs >= 1000) sendTrailEvent(`time:${Math.min(21600, Math.round(sec))}:${d}`, `/post/${slug}`);
         prior = { d, t, ms };
         activeMs = 0;
         sessionStorage.setItem(KEY, `${d}:${t}:${ms}`);

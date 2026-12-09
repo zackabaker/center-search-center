@@ -136,6 +136,8 @@ export type SessionView = {
   score: number;
   events: SessionEvent[];
   eventsTotal: number;
+  /** Active seconds and deepest point reached, per text ("time" trail events; from 2026-12-09). */
+  times?: Record<string, { secs: number; depth: number }>;
 };
 
 export type StudyData = {
@@ -316,6 +318,7 @@ function buildSessions(activity: RawActivity[], searches: RawSearch[], begins: B
       let firstVisit = false;
       let returnGap: number | null = null;
       let device: 'm' | 'd' | undefined;
+      const times: Record<string, { secs: number; depth: number }> = {};
 
       for (const r of ep) {
         if (r.a) {
@@ -345,6 +348,14 @@ function buildSessions(activity: RawActivity[], searches: RawSearch[], begins: B
                   ? 'opened a cited text'
                   : rank > 0 ? `opened result #${rank}` : 'opened a result',
               });
+            } else if (e.ev.startsWith('time')) {
+              // A running total per text: keep the largest seen.
+              const [, sec, dep] = e.ev.split(':');
+              const secs = Number(sec), depth = Number(dep);
+              if (Number.isFinite(secs)) {
+                const prev = times[e.path];
+                times[e.path] = { secs: Math.max(prev?.secs ?? 0, secs), depth: Math.max(prev?.depth ?? 0, Number.isFinite(depth) ? depth : 0) };
+              }
             } else if (e.ev.startsWith('stay')) {
               const secs = Number(e.ev.split(':')[1]);
               if (Number.isFinite(secs)) events.push({ t: e.t, type: 'stay', label: `${secs}s on the results`, n: secs });
@@ -416,6 +427,7 @@ function buildSessions(activity: RawActivity[], searches: RawSearch[], begins: B
         sid, kind: 'live', start, end, mins, mine, crawler, ref, ai, device, human: sidHuman || undefined,
         pages, texts, searches: nSearches, badges, score,
         events: events.slice(0, 120), eventsTotal: events.length,
+        ...(Object.keys(times).length ? { times } : {}),
       });
     });
   }
