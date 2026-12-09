@@ -148,12 +148,13 @@ function draw(){
 function stop(){playing=false;clock=0;$("play").textContent="▶";$("play").setAttribute("aria-label","Play time lapse")}
 function setCut(m,refresh=true){
  cut=Math.min(last,Math.max(first,Math.round(m)));$("time").value=cut;$("cutdate").textContent=dateName(cut);$("time").setAttribute("aria-valuetext",dateName(cut));
- if(focusMonth!==null&&focusMonth>cut)focusMonth=null;
+ if(playing&&selected>=0&&tab==="uses"){const current=series[selected].events.filter(e=>e.m<=cut).pop();focusMonth=current?.m??null;filterDoc=-1}
+ else if(focusMonth!==null&&focusMonth>cut)focusMonth=null;
  if(filterDoc>=0&&!inTime(filterDoc))filterDoc=-1;
  if(refresh){page=0;if(inspectorOpen)detail()}else if(inspectorOpen&&(!playing||nowPanelReady()))detail();requestDraw()
 }
 let lastPanel=0;function nowPanelReady(){if(performance.now()-lastPanel>500){lastPanel=performance.now();return true}return false}
-function play(){if(playing){stop();return}if(cut>=last)setCut(first);playing=true;clock=0;$("play").textContent="Ⅱ";$("play").setAttribute("aria-label","Pause time lapse");requestDraw()}
+function play(){if(playing){stop();return}if(cut>=last)setCut(selected>=0?(series[selected].events[0]?.m??first):first);playing=true;clock=0;$("play").textContent="Ⅱ";$("play").setAttribute("aria-label","Pause time lapse");requestDraw()}
 function changeScope(){scope=$("scope").value;layer=$("layer").value;filterDoc=-1;page=0;
  if(doc>=0&&!okDoc(doc))clearFocus();rebuild();if(inspectorOpen)detail()}
 function openPanel(){inspectorOpen=true;$("detail").hidden=false;$("intro").classList.add("compact");requestDraw()}
@@ -199,14 +200,15 @@ function paged(box,items,render,max=8){
 }
 function textOrder(a,b){return (T[a].month<0?1e7:T[a].month)-(T[b].month<0?1e7:T[b].month)||T[a].slug.localeCompare(T[b].slug)}
 function pinButtons(){const box=$("pins");box.replaceChildren();for(const i of pinned){const b=button(C[i].name+" ×",()=>{pinned.delete(i);pinButtons();detail();requestDraw()},"");b.setAttribute("aria-label","Unpin "+C[i].name);box.append(b)}box.hidden=!pinned.size}
+function goToMark(m){stop();filterDoc=-1;focusMonth=m;const di=[...full[selected]].find(([di,v])=>okDoc(di)&&T[di].month===m&&(layer==="both"||v[layer==="literal"?0:1]));focusedEvidence=di?{ci:selected,di:di[0]}:null;setCut(m)}
 function conceptPanel(box){
  const c=C[selected],allDocs=[...full[selected]].filter(([di,v])=>okDoc(di)&&(layer==="both"||v[layer==="literal"?0:1]>0)).map(([di])=>di),docs=allDocs.filter(inTime).sort(textOrder);
  const seq=series[selected].events;titleLine(box,c.name,c.kind);
  const keep=button(pinned.has(selected)?"Unpin thread":"Pin thread",()=>{if(pinned.has(selected))pinned.delete(selected);else pinned.add(selected);pinButtons();detail()});box.append(keep);
- if(pinned.size){const shared=docs.filter(di=>[...pinned].every(i=>{const v=full[i].get(di);return v&&(layer==="both"||v[layer==="literal"?0:1])}));box.append(node("div",shared.length+" texts shared with all pinned threads","minor"));if(shared.length>0&&pinned.size>1)box.append(button("Open shared text",()=>chooseText(shared[0])))}
+ if(pinned.size>1||pinned.size===1&&!pinned.has(selected)){const shared=docs.filter(di=>[...pinned].every(i=>{const v=full[i].get(di);return v&&(layer==="both"||v[layer==="literal"?0:1])}));box.append(node("div",shared.length+" texts shared with all pinned threads","minor"));if(shared.length>0&&pinned.size>1)box.append(button("Open shared text",()=>chooseText(shared[0])))}
  const nUndated=allDocs.filter(di=>T[di].month<0).length;
  box.append(node("p",fmt(docs.length)+" texts in view"+(seq.length?" · "+dateName(seq[0].m)+" onward":""),"minor"));
- if(seq.length){const row=node("div");row.append(button("Earliest mark",()=>{stop();setCut(seq[0].m)}),button("‹ Earlier",()=>{const q=seq.filter(e=>e.m<cut).pop();if(q){stop();setCut(q.m)}}),button("Later ›",()=>{const q=seq.find(e=>e.m>cut);if(q){stop();setCut(q.m)}}));box.append(row)}
+ if(seq.length){const row=node("div");row.append(button("Earliest mark",()=>goToMark(seq[0].m)),button("‹ Earlier",()=>{const q=seq.filter(e=>e.m<cut).pop();if(q)goToMark(q.m)}),button("Later ›",()=>{const q=seq.find(e=>e.m>cut);if(q)goToMark(q.m)}));box.append(row)}
  if(nUndated){const b=button((undated?"Hide":"Include")+" undated ("+nUndated+")",()=>{undated=!undated;page=0;detail()});box.append(b)}
  tabs(box,[["uses","Passages"],["ties","Concept links"],["returns","Text returns"]]);
  if(tab==="uses"){
