@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "mapCommit": "24522b17cf1c040c1d133eaf76106fb6e8fb6d9c",
+    "scope": "Discovery edition of 601 Katz-attributed GABlog and Bouvard Substack posts (599 works); latest included publication July 1, 2026.",
+    "retainedLinkFileSHA256": "2e2774dfde6c539c3a855ca0ae161fa93a908010ba2560afacc1a7d227522403",
+    "reviewDate": "2026-12-09"
+  },
+  "method": "Independent AI close reading against the proposals. Held-out denotes a whole work absent from that proposal’s supplied witnesses. Purposeful searches for differend and for ledger with debt, credit or obligation supplied challenging cases. This is a counterexample search, not a blinded statistical holdout. Exact substrings, revision hashes and one-based reader anchors were checked against the map source. Offsets are zero-based, half-open Unicode code points. Only quote is verbatim. The findings concern what Katz writes and the examples he constructs.",
+  "challenges": [
+    {
+      "hypothesisId": "money-media-technology",
+      "title": "Does a ledger entry close an exchange?",
+      "verdict": "Continuation supported; discharge requires further evidence.",
+      "conclusion": "Katz supplies a concrete case of one inscription moving between transactions. The three-cow entry identifies a delivery, and its copy can promise a future delivery to someone else. He explicitly describes writing a token as incurring debt. The example supports transfer and extension while leaving the first obligation’s discharge unspecified.",
+      "alternative": "Registration can identify or issue a claim that remains open. A faster or more definite step in an imperative exchange can coexist with continuing indebtedness. The historical shift from his 2020 treatment of media and technology to the 2026 continuum is another possible explanation.",
+      "test": "Find one identifiable obligation with a debtor and creditor. Locate the act that extinguishes it and see whether the text assigns that effect to registration, physical delivery, payment or forgiveness. Then trace the same record to a later counterparty. Reuse alone meets only the continuation test.",
+      "evidence": [
+        {
+          "role": "held-out support",
+          "slug": "tokenization",
+          "title": "Tokenization",
+          "date": "Dec 12, 2023",
+          "paragraph": 1,
+          "href": "https://center.study/post/tokenization#p-1",
+          "quote": "and this same envelope can then be used to promise someone else a future delivery of those items",
+          "start": 353,
+          "end": 449,
+          "bodySha256": "8f72dac58fa8a0ad0c83cb6fd900a80e12eef795d41cbe0a561462f373ca4136",
+          "reading": "A packet identifying a delivery can be reused to make a new promise. The example is hypothetical within the essay."
+        },
+        {
+          "role": "held-out counterexample",
+          "slug": "tokenization",
+          "title": "Tokenization",
+          "date": "Dec 12, 2023",
+          "paragraph": 2,
+          "href": "https://center.study/post/tokenization#p-2",
+          "quote": "the act of writing as creating a token that entails a debt that at some point, in some way, comes due.",
+          "start": 1017,
+          "end": 1119,
+          "bodySha256": "8f72dac58fa8a0ad0c83cb6fd900a80e12eef795d41cbe0a561462f373ca4136",
+          "reading": "Katz proposes that a debt can arise from the inscription itself. The repayment lies in the future."
+        },
+        {
+          "role": "held-out counterexample",
+          "slug": "hyperstitching-the-soliciting-of-the-center-and-the-prolonging-of-the-imperative",
+          "title": "Hyperstitching the Soliciting of the Center and the Prolonging of the Imperative",
+          "date": "Jun 15, 2026",
+          "paragraph": 4,
+          "href": "https://center.study/post/hyperstitching-the-soliciting-of-the-center-and-the-prolonging-of-the-imperative#p-4",
+          "quote": "Credit and ledger involve the diversion of the resources on the scene toward certain parties and the registering of such diversions.",
+          "start": 2537,
+          "end": 2669,
+          "bodySha256": "414d397fd5412c0d139199b822c183593b0a1ee5c760edaa778f3af79748c745",
+          "reading": "Registering a diversion of resources records a movement. Settlement is absent from the stated function."
+        },
+        {
+          "role": "source context",
+          "slug": "media-technology-and-originary-grammar",
+          "title": "Media, Technology and Originary Grammar",
+          "date": "Jan 29, 2026",
+          "paragraph": 21,
+          "href": "https://center.study/post/media-technology-and-originary-grammar#p-21",
+          "quote": "we want (we institute a new scene dedicated to a particular type of imperative exchange) to chart circuits where technological and media practice, respectively, maintain their logic, but can flow into and inform each other.",
+          "start": 15318,
+          "end": 15541,
+          "bodySha256": "fed7de979c7cc40e1b9dcf7c4bf0e4d8267746207e8256f46168743e1e60bb66",
+          "reading": "The sentence following the temporal contrast supports distinct functions that can operate in a common circuit."
+        },
+        {
+          "role": "source context",
+          "slug": "perfecting-the-imperative-and-imperative-exchange-originary-fintech",
+          "title": "Perfecting the Imperative and Imperative Exchange: Originary FinTech",
+          "date": "Mar 31, 2026",
+          "paragraph": 9,
+          "href": "https://center.study/post/perfecting-the-imperative-and-imperative-exchange-originary-fintech#p-9",
+          "quote": "The infinite chain of credit is to be declaratively ledgered not only in money and credit instruments more generally, but in every bit of actionable data",
+          "start": 5597,
+          "end": 5750,
+          "bodySha256": "ea4378daef734e1a9e53528f8d198bfbb6d7c8a6aa4e3892c0fea939dd32283b",
+          "reading": "Katz envisages ledgering the continuing chain of credit. He does not identify the accounting entry as sufficient proof of discharge."
+        }
+      ]
+    },
+    {
+      "hypothesisId": "differend-measurement",
+      "title": "Can a new idiom make an injury admissible?",
+      "verdict": "A procedural change is supported; a shared measure of justice is unestablished.",
+      "conclusion": "Katz’s land-rights example gives a testable mechanism. A deed requirement excludes an Indigenous account of belonging; he proposes that courts credit oral traditions and visible exchanges. This broadens the evidence a court can hear. He does not describe an actual judgment or either party endorsing a new common standard.",
+      "alternative": "A new formulation can reveal an injury, or change which evidence counts, while disagreement over jurisdiction survives. In the imagined Pointman case, recognizing the extra-juridical force that remedies an injury undermines the court whose remedy was requested. Katz elsewhere distinguishes literature revealing a differend from historical inquiry proposing a possible settlement.",
+      "test": "Track one dispute across three separate events: the injury becomes articulable, a deciding institution admits the evidence, and both parties recognize the same criterion of fit or justice. Record who recognizes the criterion, what it excludes, and the result. New language or a change to admissibility alone supports only the earlier stages.",
+      "evidence": [
+        {
+          "role": "held-out support",
+          "slug": "the-right-of-the-idiom-yet-again",
+          "title": "The Right of the Idiom, Yet Again",
+          "date": "Sep 2010",
+          "paragraph": 20,
+          "href": "https://center.study/post/the-right-of-the-idiom-yet-again#p-20",
+          "quote": "the myths which account for their belonging to the land (the very notion of “belonging” to the land) are “inadmissible” within a modern court of law.",
+          "start": 15480,
+          "end": 15629,
+          "bodySha256": "1e9214355d90dff319b55e5a8278117dfee5f747808f08188b309382239b52c1",
+          "reading": "The court’s rule excludes one manner of articulating the relationship to land. The preceding paragraph attributes the example to Lyotard."
+        },
+        {
+          "role": "held-out support",
+          "slug": "the-right-of-the-idiom-yet-again",
+          "title": "The Right of the Idiom, Yet Again",
+          "date": "Sep 2010",
+          "paragraph": 20,
+          "href": "https://center.study/post/the-right-of-the-idiom-yet-again#p-20",
+          "quote": "give credibility to the oral traditions and actual circuits of exchange visible within the community in question.",
+          "start": 15866,
+          "end": 15979,
+          "bodySha256": "1e9214355d90dff319b55e5a8278117dfee5f747808f08188b309382239b52c1",
+          "reading": "Katz’s response is a proposed change in admissible evidence; the passage reports no hearing, judgment or joint acceptance."
+        },
+        {
+          "role": "held-out counterexample",
+          "slug": "the-pointman",
+          "title": "The Pointman",
+          "date": "Jul 29, 2025",
+          "paragraph": 4,
+          "href": "https://center.study/post/the-pointman#p-4",
+          "quote": "the injustice can no longer be remedied without acknowledging the extra-juridical force through which it was remedied thereby undermining the justice system from which remedy was demanded in the first place.",
+          "start": 3406,
+          "end": 3613,
+          "bodySha256": "6fa1ef121978f08bf7edf8631cd0061c77361977842b8baf5678d8373cfa11d0",
+          "reading": "The imagined claim exposes a conflict over the authority to judge, which a standard of measurement alone cannot resolve."
+        },
+        {
+          "role": "held-out counterexample",
+          "slug": "a-new-model-of-power",
+          "title": "A New Model of Power",
+          "date": "Nov 05, 2023",
+          "paragraph": 24,
+          "href": "https://center.study/post/a-new-model-of-power#p-24",
+          "quote": "The best studies of history will be those that frame and propose possible settlements of those differends, which it is the vocation of the literary arts in particular to reveal.",
+          "start": 15962,
+          "end": 16139,
+          "bodySha256": "63791eb67614e74c15a1ca00afcee300f4adc3fc53a8b1e49d4b5558d80a051e",
+          "reading": "Naming the wrong and proposing a settlement belong to different practices here. The proposed settlements remain possible."
+        },
+        {
+          "role": "held-out counterexample",
+          "slug": "promise-fraud-the-options-on-the-imperative-messiah",
+          "title": "Promise, Fraud, the Options on the Imperative, Messiah",
+          "date": "Mar 15, 2026",
+          "paragraph": 5,
+          "href": "https://center.study/post/promise-fraud-the-options-on-the-imperative-messiah#p-5",
+          "quote": "imagine an earthquake so powerful that it destroyed all the instruments for measuring earthquakes.",
+          "start": 3573,
+          "end": 3671,
+          "bodySha256": "ff7d09c5771e94e865c41801663c188e84bece418ce367b0b6f373da82513693",
+          "reading": "Attributed to Lyotard, this analogy makes injury to the tools of judgment the salient feature. The adjacent paragraph addresses standing in court."
+        }
+      ]
+    }
+  ]
+}
