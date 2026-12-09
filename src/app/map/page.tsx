@@ -47,7 +47,7 @@ export default function MapIndex() {
       </p>
 
       <p className="mt-4">
-        <a href="/map/orbit" className="text-[var(--accent)] underline underline-offset-4">Explore the corpus in motion</a>
+        <a href="/corpus" className="text-[var(--accent)] underline underline-offset-4">Explore Corpus</a>
       </p>
 
       <div className="mt-8">
