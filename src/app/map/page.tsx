@@ -46,6 +46,10 @@ export default function MapIndex() {
         {' '}{map.references.length.toLocaleString('en-US')} places a text takes up another writer. Every one carries its sentence.
       </p>
 
+      <p className="mt-4">
+        <a href="/map/workbench" className="text-[var(--accent)] underline underline-offset-4">Open the scholar workbench</a>
+      </p>
+
       <div className="mt-8">
         <ArchiveScatter
           points={points} y0={y0} y1={y1}
