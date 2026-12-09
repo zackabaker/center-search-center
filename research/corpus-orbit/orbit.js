@@ -8,9 +8,9 @@ const colors=[[124,217,207],[128,189,224],[168,163,228],[214,148,169],[231,178,1
 const rgb=(c,a=1)=>"rgba("+c.join(",")+","+a+")";
 let D,C,T,S,E,first,last,cut,full,byText,citesIn,citesOut,series=[],counts=[],rank=[],scope="all",layer="both";
 const pinned=new Set();let panX=0,panY=0;
-let selected=-1,doc=-1,tab="uses",page=0,filterDoc=-1,undated=false,inspectorOpen=false;
-let yaw=-.50,tilt=.70,roll=-.17,zoom=1,W=1,H=1,cx,cy,scale,ratio,dirty=true,frame=0,playing=false,clock=0;
-let projected=[],pickGrid=new Map(),named=[],hit=null,sourceFocus=-1,focusedEvidence=null;
+let focusMonth=null,selected=-1,doc=-1,tab="uses",page=0,filterDoc=-1,undated=false,inspectorOpen=false;
+let yaw=-.50,tilt=.86,roll=-.17,zoom=1,W=1,H=1,cx,cy,scale,ratio,dirty=true,frame=0,playing=false,clock=0;
+let labelRank=[];let projected=[],pickGrid=new Map(),named=[],hit=null,sourceFocus=-1,focusedEvidence=null;
 const okDoc=i=>scope==="all"||T[i].katz;
 const inTime=i=>okDoc(i)&&(T[i].month<0?undated:T[i].month<=cut);
 const labelFor=(c)=>C[c].name;
@@ -24,7 +24,8 @@ function initIndexes(){
     for(const e of c.edges)increase(i,S[E[e][2]][0],1);
     c.tint=colors[Math.floor((((c.angle/Math.PI/2+1.5)%1)*colors.length))%colors.length];
     c.find=[c.name,...c.aliases].join(" ").toLowerCase()});
-  for(const link of D.cross){citesOut[link[0]].push(link);if(link[1]>=0)citesIn[link[1]].push(link)}
+  labelRank=C.map((_,i)=>i).filter(i=>C[i].kind==="concept").sort((a,b)=>counts[b][1]-counts[a][1]);
+ for(const link of D.cross){citesOut[link[0]].push(link);if(link[1]>=0)citesIn[link[1]].push(link)}
 }
 function position(i,m){
  const c=C[i],u=Math.max(0,Math.min(1,(m-first)/(last-first))),r=.055+.945*u;
@@ -45,7 +46,7 @@ function camera(){
  const narrow=W<=720,open=inspectorOpen&&!narrow;
  cx=(open?(W-Math.min(320,W*.33)-38)*.50:W*.51)+panX;
  cy=H*(narrow?(inspectorOpen?.43:.57):.53)+panY;
- scale=Math.min((open?W-Math.min(320,W*.33)-62:W)*.445,H*(narrow?.64:.65))*zoom;
+ scale=Math.min((open?W-Math.min(320,W*.33)-62:W)*.445,H*(narrow?.62:.61))*zoom;
  const a=Math.cos(yaw),b=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt),cr=Math.cos(roll),sr=Math.sin(roll);
  return ([x,y,z])=>{let u=x*a-y*b,v=x*b+y*a;let h=v*ct-z*st,depth=v*st+z*ct,p=1/(1-.12*depth);
   return [cx+(u*cr-h*sr)*scale*p,cy+(u*sr+h*cr)*scale*p,depth]}
@@ -114,16 +115,30 @@ function draw(){
    if(full[selected].has(from)&&full[selected].has(to))bridge(selected,selected,T[from].month,T[to].month,"rgba(193,162,243,.8)",1.5,-.32)}
  }
  if(doc>=0&&T[doc].month>=0&&inTime(doc))for(const i of docset){const q=proj(position(i,T[doc].month));ctx.beginPath();ctx.arc(q[0],q[1],3.1,0,Math.PI*2);ctx.strokeStyle="#ffcf91";ctx.stroke()}
- const labels=[],limit=focused?6:W<600?4:10;
- const priority=[selected,...pinned,...(peers.size?[...peers].sort((a,b)=>series[b].docs-series[a].docs):[]),...rank.filter(i=>C[i].kind==="concept")];
- const unique=new Set();for(const i of priority){if(i<0||unique.has(i))continue;unique.add(i);const p=projected[i];if(!p||labels.length>=limit)continue;
+ ctx.font=(W<600?"11px":"13px")+" Georgia";
+ const labels=[],limit=focused?Math.ceil(6*zoom):Math.ceil((W<600?5:14)*Math.max(1,zoom));
+ const priority=[selected,...pinned,...(peers.size?[...peers].sort((a,b)=>series[b].docs-series[a].docs):[]),...labelRank];
+ const unique=new Set();for(const i of priority){if(i<0||unique.has(i))continue;unique.add(i);let p=projected[i];if(!p||labels.length>=limit)continue;
+  if(!focused){const active=series[i].events.filter(e=>e.m<=cut&&e.n);if(active.length){const e=active[Math.floor((.28+.65*C[i].seed)*(active.length-1))];p=[...proj(e.xyz),e.m]}}
   if(focused&&i!==selected&&!pinned.has(i)&&!peers.has(i)&&!docset?.has(i))continue;
   const name=C[i].name;if(name.length>32&&i!==selected)continue;
   const x=p[0]+7,y=p[1]-5,width=ctx.measureText(name).width+6;
   if((x<6||x+width>W-4||y<18||y>H-22)||(x<Math.min(300,W*.65)&&y<98)||(inspectorOpen&&W>720&&x>W-Math.min(320,W*.33)-60))continue;
   if(labels.some(b=>x<b[0]+b[2]&&x+width>b[0]&&Math.abs(y-b[1])<16))continue;
   labels.push([x,y,width]);named.push([x,y,width,i,p[3]]);
-  ctx.lineWidth=3;ctx.strokeStyle="rgba(6,13,21,.85)";ctx.strokeText(name,x,y);ctx.fillStyle=i===selected?"#d1ffef":rgb(C[i].tint,.92);ctx.fillText(name,x,y)
+  ctx.lineWidth=4;ctx.strokeStyle="rgba(6,13,21,.95)";ctx.strokeText(name,x,y);ctx.fillStyle=i===selected?"#d1ffef":"#d6e0dc";ctx.fillText(name,x,y)
+ }
+ // At close scale the same geometry carries publication titles next to actual uses.
+ if(zoom>1.28){
+  const threads=selected>=0?[selected,...pinned]:rank.slice(0,18),used=new Set();let textLabels=0;
+  ctx.font="italic 12px Georgia";
+  for(const ci of threads){for(const [di,amount] of full[ci]){const t=T[di];if(used.has(di)||!inTime(di)||t.month<0||(!amount[1]&&selected<0))continue;
+    const q=proj(position(ci,t.month)),x=q[0]+7,y=q[1]+13;if(x<15||x>W-150||y<108||y>H-35||(inspectorOpen&&W>720&&x>W-Math.min(320,W*.33)-75))continue;
+    const short=t.title.length>30?t.title.slice(0,29)+"…":t.title,tag=short+" · "+Math.floor(t.month/12),w=ctx.measureText(tag).width;
+    if(x+w>W||labels.some(b=>x<b[0]+b[2]+5&&x+w>b[0]&&Math.abs(y-b[1])<22))continue;
+    ctx.strokeStyle="rgba(5,10,16,.95)";ctx.lineWidth=3;ctx.strokeText(tag,x,y);ctx.fillStyle="#b5c5c9";ctx.fillText(tag,x,y);labels.push([x,y,w]);named.push([x,y,w,ci,t.month,di]);used.add(di);
+    if(++textLabels>=Math.ceil(zoom*(W<600?2:5)))break
+  }if(textLabels>=Math.ceil(zoom*(W<600?2:5)))break}
  }
  if(focusedEvidence&&inTime(focusedEvidence.di)&&T[focusedEvidence.di].month>=0){
   const q=proj(position(focusedEvidence.ci,T[focusedEvidence.di].month));ctx.beginPath();ctx.arc(q[0],q[1],6,0,Math.PI*2);ctx.strokeStyle="#fff1c4";ctx.lineWidth=1.9;ctx.stroke()
@@ -133,6 +148,7 @@ function draw(){
 function stop(){playing=false;clock=0;$("play").textContent="▶";$("play").setAttribute("aria-label","Play time lapse")}
 function setCut(m,refresh=true){
  cut=Math.min(last,Math.max(first,Math.round(m)));$("time").value=cut;$("cutdate").textContent=dateName(cut);$("time").setAttribute("aria-valuetext",dateName(cut));
+ if(focusMonth!==null&&focusMonth>cut)focusMonth=null;
  if(filterDoc>=0&&!inTime(filterDoc))filterDoc=-1;
  if(refresh){page=0;if(inspectorOpen)detail()}else if(inspectorOpen&&(!playing||nowPanelReady()))detail();requestDraw()
 }
@@ -141,15 +157,17 @@ function play(){if(playing){stop();return}if(cut>=last)setCut(first);playing=tru
 function changeScope(){scope=$("scope").value;layer=$("layer").value;filterDoc=-1;page=0;
  if(doc>=0&&!okDoc(doc))clearFocus();rebuild();if(inspectorOpen)detail()}
 function openPanel(){inspectorOpen=true;$("detail").hidden=false;$("intro").classList.add("compact");requestDraw()}
-function clearFocus(){selected=-1;doc=-1;focusedEvidence=null;filterDoc=-1;inspectorOpen=false;page=0;$("detail").hidden=true;$("intro").classList.remove("compact");requestDraw()}
+function clearFocus(){focusMonth=null;selected=-1;doc=-1;focusedEvidence=null;filterDoc=-1;inspectorOpen=false;page=0;$("detail").hidden=true;$("intro").classList.remove("compact");requestDraw()}
 function closeSearch(){$("hits").hidden=true}
-function chooseConcept(ci,di=-1){
+function chooseConcept(ci,di=-1,atMonth=null){
+ focusMonth=atMonth;
  stop();selected=ci;doc=-1;tab="uses";page=0;filterDoc=di;focusedEvidence=di>=0?{ci,di}:null;
  if(di>=0&&T[di].month<0)undated=true;
  let earliest=series[ci].events[0]?.m;if(earliest!==undefined&&earliest>cut)setCut(earliest,false);
  closeSearch();$("query").value="";openPanel();detail()
 }
 function chooseText(di){
+ focusMonth=null;
  stop();if(!okDoc(di)){scope="all";$("scope").value="all";rebuild()}
  if(T[di].month>cut)setCut(T[di].month,false);if(T[di].month<0)undated=true;
  doc=di;selected=-1;filterDoc=-1;focusedEvidence=null;tab="text";page=0;closeSearch();$("query").value="";openPanel();detail()
@@ -192,9 +210,10 @@ function conceptPanel(box){
  if(nUndated){const b=button((undated?"Hide":"Include")+" undated ("+nUndated+")",()=>{undated=!undated;page=0;detail()});box.append(b)}
  tabs(box,[["uses","Passages"],["ties","Concept links"],["returns","Text returns"]]);
  if(tab==="uses"){
+  if(focusMonth!==null){box.append(node("div","Selected mark · "+dateName(focusMonth),"yearmark"),button("Show all dates",()=>{focusMonth=null;filterDoc=-1;page=0;detail()}))}
   const options=node("select");options.setAttribute("aria-label","Filter passages by text");const any=node("option","All texts in view");any.value="-1";options.append(any);
-  for(const di of docs){const o=node("option",(T[di].date||"Undated")+" · "+T[di].title);o.value=di;options.append(o)}options.value=filterDoc;options.onchange=()=>{filterDoc=Number(options.value);page=0;focusedEvidence=filterDoc>=0?{ci:selected,di:filterDoc}:null;detail();requestDraw()};box.append(options);
-  const entries=[],seen=new Set();function add(s,role){if(!inTime(s[0])||(filterDoc>=0&&s[0]!==filterDoc))return;const k=s.join()+role;if(!seen.has(k)){seen.add(k);entries.push([s,role])}}
+  for(const di of docs.filter(di=>focusMonth===null||T[di].month===focusMonth)){const o=node("option",(T[di].date||"Undated")+" · "+T[di].title);o.value=di;options.append(o)}options.value=filterDoc;options.onchange=()=>{filterDoc=Number(options.value);page=0;focusedEvidence=filterDoc>=0?{ci:selected,di:filterDoc}:null;detail();requestDraw()};box.append(options);
+  const entries=[],seen=new Set();function add(s,role){if(!inTime(s[0])||(focusMonth!==null&&T[s[0]].month!==focusMonth)||(filterDoc>=0&&s[0]!==filterDoc))return;const k=s.join()+role;if(!seen.has(k)){seen.add(k);entries.push([s,role])}}
   if(layer!=="literal"){for(const [sid,r,v] of c.mapped)add(S[sid],r+(v?" · "+v:""));for(const eid of c.edges){const e=E[eid];add(S[e[2]],C[e[0]].name+" "+e[3]+" "+C[e[1]].name)}}
   if(layer!=="mapped")for(const h of c.literal)add(h,"Wording · "+rawSpan(h));
   entries.sort(([a],[b])=>textOrder(a[0],b[0])||a[1]-b[1]||a[2]-b[2]);box.append(node("h3",fmt(entries.length)+" passage records"));paged(box,entries,([s,role])=>article(box,s[0],s,role))
@@ -223,16 +242,16 @@ function textPanel(box){
 function detail(){if(!inspectorOpen)return;const box=$("detail"),scroll=box.scrollTop;box.replaceChildren();if(selected>=0)conceptPanel(box);else if(doc>=0)textPanel(box);box.scrollTop=scroll;requestDraw()}
 const pointers=new Map();let dragged=false,pinch=0;
 function loc(ev){const r=canvas.getBoundingClientRect();return [ev.clientX-r.left,ev.clientY-r.top]}
-function pointAt(x,y){const label=named.find(n=>x>=n[0]-2&&x<=n[0]+n[2]&&Math.abs(y-n[1]+4)<9);return label?[x,y,label[3],label[4],0]:pick(x,y)}
+function pointAt(x,y){const label=named.find(n=>x>=n[0]-2&&x<=n[0]+n[2]&&Math.abs(y-n[1]+4)<9);return label?[x,y,label[3],label[4],0,label[5]]:pick(x,y)}
 function zoomBy(f,x=cx,y=cy){const old=zoom;zoom=Math.min(5.6,Math.max(.47,zoom*f));const k=zoom/old;panX+=(x-cx)*(1-k);panY+=(y-cy)*(1-k);requestDraw()}
-function reset(){panX=0;panY=0;zoom=1;yaw=-.5;tilt=.70;requestDraw()}
+function reset(){panX=0;panY=0;zoom=1;yaw=-.5;tilt=.86;requestDraw()}
 canvas.onpointerdown=e=>{const [x,y]=loc(e);pointers.set(e.pointerId,{x,y,sx:x,sy:y});canvas.setPointerCapture(e.pointerId);if(pointers.size===1)dragged=false;else{dragged=true;const [a,b]=[...pointers.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}$("hover").hidden=true};
 canvas.onpointermove=e=>{const [x,y]=loc(e),p=pointers.get(e.pointerId);if(!p){const h=pointAt(x,y);if(h){const tip=$("hover");tip.textContent=C[h[2]].name+" · "+dateName(h[3]);tip.style.left=Math.max(2,Math.min(W-164,x+12))+"px";tip.style.top=Math.max(3,y-29)+"px";tip.hidden=false;canvas.style.cursor="pointer"}else{$("hover").hidden=true;canvas.style.cursor="grab"}return}
  const dx=x-p.x,dy=y-p.y;p.x=x;p.y=y;
  if(pointers.size>1){const [a,b]=[...pointers.values()];const dist=Math.hypot(a.x-b.x,a.y-b.y);if(pinch>0&&dist>0)zoomBy(dist/pinch,(a.x+b.x)/2,(a.y+b.y)/2);panX+=dx/2;panY+=dy/2;pinch=dist;dragged=true}
  else if(dragged||Math.abs(x-p.sx)+Math.abs(y-p.sy)>4){dragged=true;if(e.shiftKey){panX+=dx;panY+=dy}else{yaw+=dx*.007;tilt=Math.max(-1.45,Math.min(1.45,tilt+dy*.007))}requestDraw()}
 };
-canvas.onpointerup=e=>{const [x,y]=loc(e);pointers.delete(e.pointerId);if(!dragged&&!pointers.size){const h=pointAt(x,y);if(h){const ci=h[2],m=h[3];chooseConcept(ci);const ds=[...full[ci]].filter(([di,v])=>T[di].month===m&&okDoc(di)&&(layer==="both"||v[layer==="literal"?0:1]));if(ds.length===1){filterDoc=ds[0][0];focusedEvidence={ci,di:filterDoc};detail()}else if(ds.length){focusedEvidence={ci,di:ds[0][0]};requestDraw()}}}
+canvas.onpointerup=e=>{const [x,y]=loc(e);pointers.delete(e.pointerId);if(!dragged&&!pointers.size){const h=pointAt(x,y);if(h){const ci=h[2],m=h[3];if(h[5]!==undefined){chooseConcept(ci,h[5],m);return}chooseConcept(ci,-1,m);const ds=[...full[ci]].filter(([di,v])=>T[di].month===m&&okDoc(di)&&(layer==="both"||v[layer==="literal"?0:1]));if(ds.length===1){filterDoc=ds[0][0];focusedEvidence={ci,di:filterDoc};detail()}else if(ds.length){focusedEvidence={ci,di:ds[0][0]};requestDraw()}}}
 };canvas.onpointercancel=e=>{pointers.delete(e.pointerId);dragged=true};canvas.onpointerleave=()=>{$("hover").hidden=true};
 canvas.addEventListener("wheel",e=>{e.preventDefault();zoomBy(Math.exp(-.0014*e.deltaY),...loc(e))},{passive:false});
 canvas.onkeydown=e=>{const dir={ArrowLeft:[-.13,0],ArrowRight:[.13,0],ArrowUp:[0,-.13],ArrowDown:[0,.13]}[e.key];if(dir){e.preventDefault();yaw+=dir[0];tilt=Math.max(-1.45,Math.min(1.45,tilt+dir[1]));requestDraw()}else if(e.key==="+"||e.key==="=")zoomBy(1.2);else if(e.key==="-")zoomBy(1/1.2);else if(e.key===" "){e.preventDefault();play()}};

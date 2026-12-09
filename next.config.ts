@@ -51,6 +51,7 @@ const nextConfig: NextConfig = {
     // The archive map reads its flat tables with fs at request time.
     "/map": ["./src/data/map/**"],
     "/map/**": ["./src/data/map/**"],
+    "/map/orbit": ["./research/corpus-orbit/release/corpus-in-motion.html"],
     "/map/workbench": ["./research/scholar-workbench/release/workbench.html"],
     // The tutor's paragraph vectors (~27 MB), read at runtime from a path
     // tracing can't see — bundled only into the tutor's own functions.

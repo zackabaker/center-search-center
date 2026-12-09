@@ -47,6 +47,9 @@ export default function MapIndex() {
       </p>
 
       <p className="mt-4">
+        <a href="/map/orbit" className="text-[var(--accent)] underline underline-offset-4">Explore the corpus in motion</a>
+      </p>
+      <p className="mt-4">
         <a href="/map/workbench" className="text-[var(--accent)] underline underline-offset-4">Open the scholar workbench</a>
       </p>
 

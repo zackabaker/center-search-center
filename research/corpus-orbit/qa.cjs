@@ -17,6 +17,12 @@ async function main(){
   const overview=await page.evaluate(()=>({catalog:C.length,texts:T.length,count:series.filter(x=>x.docs).length,edge:E.length,word:C.reduce((n,c)=>n+c.literal.length,0)}));console.log(name,overview);
   if(overview.catalog!==source.concepts.length||overview.texts!==Object.keys(source.texts).length||overview.word<=0)throw Error('Corpus count mismatch');
   const cv=page.locator('#canvas');const bb=await cv.boundingBox();const x=bb.x+bb.width*.53,y=bb.y+bb.height*.52;
+  const visibleLabel=await page.evaluate(()=>named.find(p=>p[0]>12&&p[0]+p[2]<W-8&&p[1]>105&&p[1]<H-65));
+  if(!visibleLabel)throw Error('No concept can be selected by its visible label');
+  await page.mouse.click(bb.x+visibleLabel[0]+2,bb.y+visibleLabel[1]-3);
+  await page.waitForFunction(ci=>selected===ci,visibleLabel[3]);
+  if(!await page.locator('#detail').getByText(/Selected mark/).count())throw Error('Selection did not open the clicked month');
+  await page.locator('#detail .close').click();
   const old=await page.evaluate(()=>yaw);await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+55,y+24,{steps:4});await page.mouse.up();
   if(await page.evaluate(()=>yaw)===old)throw Error('Rotation failed');
   await page.locator('#more').click();if(await page.evaluate(()=>zoom)<=1)throw Error('Zoom failed');await page.locator('#reset').click();
