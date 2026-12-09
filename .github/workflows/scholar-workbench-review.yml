@@ -53,7 +53,11 @@ jobs:
           PY
       - name: Exercise desktop and mobile and photograph both views
         run: |
-          "$RUNNER_TEMP/workbench-tools/node_modules/.bin/playwright" install --with-deps chromium
+          if command -v google-chrome >/dev/null; then
+            export BROWSER_EXECUTABLE="$(command -v google-chrome)"
+          else
+            "$RUNNER_TEMP/workbench-tools/node_modules/.bin/playwright" install --with-deps --only-shell chromium
+          fi
           NODE_PATH="$RUNNER_TEMP/workbench-tools/node_modules" node "$BASE/tools/check_workbench.cjs" "$BASE/release/workbench.html" "$BASE/release" "$BASE/blind/index.html"
       - uses: actions/upload-artifact@v4
         with:
@@ -64,7 +68,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- "$BASE/release/workbench.html" "$BASE/release/desktop.png" "$BASE/release/mobile.png" "$BASE/release/sources.json" "$BASE/release/build.json" "$BASE/release/browser-qa.json"
+          git add -- "$BASE/release/workbench.html" "$BASE/release/desktop.png" "$BASE/release/mobile.png" "$BASE/release/desktop-matrix.png" "$BASE/release/mobile-matrix.png" "$BASE/release/sources.json" "$BASE/release/build.json" "$BASE/release/browser-qa.json"
           git diff --cached --quiet && exit 0
           git commit -m "Build verified scholar workbench and browser previews"
           git fetch origin "$GITHUB_REF_NAME"
