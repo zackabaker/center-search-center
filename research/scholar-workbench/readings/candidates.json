@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Two provisional concepts for editorial review. Neither is promoted to the map. The labels are research aids, not claims about the origin of words, attribution, or the whole history of philosophy.",
+  "method": {
+    "selection": "Concepts combine independently dated texts and are deliberately tested against near misses. Multiple textual roles are labeled within each card. A supporting case is an editorial reading, not an entailed machine fact. The second card was prompted by the discovery packet’s differend–idiom–measurement path and evaluated with fresh texts about judgments and settlements.",
+    "nameScreen": "Exact whole-token phrase comparison after Unicode NFKC, case folding and collapsing punctuation/whitespace. Checked canonical names, IDs, declared spellings, both sides of the merge table and contemporaneous reviewed overlay. No semantic novelty score is implied.",
+    "corpusScreen": "Each search scanned the title and full parsed body of every one of 601 original scoped posts plus all ten added in the December 9 edition. Missing exact strings do not rule out synonyms, an unindexed passage, or independent usage elsewhere.",
+    "scopeCounts": {
+      "mapConceptRows": 2138,
+      "declaredMapSpellings": 51,
+      "mergeKeys": 56,
+      "overlayConceptRows": 6,
+      "overlayDeclaredSpellings": 1,
+      "normalizedDistinctLookupStrings": 2657,
+      "baseDocs": 601,
+      "addedDocs": 10,
+      "editionDocs": 611
+    },
+    "provenance": {
+      "retainedConceptsSha256": "acfe8fac9c8a51a4849cb7f77640f0a4481b9b41453848e500ecf48d2ba7fcac",
+      "mergesSha256": "6b858acaf5b92abea90d81c658d7d1877bd869d0b85386d347c37e6945ada51c",
+      "sourceBodiesSha256": "ee82d571a7b5b729357150328312577101beb55e260b927356de45615cabef38",
+      "coordinates": "body-relative half-open Unicode code points; paragraph numbers follow reader blank-line and boilerplate filters."
+    }
+  },
+  "candidates": [
+    {
+      "id": "editorial-verifiable-handover",
+      "name": "Verifiable handover",
+      "status": "editorial candidate · unpromoted",
+      "attribution": "Name and rule proposed by the AI-assisted research team. Corpus quotations are source evidence.",
+      "definition": "A transfer of authority whose legitimacy someone outside the handover can check against surviving evidence.",
+      "parents": [
+        {
+          "id": "succession",
+          "name": "Succession"
+        },
+        {
+          "id": "trails-of-liminal-succession",
+          "name": "trails of liminal succession"
+        },
+        {
+          "id": "data-security",
+          "name": "data security"
+        }
+      ],
+      "include": "Identify all three: a transfer or disputed line of authority; a preserved title, decision or other trace; and how a later claimant or observer could use that trace to test the claim. A trace need not settle a dispute.",
+      "exclude": "A nomination with no inspectable trace; recordkeeping with no transfer at issue; and a market forecasting who will succeed all fall outside the proposed rule.",
+      "witnesses": [
+        {
+          "slug": "securing-sovereignty",
+          "title": "Securing Sovereignty",
+          "source": "gablog",
+          "date": "Sep 2016",
+          "paragraph": 8,
+          "href": "https://center.study/post/securing-sovereignty#p-8",
+          "role": "Supporting case · title",
+          "note": "Katz measures transfers against original title and gives the Constitution as a claimed warrant. He also questions whether “the people” provide a coherent title. A document can be inspected while its authority remains contested.",
+          "quote": "The difference, then, is in fidelity to the original title, which is to say to the line of succession.",
+          "paragraphText": "Sovereignty is always passed off—to be sovereign is to decide upon one’s successor. In principle, there is no difference between a king passing sovereignty off to his son, and the American president passing off sovereignty when it comes to the question of same sex marriage to the Supreme Court, and then having it passed back to him when it comes to enforcing immigration laws. The difference, then, is in fidelity to the original title, which is to say to the line of succession. Neither the president nor the Supreme Court claims sovereignty in their own right—they only claim to exercise it in the name of “the people,” according to the document (ratified by “the people”) known as the Constitution.",
+          "bodySha256": "cb6d6f109edf286d08e0d35b294087c5dc3f8e9ca24cc2bd3e5a5158447fce59",
+          "paragraphSha256": "e5db6f103ff6fd2cd39146b4e74539ef3626e928132b0601d0e8acee9b305485",
+          "paragraphStart": 5292,
+          "paragraphEnd": 5995,
+          "start": 5671,
+          "end": 5773
+        },
+        {
+          "slug": "nomos-and-transfer-translation",
+          "title": "Nomos and Transfer Translation",
+          "source": "substack",
+          "date": "Jun 17, 2025",
+          "paragraph": 5,
+          "href": "https://center.study/post/nomos-and-transfer-translation#p-5",
+          "role": "Supporting case · contested break",
+          "note": "A person claiming to repair a succession interrupted by a predecessor must show a juridical trail. This is the strongest case for the extra qualifier because it identifies who needs to establish what.",
+          "quote": "outlining the juridical paper trail establishing the case.",
+          "paragraphText": "Every public act becomes a confirming or revising of one’s chosen successor. Even more, insofar as your choice is aimed at someone who will be able to choose his successor, who will in turn choose his, etc., you are affirming social continuity and long-term investment in “human capital” as the highest social priority—and, again, without doing that, “common good” and “right” mean nothing. There will always be a reference to and implication of traditions in singularized succession—first of all, most obviously once one can trace one’s occupancy of the center back to a series of predecessors, but even in the case of a break one would make the best case possible for having acted exigently in retrieving some line of succession dropped by a predecessor and whenever possible outlining the juridical paper trail establishing the case.",
+          "bodySha256": "663b04355c682168add29d72b4a04b76b7ab21efa6e4ba1ddeb75f194cec4169",
+          "paragraphSha256": "7a3be14749d19f6d73ca1bd3974c97ccfde439cfe169911ae6cd0fcdc77d5c7c",
+          "paragraphStart": 3094,
+          "paragraphEnd": 3930,
+          "start": 3872,
+          "end": 3930
+        },
+        {
+          "slug": "thirdness-and-the-same-sentence",
+          "title": "Thirdness and the Same Sentence",
+          "source": "substack",
+          "date": "Jun 14, 2024",
+          "paragraph": 17,
+          "href": "https://center.study/post/thirdness-and-the-same-sentence#p-17",
+          "role": "Boundary case · archive",
+          "note": "A procedure for removing an incumbent or prosecuting a successor needs institutional memory. The paragraph leaves open whether the archive would prove the legitimacy of any particular transfer.",
+          "quote": "we would always need to maintain and archive those traditions.",
+          "paragraphText": "The same would have to hold for charges against the selected successor who, of course, would in turn be free to pardon his predecessor. A very high level of coordination among the ruling group would needed to pull off a clean removal, so much so that it would indicate either extreme corruption among the occupant and his immediate circle or a widespread malicious conspiracy—in either case, something very wrong systemically which would then restart the infiltration process within intelligence that I have hypothesized would have created this new form of governance in the first place. Which is a reminder that we would always need to maintain and archive those traditions.",
+          "bodySha256": "7e3275884103d601189f90beef1396bae181953072cbb150e0c3673e507c69bb",
+          "paragraphSha256": "4cb95b19d80c5f36baa2bc5bd700b6a3134702f51b9bca5fec45c6330afde062",
+          "paragraphStart": 11777,
+          "paragraphEnd": 12452,
+          "start": 12390,
+          "end": 12452
+        }
+      ],
+      "falsePositives": [
+        {
+          "slug": "the-imperative-of-the-occupant-of-the-center",
+          "title": "The Imperative of the Occupant of the Center",
+          "source": "gablog",
+          "date": "Jun 2020",
+          "paragraph": 4,
+          "href": "https://center.study/post/the-imperative-of-the-occupant-of-the-center#p-4",
+          "role": "Tempting false positive · designation alone",
+          "note": "Katz specifies who chooses. This paragraph supplies no retained evidence by which a third party could assess whether the choice was made. A designation can occur without satisfying the proposed record criterion.",
+          "quote": "the present occupant of the center chooses his successor.",
+          "paragraphText": "Anthropomorphics presents a solution: the present occupant of the center chooses his successor. This follows from the rejection of any form of imperium in imperio , or “super-sovereignty”: if there is some rule of succession independent of the ruler, then the interpreter of that rule is sovereign. And, of course, the ruler could choose his son, or a family member—and that would sometimes be the best choice. But sometimes it wouldn’t be, and we can therefore derive a rule for selecting a successor: whoever is going to succeed as ruler must have the character to set aside his personal and familial interests for the sake of the country.",
+          "bodySha256": "1fe197c5679a4b7ba36b0b456682742f8ff8a2f887e9965acc8237c18388e822",
+          "paragraphSha256": "ec3d88839bb69f2c18f705310c5d31ea5d25026ece146b3979732250cdef14f3",
+          "paragraphStart": 1909,
+          "paragraphEnd": 2550,
+          "start": 1947,
+          "end": 2004
+        }
+      ],
+      "closestExisting": {
+        "concept": {
+          "id": "trails-of-liminal-succession",
+          "name": "trails of liminal succession"
+        },
+        "overlap": "Both direct attention to traces of succession. The existing entry explicitly includes erasure as a possible sign.",
+        "difference": "This label asks who can check a specific authority claim, against what evidence, even if the check fails. Marking a suggestive trace alone is insufficient."
+      },
+      "decisionTest": "Give two readers ten passages about succession outside these exhibits. Hide these labels. Have them record the transfer, the surviving trace, the potential challenger and the check the text permits. Drop this label if the existing trails concept selects the same cases or if adjudicability must repeatedly be supplied by the reader.",
+      "noveltyCheck": [
+        {
+          "phrase": "Verifiable handover",
+          "mapIdsNamesSpellingsAndMerges": [],
+          "bodySlugs": [],
+          "titleSlugs": []
+        },
+        {
+          "phrase": "verifiable handovers",
+          "mapIdsNamesSpellingsAndMerges": [],
+          "bodySlugs": [],
+          "titleSlugs": []
+        },
+        {
+          "phrase": "verifiable hand-off",
+          "mapIdsNamesSpellingsAndMerges": [],
+          "bodySlugs": [],
+          "titleSlugs": []
+        },
+        {
+          "phrase": "verifiable succession",
+          "mapIdsNamesSpellingsAndMerges": [],
+          "bodySlugs": [],
+          "titleSlugs": []
+        }
+      ]
+    },
+    {
+      "id": "editorial-surviving-objection",
+      "name": "Surviving objection",
+      "status": "editorial candidate · unpromoted",
+      "attribution": "Name and rule proposed by the AI-assisted research team. Corpus quotations are source evidence.",
+      "definition": "A judgment settles a case while leaving a specific claim that a later participant can still articulate or act upon.",
+      "parents": [
+        {
+          "id": "differend",
+          "name": "differend"
+        },
+        {
+          "id": "the-juridical",
+          "name": "The Juridical"
+        },
+        {
+          "id": "ledgering",
+          "name": "ledgering"
+        }
+      ],
+      "include": "Identify an operative judgment or institutional disposition, the particular claim it leaves unanswered, and a route by which the unresolved claim survives that disposition. The route may be a stored record or a later reader’s or practitioner’s response.",
+      "exclude": "An unresolved quarrel before judgment; dissatisfaction with losing; a blanket assertion that every decision is imperfect; or a precedent used only to repeat the original judgment.",
+      "witnesses": [
+        {
+          "slug": "idiom-and-the-differend",
+          "title": "Idiom and the differend",
+          "source": "substack",
+          "date": "Mar 01, 2026",
+          "paragraph": 8,
+          "href": "https://center.study/post/idiom-and-the-differend#p-8",
+          "role": "Supporting case · later land dispute",
+          "note": "The earlier land judgment stands. Recording the competing account of land use could let a later case give it weight. One can identify the residual claim and a route to its later use.",
+          "quote": "the contending idioms and not only the judgment are ledgerized",
+          "paragraphText": "The differend enables rather than paralyzing judgment insofar as the contending idioms and not only the judgment are ledgerized, that is, recorded and made available as a so far unactivated precedent. Maybe the native understanding of land use, incommensurate with modern notions of property rights, gets factored or priced in to some later question of land rights that only fits troublingly into the established legal order. We would be looking for ways to balance the earlier injustice without simply repudiating the case (in which, we can assume, a kind of justice was also done) or for that matter making any kind of reparation to the party in that case (the parties to the case may no longer exist and the balancing may be incommensurate with any kind of recognizable reparation)—the victim in that case will have made a donation of his resentment to the center insofar as we record it as such, and if that original party would not quite have volunteered or been satisfied with this, well, that becomes part of the record as well. Every balancing leaves some things unbalanced.",
+          "bodySha256": "d71805c537a91cf2080bf477dc4655609c26e366bc3d103325f076abe6ab594e",
+          "paragraphSha256": "017216ffa8ab95a5840212839b568c9e74c2ec58c650a9fd44161857c537416a",
+          "paragraphStart": 5600,
+          "paragraphEnd": 6682,
+          "start": 5665,
+          "end": 5727
+        },
+        {
+          "slug": "the-pointman",
+          "title": "The Pointman",
+          "source": "substack",
+          "date": "Jul 29, 2025",
+          "paragraph": 4,
+          "href": "https://center.study/post/the-pointman#p-4",
+          "role": "Supporting case · challenge carried by readers",
+          "note": "The figure who corrects an unremedied wrong outside the system can be expelled or killed. The imagined audience must still recognize the defect that his case exposed. This extends the category beyond a formal ledger; a stricter archive-only reading would exclude this example.",
+          "quote": "a fatal flaw and vulnerability in the justice system itself.",
+          "paragraphText": "But the justice system can itself always be placed “on trial” in a kind of case that, analogous to the “exception” Carl Schmitt considered constitutive of sovereignty, stands both inside and outside of the system. Here we imagine—and literature provides us with ample samples for such imagining—a figure who suffers an injury that goes unremedied while possessing the ability to leverage resources that would challenge the injustice through a force illegitimate within the system but in the name of correcting that injustice (rather than overturning or escaping the system). Such an encounter creates what Jean-Francois Lyotard identified as an incommensurability of idioms (a “differend”) and is, in the first instance, necessarily tragic: the injustice can no longer be remedied without acknowledging the extra-juridical force through which it was remedied thereby undermining the justice system from which remedy was demanded in the first place. The figure initiating this singular case can only be killed or expelled and we are forced to see him as both right and wrong while nevertheless also now being forced to see a fatal flaw and vulnerability in the justice system itself.",
+          "bodySha256": "6fa1ef121978f08bf7edf8631cd0061c77361977842b8baf5678d8373cfa11d0",
+          "paragraphSha256": "02585c7d733d75392a8b8c5249b1d569a071f2792639edcaad490166ff7f0ad5",
+          "paragraphStart": 2665,
+          "paragraphEnd": 3847,
+          "start": 3787,
+          "end": 3847
+        },
+        {
+          "slug": "the-same-sentence",
+          "title": "The Same Sentence",
+          "source": "substack",
+          "date": "May 09, 2024",
+          "paragraph": 20,
+          "href": "https://center.study/post/the-same-sentence#p-20",
+          "role": "Boundary case · a reader’s response",
+          "note": "Katz invites someone experiencing resentment at a judgment to devise a further deferral. A reader must identify the particular unaddressed claim before counting an example. Resentment by itself does not meet the rule.",
+          "quote": "imagine some mode of deferral that would extend the one enacted in that judgment.",
+          "paragraphText": "We are always, in every utterance, tallying up receipts, marking up our ledgers and ourselves as ledgers. I would want everyone’s language to eventually curve towards, be drawn to the gravity of, these inscriptural idioms—they should turn up as a better way of saying what you were in the midst of already saying. Inscriptural idioms are anti-resentment because they refuse to compare—comparison is itself always resentful, asking why the standard is applied differently here. Standards are always rules of thumb derived from a mixed bag of interpretable precedents and every case is singular. If a judgment in some case causes that feeling of resentment to start creeping into your utterance imagine some mode of deferral that would extend the one enacted in that judgment.",
+          "bodySha256": "9bc4339dfe9471bfceea34630de08b7a5d2075c7e3efd241fc37588532418749",
+          "paragraphSha256": "6414305b841fa693db27f89956f94c871b28cd5f8e0c195a52c37f1915e3717e",
+          "paragraphStart": 14257,
+          "paragraphEnd": 15031,
+          "start": 14950,
+          "end": 15031
+        }
+      ],
+      "falsePositives": [
+        {
+          "slug": "nomos-class-action",
+          "title": "Nomos/Class Action",
+          "source": "substack",
+          "date": "Sep 12, 2024",
+          "paragraph": 17,
+          "href": "https://center.study/post/nomos-class-action#p-17",
+          "role": "Tempting false positive · reusable settlement",
+          "note": "The settlement quantifies resentment and supplies a future benchmark. Reuse of the award preserves the measure; the passage identifies no excluded objection that remains available to a second case.",
+          "quote": "gives us an exact measure, which then serves as a precedent for future exercises in such measurement.",
+          "paragraphText": "Instead of surrendering to the counter-productive reflex of trying to invent some way of calling the accuser the “real racist” we get into questions of who, exactly, is A, who is B, what kind of reputation has A so far earned, how capable is B of harming that reputation; what, exactly, counts as a harmed reputation in this case, and how much is it worth, monetarily? “$250,000 settles my resentment” gives us an exact measure, which then serves as a precedent for future exercises in such measurement. In this way center study promotes more complex understandings of resentment than “you took something that was mine,” even if that remains at the root of all resentment. So, maybe someone can find a way of packaging this proposal for some billionaire out there who wants to leave a legacy of helping to preserve our civilization, and maybe get some retribution as well. I would probably be happy with a consultant role.",
+          "bodySha256": "c1addb36bdabb2adcf7d8c4371f99aac6e641d9d3f32aef34d28d78a007e8953",
+          "paragraphSha256": "85470042a3b9e659a7cc025e4f5c834f57d96c35f9007c4ae46e4e52f186d527",
+          "paragraphStart": 12233,
+          "paragraphEnd": 13155,
+          "start": 12635,
+          "end": 12736
+        }
+      ],
+      "closestExisting": {
+        "concept": {
+          "id": "differend",
+          "name": "differend"
+        },
+        "overlap": "The existing term identifies the absence of a common idiom in which a contested injury can be litigated.",
+        "difference": "This proposal concerns what remains identifiable after a disposition and how it reaches another reader or case. An unlitigable injury by itself has no such afterlife."
+      },
+      "decisionTest": "Blindly sample ten later judgments, including settlements and differing accounts of the same event. Ask two readers to quote the surviving objection, indicate the previous disposition, and explain the means of transmission. Retire the term if readers merely select every differend or infer an objection whenever a loser exists.",
+      "noveltyCheck": [
+        {
+          "phrase": "Surviving objection",
+          "mapIdsNamesSpellingsAndMerges": [],
+          "bodySlugs": [],
+          "titleSlugs": []
+        },
+        {
+          "phrase": "surviving objections",
+          "mapIdsNamesSpellingsAndMerges": [],
+          "bodySlugs": [],
+          "titleSlugs": []
+        },
+        {
+          "phrase": "objection that survives judgment",
+          "mapIdsNamesSpellingsAndMerges": [],
+          "bodySlugs": [],
+          "titleSlugs": []
+        },
+        {
+          "phrase": "objections that survive judgment",
+          "mapIdsNamesSpellingsAndMerges": [],
+          "bodySlugs": [],
+          "titleSlugs": []
+        }
+      ]
+    }
+  ]
+}
