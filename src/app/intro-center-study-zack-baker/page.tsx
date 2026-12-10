@@ -204,7 +204,7 @@ function TitleSlide() {
         <p className="absolute font-bold" style={{ bottom: px(96), left: px(96), fontSize: px(34), color: ACCENT }}>center.study</p>
       </div>
       <figcaption className="sr-only">
-        Title slide: An Introduction to Center Study. Three figures: an animal pecking order, a group around a center, and the center as a source, sending up rings of smaller centers that each do the same.
+        Title slide: An Introduction to Center Study. Three figures: an animal pecking order, a group around a center, and a cone with the center at its vertex.
       </figcaption>
     </figure>
   );
