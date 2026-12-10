@@ -2,15 +2,20 @@
 
 import { useEffect, useRef } from 'react';
 
-// Ve/ortexicality as a moving picture (owner, 2026-12-07): the center at the
-// vertex of a cone; rings leave it, widen as they descend and fade out at the
-// base while new ones leave the top, so the figure keeps replenishing. Each
-// ring carries small centers, each with its own circle around it. Motes rise
-// back up the axis to the vertex. Still frame under prefers-reduced-motion.
+// Ve/ortexicality as a moving picture (owner, 2026-12-07; turned over and
+// made recursive 2026-12-09). The center is the source at the foot of the
+// figure. Rings leave it, widen as they rise and fade out at the top while new
+// ones leave the source, so the figure keeps replenishing. Every ring carries
+// small centers, and each small center is itself the source of a smaller
+// figure of the same kind, whose own centers do the same again: the same
+// generation at every size. Motes fall back down the axis to the source.
+// Still frame under prefers-reduced-motion.
 
 const ACCENT = '#1f5673';
-const RINGS = 5;
-const PERIOD = 16; // seconds for a ring to travel from vertex to base
+const RINGS = [5, 3, 2]; // rings per figure, by level
+const PERIOD = [16, 8, 5]; // seconds for a ring to travel from source to rim, by level
+const CHILD = 0.4; // a small center's own figure, as a share of its parent's reach
+const TILT = 0.26;
 
 export default function VortexFigure({ className = '', color }: { className?: string; color?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -37,87 +42,77 @@ export default function VortexFigure({ className = '', color }: { className?: st
       ctx.clearRect(0, 0, w, h);
       const ink = getComputedStyle(canvas).color;
       const cx = w / 2;
-      const top = h * 0.13;
-      const depth = h * 0.7;
-      const maxR = Math.min(w * 0.42, h * 0.62);
-      const tilt = 0.26;
-      const u = Math.max(0.2, Math.min(1.2, w / 420)); // everything scales with the figure
+      const foot = h * 0.93;
+      const rise = h * 0.58;
+      const maxR = Math.min(w * 0.37, h * 0.5);
 
-      // Cone sides.
-      ctx.strokeStyle = ink;
-      ctx.globalAlpha = 0.18;
-      ctx.lineWidth = Math.max(0.6, u);
-      ctx.beginPath();
-      ctx.moveTo(cx, top);
-      ctx.lineTo(cx - maxR, top + depth);
-      ctx.moveTo(cx, top);
-      ctx.lineTo(cx + maxR, top + depth);
-      ctx.stroke();
-
-      type Dot = { x: number; y: number; z: number; r: number; a: number; spin: number };
-      const dots: Dot[] = [];
-      for (let i = 0; i < RINGS; i++) {
-        const p = ((t / PERIOD + i / RINGS) % 1 + 1) % 1; // 0 at the vertex, 1 at the base
-        const r = maxR * p;
-        const y = top + depth * p;
-        const fade = Math.min(1, p * 5) * Math.min(1, (1 - p) * 4);
-        ctx.globalAlpha = 0.6 * fade;
+      // One figure: a source at (x0, y0) sending rings up to radius R over
+      // height D. Its small centers call this again, smaller.
+      const cone = (x0: number, y0: number, R: number, D: number, level: number, alpha: number, seed: number) => {
+        const u = Math.max(0.12, Math.min(1.2, R / 176));
         ctx.strokeStyle = ink;
-        ctx.lineWidth = Math.max(0.7, 1.25 * u);
+        ctx.globalAlpha = 0.18 * alpha;
+        ctx.lineWidth = Math.max(0.5, u);
         ctx.beginPath();
-        ctx.ellipse(cx, y, Math.max(r, 0.1), Math.max(r * tilt, 0.1), 0, 0, Math.PI * 2);
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x0 - R, y0 - D);
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x0 + R, y0 - D);
         ctx.stroke();
-        const count = 3 + (i % 3);
-        const dir = i % 2 ? -1 : 1;
-        for (let k = 0; k < count; k++) {
-          const th = dir * t * (0.5 + 0.08 * i) + (k / count) * Math.PI * 2 + i;
-          dots.push({
-            x: cx + r * Math.cos(th),
-            y: y + r * tilt * Math.sin(th),
-            z: Math.sin(th),
-            r: (3 + 6 * p) * u,
-            a: fade,
-            spin: t * 1.4 * dir + k,
-          });
-        }
-      }
-      // Far side first, so the near side overlaps it.
-      dots.sort((a, b) => a.z - b.z);
-      for (const d of dots) {
-        const scale = 0.8 + 0.2 * (d.z + 1) / 2;
-        const rr = d.r * scale;
-        ctx.globalAlpha = d.a * (0.55 + 0.45 * (d.z + 1) / 2);
-        // The small center's own circle: three points going round it.
-        if (rr > 3 * u) {
-          ctx.fillStyle = ink;
-          for (let s = 0; s < 3; s++) {
-            const a = d.spin + (s / 3) * Math.PI * 2;
-            ctx.beginPath();
-            ctx.arc(d.x + rr * 2.6 * Math.cos(a), d.y + rr * 2.6 * tilt * 1.6 * Math.sin(a), rr * 0.38, 0, Math.PI * 2);
-            ctx.fill();
+
+        type Dot = { x: number; y: number; z: number; p: number; a: number; id: number };
+        const dots: Dot[] = [];
+        const rings = RINGS[level];
+        for (let i = 0; i < rings; i++) {
+          const p = (((t + seed * 1.7) / PERIOD[level] + i / rings) % 1 + 1) % 1; // 0 at the source, 1 at the rim
+          const r = R * p;
+          const y = y0 - D * p;
+          const fade = Math.min(1, p * 5) * Math.min(1, (1 - p) * 4) * alpha;
+          ctx.globalAlpha = (level === 0 ? 0.6 : 0.5) * fade;
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = Math.max(0.5, 1.25 * u);
+          ctx.beginPath();
+          ctx.ellipse(x0, y, Math.max(r, 0.1), Math.max(r * TILT, 0.1), 0, 0, Math.PI * 2);
+          ctx.stroke();
+          const count = level === 0 ? 3 + (i % 3) : 3;
+          const dir = (i + level) % 2 ? -1 : 1;
+          for (let k = 0; k < count; k++) {
+            const th = dir * t * (0.5 + 0.08 * i + 0.35 * level) + (k / count) * Math.PI * 2 + i + seed;
+            dots.push({ x: x0 + r * Math.cos(th), y: y + r * TILT * Math.sin(th), z: Math.sin(th), p, a: fade, id: i * 7 + k });
           }
         }
-        ctx.fillStyle = ACCENT;
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, rr, 0, Math.PI * 2);
-        ctx.fill();
-      }
+        // Far side first, so the near side overlaps it.
+        dots.sort((a, b) => a.z - b.z);
+        for (const d of dots) {
+          const near = (d.z + 1) / 2;
+          const a = d.a * (0.55 + 0.45 * near);
+          const size = CHILD * d.p * (0.85 + 0.15 * near);
+          if (level < 2 && R * size > 7) cone(d.x, d.y, R * size, D * size, level + 1, a, seed + d.id + 1);
+          ctx.globalAlpha = a;
+          ctx.fillStyle = ACCENT;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, Math.max(0.9, (2.2 + 4.2 * d.p) * Math.max(u, 0.3) * (0.8 + 0.2 * near)), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      };
+      cone(cx, foot, maxR, rise, 0, 1, 0);
 
-      // Motes rising up the axis, back to the vertex.
+      // Motes falling down the axis, back to the source.
+      const u0 = Math.max(0.2, Math.min(1.2, w / 420));
       ctx.fillStyle = ink;
       for (let m = 0; m < 6; m++) {
-        const q = ((t / 7 + m / 6) % 1 + 1) % 1; // 0 at the base, 1 at the vertex
+        const q = ((t / 7 + m / 6) % 1 + 1) % 1; // 0 at the rim, 1 at the source
         ctx.globalAlpha = 0.45 * Math.sin(q * Math.PI);
         ctx.beginPath();
-        ctx.arc(cx + Math.sin(t * 1.3 + m * 2.1) * 5 * u * (1 - q), top + depth * (1 - q), Math.max(0.6, 1.4 * u), 0, Math.PI * 2);
+        ctx.arc(cx + Math.sin(t * 1.3 + m * 2.1) * 5 * u0 * (1 - q), foot - rise * (1 - q), Math.max(0.6, 1.4 * u0), 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // The center, at the vertex.
+      // The center, at the source.
       ctx.globalAlpha = 1;
       ctx.fillStyle = ACCENT;
       ctx.beginPath();
-      ctx.arc(cx, top, (9 + (still ? 0 : 0.8 * Math.sin(t * 1.6))) * u, 0, Math.PI * 2);
+      ctx.arc(cx, foot, (9 + (still ? 0 : 0.8 * Math.sin(t * 1.6))) * u0, 0, Math.PI * 2);
       ctx.fill();
 
       if (!still && visible) raf = requestAnimationFrame(draw);
@@ -140,7 +135,7 @@ export default function VortexFigure({ className = '', color }: { className?: st
     <canvas
       ref={ref}
       role="img"
-      aria-label="A cone with the center at its vertex; rings carrying smaller centers descend from it and are replaced from the top"
+      aria-label="The center as a source at the foot of the figure; rings carrying smaller centers rise from it, and each smaller center sends up rings and centers of its own"
       className={`block w-full text-gray-700 dark:text-gray-300 ${className}`}
       style={{ aspectRatio: '4 / 3', ...(color ? { color } : {}) }}
     />
