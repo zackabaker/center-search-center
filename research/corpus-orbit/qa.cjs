@@ -57,8 +57,10 @@ async function main(){
   });
   if(!valid)throw Error('Radius or dated rolling window diverged from archive texts');
   await page.locator('.window-evidence summary').click();
-  if(!await page.locator('.window-text').count())throw Error('Window cannot open contributing texts');
-  await page.locator('.window-evidence summary').click();
+  await page.locator('.window-text').first().waitFor();
+  await page.locator('.window-text').first().click();
+  await page.locator('#detail a.source').first().waitFor();
+  await page.getByRole('button',{name:'History',exact:true}).click();
   const preserved=await page.evaluate(()=>[selected,cut]);
   await page.locator('#geometry').selectOption('spiral');
   await page.waitForFunction(()=>geometry==='spiral'&&!dirty);
