@@ -37,6 +37,7 @@ let D,C,T,S,E,first,last,cut,full,byText,citesIn,citesOut,series=[],counts=[],ra
 const pinned=new Set();let panX=0,panY=0;
 let focusMonth=null,selected=-1,doc=-1,tab="uses",page=0,filterDoc=-1,undated=false,inspectorOpen=false;
 let yaw=-.50,tilt=.88,roll=-.13,zoom=1,W=1,H=1,cx,cy,scale,ratio,dirty=true,frame=0,playing=false,clock=0;
+let geometry="tides";
 let centerId=-1,spinning=false,lastMotion=0,handles=[],coreHit=null,tug=null;
 let labelRank=[];let projected=[],pickGrid=new Map(),named=[],hit=null,sourceFocus=-1,focusedEvidence=null;
 const okDoc=i=>scope==="all"||T[i].katz;
@@ -57,12 +58,27 @@ function initIndexes(){
  for(const link of D.cross){citesOut[link[0]].push(link);if(link[1]>=0)citesIn[link[1]].push(link)}
 }
 function elevation(u){return .80*(u-.43)}
+function timeX(m){return 2.58*((m-first)/(last-first)-.5)}
 function position(i,m){
+ if(geometry==="tides"){
+  if(i===centerId)return [timeX(m),0,0];
+  const e=series[i].byMonth.get(m);
+  // Every relation and text mark is also indexed as a dated use.
+  return e.xyz
+ }
+ return spiralPosition(i,m)
+}
+function spiralPosition(i,m){
  const c=C[i],u=Math.max(0,Math.min(1,(m-first)/(last-first)));
  if(i===centerId)return [0,0,elevation(u)];
  const r=.14+.86*u,angle=c.angle+(c.seed-.5)*.76+5.48*u+.16*Math.sin(6.5*u+c.seed*4.7);
  const relief=.23*Math.sin(angle*2+c.seed*3.1)+.12*Math.sin(angle-5*c.seed);
  return [r*Math.cos(angle),r*Math.sin(angle),elevation(u)+r*relief]
+}
+function setGeometry(){
+ geometry=$("geometry").value;
+ $("geometry-note").textContent=geometry==="tides"?"Time runs along the spine. Reach shows the share of recent texts using a concept.":"Time spirals outward. Select a thread to read its passages.";
+ rebuild();if(inspectorOpen)detail()
 }
 function setSpin(on){
  spinning=on;lastMotion=0;$("spin").setAttribute("aria-pressed",String(on));$("spin").textContent=on?"Pause rotation":"Rotate";requestDraw()
@@ -86,7 +102,7 @@ function drawCore(proj,labels){
  ctx.save();
  // The center is a fine, dated thread on the time axis. Its label shares the map lettering.
  if(events.length){
-  ctx.beginPath();for(const [k,e] of events.entries()){const q=proj(e.xyz);if(k)ctx.lineTo(q[0],q[1]);else ctx.moveTo(q[0],q[1])}
+  ctx.beginPath();for(const [k,e] of events.entries()){const q=proj(e.xyz);if(k&&(geometry!=="tides"||e.m-events[k-1].m<12))ctx.lineTo(q[0],q[1]);else ctx.moveTo(q[0],q[1])}
   ctx.lineWidth=.8;ctx.strokeStyle=rgb(tones[C[centerId].tone],.66);ctx.stroke();
  }
  ctx.fillStyle=accent;ctx.beginPath();ctx.arc(x,y,2.4,0,Math.PI*2);ctx.fill();
@@ -128,12 +144,48 @@ function drawTug(proj){
  const tip=$("hover");tip.textContent=C[tug.ci].name+" · "+dateName(e.m)+" · release to read";tip.style.left=Math.max(4,Math.min(W-200,tug.x+12))+"px";tip.style.top=Math.max(4,tug.y-35)+"px";tip.hidden=false
 }
 function rebuild(){
- series=C.map((c,i)=>{const times=new Map();let docs=0;
-  for(const [di,amount] of full[i]){if(!okDoc(di)||T[di].month<0)continue;const l=layer==="mapped"?0:amount[0],m=layer==="literal"?0:amount[1];if(!l&&!m)continue;
-   docs++;const t=T[di].month;let row=times.get(t);if(!row){row={m:t,l:0,n:0};times.set(t,row)}row.l+=l;row.n+=m}
-  const events=[...times.values()].sort((a,b)=>a.m-b.m),trail=[];let prev=null;
-  for(const e of events){if(prev!==null){for(let k=prev+5;k<e.m;k+=5)trail.push([k,...position(i,k)])}e.xyz=position(i,e.m);trail.push([e.m,...e.xyz]);prev=e.m}
-  return {events,trail,docs}});
+ const published=new Uint32Array(last-first+2);
+ for(let di=0;di<T.length;di++){
+  const month=T[di].month;
+  if(okDoc(di)&&month>=first)published[month-first+1]++;
+ }
+ for(let j=1;j<published.length;j++)published[j]+=published[j-1];
+ series=C.map((c,i)=>{
+  const times=new Map();let docs=0;
+  for(const [di,amount] of full[i]){
+   const m=T[di].month;if(!okDoc(di)||m<first)continue;
+   const l=layer==="mapped"?0:amount[0],n=layer==="literal"?0:amount[1];if(!l&&!n)continue;
+   docs++;
+   let e=times.get(m);
+   if(!e){e={m,l:0,n:0,texts:[],sx:0,sy:0,located:0};times.set(m,e)}
+   e.l+=l;e.n+=n;e.texts.push(di);
+   const xy=T[di].mapXY;
+   if(xy){e.sx+=xy[0];e.sy+=xy[1];e.located++}
+  }
+  const events=[...times.values()].sort((a,b)=>a.m-b.m),trail=[];
+  let start=0,total=0,located=0,sx=0,sy=0,previous=null;
+  for(const e of events){
+   total+=e.texts.length;located+=e.located;sx+=e.sx;sy+=e.sy;
+   while(events[start].m<e.m-11){
+    const old=events[start++];total-=old.texts.length;located-=old.located;sx-=old.sx;sy-=old.sy;
+   }
+   const publishedCount=published[e.m-first+1]-published[Math.max(0,e.m-11-first)];
+   e.windowCount=total;e.published=publishedCount;e.windowLocated=located;
+   if(geometry==="tides"){
+    // Similarity-map direction and text prevalence are independent measurements.
+    const heading=located&&Math.hypot(sx,sy)>1e-8?Math.atan2(sy,sx):c.angle;
+    const radius=i===centerId?0:.94*Math.sqrt(total/publishedCount);
+    e.xyz=[timeX(e.m),radius*Math.cos(heading),radius*Math.sin(heading)];
+    const gap=previous!==null&&e.m-previous>=12;
+    trail.push([e.m,...e.xyz,gap])
+   }else{
+    if(previous!==null)for(let m=previous+5;m<e.m;m+=5)trail.push([m,...spiralPosition(i,m)]);
+    e.xyz=spiralPosition(i,e.m);trail.push([e.m,...e.xyz])
+   }
+   previous=e.m
+  }
+  return {events,byMonth:times,trail,docs}
+ });
  rank=C.map((_,i)=>i).sort((a,b)=>series[b].docs-series[a].docs||C[a].id.localeCompare(C[b].id));
  requestDraw()
 }
@@ -141,9 +193,16 @@ function camera(){
  const narrow=W<=720,open=inspectorOpen&&!narrow;
  cx=(open?(W-Math.min(320,W*.33)-38)*.50:W*.51)+panX;
  // The raised later threads extend farther above the axis in the oblique view.
- cy=H*(inspectorOpen&&narrow?.43:.635)+panY;
+ cy=H*(inspectorOpen&&narrow?.34:geometry==="tides"?.51:.635)+panY;
  scale=Math.min((open?W-Math.min(320,W*.33)-62:W)*.395,H*(narrow?.46:.47))*zoom;
- const a=Math.cos(yaw),b=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt),cr=Math.cos(roll),sr=Math.sin(roll);
+ let screenRoll=roll;
+ if(geometry==="tides"){
+  const availableWidth=open?W-Math.min(320,W*.33)-62:W;
+  const upright=narrow&&!inspectorOpen;
+  screenRoll-=upright?.96:.06;
+  scale=Math.min(availableWidth*(upright?.46:.32),H*(upright?.32:.58))*zoom;
+ }
+ const a=Math.cos(yaw),b=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt),cr=Math.cos(screenRoll),sr=Math.sin(screenRoll);
  return ([x,y,z])=>{let u=x*a-y*b,v=x*b+y*a;let h=v*ct-z*st,depth=v*st+z*ct,p=1/(1-.23*depth);
   return [cx+(u*cr-h*sr)*scale*p,cy+(u*sr+h*cr)*scale*p,depth]}
 }
@@ -194,7 +253,7 @@ function drawTrace(proj, now){
  ctx.save();ctx.lineWidth=2.7;ctx.strokeStyle=rgb(tones[C[selected].tone]);
  ctx.beginPath();let end;
  for(let i=0;i<=n;i++){
-  const p=trail[i];end=proj([p[1],p[2],p[3]]);if(i)ctx.lineTo(end[0],end[1]);else ctx.moveTo(end[0],end[1])
+  const p=trail[i];end=proj([p[1],p[2],p[3]]);if(i&&!p[4])ctx.lineTo(end[0],end[1]);else ctx.moveTo(end[0],end[1])
  }
  ctx.stroke();ctx.beginPath();ctx.arc(end[0],end[1],4,0,Math.PI*2);ctx.fillStyle=paper;ctx.fill();ctx.stroke();
  const stamp=dateName(trail[n][0]);ctx.font="500 13px Archivo, Arial, sans-serif";ctx.lineWidth=4;ctx.strokeStyle=paper;ctx.strokeText(stamp,end[0]+8,end[1]-9);ctx.fillStyle=ink;ctx.fillText(stamp,end[0]+8,end[1]-9);ctx.restore();
@@ -208,11 +267,25 @@ function render(now){frame=0;
  if(playing){if(clock&&now-clock>=120/Number($("speed").value)){const step=Math.max(1,Math.floor((now-clock)*Number($("speed").value)/120));setCut(Math.min(last,cut+step),false);clock=now;if(cut>=last)stop()}else if(!clock)clock=now}
  if(dirty){dirty=false;draw()}if((playing||spinning||openingSince!==null||tracingSince!==null)&&!frame)frame=requestAnimationFrame(render)
 }
+function drawTimeSpine(proj){
+ ctx.save();ctx.lineWidth=.8;ctx.strokeStyle=rgb(accentRGB,.28);
+ const a=proj([timeX(first),0,0]),b=proj([timeX(last),0,0]);
+ ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+ const dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy)||1,nx=-dy/length,ny=dx/length;
+ ctx.font="12px Archivo, sans-serif";ctx.fillStyle=secondaryInk;
+ for(const year of axisYears()){
+  const m=Math.max(first,Math.min(last,year*12)),q=proj([timeX(m),0,0]);
+  ctx.beginPath();ctx.moveTo(q[0]-3*nx,q[1]-3*ny);ctx.lineTo(q[0]+5*nx,q[1]+5*ny);ctx.stroke();
+  if(length>190||year===axisYears()[0]||year===axisYears().at(-1))ctx.fillText(year,q[0]+10*nx,q[1]+15*ny);
+ }
+ ctx.restore()
+}
 function draw(){
  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H);const proj=camera();pickGrid.clear();named=[];projected=[];
  ctx.font="13px "+getComputedStyle(document.body).fontFamily;
  // The rings share the radial publication-time scale of every thread.
- for(const year of axisYears()){const m=Math.max(first,Math.min(last,year*12)),u=(m-first)/(last-first),r=.14+.86*u;ctx.beginPath();
+ if(geometry==="tides")drawTimeSpine(proj);
+ else for(const year of axisYears()){const m=Math.max(first,Math.min(last,year*12)),u=(m-first)/(last-first),r=.14+.86*u;ctx.beginPath();
   for(let j=0;j<=120;j++){const a=j*Math.PI/60,p=proj([r*Math.cos(a),r*Math.sin(a),elevation(u)]);if(j)ctx.lineTo(p[0],p[1]);else ctx.moveTo(p[0],p[1])}
   ctx.strokeStyle=rgb(accentRGB,.2);ctx.lineWidth=.65;ctx.stroke();
   const p=proj([r*Math.cos(2.3-yaw),r*Math.sin(2.3-yaw),elevation(u)]);ctx.fillStyle=secondaryInk;if(W>600||year===Math.floor(first/12)||year===Math.floor(last/12))ctx.fillText(year,p[0]-12,p[1]+12)}
@@ -231,7 +304,7 @@ function draw(){
  for(const p of v.trail){if(p[0]>cut)break;const q=proj([p[1],p[2],p[3]]);
   const band=Math.max(0,Math.min(4,Math.floor((q[2]+1)*2.5)));
   const trail=pathBucket(band+"/"+key,rgb(color,Math.min(1,alpha*(.54+.19*band))),(isFocus?2.4:isPeer?1.12:tier===2?.95:.64)*(.77+.10*band));
-  if(lastP){if(prevBand!==band)trail.moveTo(lastP[0],lastP[1]);trail.lineTo(q[0],q[1])}else trail.moveTo(q[0],q[1]);lastP=q;prevBand=band}
+  if(lastP&&!p[4]){if(prevBand!==band)trail.moveTo(lastP[0],lastP[1]);trail.lineTo(q[0],q[1])}else trail.moveTo(q[0],q[1]);lastP=q;prevBand=band}
  let lastMark=null;
  for(const e of v.events){if(e.m>cut)break;const p=proj(e.xyz);lastMark=[...p,e.m];const mapped=e.n>0;
   const a=focused?(isFocus?1:isPeer?.54:.085):(mapped?(tier===2?.78:.61):.22);
@@ -260,7 +333,7 @@ function draw(){
  if(selected>=0&&layer!=="literal"){
   ctx.setLineDash([1,3]);
   for(const link of D.cross){const [from,to]=link;if(to<0||!inTime(from)||!inTime(to)||T[from].month<0||T[to].month<0)continue;
-   if(full[selected].has(from)&&full[selected].has(to))bridge(selected,selected,T[from].month,T[to].month,secondaryInk,1.5,-.32)}
+   if((layer==="both"?full[selected].has(from)&&full[selected].has(to):full[selected].get(from)?.[1]&&full[selected].get(to)?.[1]))bridge(selected,selected,T[from].month,T[to].month,secondaryInk,1.5,-.32)}
  }
  ctx.setLineDash([]);
  if(doc>=0&&T[doc].month>=0&&inTime(doc))for(const i of docset){const q=proj(position(i,T[doc].month));ctx.beginPath();ctx.arc(q[0],q[1],3.1,0,Math.PI*2);ctx.strokeStyle=accent;ctx.stroke()}
@@ -282,7 +355,7 @@ function draw(){
  if(zoom>1.28){
   const threads=selected>=0?[selected,...pinned]:rank.slice(0,18),used=new Set();let textLabels=0;
   ctx.font='italic 13px "Source Serif 4", Georgia, serif' ;
-  for(const ci of threads){for(const [di,amount] of full[ci]){const t=T[di];if(used.has(di)||!inTime(di)||t.month<0||(!amount[1]&&selected<0))continue;
+  for(const ci of threads){for(const [di,amount] of full[ci]){const t=T[di];if(used.has(di)||!inTime(di)||t.month<0||(layer!=="both"&&!amount[layer==="literal"?0:1])||(!amount[1]&&selected<0))continue;
     const q=proj(position(ci,t.month)),x=q[0]+7,y=q[1]+13;if(x<15||x>W-150||y<35||y>H-35||(inspectorOpen&&W>720&&x>W-Math.min(320,W*.33)-75))continue;
     const short=t.title.length>30?t.title.slice(0,29)+"…":t.title,tag=short+" · "+Math.floor(t.month/12),w=ctx.measureText(tag).width;
     if(x+w>W||labels.some(b=>x<b[0]+b[2]+5&&x+w>b[0]&&Math.abs(y-b[1])<22))continue;
@@ -307,7 +380,7 @@ function setCut(m,refresh=true){
 }
 let lastPanel=0;function nowPanelReady(){if(performance.now()-lastPanel>500){lastPanel=performance.now();return true}return false}
 function play(){if(openingSince!==null){finishOpening(false);return}if(playing){stop();return}if(cut>=last)setCut(selected>=0?(series[selected].events[0]?.m??first):first);playing=true;clock=0;$("play").textContent="Ⅱ";$("play").setAttribute("aria-label","Pause time lapse");requestDraw()}
-function changeScope(){finishOpening();historyYear=null;relationPeer=null;scope=$("scope").value;layer=$("layer").value;filterDoc=-1;page=0;
+function changeScope(){finishOpening();focusedEvidence=null;historyYear=null;relationPeer=null;scope=$("scope").value;layer=$("layer").value;filterDoc=-1;page=0;
  if(doc>=0&&!okDoc(doc))clearFocus();rebuild();if(inspectorOpen)detail()}
 function openPanel(){setSpin(false);$("detail").scrollTop=0;inspectorOpen=true;$("detail").hidden=false;$("intro").classList.add("compact");requestDraw()}
 function clearFocus(){tracingSince=null;focusMonth=null;selected=-1;doc=-1;focusedEvidence=null;filterDoc=-1;inspectorOpen=false;page=0;$("detail").hidden=true;$("intro").classList.remove("compact");requestDraw()}
@@ -380,6 +453,24 @@ function historyPanel(box, docs, seq) {
   const cell=node("div");cell.append(node("dt",label),node("dd",fmt(number)));metrics.append(cell)
  }
  view.append(metrics);
+ if(geometry==="tides"){
+  const e=series[selected].byMonth.get(focusMonth)??seq.filter(event=>event.m<=cut).at(-1);
+  if(e){
+   const window=node("details",undefined,"window-evidence");
+   const range=dateName(Math.max(first,e.m-11))+" – "+dateName(e.m);
+   const heading=node("summary");
+   heading.append(node("span",range),node("strong",e.windowCount+" of "+e.published+" texts · "+fmt(Math.round(100*e.windowCount/e.published))+"%"));
+   window.append(heading);
+   window.ontoggle=()=>{
+    if(!window.open||window.childElementCount>1)return;
+    window.append(node("p",e.windowLocated+" of these "+e.windowCount+" texts have positions on the archive’s similarity map.","minor"));
+    for(const mark of seq.filter(row=>row.m>=e.m-11&&row.m<=e.m)){
+     for(const di of mark.texts)window.append(button((T[di].date||dateName(mark.m))+" · "+T[di].title,()=>chooseConcept(selected,di,mark.m),"window-text"))
+    }
+   };
+   view.append(window)
+  }
+ }
  if(seq.length>1)view.append(button("Trace thread",()=>{tracingSince=performance.now();requestDraw()},"trace-button"));
  if(years.size){
   const firstYear=Math.floor(first/12),lastYear=Math.floor(cut/12),peak=Math.max(...years.values());
@@ -539,6 +630,7 @@ $("query").oninput=search;$("query").onfocus=()=>{if(C)search()};$("query").onke
 document.addEventListener("pointerdown",e=>{if(!e.target.closest(".searchbox"))closeSearch()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("guide").open){returnToArchive()}});
 $("home").onclick=returnToArchive;$("core").onclick=()=>{if(centerId>=0)chooseConcept(centerId)};
+$("geometry").onchange=setGeometry;
 $("angle").onchange=()=>applyAngle($("angle").value);$("spin").onclick=()=>setSpin(!spinning);
 $("more").onclick=()=>zoomBy(1.28);$("less").onclick=()=>zoomBy(1/1.28);$("reset").onclick=reset;$("help").onclick=()=>{$("guide").showModal()};$("dismiss").onclick=()=>$("guide").close();
 $("time").oninput=()=>{finishOpening(false);stop();setCut(Number($("time").value))};$("play").onclick=play;$("scope").onchange=changeScope;$("layer").onchange=changeScope;

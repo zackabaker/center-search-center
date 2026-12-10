@@ -46,6 +46,25 @@ async function main(){
   const observed=await page.locator('#detail .metrics dd').first().textContent();
   const expected=await page.evaluate(()=>[...full[selected]].filter(([di])=>inTime(di)).length);
   if(Number(observed.replaceAll(',',''))!==expected)throw Error('Wrong document frequency');
+  const valid=await page.evaluate(()=>{
+   const seq=series[selected].events;
+   return seq.every(e=>{
+    const within=di=>okDoc(di)&&T[di].month>=e.m-11&&T[di].month<=e.m;
+    const numerator=[...full[selected].keys()].filter(within).length;
+    const denominator=T.filter((_,di)=>within(di)).length;
+    return e.windowCount===numerator&&e.published===denominator&&Math.abs((Math.hypot(e.xyz[1],e.xyz[2])/.94)**2-numerator/denominator)<1e-8;
+   })
+  });
+  if(!valid)throw Error('Radius or dated rolling window diverged from archive texts');
+  await page.locator('.window-evidence summary').click();
+  if(!await page.locator('.window-text').count())throw Error('Window cannot open contributing texts');
+  await page.locator('.window-evidence summary').click();
+  const preserved=await page.evaluate(()=>[selected,cut]);
+  await page.locator('#geometry').selectOption('spiral');
+  await page.waitForFunction(()=>geometry==='spiral'&&!dirty);
+  if(name==='desktop')await page.screenshot({path:path.join(out,'spiral-comparison.png')});
+  await page.locator('#geometry').selectOption('tides');
+  await page.waitForFunction(([ci,m])=>geometry==='tides'&&!dirty&&selected===ci&&cut===m,preserved);
   const datedRelation=page.locator('.relation-year').first();
   await datedRelation.locator('summary').click();
   await datedRelation.locator('blockquote').waitFor();
@@ -67,7 +86,7 @@ async function main(){
   await page.waitForFunction(()=>!inspectorOpen&&selected===-1&&pinned.size===0&&cut===last&&scope==='all'&&layer==='both'&&zoom===1);
   await page.locator('#core').click();
   await page.getByRole('heading',{name:'The Center',exact:true}).waitFor();
-  if(!await page.evaluate(()=>position(centerId,first)[0]===0&&position(centerId,last)[1]===0&&position(centerId,last)[2]>position(centerId,first)[2]&&centerNeighbors().size>0))throw Error('Center axis or evidence missing');
+  if(!await page.evaluate(()=>position(centerId,first)[2]===0&&position(centerId,last)[1]===0&&position(centerId,last)[0]>position(centerId,first)[0]&&centerNeighbors().size>0))throw Error('Center axis or evidence missing');
   await page.getByRole('button',{name:'Latest mark',exact:true}).click();
   await page.locator('#detail a.source').first().waitFor();
   await page.keyboard.press('Escape');

@@ -120,6 +120,8 @@ def compile_data(desk,cache,delta,positions,anchors):
         for r in rows:
             cross.append([indices[slug],indices.get(r["to"],-1),r["to"],r["kind"],span(r["sid"])])
     locations=json.loads(positions.read_text())["texts"]
+    for doc in docs:
+        doc["mapXY"] = locations.get(doc["slug"])
     for c in concepts:
         focus={spans[m[0]][0] for m in c["mapped"]}
         focus.update(spans[edges[e][2]][0] for e in c["edges"])
