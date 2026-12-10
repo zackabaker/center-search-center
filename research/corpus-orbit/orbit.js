@@ -199,8 +199,8 @@ function camera(){
  if(geometry==="tides"){
   const availableWidth=open?W-Math.min(320,W*.33)-62:W;
   const upright=narrow&&!inspectorOpen;
-  screenRoll-=upright?.96:.06;
-  scale=Math.min(availableWidth*(upright?.46:.32),H*(upright?.32:.58))*zoom;
+  screenRoll+=upright?-.96:.16;
+  scale=Math.min(availableWidth*(upright?.46:.32),H*(upright?.32:.45))*zoom;
  }
  const a=Math.cos(yaw),b=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt),cr=Math.cos(screenRoll),sr=Math.sin(screenRoll);
  return ([x,y,z])=>{let u=x*a-y*b,v=x*b+y*a;let h=v*ct-z*st,depth=v*st+z*ct,p=1/(1-.23*depth);
