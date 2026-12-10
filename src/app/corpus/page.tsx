@@ -1,14 +1,8 @@
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
-import { notFound } from 'next/navigation';
-import { isOwner } from '@/lib/analytics-auth';
 
 export const metadata: Metadata = { title: 'Corpus', robots: { index: false, follow: false } };
 
-export default async function CorpusPage() {
-  const request = new Request('https://center.study/corpus', { headers: await headers() });
-  if (!isOwner(request)) notFound();
-
+export default function CorpusPage() {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:py-8">
       <h1 className="font-serif text-3xl font-bold leading-tight sm:text-4xl">Corpus</h1>
