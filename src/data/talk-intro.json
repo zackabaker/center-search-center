@@ -1,0 +1,776 @@
+{
+ "blocks": [
+  {
+   "id": "m0",
+   "kind": "marker",
+   "text": "Figure"
+  },
+  {
+   "id": "h01",
+   "kind": "h2",
+   "text": "I. What Is Center Study?",
+   "links": []
+  },
+  {
+   "id": "p01",
+   "kind": "p",
+   "text": "Thank you all so much for coming out to this introduction to Center Study. It’s a full-circle moment for me, because I went to Cal about ten years ago, and some of the people who first opened my mind to these questions of political philosophy and anthropology are in the audience—Mr. Tivy and others who, in Berkeley at that time, were asking questions about the nature of this social order itself. And those questions led me ultimately to questions of anthropology: What is the nature, or origin, of the human being? During that time, I discovered a strange hypothesis called the [originary hypothesis](#1), which I became totally fixated on and haven’t stopped thinking about and working with since.",
+   "links": [
+    {
+     "kind": "term",
+     "href": "/concepts/originary-scene",
+     "defKey": "g:originary-hypothesis",
+     "title": "Concept: the originary hypothesis"
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "kind": "p",
+   "text": "The originary hypothesis ultimately was the foundation of [Center Study](#1). And my goal today is to give you a quick overview of what Center Study is, where it comes from, and what you can do with it. What I want to convince you of is that it’s one of the most powerful ways of thinking I’ve discovered, and that for any of the projects, companies, or prospects you have, it will be an invaluable source of new ideas at a minimum.",
+   "links": [
+    {
+     "kind": "term",
+     "href": "/concepts/center-study",
+     "defKey": "c:center-study",
+     "title": "Concept: Center Study"
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "kind": "marker",
+   "text": "Slide 3: What is Center Study? — the quote on the disciplines"
+  },
+  {
+   "id": "p03",
+   "kind": "p",
+   "text": "Let’s begin with a quote: [“No way of thinking with any chance of helping change the world could ever come from within the established disciplines. One might even say the disciplines are designed so as to prevent the emergence of such thinking and, when it does emerge, to domesticate it.”](#1)",
+   "links": [
+    {
+     "kind": "q",
+     "slug": "the-transdisciplinarity-of-the-hypothesis",
+     "q": "could ever come from within the established disciplines"
+    }
+   ]
+  },
+  {
+   "id": "p04",
+   "kind": "p",
+   "text": "Center Study is a discipline similar to existing disciplines like sociology, economics, or political science—but unlike them insofar as Center Study is much more radical than any of these existing disciplines.",
+   "links": []
+  },
+  {
+   "id": "p05",
+   "kind": "p",
+   "text": "It’s also, in a way, totally indigestible by those disciplines. It’s hard for the sociologist or the economist to “take in” Center Study and the [originary hypothesis](#1)—but Center Study is able to metabolize all of them: to infiltrate these different disciplines, the idioms and vocabulary they’ve constructed, the anthropology of the human that they all take as an implicit model for what the human being is.",
+   "links": [
+    {
+     "kind": "term",
+     "href": "/concepts/originary-scene",
+     "defKey": "g:originary-hypothesis",
+     "title": "Concept: the originary hypothesis"
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "kind": "p",
+   "text": "The minimal anthropology, or [anthropomorphics](#1), that Center Study is founded on becomes a way of refounding each of these disciplines on the terms of the originary hypothesis, so as to generate a radical new vocabulary that lets us solve the currently unsolvable questions in each discipline—and make each of them able to speak with one another.",
+   "links": [
+    {
+     "kind": "term",
+     "href": "/concepts/anthropomorphics",
+     "defKey": "c:anthropomorphics",
+     "title": "Concept: anthropomorphics"
+    }
+   ]
+  },
+  {
+   "id": "p07",
+   "kind": "p",
+   "text": "So Center Study is a discipline like sociology, like economics, like political science; but it’s unlike other disciplines insofar as it’s radically interdisciplinary and radically generative.",
+   "links": []
+  },
+  {
+   "id": "m10",
+   "kind": "marker",
+   "text": "Slide 4: A 2×2: generativity of idioms against difficulty of learning"
+  },
+  {
+   "id": "p08",
+   "kind": "p",
+   "text": "So this slide is a little bit tongue-in-cheek, but the idea here is to illustrate on the x-axis the difficulty of learning a new vocabulary or new idiom, and on the y-axis something I’m calling, provisionally, the generativity of [idioms](#1)—i.e., how profoundly does the vocabulary you learn from the discipline shape your worldview and give you new insights and new ways of thinking about existing problems you’ve been wrestling with? So you can imagine learning a language like French, and different French idioms and vocabularies giving you new perches on the world—maybe French culture specifically, but also probably the English language, which will change for you once you’ve learned French. I want to say Center Study is much less difficult to learn than an entirely new language. However, it’s radically more generative once you’re able to start thinking in terms of the center. So it’s hard to take in—at least it resists a kind of [“initiatory download,”](#2) the way most “theory” lends itself to. But it’s precisely that difficulty that makes it such a generative way of thinking.",
+   "links": [
+    {
+     "kind": "term",
+     "href": "/concepts/idiom",
+     "defKey": "c:idiom",
+     "title": "Concept: idiom"
+    },
+    {
+     "kind": "q",
+     "slug": "originary-hypothesis-as-mobius-strip",
+     "q": "the kind of initiatory download"
+    }
+   ]
+  },
+  {
+   "id": "h02",
+   "kind": "h2",
+   "text": "II. The Lineage",
+   "links": []
+  },
+  {
+   "id": "m13",
+   "kind": "marker",
+   "text": "Slide 6: René Girard and Eric Gans"
+  },
+  {
+   "id": "p09",
+   "kind": "p",
+   "text": "Center Study, like everything, comes from somewhere. And at least for this conversation, I want to try to situate its origin with René Girard. Who in this room has heard of René Girard? Okay, the whole room. So I won’t spend any time on Girard. This gentleman to his right is Eric Gans. Gans was among Girard’s first PhD students. Gans studied under Girard at Johns Hopkins—and realized that Girard had a kind of “plot hole” in his [scapegoating](#1) mechanism.",
+   "links": [
+    {
+     "kind": "term",
+     "href": "/concepts/scapegoating",
+     "defKey": "c:scapegoating",
+     "title": "Concept: scapegoating"
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "kind": "p",
+   "text": "In Girard’s model of the scapegoating event that founds the origin of the human, the proto-hominids—the not-yet-human creatures—gang up and lynch a selected individual. But the question for Gans was: why would this event be a meaningful one? In fact, animals kill individual animals in their groups all the time—and nothing “event-al” happens. The event isn’t meaningful. It’s not remembered. It’s not iterated.",
+   "links": []
+  },
+  {
+   "id": "p11",
+   "kind": "p",
+   "text": "So Girard wants to say there’s something about this founding scapegoating event that radically transformed the community. But in order to do so, he must rely on some capacity for representation. The event must be represented to the community of now-human hominids as an [event](#1) as such. Without this capacity for representation, the killing of the individual would be like it is in every other animal species: not meaningful, not iterated, not memorable, and certainly not sacred.",
+   "links": [
+    {
+     "kind": "term",
+     "href": "/concepts/event",
+     "defKey": "c:event",
+     "title": "Concept: event"
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "kind": "p",
+   "text": "For there to be some kind of origin where the sacred, representation, meaning, and language originate, one would have to explain how it is that the violent scapegoating generates this capacity for representation. If it didn’t already exist, the event wouldn’t be meaningful. And if it already existed, then you don’t need the event to explain it. It is that paradox that Gans resolves with his hypothesis about the origin of language.",
+   "links": []
+  },
+  {
+   "id": "p13",
+   "kind": "p",
+   "text": "As Adam Katz puts it: [“The originary hypothesis extends and revises Rene Girard’s analysis of mimetic rivalry: according to the originary hypothesis, the first sign emerged in a single event, a mimetic crisis in which the (proto) human group arrested their common and self-destructive convergence upon a common object by putting forward what Gans calls an ‘aborted gesture of appropriation.’ Representation, then, is the deferral of violence, as is, therefore, all of culture.”](#1)",
+   "links": [
+    {
+     "kind": "q",
+     "slug": "anti-semitism",
+     "q": "extends and revises Rene Girard"
+    }
+   ]
+  },
+  {
+   "id": "m19",
+   "kind": "marker",
+   "text": "Slide 7: Timeline: 1961–2021, Girard to Gans to Katz"
+  },
+  {
+   "id": "p14",
+   "kind": "p",
+   "text": "One way of thinking about the lineage is just isolating these different events, about twenty years apart, where the origins of each theory were first articulated. Girard releases *Deceit, Desire, and the Novel* in 1961. Gans publishes *The Origin of Language* in 1981. [Adam Katz](#1)—who writes under the pseudonym [Dennis Bouvard](#2)—starts contributing to *Anthropoetics*, the journal of generative anthropology, in the early 2000s, and begins to take the absolutist turn, where he focuses on bringing the center back to the center. And this culminates in the forking of Center Study from generative anthropology in Adam’s book [*Anthropomorphics*](#3), released in 2020, and on his Substack, Center Study Center, which starts being published in 2021 and continues today.",
+   "links": [
+    {
+     "kind": "link",
+     "href": "/author/katz"
+    },
+    {
+     "kind": "link",
+     "href": "/author/katz"
+    },
+    {
+     "kind": "term",
+     "href": "/concepts/anthropomorphics",
+     "defKey": "c:anthropomorphics",
+     "title": "Concept: Anthropomorphics"
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "kind": "p",
+   "text": "That’s the lineage: [mimetic theory](#1), to generative anthropology, to Center Study.",
+   "links": [
+    {
+     "kind": "term",
+     "href": "/concepts/mimesis",
+     "defKey": "g:mimetic-desire",
+     "title": "Concept: mimesis"
+    }
+   ]
+  },
+  {
+   "id": "h03",
+   "kind": "h2",
+   "text": "III. The Paradox of the First Word",
+   "links": []
+  },
+  {
+   "id": "m23",
+   "kind": "marker",
+   "text": "Slide 9: The Origin of Language: the paradox of the first word. “In the beginning was the Word, and the Word was with God, and the Word was God.” John 1:1"
+  },
+  {
+   "id": "p16",
+   "kind": "p",
+   "text": "So, what exactly was Gans’ amendment to Girard’s mimetic theory? His amendment was that he solved a fundamental problem for the human sciences, and in doing so, made Girard’s theory even more minimal. I want to begin with a paradox: the first word. Girard didn’t have a theory of the origin of language. It’s a hard problem to grasp, but once you see the problem, you’ll see how elegant Gans’ solution is. Where does language come from in the first instance?",
+   "links": []
+  },
+  {
+   "id": "m25",
+   "kind": "marker",
+   "text": "Slide 11: Société de Linguistique de Paris, statutes of 1866, Article 2"
+  },
+  {
+   "id": "p17",
+   "kind": "p",
+   "text": "There’s a history here, with people like Claude Lévi-Strauss and Wilhelm von Humboldt. [“Language can only have arisen all at once. Things cannot have begun to signify gradually.”](#1) “Man is man only through speech; but in order to invent speech, he must already be man.” Gans would always point out how the Linguistic Society of Paris banned discussion of the origin of language. Today we’re going to break that taboo, and see what possibilities are enabled by the originary hypothesis.",
+   "links": [
+    {
+     "kind": "q",
+     "slug": "clr-628",
+     "q": "arisen all at once"
+    }
+   ]
+  },
+  {
+   "id": "p18",
+   "kind": "p",
+   "text": "The origin of language is a paradoxical question because it’s obvious and even trivial how you can get more language once you already have some language. Once there’s a word or a few words or a few signs in a sign system, you can combine and iterate those signs to generate more signs or words. But how do you go from zero words to one word? How do you go from a being or species without language to a species with language? That initial jump, that zero-to-one moment, is the problem that must be solved. Eric Gans once defined the originary hypothesis as [“an attempt to come to grips with the most salient truth about human language: that language as we know it, the language of the sign rather than the signal, represents not a gradual development of animal communication but a radical break from it.”](#1)",
+   "links": [
+    {
+     "kind": "q",
+     "slug": "ap0501-gans-2",
+     "q": "not a gradual development of animal communication"
+    }
+   ]
+  },
+  {
+   "id": "p19",
+   "kind": "p",
+   "text": "The reason that language, or representation, or sign usage is a radical break from animal communication is not that animal communication is not complex. Indeed, it’s very complex. And there are certainly lots of modes of animal and maybe even plant communication that we haven’t yet scratched the surface of. However, there’s a difference in kind between animal communication and human language. And there’s been lots of great research into this, including books like *The Symbolic Species* and the research of Michael Tomasello.",
+   "links": []
+  },
+  {
+   "id": "p20",
+   "kind": "p",
+   "text": "A quick way of explaining the difference is in terms of attention. Tomasello and his colleagues describe [three levels of engagement](#1).",
+   "links": [
+    {
+     "kind": "a",
+     "href": "https://doi.org/10.1017/S0140525X05000129",
+     "title": "Tomasello, Carpenter, Call, Behne & Moll, “Understanding and sharing intentions: The origins of cultural cognition,” Behavioral and Brain Sciences 28 (2005)",
+     "target": "_blank"
+    }
+   ]
+  },
+  {
+   "id": "m30",
+   "kind": "marker",
+   "text": "Figure"
+  },
+  {
+   "id": "p21",
+   "kind": "p",
+   "text": "In dyadic engagement, an individual “interacts with, and is mutually responsive to, an animate agent directly.”",
+   "links": []
+  },
+  {
+   "id": "p22",
+   "kind": "p",
+   "text": "In triadic engagement, an individual “interacts together with a goal-directed agent toward some shared goal.” The shared looking at this level is often called joint attention, but Tomasello calls it only “joint perception.”",
+   "links": []
+  },
+  {
+   "id": "p23",
+   "kind": "p",
+   "text": "Collaborative engagement adds “joint attention (mutual knowledge).” Adam Katz, [reviewing Tomasello](#1), calls joint attention [“a simple enough concept: I indicate to you that I am attending to something and that I know you are attending to it along with me, and you indicate the same.”](#2)",
+   "links": [
+    {
+     "kind": "link",
+     "href": "/post/double-helix-v2-tomasello-review",
+     "title": "Adam Katz’s review of Tomasello, A Natural History of Human Thinking"
+    },
+    {
+     "kind": "q",
+     "slug": "double-helix-v2-tomasello-review",
+     "q": "Joint attention is a simple enough concept"
+    }
+   ]
+  },
+  {
+   "id": "m34",
+   "kind": "marker",
+   "text": "Slide 10: Tomasello: joint attention — the eyes"
+  },
+  {
+   "id": "p24",
+   "kind": "p",
+   "text": "And what Tomasello has shown [“is that apes do not point, at least not in such a way as to provide information or attract another’s interest.”](#1) You can see this in the way that human babies look back at their parents as they try to do things, or in the way that a human being can follow the plot of a movie or a play in a way that an animal cannot. This capacity for joint attention, [shared attention](#2), is absolutely unique to the human species.",
+   "links": [
+    {
+     "kind": "q",
+     "slug": "double-helix-v2-tomasello-review",
+     "q": "apes do not point, at least not in such a way"
+    },
+    {
+     "kind": "term",
+     "href": "/concepts/attentionality",
+     "defKey": "g:shared-attention",
+     "title": "Concept: attentionality"
+    }
+   ]
+  },
+  {
+   "id": "h04",
+   "kind": "h2",
+   "text": "IV. The Originary Scene",
+   "links": []
+  },
+  {
+   "id": "m37",
+   "kind": "marker",
+   "text": "Slide 13: The originary hypothesis"
+  },
+  {
+   "id": "p25",
+   "kind": "p",
+   "text": "The originary hypothesis proposes an answer to this question in the form of what Gans called the [originary scene](#1). The punchline, if I can get you to remember one thing when you leave this lecture today, is that the originary scene is where human beings invent/discover language as the solution to their mimetic problem: **language is the [deferral](#2) of violence through representation.**",
+   "links": [
+    {
+     "kind": "term",
+     "href": "/concepts/originary-scene",
+     "defKey": "g:originary-hypothesis",
+     "title": "Concept: the originary scene"
+    },
+    {
+     "kind": "term",
+     "href": "/concepts/deferral",
+     "defKey": "c:deferral",
+     "title": "Concept: deferral"
+    }
+   ]
+  },
+  {
+   "id": "p26",
+   "kind": "p",
+   "text": "Gans flips Girard entirely around. Instead of the origin of the human being a violent event, it’s the exact opposite. The origin of the human is non-violence, which defers our mimetic, violent tendencies. What makes humans unique is our ability to withhold our biological, appetitive desire and let things be. We don’t so much have free will as we do *free won’t*.",
+   "links": []
+  },
+  {
+   "id": "p27",
+   "kind": "p",
+   "text": "Think about an animal pecking order: alpha, beta, gamma, etc. It’s normally one on one. It’s the alpha beating the beta for the meat. That’s how wolf packs and ape hierarchies work. The human has a very different structure: centripetal, organized around a [center](#1). The originary hypothesis explains how you go from the animal pecking order to this human order—which, by the way, is hierarchical, not egalitarian.",
+   "links": [
+    {
+     "kind": "term",
+     "href": "/concepts/the-center",
+     "defKey": "c:the-center",
+     "title": "Concept: the center"
+    }
+   ]
+  },
+  {
+   "id": "m41",
+   "kind": "marker",
+   "text": "Slide 14: Pecking order versus center"
+  },
+  {
+   "id": "p28",
+   "kind": "p",
+   "text": "As Gans writes: [“The human communal organization that emerges from the originary event reflects the breakdown of the alpha-beta system; the human community, symmetrically arrayed around a sacred center, becomes aware of itself through the reciprocal exchange of representations of that center.”](#1)",
+   "links": [
+    {
+     "kind": "q",
+     "slug": "clr-355",
+     "q": "symmetrically arrayed around a sacred center"
+    }
+   ]
+  },
+  {
+   "id": "p29",
+   "kind": "p",
+   "text": "Gans’ originary scene is a minimal explanation for how you go from the animal hierarchy to the human order. It goes something like this: in the beginning you have a highly [mimetic](#1) proto-hominid species that comes across an appetitive object they all desire—some kind of food. They all reach for it at the same time.",
+   "links": [
+    {
+     "kind": "term",
+     "href": "/concepts/mimesis",
+     "defKey": "c:mimesis",
+     "title": "Concept: mimesis"
+    }
+   ]
+  },
+  {
+   "id": "m44",
+   "kind": "marker",
+   "text": "Slide 15: The scene, in four frames"
+  },
+  {
+   "id": "p30",
+   "kind": "p",
+   "text": "As Adam Katz describes it: [“They want it so much that the normal pecking order of the higher animal group breaks down—the alpha animal can fight off any single contender but is helpless against the simultaneous convergence of all upon the center.”](#1)",
+   "links": [
+    {
+     "kind": "q",
+     "slug": "the-modernity-of-absolutism",
+     "q": "helpless against the simultaneous convergence"
+    }
+   ]
+  },
+  {
+   "id": "p31",
+   "kind": "p",
+   "text": "As they reach, there’s something not quite a realization but a fear that if everyone goes for it at once, violence will ensue. At least one of the animals holds back and turns a [gesture of appropriation](#1), of grabbing, into something like a point. That gesture is recognized by others and imitated, and they all point at the object.",
+   "links": [
+    {
+     "kind": "term",
+     "href": "/concepts/originary-scene",
+     "defKey": "g:aborted-gesture-of-appropriation",
+     "title": "Concept: the aborted gesture of appropriation"
+    }
+   ]
+  },
+  {
+   "id": "p32",
+   "kind": "p",
+   "text": "That scene, or something like it, was the first gesture, word, or “thing” in the universe that has meaning, and it meant something like *stop*, or *hold back*. They did something no animal has ever done: shared attention on a central object. That is deferral. They deferred the violence. The sign meant “we’re going to hold back,” and then they would have gone forward and eaten the object. Maybe tensions rose again as they tore into the shared carcass, and maybe they issued the sign again.",
+   "links": []
+  },
+  {
+   "id": "p33",
+   "kind": "p",
+   "text": "Adam Katz tells the scene this way in *Anthropomorphics*:",
+   "links": []
+  },
+  {
+   "id": "m49",
+   "kind": "marker",
+   "text": "Quoted passage (fixed)"
+  },
+  {
+   "id": "p34",
+   "kind": "p",
+   "text": "This very simple gesture—which you might notice is very similar to the pointing gesture at the origin—becomes a sign that means not quite love, though I want to say something like love. Gans calls it [“the first gesture of human love as distinct from mere animal affection.”](#1) It’s the ability to restrain yourself and let things be, and in that being, anything is possible. That’s what deferral is, and that’s what generativity is.",
+   "links": [
+    {
+     "kind": "q",
+     "slug": "clr-411",
+     "q": "the first gesture of human love"
+    }
+   ]
+  },
+  {
+   "id": "p35",
+   "kind": "p",
+   "text": "In his first Chronicle, Gans wrote: [“Perhaps the most useful way to describe the difference between GA and Girard’s system is that the latter begins with resentment whereas GA begins with love. Human violence is as violent as it is only because the first human act is the deferral of violence.”](#1)",
+   "links": [
+    {
+     "kind": "q",
+     "slug": "clr-1",
+     "q": "begins with resentment whereas GA begins with love"
+    }
+   ]
+  },
+  {
+   "id": "p36",
+   "kind": "p",
+   "text": "As Adam Katz puts it: [“The sign, in referring to the thing, lets it be, and in letting it be, lets us share attention devoted to the thing, rather than contend for it.”](#1)",
+   "links": [
+    {
+     "kind": "q",
+     "slug": "on-the-proper-use-of-the-declarative-sentence",
+     "q": "lets it be, and in letting it be"
+    }
+   ]
+  },
+  {
+   "id": "m53",
+   "kind": "marker",
+   "text": "Slide 16: The center through history: ritual center to central intelligence"
+  },
+  {
+   "id": "p37",
+   "kind": "p",
+   "text": "You have this originary scene far back in our prehistory, and then you have the center throughout history. The point of Center Study is to start with that originary point and trace it through history like a thread: the first chiefs, the early kings, the empires, the twentieth-century states, and ultimately the central intelligence and the new kind of center we’re opening into today. The center extends, and we can use the vocabulary of the center to talk about each of these and make them compatible with one another. It’s a very minimal vocabulary that can explain the anthropology and the political theory of our social orders.",
+   "links": []
+  },
+  {
+   "id": "h05",
+   "kind": "h2",
+   "text": "V. Center Study as Idiom Laboratory",
+   "links": []
+  },
+  {
+   "id": "m56",
+   "kind": "marker",
+   "text": "Slide 18: Center Study is an idiom laboratory"
+  },
+  {
+   "id": "p38",
+   "kind": "p",
+   "text": "So what is the discipline? It’s an idiom laboratory. That sounds like a crazy claim, but two sentences get at it.",
+   "links": []
+  },
+  {
+   "id": "p39",
+   "kind": "p",
+   "text": "First: [if you want to infiltrate and reshape a scene, you need to be primarily concerned with formulating idioms that will stick, proliferate, and turn into networks.](#1) I think this is even more true in the age of artificial intelligence and large language models. What matters is that the idioms you create—the new language, the neologisms, the terms you coin—go places. They succeed. They fly through the networks, come back to you, and work as new modes of thinking.",
+   "links": [
+    {
+     "kind": "q",
+     "slug": "scenic-linguistic-undecidability",
+     "q": "infiltrate and reshape the scene"
+    }
+   ]
+  },
+  {
+   "id": "p40",
+   "kind": "p",
+   "text": "Second: style is technology. If you imitate and translate another’s style, you’ll be saying things you wouldn’t have thought of otherwise. [Idioms are shared styles, and creating styles of learning idioms is a way of proposing new idioms.](#1)",
+   "links": [
+    {
+     "kind": "q",
+     "slug": "language-the-ultimate-source-and-analysis-of-data",
+     "q": "styles of learning idioms"
+    }
+   ]
+  },
+  {
+   "id": "p41",
+   "kind": "p",
+   "text": "The goal is new idioms, new maxims, new durable phrases that let other people think in new ways. This goes back to the beginning: other disciplines are shutting down thinking, and the goal of Center Study is to radically open it up—radical in the sense of the root, the origin point. We always want to go back and see what more we can say.",
+   "links": []
+  },
+  {
+   "id": "m61",
+   "kind": "marker",
+   "text": "Slide 19: Seven idioms of Center Study"
+  },
+  {
+   "id": "p42",
+   "kind": "p",
+   "text": "Here are seven idioms I selected; I’ll talk through a few.",
+   "links": []
+  },
+  {
+   "id": "p43",
+   "kind": "p",
+   "text": "**Singularized succession in perpetuity.** All political problems are [succession](#1) problems. Who is going to lead in the future? How do you make that continuity a priority throughout the social order?",
+   "links": [
+    {
+     "kind": "term",
+     "href": "/concepts/succession",
+     "defKey": "c:succession",
+     "title": "Concept: succession"
+    }
+   ]
+  },
+  {
+   "id": "p44",
+   "kind": "p",
+   "text": "**There is no economy, only the debt to the center.** This is the title of [an article I co-authored with Adam](#1), but the phrase is more than that. From the first animal sacrifice to the Fed’s quantitative easing yesterday, we can think about the economy as a [debt and credit](#2) relationship with the center itself.",
+   "links": [
+    {
+     "kind": "q",
+     "slug": "ap2802-ap2802katzbaker",
+     "q": "debt to the center"
+    },
+    {
+     "kind": "term",
+     "href": "/concepts/debt-and-credit",
+     "defKey": "c:debt-and-credit",
+     "title": "Concept: debt and credit"
+    }
+   ]
+  },
+  {
+   "id": "p45",
+   "kind": "p",
+   "text": "**The conversion of assets into data.** There’s a lot to say here, but let’s say [money](#1) itself is just data, and will become more so.",
+   "links": [
+    {
+     "kind": "term",
+     "href": "/concepts/money",
+     "defKey": "c:money",
+     "title": "Concept: money"
+    }
+   ]
+  },
+  {
+   "id": "p46",
+   "kind": "p",
+   "text": "**The infinite inexhaustibility of pedagogy.** There will always be a need to show others how to do things. When we think about what large language models are doing to work and the social order, one thing we’ll never run out of is ways of teaching and learning from each other. Something like continual learning is what the economy turns into.",
+   "links": []
+  },
+  {
+   "id": "p47",
+   "kind": "p",
+   "text": "**Language will increasingly approximate programming.** Our programming will increasingly be done in language, and language becomes a kind of programming we’re always doing. One way to describe Center Study is as a language programming language—a way of getting at language itself, from the origin, in order to work on language. A lot of what we’ll be doing is working on language in meta-linguistic ways.",
+   "links": []
+  },
+  {
+   "id": "h06",
+   "kind": "h2",
+   "text": "VI. What Is to Be Done?",
+   "links": []
+  },
+  {
+   "id": "m69",
+   "kind": "marker",
+   "text": "Slide 21: The maxim: no theories but in companies"
+  },
+  {
+   "id": "p48",
+   "kind": "p",
+   "text": "If you take Center Study and the originary scene seriously, what can you do? One idiom I haven’t said yet: No theories but in companies; no companies but through [sovereignty](#1). All of the idioms need to turn into companies.",
+   "links": [
+    {
+     "kind": "term",
+     "href": "/concepts/sovereignty",
+     "defKey": "c:sovereignty",
+     "title": "Concept: sovereignty"
+    }
+   ]
+  },
+  {
+   "id": "m71",
+   "kind": "marker",
+   "text": "Slide 23: Anglo-Modernity"
+  },
+  {
+   "id": "p49",
+   "kind": "p",
+   "text": "Why? We’re in something I call Anglo-modernity. Modernity is a corporate order comprised of companies. In the premodern world you had tribes, familial relationships, kinship networks. In modernity you have a legal order. This begins, I want to say, with the execution of Charles I—the first time in human history a reigning king is tried by his own subjects and executed, not killed by a rival faction. For the first time the people assert sovereignty over the center. The center is punctured, and we’ve been dealing with the wound ever since.",
+   "links": []
+  },
+  {
+   "id": "p50",
+   "kind": "p",
+   "text": "Look at the largest companies in the world: they are nearly all American companies. The modern world is in some sense the Anglo-American empire. It’s the US dollar order. It’s an order comprised of companies. And if you’re serious about your ideas, you need to turn them into companies.",
+   "links": []
+  },
+  {
+   "id": "m74",
+   "kind": "marker",
+   "text": "Slide 22: Company ideas from Adam Katz"
+  },
+  {
+   "id": "p51",
+   "kind": "p",
+   "text": "Here are a few company ideas from Adam:",
+   "links": []
+  },
+  {
+   "id": "m76",
+   "kind": "marker",
+   "text": "List (fixed)"
+  },
+  {
+   "id": "p52",
+   "kind": "p",
+   "text": "And then he closes the list: “But I of course don’t mean to close off further discussion with this minimal projection.” These are very minimal. Where we’re going is far more radical than any of this. But take the justice one: justice so deeply inscribed into the social order that people don’t commit crimes because they know they’d be prosecuted. You don’t even need a justice order because it works so well.",
+   "links": []
+  },
+  {
+   "id": "m78",
+   "kind": "marker",
+   "text": "Slide 25: The companies: data security, litigation, judgment, pedagogy, insurance, currency"
+  },
+  {
+   "id": "p53",
+   "kind": "p",
+   "text": "Some categories of companies: data security, litigation, judgment, pedagogy, insurance, currency.",
+   "links": []
+  },
+  {
+   "id": "m80",
+   "kind": "marker",
+   "text": "Slide 24: A unique politics"
+  },
+  {
+   "id": "p54",
+   "kind": "p",
+   "text": "Center Study implies what I think is a unique politics: [placing all the bets on a center or prospective or type of](#1) [pointman](#2) so inside as to turn the central bank and central intelligence into a single entity, thereby abolishing both, along with the [outside spread](#3) and [outside option](#4). Everything is to circulate through [succession](#5) practices. That’s a lot, and I could go through those terms, but the idea is this: at the beginning of Anglo-modernity you get the first central bank, the first central intelligence, parliamentary governance—the modern world. Part of what Center Study will do is bring all those dislocated, factional, infighting elements of sovereignty and governance into a single entity.",
+   "links": [
+    {
+     "kind": "q",
+     "slug": "notes-on-governance-and-center-study-politics",
+     "q": "placing all the bets on a center"
+    },
+    {
+     "kind": "term",
+     "href": "/concepts/pointman-uninsurable",
+     "defKey": "c:pointman-uninsurable",
+     "title": "Concept: the pointman"
+    },
+    {
+     "kind": "q",
+     "slug": "originary-debt-credit-succession",
+     "q": "The outside spread is the lender of last resort"
+    },
+    {
+     "kind": "q",
+     "slug": "originary-debt-credit-succession",
+     "q": "whoever within a monarchical order"
+    },
+    {
+     "kind": "term",
+     "href": "/concepts/succession",
+     "defKey": "c:succession",
+     "title": "Concept: succession"
+    }
+   ]
+  },
+  {
+   "id": "m82",
+   "kind": "marker",
+   "text": "Slide 26: Diagnosis and prescription"
+  },
+  {
+   "id": "p55",
+   "kind": "p",
+   "text": "[The goal of Center Study is to stay as close as possible to the boundary between diagnosis and prescription, on the longest timeline imaginable—to always be able to say: this is what everyone is already doing, and here’s how they might, given certain shifts in visible trajectories, do it more explicitly and accountably.](#1)",
+   "links": [
+    {
+     "kind": "q",
+     "slug": "hyperstitching-the-soliciting-of-the-center-and-the-prolonging-of-the-imperative",
+     "q": "boundary between diagnosis and prescription"
+    }
+   ]
+  },
+  {
+   "id": "p56",
+   "kind": "p",
+   "text": "There’s an oscillation with many of these idioms, where at one level they seem very profound and at another very trivial. That’s because what we’re trying to do is describe, first, what we’re already doing, and second, how we might do it even more explicitly.",
+   "links": []
+  },
+  {
+   "id": "p57",
+   "kind": "p",
+   "text": "So that’s Center Study. There’s a [Center Study Twitter account](#1) if you want to follow along. Thank you everyone, and now we’ll go into Q&A.",
+   "links": [
+    {
+     "kind": "a",
+     "href": "https://x.com/centerstudy_",
+     "target": "_blank"
+    }
+   ]
+  }
+ ]
+}

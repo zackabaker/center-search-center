@@ -3,11 +3,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import TermLink from '@/components/TermLink';
 import VortexFigure from '@/components/VortexFigure';
+import { Q, TERM_CLASS, inline, paragraphs } from '@/components/TalkMarkup';
+import { talkBlock, talkEdits } from '@/lib/talk-edits';
 
 // Dotted concept links — same style and hover-card behavior as term links
 // inside posts and the /begin intro.
-const TERM_CLASS =
-  'underline decoration-dotted decoration-gray-400 dark:decoration-gray-600 hover:decoration-gray-700 dark:hover:decoration-gray-400 transition-colors';
+// Saved edits show within the hour on their own; saving also refreshes the page at once.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: 'Introduction to Center Study',
@@ -219,36 +221,31 @@ function TitleArrow({ width, ink }: { width: string; ink: string }) {
   );
 }
 
-function P({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="text-gray-800 dark:text-gray-200 leading-relaxed mb-5">
-      {children}
-    </p>
-  );
+// A paragraph or heading of the talk. `k` is its key in src/data/talk-intro.json.
+// With no saved edit it renders the source below it, word for word; with one,
+// it renders the owner's edited text (see src/lib/talk-edits.ts).
+const P_CLASS = 'text-gray-800 dark:text-gray-200 leading-relaxed mb-5';
+const FORCE = process.env.TALK_FORCE_MARKUP === '1'; // development check: render every block from the data file
+
+async function edited(k: string): Promise<string | undefined> {
+  const e = (await talkEdits())[k];
+  return e !== undefined ? e : FORCE ? talkBlock(k)?.text : undefined;
 }
 
-function H2({ children }: { children: React.ReactNode }) {
+async function P({ k, children }: { k: string; children: React.ReactNode }) {
+  const text = await edited(k);
+  if (text === undefined) return <p className={P_CLASS}>{children}</p>;
+  const links = talkBlock(k)?.links ?? [];
+  return <>{paragraphs(text).map((t, i) => <p key={i} className={P_CLASS}>{inline(t, links)}</p>)}</>;
+}
+
+async function H2({ k, children }: { k: string; children: React.ReactNode }) {
+  const text = await edited(k);
+  if (text !== undefined && !text.trim()) return null;
   return (
     <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-14 mb-5">
-      {children}
+      {text === undefined ? children : inline(text.trim(), talkBlock(k)?.links ?? [])}
     </h2>
-  );
-}
-
-
-// A quoted passage linked to its verbatim source in the archive — always
-// visibly underlined (dotted) with a small arrow so readers can see it's
-// addressable. href lands on the post with the passage highlighted (?q=).
-function Q({ slug, q, children }: { slug: string; q: string; children: React.ReactNode }) {
-  return (
-    <Link
-      href={`/post/${slug}?q=${encodeURIComponent(q)}`}
-      className="underline decoration-dotted decoration-gray-400 dark:decoration-gray-600 underline-offset-2 hover:decoration-solid hover:decoration-gray-700 dark:hover:decoration-gray-400 transition-colors"
-      title="Read this passage in its post"
-    >
-      {children}
-      <sup className="ml-0.5 text-[11px] text-gray-400 dark:text-gray-500" aria-hidden>&#8599;</sup>
-    </Link>
   );
 }
 
@@ -315,8 +312,8 @@ export default function IntroPage() {
 
       <TitleSlide />
 
-      <H2>I. What Is Center Study?</H2>
-      <P>
+      <H2 k="h01">I. What Is Center Study?</H2>
+      <P k="p01">
         Thank you all so much for coming out to this introduction to Center
         Study. It&rsquo;s a full-circle moment for me, because I went to Cal
         about ten years ago, and some of the people who first opened my mind to
@@ -330,7 +327,7 @@ export default function IntroPage() {
         , which I became totally fixated on and haven&rsquo;t stopped
         thinking about and working with since.
       </P>
-      <P>
+      <P k="p02">
         The originary hypothesis ultimately was the foundation of{' '}
         <TermLink href="/concepts/center-study" defKey="c:center-study" className={TERM_CLASS} title="Concept: Center Study">Center Study</TermLink>
         . And my goal today is to give you a quick overview of what
@@ -341,20 +338,20 @@ export default function IntroPage() {
         source of new ideas at a minimum.
       </P>
       <Slide n={3} alt="What is Center Study? — the quote on the disciplines" />
-      <P>
+      <P k="p03">
         Let&rsquo;s begin with a quote: <Q slug="the-transdisciplinarity-of-the-hypothesis" q="could ever come from within the established disciplines">&ldquo;No way of thinking with any
         chance of helping change the world could ever come from within the
         established disciplines. One might even say the disciplines are
         designed so as to prevent the emergence of such thinking and, when it
         does emerge, to domesticate it.&rdquo;</Q>
       </P>
-      <P>
+      <P k="p04">
         Center Study is a discipline similar to existing disciplines like
         sociology, economics, or political science&mdash;but unlike them
         insofar as Center Study is much more radical than any of these
         existing disciplines.
       </P>
-      <P>
+      <P k="p05">
         It&rsquo;s also, in a way, totally indigestible by those disciplines. It&rsquo;s hard for the sociologist or the
         economist to &ldquo;take in&rdquo; Center Study and the{' '}
         <TermLink href="/concepts/originary-scene" defKey="g:originary-hypothesis" className={TERM_CLASS} title="Concept: the originary hypothesis">originary hypothesis</TermLink>
@@ -363,7 +360,7 @@ export default function IntroPage() {
         they&rsquo;ve constructed, the anthropology of the human that they all
         take as an implicit model for what the human being is.
       </P>
-      <P>
+      <P k="p06">
         The minimal anthropology, or{' '}
         <TermLink href="/concepts/anthropomorphics" defKey="c:anthropomorphics" className={TERM_CLASS} title="Concept: anthropomorphics">anthropomorphics</TermLink>
         , that Center Study is founded on becomes a way of refounding each of
@@ -372,13 +369,13 @@ export default function IntroPage() {
         unsolvable questions in each discipline&mdash;and make each of them
         able to speak with one another.
       </P>
-      <P>
+      <P k="p07">
         So Center Study is a discipline like sociology, like economics, like political science; but it&rsquo;s
         unlike other disciplines insofar as it&rsquo;s radically
         interdisciplinary and radically generative.
       </P>
       <Slide n={4} alt="A 2×2: generativity of idioms against difficulty of learning" />
-      <P>
+      <P k="p08">
         So this slide is a little bit tongue-in-cheek, but the idea here is to
         illustrate on the x-axis the difficulty of learning a new vocabulary
         or new idiom, and on the y-axis something I&rsquo;m calling,
@@ -401,9 +398,9 @@ export default function IntroPage() {
         thinking.
       </P>
 
-      <H2>II. The Lineage</H2>
+      <H2 k="h02">II. The Lineage</H2>
       <Slide n={6} alt="René Girard and Eric Gans" />
-      <P>
+      <P k="p09">
         Center Study, like everything, comes from somewhere. And at least for
         this conversation, I want to try to situate its origin with René
         Girard. Who in this room has heard of René Girard? Okay, the whole
@@ -414,7 +411,7 @@ export default function IntroPage() {
         <TermLink href="/concepts/scapegoating" defKey="c:scapegoating" className={TERM_CLASS} title="Concept: scapegoating">scapegoating</TermLink>
         {' '}mechanism.
       </P>
-      <P>
+      <P k="p10">
         In Girard&rsquo;s model of the scapegoating event that founds the
         origin of the human, the proto-hominids&mdash;the not-yet-human
         creatures&mdash;gang up and lynch a selected individual. But the
@@ -424,7 +421,7 @@ export default function IntroPage() {
         isn&rsquo;t meaningful. It&rsquo;s not remembered. It&rsquo;s not
         iterated.
       </P>
-      <P>
+      <P k="p11">
         So Girard wants to say there&rsquo;s something about this
         founding scapegoating event that radically transformed the community.
         But in order to do so, he must rely on some capacity for
@@ -435,7 +432,7 @@ export default function IntroPage() {
         the individual would be like it is in every other animal species: not
         meaningful, not iterated, not memorable, and certainly not sacred.
       </P>
-      <P>
+      <P k="p12">
         For there to be some kind of origin where the sacred, representation,
         meaning, and language originate, one would have to explain how it is
         that the violent scapegoating generates this capacity for
@@ -444,7 +441,7 @@ export default function IntroPage() {
         don&rsquo;t need the event to explain it. It is that paradox that Gans
         resolves with his hypothesis about the origin of language.
       </P>
-      <P>
+      <P k="p13">
         As Adam Katz puts it:{' '}
         <Q slug="anti-semitism" q="extends and revises Rene Girard">&ldquo;The originary hypothesis extends and revises Rene Girard&rsquo;s
         analysis of mimetic rivalry: according to the originary hypothesis,
@@ -455,7 +452,7 @@ export default function IntroPage() {
         is the deferral of violence, as is, therefore, all of culture.&rdquo;</Q>
       </P>
       <Slide n={7} alt="Timeline: 1961–2021, Girard to Gans to Katz" />
-      <P>
+      <P k="p14">
         One way of thinking about the lineage is just isolating these
         different events, about twenty years apart, where the origins of each theory
         were first articulated. Girard releases <em>Deceit, Desire, and the
@@ -472,15 +469,15 @@ export default function IntroPage() {
         , released in 2020, and on his Substack, Center Study Center, which
         starts being published in 2021 and continues today.
       </P>
-      <P>
+      <P k="p15">
         That&rsquo;s the lineage:{' '}
         <TermLink href="/concepts/mimesis" defKey="g:mimetic-desire" className={TERM_CLASS} title="Concept: mimesis">mimetic theory</TermLink>
         , to generative anthropology, to Center Study.
       </P>
 
-      <H2>III. The Paradox of the First Word</H2>
+      <H2 k="h03">III. The Paradox of the First Word</H2>
       <Slide n={9} alt="The Origin of Language: the paradox of the first word. “In the beginning was the Word, and the Word was with God, and the Word was God.” John 1:1" />
-      <P>
+      <P k="p16">
         So, what exactly was Gans&rsquo; amendment to Girard&rsquo;s mimetic
         theory? His amendment was that he solved a fundamental problem for the
         human sciences, and in doing so, made Girard&rsquo;s theory even more
@@ -491,7 +488,7 @@ export default function IntroPage() {
         from in the first instance?
       </P>
       <Slide n={11} alt="Société de Linguistique de Paris, statutes of 1866, Article 2" />
-      <P>
+      <P k="p17">
         There&rsquo;s a history here, with people like Claude Lévi-Strauss
         and Wilhelm von Humboldt.{' '}
         <Q slug="clr-628" q="arisen all at once">&ldquo;Language can only have arisen all at
@@ -502,7 +499,7 @@ export default function IntroPage() {
         going to break that taboo, and see what possibilities are enabled by
         the originary hypothesis.
       </P>
-      <P>
+      <P k="p18">
         The origin of language is a paradoxical question because it&rsquo;s obvious and even
         trivial how you can get more language once you already have some
         language. Once there&rsquo;s a word or a few words or a few signs in a
@@ -516,7 +513,7 @@ export default function IntroPage() {
         rather than the signal, represents not a gradual development of animal
         communication but a radical break from it.&rdquo;</Q>
       </P>
-      <P>
+      <P k="p19">
         The reason that language, or representation, or sign usage is a
         radical break from animal communication is not that animal
         communication is not complex. Indeed, it&rsquo;s very complex. And
@@ -527,7 +524,7 @@ export default function IntroPage() {
         research into this, including books like <em>The Symbolic Species</em>{' '}
         and the research of Michael Tomasello.
       </P>
-      <P>
+      <P k="p20">
         A quick way of explaining the difference is in terms of attention.
         Tomasello and his colleagues describe{' '}
         <a
@@ -543,17 +540,17 @@ export default function IntroPage() {
         .
       </P>
       <AttentionLevels />
-      <P>
+      <P k="p21">
         In dyadic engagement, an individual &ldquo;interacts with, and is
         mutually responsive to, an animate agent directly.&rdquo;
       </P>
-      <P>
+      <P k="p22">
         In triadic engagement, an individual &ldquo;interacts together with a
         goal-directed agent toward some shared goal.&rdquo; The shared looking
         at this level is often called joint attention, but Tomasello calls it
         only &ldquo;joint perception.&rdquo;
       </P>
-      <P>
+      <P k="p23">
         Collaborative engagement adds &ldquo;joint attention (mutual
         knowledge).&rdquo; Adam Katz,{' '}
         <Link href="/post/double-helix-v2-tomasello-review" className={TERM_CLASS} title="Adam Katz’s review of Tomasello, A Natural History of Human Thinking">reviewing Tomasello</Link>
@@ -563,7 +560,7 @@ export default function IntroPage() {
         you indicate the same.&rdquo;</Q>
       </P>
       <Slide n={10} alt="Tomasello: joint attention — the eyes" />
-      <P>
+      <P k="p24">
         And what Tomasello has shown{' '}
         <Q slug="double-helix-v2-tomasello-review" q="apes do not point, at least not in such a way">&ldquo;is that apes do not point, at least not in such a way as to
         provide information or attract another&rsquo;s interest.&rdquo;</Q>{' '}
@@ -575,9 +572,9 @@ export default function IntroPage() {
         , is absolutely unique to the human species.
       </P>
 
-      <H2>IV. The Originary Scene</H2>
+      <H2 k="h04">IV. The Originary Scene</H2>
       <Slide n={13} alt="The originary hypothesis" />
-      <P>
+      <P k="p25">
         The originary hypothesis proposes an answer to this question in the
         form of what Gans called the{' '}
         <TermLink href="/concepts/originary-scene" defKey="g:originary-hypothesis" className={TERM_CLASS} title="Concept: the originary scene">originary scene</TermLink>
@@ -590,7 +587,7 @@ export default function IntroPage() {
           {' '}of violence through representation.
         </strong>
       </P>
-      <P>
+      <P k="p26">
         Gans flips Girard entirely around. Instead of the origin of the human
         being a violent event, it&rsquo;s the exact opposite. The origin of
         the human is non-violence, which defers our mimetic, violent
@@ -598,7 +595,7 @@ export default function IntroPage() {
         biological, appetitive desire and let things be. We don&rsquo;t so
         much have free will as we do <em>free won&rsquo;t</em>.
       </P>
-      <P>
+      <P k="p27">
         Think about an animal pecking order: alpha, beta, gamma, etc.
         It&rsquo;s normally
         one on one. It&rsquo;s the alpha beating the beta for the meat.
@@ -610,7 +607,7 @@ export default function IntroPage() {
         egalitarian.
       </P>
       <Slide n={14} alt="Pecking order versus center" />
-      <P>
+      <P k="p28">
         As Gans writes:{' '}
         <Q slug="clr-355" q="symmetrically arrayed around a sacred center">&ldquo;The human communal organization that emerges from the originary
         event reflects the breakdown of the alpha-beta system; the human
@@ -618,7 +615,7 @@ export default function IntroPage() {
         aware of itself through the reciprocal exchange of representations of
         that center.&rdquo;</Q>
       </P>
-      <P>
+      <P k="p29">
         Gans&rsquo; originary scene is a minimal explanation for how you go
         from the animal hierarchy to the human order. It goes something like
         this: in the beginning you have a highly{' '}
@@ -628,14 +625,14 @@ export default function IntroPage() {
         time.
       </P>
       <Slide n={15} alt="The scene, in four frames" />
-      <P>
+      <P k="p30">
         As Adam Katz describes it:{' '}
         <Q slug="the-modernity-of-absolutism" q="helpless against the simultaneous convergence">&ldquo;They want it so much that the normal pecking order of the higher
         animal group breaks down&mdash;the alpha animal can fight off any
         single contender but is helpless against the simultaneous convergence
         of all upon the center.&rdquo;</Q>
       </P>
-      <P>
+      <P k="p31">
         As they reach, there&rsquo;s something not quite a realization
         but a fear that if everyone goes for it at once, violence will ensue.
         At least one of the animals holds back and turns a{' '}
@@ -643,7 +640,7 @@ export default function IntroPage() {
         , of grabbing, into something like a point. That gesture
         is recognized by others and imitated, and they all point at the object.
       </P>
-      <P>
+      <P k="p32">
         That scene, or something like it, was the first gesture, word, or
         &ldquo;thing&rdquo; in the universe that has meaning, and it meant
         something like <em>stop</em>, or <em>hold back</em>. They did
@@ -653,7 +650,7 @@ export default function IntroPage() {
         gone forward and eaten the object. Maybe tensions rose again as they
         tore into the shared carcass, and maybe they issued the sign again.
       </P>
-      <P>
+      <P k="p33">
         Adam Katz tells the scene this way in <em>Anthropomorphics</em>:
       </P>
       <blockquote className="my-7 border-l-2 border-gray-300 dark:border-gray-600 pl-5 text-gray-800 dark:text-gray-200 leading-relaxed">
@@ -699,7 +696,7 @@ export default function IntroPage() {
           Jordan Hall, &ldquo;The Little Bang of Generative Anthropology&rdquo;
         </a>
       </p>
-      <P>
+      <P k="p34">
         This very simple gesture&mdash;which you might notice is very similar
         to the pointing gesture at the origin&mdash;becomes a sign that means
         not quite love, though I want to say something like love. Gans calls
@@ -710,7 +707,7 @@ export default function IntroPage() {
         anything is possible. That&rsquo;s what deferral is, and that&rsquo;s
         what generativity is.
       </P>
-      <P>
+      <P k="p35">
         In his first Chronicle, Gans wrote:{' '}
         <Q slug="clr-1" q="begins with resentment whereas GA begins with love">&ldquo;Perhaps the most useful way to describe the difference between
         GA and Girard&rsquo;s system is that the latter begins with
@@ -718,14 +715,14 @@ export default function IntroPage() {
         as it is only because the first human act is the deferral of
         violence.&rdquo;</Q>
       </P>
-      <P>
+      <P k="p36">
         As Adam Katz puts it:{' '}
         <Q slug="on-the-proper-use-of-the-declarative-sentence" q="lets it be, and in letting it be">&ldquo;The sign, in referring to the thing, lets it be, and in letting
         it be, lets us share attention devoted to the thing, rather than
         contend for it.&rdquo;</Q>
       </P>
       <Slide n={16} alt="The center through history: ritual center to central intelligence" />
-      <P>
+      <P k="p37">
         You have this originary scene far back in our prehistory, and then you
         have the center throughout history. The point of Center Study is to
         start with that originary point and trace it through history like a
@@ -738,13 +735,13 @@ export default function IntroPage() {
         theory of our social orders.
       </P>
 
-      <H2>V. Center Study as Idiom Laboratory</H2>
+      <H2 k="h05">V. Center Study as Idiom Laboratory</H2>
       <Slide n={18} alt="Center Study is an idiom laboratory" />
-      <P>
+      <P k="p38">
         So what is the discipline? It&rsquo;s an idiom laboratory. That sounds
         like a crazy claim, but two sentences get at it.
       </P>
-      <P>
+      <P k="p39">
         First: <Q slug="scenic-linguistic-undecidability" q="infiltrate and reshape the scene">if you want to infiltrate and reshape a scene, you need to be
         primarily concerned with formulating idioms that will stick,
         proliferate, and turn into networks.</Q>{' '}I think this is even more true
@@ -754,13 +751,13 @@ export default function IntroPage() {
         through the networks, come back to you, and work as new modes of
         thinking.
       </P>
-      <P>
+      <P k="p40">
         Second: style is technology. If you imitate and translate
         another&rsquo;s style, you&rsquo;ll be saying things you wouldn&rsquo;t
         have thought of otherwise. <Q slug="language-the-ultimate-source-and-analysis-of-data" q="styles of learning idioms">Idioms are shared styles, and creating styles of learning
         idioms is a way of proposing new idioms.</Q>
       </P>
-      <P>
+      <P k="p41">
         The goal is new idioms, new maxims, new durable phrases that let other
         people think in new ways. This goes back to the beginning: other
         disciplines are shutting down thinking, and the goal of Center Study is
@@ -768,17 +765,17 @@ export default function IntroPage() {
         origin point. We always want to go back and see what more we can say.
       </P>
       <Slide n={19} alt="Seven idioms of Center Study" />
-      <P>
+      <P k="p42">
         Here are seven idioms I selected; I&rsquo;ll talk through a few.
       </P>
-      <P>
+      <P k="p43">
         <strong>Singularized succession in perpetuity.</strong>{' '}All political
         problems are{' '}
         <TermLink href="/concepts/succession" defKey="c:succession" className={TERM_CLASS} title="Concept: succession">succession</TermLink>
         {' '}problems. Who is going to lead in the future? How do you make that
         continuity a priority throughout the social order?
       </P>
-      <P>
+      <P k="p44">
         <strong>There is no economy, only the debt to the center.</strong>{' '}This
         is the title of <Q slug="ap2802-ap2802katzbaker" q="debt to the center">an article I co-authored with Adam</Q>, but the phrase is
         more than that. From the first animal sacrifice to the Fed&rsquo;s
@@ -786,13 +783,13 @@ export default function IntroPage() {
         <TermLink href="/concepts/debt-and-credit" defKey="c:debt-and-credit" className={TERM_CLASS} title="Concept: debt and credit">debt and credit</TermLink>
         {' '}relationship with the center itself.
       </P>
-      <P>
+      <P k="p45">
         <strong>The conversion of assets into data.</strong>{' '}There&rsquo;s a
         lot to say here, but let&rsquo;s say{' '}
         <TermLink href="/concepts/money" defKey="c:money" className={TERM_CLASS} title="Concept: money">money</TermLink>
         {' '}itself is just data, and will become more so.
       </P>
-      <P>
+      <P k="p46">
         <strong>The infinite inexhaustibility of pedagogy.</strong>{' '}There will
         always be a need to show others how to do things. When we think about
         what large language models are doing to work and the social order, one
@@ -800,7 +797,7 @@ export default function IntroPage() {
         from each other. Something like continual learning is what the economy
         turns into.
       </P>
-      <P>
+      <P k="p47">
         <strong>Language will increasingly approximate programming.</strong>
         {' '}Our programming will increasingly be done in language, and language
         becomes a kind of programming we&rsquo;re always doing. One way to
@@ -810,9 +807,9 @@ export default function IntroPage() {
         meta-linguistic ways.
       </P>
 
-      <H2>VI. What Is to Be Done?</H2>
+      <H2 k="h06">VI. What Is to Be Done?</H2>
       <Slide n={21} alt="The maxim: no theories but in companies" />
-      <P>
+      <P k="p48">
         If you take Center Study and the originary scene seriously, what can
         you do? One idiom I haven&rsquo;t said yet: No theories but in
         companies; no companies but through{' '}
@@ -820,7 +817,7 @@ export default function IntroPage() {
         . All of the idioms need to turn into companies.
       </P>
       <Slide n={23} alt="Anglo-Modernity" />
-      <P>
+      <P k="p49">
         Why? We&rsquo;re in something I call Anglo-modernity. Modernity is a
         corporate order comprised of companies. In the premodern world you had
         tribes, familial relationships, kinship networks. In modernity you have
@@ -830,7 +827,7 @@ export default function IntroPage() {
         the people assert sovereignty over the center. The center is punctured,
         and we&rsquo;ve been dealing with the wound ever since.
       </P>
-      <P>
+      <P k="p50">
         Look at the largest companies in the world: they are nearly all
         American companies. The modern world is in some sense the Anglo-American empire.
         It&rsquo;s the US dollar order. It&rsquo;s an order comprised of
@@ -838,14 +835,14 @@ export default function IntroPage() {
         turn them into companies.
       </P>
       <Slide n={22} alt="Company ideas from Adam Katz" />
-      <P>Here are a few company ideas from Adam:</P>
+      <P k="p51">Here are a few company ideas from Adam:</P>
       <ul className="text-gray-800 dark:text-gray-200 leading-relaxed mb-5 list-disc pl-6 space-y-2">
         <li>Improving the justice system so much we can imagine not needing it.</li>
         <li>Tying money so closely to productive activity we can transact without it.</li>
         <li>Teaching leadership so comprehensively that it&rsquo;s effective, unquestioned, and minimally obtrusive.</li>
         <li>Making future possibilities so concrete and visible that they can replace currency.</li>
       </ul>
-      <P>
+      <P k="p52">
         And then he closes the list: &ldquo;But I of course don&rsquo;t mean
         to close off further discussion with this minimal projection.&rdquo;
         These are very minimal. Where we&rsquo;re going is far more radical
@@ -855,12 +852,12 @@ export default function IntroPage() {
         justice order because it works so well.
       </P>
       <Slide n={25} alt="The companies: data security, litigation, judgment, pedagogy, insurance, currency" />
-      <P>
+      <P k="p53">
         Some categories of companies: data security, litigation, judgment,
         pedagogy, insurance, currency.
       </P>
       <Slide n={24} alt="A unique politics" />
-      <P>
+      <P k="p54">
         Center Study implies what I think is a unique politics: <Q slug="notes-on-governance-and-center-study-politics" q="placing all the bets on a center">placing all
         the bets on a center or prospective or type of</Q>{' '}
         <TermLink href="/concepts/pointman-uninsurable" defKey="c:pointman-uninsurable" className={TERM_CLASS} title="Concept: the pointman">pointman</TermLink>
@@ -880,21 +877,21 @@ export default function IntroPage() {
         sovereignty and governance into a single entity.
       </P>
       <Slide n={26} alt="Diagnosis and prescription" />
-      <P>
+      <P k="p55">
         <Q slug="hyperstitching-the-soliciting-of-the-center-and-the-prolonging-of-the-imperative" q="boundary between diagnosis and prescription">The goal of Center Study is to stay as close as possible to the
         boundary between diagnosis and prescription, on the longest timeline
         imaginable&mdash;to always be able to say: this is what everyone is
         already doing, and here&rsquo;s how they might, given certain shifts
         in visible trajectories, do it more explicitly and accountably.</Q>
       </P>
-      <P>
+      <P k="p56">
         There&rsquo;s an oscillation with many of these idioms, where at one
         level they seem very profound and at another very trivial. That&rsquo;s
         because what we&rsquo;re trying to do is describe, first, what
         we&rsquo;re already doing, and second, how we might do it even more
         explicitly.
       </P>
-      <P>
+      <P k="p57">
         So that&rsquo;s Center Study. There&rsquo;s a{' '}
         <a
           href="https://x.com/centerstudy_"
