@@ -4,7 +4,7 @@ import Link from 'next/link';
 import TermLink from '@/components/TermLink';
 import VortexFigure from '@/components/VortexFigure';
 import { Q, TERM_CLASS, inline, paragraphs } from '@/components/TalkMarkup';
-import { talkBlock, talkEdits } from '@/lib/talk-edits';
+import { talkBlock, talkDraft, talkEdits, talkView } from '@/lib/talk-edits';
 
 // Dotted concept links — same style and hover-card behavior as term links
 // inside posts and the /begin intro.
@@ -222,13 +222,14 @@ function TitleArrow({ width, ink }: { width: string; ink: string }) {
 }
 
 // A paragraph or heading of the talk. `k` is its key in src/data/talk-intro.json.
-// With no saved edit it renders the source below it, word for word; with one,
-// it renders the owner's edited text (see src/lib/talk-edits.ts).
+// With no published edit it renders the source below it, word for word; with
+// one, it renders the owner's edited text (see src/lib/talk-edits.ts). The
+// owner's preview renders the unpublished draft the same way.
 const P_CLASS = 'text-gray-800 dark:text-gray-200 leading-relaxed mb-5';
 const FORCE = process.env.TALK_FORCE_MARKUP === '1'; // development check: render every block from the data file
 
 async function edited(k: string): Promise<string | undefined> {
-  const e = (await talkEdits())[k];
+  const e = (await (talkView().draft ? talkDraft() : talkEdits()))[k];
   return e !== undefined ? e : FORCE ? talkBlock(k)?.text : undefined;
 }
 
@@ -393,7 +394,7 @@ export default function IntroPage() {
         generative once you&rsquo;re able to start thinking in terms of the
         center. So it&rsquo;s hard to take in&mdash;at least it resists a kind
         of <Q slug="originary-hypothesis-as-mobius-strip" q="the kind of initiatory download">&ldquo;initiatory download,&rdquo;</Q>{' '}
-        the way most &ldquo;theory&rdquo; lends itself to. But it&rsquo;s
+        the kind most &ldquo;theory&rdquo; lends itself to. But it&rsquo;s
         precisely that difficulty that makes it such a generative way of
         thinking.
       </P>
@@ -598,7 +599,7 @@ export default function IntroPage() {
       <P k="p27">
         Think about an animal pecking order: alpha, beta, gamma, etc.
         It&rsquo;s normally
-        one on one. It&rsquo;s the alpha beating the beta for the meat.
+        one-on-one. It&rsquo;s the alpha beating the beta for the meat.
         That&rsquo;s how wolf packs and ape hierarchies work. The human has a
         very different structure: centripetal, organized around a{' '}
         <TermLink href="/concepts/the-center" defKey="c:the-center" className={TERM_CLASS} title="Concept: the center">center</TermLink>
@@ -642,7 +643,7 @@ export default function IntroPage() {
       </P>
       <P k="p32">
         That scene, or something like it, was the first gesture, word, or
-        &ldquo;thing&rdquo; in the universe that has meaning, and it meant
+        &ldquo;thing&rdquo; in the universe that had meaning, and it meant
         something like <em>stop</em>, or <em>hold back</em>. They did
         something no animal has ever done: shared attention on a central
         object. That is deferral. They deferred the violence. The sign meant
@@ -819,7 +820,7 @@ export default function IntroPage() {
       <Slide n={23} alt="Anglo-Modernity" />
       <P k="p49">
         Why? We&rsquo;re in something I call Anglo-modernity. Modernity is a
-        corporate order comprised of companies. In the premodern world you had
+        corporate order made up of companies. In the premodern world you had
         tribes, familial relationships, kinship networks. In modernity you have
         a legal order. This begins, I want to say, with the execution of
         Charles I&mdash;the first time in human history a reigning king is
@@ -830,8 +831,7 @@ export default function IntroPage() {
       <P k="p50">
         Look at the largest companies in the world: they are nearly all
         American companies. The modern world is in some sense the Anglo-American empire.
-        It&rsquo;s the US dollar order. It&rsquo;s an order comprised of
-        companies. And if you&rsquo;re serious about your ideas, you need to
+        It&rsquo;s the US dollar order. It&rsquo;s an order made up of companies. And if you&rsquo;re serious about your ideas, you need to
         turn them into companies.
       </P>
       <Slide n={22} alt="Company ideas from Adam Katz" />
