@@ -39,6 +39,8 @@ export default async function TopicPage({ params }: { params: Promise<{ id: stri
   const t = getTopic(id);
   if (!t || (await droppedTopicIds()).has(t.id)) notFound();
   const name = topicName(t);
+  const dates = t.texts.map(x=>x.date?.match(/\b(?:19|20)\d{2}\b/)?.[0] ?? 'Undated');
+  const years = [...new Set(dates)].sort();
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -58,13 +60,16 @@ export default async function TopicPage({ params }: { params: Promise<{ id: stri
         {topicScope(t) && <p className="text-base text-gray-500 dark:text-gray-400">{topicScope(t)}</p>}
         <div className="mt-3 flex items-center gap-4"><p className="text-sm text-gray-400">{t.texts.length} texts</p><TopicVerdict id={t.id} /></div>
       </div>
+      {years.length>1 && <nav aria-label="Jump to first text from a year" className="mb-5 flex flex-wrap gap-3 text-sm">
+        {years.map(y=><a key={y} className="underline text-[var(--accent)]" href={`#text-${dates.indexOf(y)}`}>{y} ({dates.filter(d=>d===y).length})</a>)}
+      </nav>}
       <div className={RESULT_LIST}>
-        {t.texts.map((x) => (
+        {t.texts.map((x,i) => (
           <Link
-            key={x.slug}
+            key={x.slug} id={`text-${i}`}
             href={`/post/${x.slug}?q=${encodeURIComponent(x.text.replace(/^…/, '').split(/\s+/).slice(0, 8).join(' '))}`}
             prefetch={false}
-            className={RESULT_ROW}
+            className={RESULT_ROW+' scroll-mt-20'}
           >
             <div className={RESULT_META}>
               <span className={RESULT_TAG}>{SOURCE_LABELS[x.source] ?? x.source}</span>

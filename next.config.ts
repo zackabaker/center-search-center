@@ -49,6 +49,12 @@ const nextConfig: NextConfig = {
     // function — never into every route — so they can't bloat or break others.
     "/api/semantic": ["./vectors/**"],
     // The archive map reads its flat tables with fs at request time.
+    "/sitemap.xml": ["./src/data/map/**"],
+    "/api/analytics/daily": ["./src/data/map/**"],
+    "/corpus": ["./src/data/map/**"],
+    "/corpus/**": ["./src/data/map/**"],
+    "/post/**": ["./src/data/map/**"],
+    "/concepts/**": ["./src/data/map/**"],
     "/map": ["./src/data/map/**"],
     "/map/orbit/figure": ["./research/corpus-orbit/release/corpus-in-motion.html"],
     "/map/**": ["./src/data/map/**"],

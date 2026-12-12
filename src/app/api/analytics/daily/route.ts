@@ -1,3 +1,4 @@
+import {inspectSample} from '@/lib/index-health';
 import { isOwner, mayRunJob } from '@/lib/analytics-auth';
 import { getKV } from '@/lib/kv';
 import { gscConfigured, syncGsc } from '@/lib/gsc';
@@ -7,7 +8,7 @@ import { recordAutoFollowerCounts } from '@/lib/growth';
 
 // The console's daily upkeep, run by the Vercel cron in vercel.json: refresh
 // the Search Console snapshot, and re-ask the two AI-citation questions that
-// have waited longest (fifteen questions, so each comes round about weekly).
+// have waited longest.
 // The jobs run side by side and none can fail another. One run per twenty
 // hours at most, so a forged call can't spend model credit — ?force=1 (owner
 // only, same as the digest route) skips that wait, for whenever the owner
@@ -28,15 +29,17 @@ export async function GET(request: Request) {
   // public numbers (src/lib/x-analytics.ts), and the day's follower count
   // for every X account this site can read (src/lib/growth.ts) — cheap,
   // no-login lookups, so both run daily.
-  const [gsc, cites, x, followers] = await Promise.allSettled([
+  const [gsc, cites, x, followers, inspection] = await Promise.allSettled([
     gscConfigured() ? syncGsc() : Promise.resolve(null),
     runCitationChecks(2),
     xConfigured() ? syncX() : Promise.resolve(null),
     recordAutoFollowerCounts(),
+    gscConfigured() ? inspectSample() : Promise.resolve(false),
   ]);
   return Response.json({
     ok: true,
     gsc: gsc.status === 'fulfilled',
+    inspection: inspection.status === "fulfilled" && !!inspection.value,
     citations: cites.status === 'fulfilled',
     x: x.status === 'fulfilled',
     followers: followers.status === 'fulfilled' ? followers.value : null,

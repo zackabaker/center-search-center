@@ -1,3 +1,4 @@
+import IndexHealth from './IndexHealth';
 import { loadConsole } from '../load';
 import { RoomHead, Unavailable, dayLabel, fold, share, sub, thead, timeET } from '../ui';
 import { gscConfigured, readGscSnapshot } from '@/lib/gsc';
@@ -57,7 +58,7 @@ export default async function SourcesPage() {
       )}
       <h2 id="returning" className={sub}>Who comes back</h2>
       <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-        {data.returns30.toLocaleString('en-US')}{' returning readers since '}{dayLabel(data.returnsSince)}{' — people back after 1–30 days, counted once a day, yours excluded — by the site that first sent them. Sources are remembered from Dec 5, so earlier first visits show as such. ('}
+        {data.returns30.toLocaleString('en-US')}{' returning reader-days since '}{dayLabel(data.returnsSince)}{' — people back after 1–30 days, counted once a day, yours excluded — by the site that first sent them. Sources are remembered from Dec 5, so earlier first visits show as such. ('}
         {data.returnPings30.toLocaleString('en-US')}{' return pings in 30 days counting every browser, bots included.)'}
       </p>
       {data.returnSources.length > 0 && (
@@ -88,6 +89,7 @@ export default async function SourcesPage() {
       })()}
 
       <h2 id="google" className={sub}>Google Search</h2>
+      <IndexHealth gsc={gsc}/>
       {gsc ? (
         <>
           <p className="mt-1 text-sm text-gray-700 dark:text-gray-300">

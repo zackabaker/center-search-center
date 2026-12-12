@@ -6,7 +6,7 @@
 // The crawler counts say AI systems read the archive; the referral counts
 // say their users click through; this is the measure in between, and the one
 // the site's mission is stated in. A couple of questions run each day (see
-// /api/analytics/daily), so every question is re-asked about once a week
+// /api/analytics/daily), so every question is re-asked about every 25 days
 // and no single run is long or costly. Results live in two keys: the latest
 // check per question, and a capped log for the trend.
 import Anthropic from '@anthropic-ai/sdk';
@@ -45,12 +45,48 @@ export const QUESTIONS: { id: string; q: string }[] = [
   { id: 'center-study', q: 'What is “Center Study” in generative anthropology?' },
   { id: 'ga-vs-girard', q: 'How does generative anthropology differ from René Girard’s mimetic theory?' },
   { id: 'where-to-start', q: 'Where should I start reading about generative anthropology?' },
+  {"id": "aborted-gesture", "q": "Why does Eric Gans call the first sign an aborted gesture of appropriation?"},
+  {"id": "language-origin", "q": "What is the account of the origin of language in generative anthropology?"},
+  {"id": "sacred", "q": "How does the sacred arise on the originary scene?"},
+  {"id": "mimetic-desire", "q": "What is mimetic desire in the writings of Eric Gans?"},
+  {"id": "scapegoat", "q": "Where do René Girard and Eric Gans disagree on scapegoating?"},
+  {"id": "sparagmos", "q": "What is sparagmos in generative anthropology?"},
+  {"id": "resentment", "q": "What does Gans mean by resentment of the center?"},
+  {"id": "big-man", "q": "How does Adam Katz discuss the Big Man?"},
+  {"id": "ritual", "q": "How are ritual and myth related in generative anthropology?"},
+  {"id": "ostensive", "q": "What is an ostensive in originary grammar?"},
+  {"id": "imperative", "q": "How does the imperative emerge from the ostensive in originary grammar?"},
+  {"id": "declarative", "q": "Why is the declarative important in originary grammar?"},
+  {"id": "imperative-exchange", "q": "What does Adam Katz mean by imperative exchange?"},
+  {"id": "disciplinary-space", "q": "What is a disciplinary space for Adam Katz?"},
+  {"id": "center-study-idiom", "q": "How is an idiom used in Center Study?"},
+  {"id": "debt", "q": "What does Dennis Bouvard mean by debt to the center?"},
+  {"id": "thirdness", "q": "What is thirdness in the work of Dennis Bouvard?"},
+  {"id": "succession", "q": "How does Center Study approach the problem of succession?"},
+  {"id": "singularized", "q": "Who writes about singularized succession and what does the term mean?"},
+  {"id": "katz-money", "q": "What does Adam Katz say about money and credit?"},
+  {"id": "katz-power", "q": "How does Adam Katz understand political power?"},
+  {"id": "katz-sovereignty", "q": "How does generative anthropology address sovereignty?"},
+  {"id": "ai", "q": "What has Dennis Bouvard written about artificial intelligence?"},
+  {"id": "media", "q": "How does Adam Katz understand media?"},
+  {"id": "technology", "q": "How is technology treated in Center Study?"},
+  {"id": "katechon", "q": "What does Adam Katz write about the katechon?"},
+  {"id": "juridical", "q": "What is the juridical in Adam Katz’s essays?"},
+  {"id": "victimary", "q": "What does Eric Gans mean by victimary thinking?"},
+  {"id": "chronicles", "q": "Where can I read Chronicles of Love and Resentment?"},
+  {"id": "anthropoetics", "q": "What is Anthropoetics and how does it relate to generative anthropology?"},
+  {"id": "gablog", "q": "Where is the archive of Adam Katz’s GABlog essays?"},
+  {"id": "bouvard-name", "q": "What is the connection between Adam Katz and Dennis Bouvard?"},
+  {"id": "originary-thinking", "q": "What does Eric Gans mean by originary thinking?"},
+  {"id": "ga-reading", "q": "Which primary sources explain the originary hypothesis?"},
+  {"id": "study-archive", "q": "Where can I search across the texts of Center Study?"},
 ];
 
 export type CitationCheck = {
   id: string;
   q: string;
   at: number;
+  answer?: string;
   searched: boolean;       // the assistant ran a web search
   cited: boolean;          // center.study is among the sources it cited
   seenRank: number | null; // where center.study first appeared in the results it saw (1 = top)
@@ -115,6 +151,7 @@ async function ask(client: Anthropic, item: { id: string; q: string }): Promise<
           error = block.content.error_code;
         }
       } else if (block.type === 'text') {
+        base.answer=((base.answer??'')+block.text).slice(0,4000);
         for (const c of block.citations ?? []) {
           if (c.type !== 'web_search_result_location') continue;
           const host = hostOf(c.url);

@@ -1,3 +1,4 @@
+import { metrics } from './dashboard/metrics';
 import Link from 'next/link';
 import { recentPostNotes } from './data';
 import { buildFreshInsights } from './derive';
@@ -36,6 +37,7 @@ export default async function AnalyticsPage() {
     readAllGrowth().catch(() => []),
   ]);
   const reach = buildReachCharts(data, xSnap, growth);
+  const m = metrics(data.allSessions, data.generatedAt);
 
   const d30 = data.days.slice(0, 30);
 
@@ -74,6 +76,7 @@ export default async function AnalyticsPage() {
 
   return (
     <>
+      <Link href="/analytics/dashboard" prefetch={false} className="my-4 block text-sm hover:underline"><strong className="text-xl">{m.hours.toFixed(2)} active reading hours</strong> · {m.reads} sustained reads · {m.deep} visits with 3+ reads in seven days · Dashboard →</Link>
       <TrendsPanel
         days={data.days}
         weeks={data.weeklySearches}

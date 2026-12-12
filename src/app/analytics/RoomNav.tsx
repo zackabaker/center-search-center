@@ -8,6 +8,7 @@ import { usePathname } from 'next/navigation';
 
 const ROOMS: [href: string, label: string, alsoUnder?: string][] = [
   ['/analytics', 'Overview'],
+  ['/analytics/dashboard', 'Dashboard'],
   ['/analytics/searches', 'Searches'],
   ['/analytics/sources', 'Sources'],
   ['/analytics/x', 'X'],

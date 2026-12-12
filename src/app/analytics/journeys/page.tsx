@@ -48,7 +48,7 @@ export default async function JourneysPage() {
           <span className="font-medium tabular-nums">{f.generated}</span>{' generated → '}
           <span className="font-medium tabular-nums">{f.opened}</span>{' opened a text → '}
           <span className="font-medium tabular-nums">{f.read}</span>{' read one → '}
-          <span className="font-medium tabular-nums">{f.returned}</span>{' came back'}
+          <span className="font-medium tabular-nums">{f.returned}</span>{' later visits in the same tab after reading'}
           <span className="ml-1.5 text-xs text-gray-400">{'(readers, recent trail window)'}</span>
         </p>
       )}

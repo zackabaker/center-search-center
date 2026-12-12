@@ -1,3 +1,4 @@
+import {readings} from '@/lib/source-readings';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getPublicPosts } from '@/lib/parser';
@@ -134,6 +135,11 @@ export default function GenerativeAnthropologyPage() {
       </div>
 
       {/* Video — mirrored from generativeanthropology.com */}
+      <section className="mt-8 border-y border-[var(--hairline)] py-5">
+        <h2 className={sectionLabel}>In the archive</h2>
+        {readings.map(r=><a className="block font-serif text-xl py-1 text-[var(--accent)] hover:underline" key={r.id} href={`/generative-anthropology/${r.id}`}>{r.title} →</a>)}
+        <Link prefetch={false} className="block font-serif text-xl py-1 text-[var(--accent)] hover:underline" href="/corpus/originary-hypothesis">The originary hypothesis through time →</Link>
+      </section>
       <section className="mt-10">
         <p className={sectionLabel}>A short introduction</p>
         <div className="relative w-full overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700" style={{ aspectRatio: '16 / 9' }}>

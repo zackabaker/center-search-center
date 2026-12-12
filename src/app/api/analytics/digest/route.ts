@@ -1,3 +1,4 @@
+import { readingBrief } from '@/app/analytics/dashboard/metrics';
 import { isOwner, mayRunJob } from '@/lib/analytics-auth';
 import { sendDigestEmail } from '@/lib/digest-email';
 import { accountOverview } from '@/lib/user-store';
@@ -60,7 +61,7 @@ export async function GET(request: Request) {
         stat('Texts read', (r) => Math.max(0, r.reads - r.readsMine)),
         stat('Follows', (r) => r.follows),
       ],
-      lines: buildInsights({
+      lines: [...readingBrief(data.allSessions, data.generatedAt), ...buildInsights({
         movers: data.movers,
         aiRef: data.aiRef,
         crawlers: data.crawlers,
@@ -73,7 +74,7 @@ export async function GET(request: Request) {
         newAccounts7: accounts?.last7 ?? 0,
         topJourney: deepest,
         completion: data.completion.n > 0 ? data.completion : null,
-      }).map((i) => i.text),
+      }).map((i) => i.text)],
     };
     await saveDigest(digest);
     // By email too, when a mail provider is configured (see digest-email.ts):

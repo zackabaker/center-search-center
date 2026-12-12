@@ -1,3 +1,5 @@
+import {entries,indexed} from '@/lib/threads';
+import {readings,selection} from '@/lib/source-readings';
 import { getPublicPosts } from '@/lib/parser';
 import { CONCEPTS } from '@/data/guide/concepts';
 import { GLOSSARY } from '@/data/guide/glossary';
@@ -13,8 +15,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = getPublicPosts();
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: BASE_URL,                          lastModified: new Date(), changeFrequency: 'daily',   priority: 1.0 },
-    { url: `${BASE_URL}/generative-anthropology`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.95 },
+    { url: BASE_URL,                          changeFrequency: 'daily',   priority: 1.0 },
+    { url: `${BASE_URL}/generative-anthropology`, changeFrequency: 'monthly', priority: 0.95 },
     { url: `${BASE_URL}/begin`,               changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/intro-center-study-zack-baker`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/about`,               changeFrequency: 'monthly', priority: 0.7 },
@@ -25,7 +27,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/companies`,           changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/download`,            changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/verify`,              changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/search`,              changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/corpus` },
+    ...entries.filter(indexed).map(id=>({url:`${BASE_URL}/corpus/${id}`})),
+    ...readings.filter(r=>selection(r.id)).map(r=>({url:`${BASE_URL}/generative-anthropology/${r.id}`})),
     { url: `${BASE_URL}/new`,                 changeFrequency: 'daily',   priority: 0.7 },
     { url: `${BASE_URL}/trending`,            changeFrequency: 'daily',   priority: 0.6 },
     { url: `${BASE_URL}/guide`,               changeFrequency: 'monthly', priority: 0.8 },
@@ -42,7 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/browse/threads`,      changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE_URL}/browse/all`,          changeFrequency: 'weekly',  priority: 0.6 },
     { url: `${BASE_URL}/author/katz`,         changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/author/bouvard`,      changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/author/baker`,      changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/author/gans`,         changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/lectures`,            changeFrequency: 'monthly', priority: 0.6 },
   ];
@@ -98,16 +102,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // the ~700 pages that should rank. See the coverage collapse note above.
   const CORE_SOURCES = new Set(['substack', 'gablog', 'book', 'pdf']);
 
-  // parsePostDate handles Chronicle-style "July 6th, 1995" ordinals that
-  // Date.parse rejects — without it posts fell back to a fake date.
-  const fallbackDate = new Date('2024-01-01');
-  const safeDate = (dateStr: string | null): Date => parsePostDate(dateStr) ?? fallbackDate;
-
   const postRoutes: MetadataRoute.Sitemap = posts
     .filter((p) => CORE_SOURCES.has(p.source))
     .map((p) => ({
       url: `${BASE_URL}/post/${p.slug}`,
-      lastModified: safeDate(p.date),
+      lastModified: parsePostDate(p.date) ?? undefined,
       changeFrequency: 'yearly' as const,
       priority: SOURCE_PRIORITY[p.source] ?? 0.6,
     }));

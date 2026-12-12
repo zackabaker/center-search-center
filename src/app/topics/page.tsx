@@ -26,7 +26,7 @@ export default async function TopicsIndex() {
       {/* The same tab bar as /concepts, so the three lists read as one section. */}
       <div className="flex items-center gap-1 mb-8 border-b border-gray-200 dark:border-gray-800 overflow-x-auto no-scrollbar">
         <span aria-current="page" className="px-4 py-2.5 text-sm font-medium border-b-2 whitespace-nowrap shrink-0 -mb-px border-gray-900 dark:border-white text-gray-900 dark:text-white">Topics</span>
-        {[['/concepts', 'Core Concepts'], ['/concepts/glossary', 'Glossary']].map(([href, label]) => (
+        {[['/concepts', 'Core Concepts'], ['/concepts/glossary', 'Glossary'], ['/corpus','Corpus']].map(([href, label]) => (
           <Link key={href} href={href} prefetch={false} className="px-4 py-2.5 text-sm font-medium border-b-2 whitespace-nowrap shrink-0 transition-colors -mb-px border-transparent text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
             {label}
           </Link>

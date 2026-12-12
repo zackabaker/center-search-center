@@ -1,3 +1,5 @@
+import {threads} from '@/lib/threads';
+import {Timeline} from '@/app/corpus/Timeline';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { CONCEPTS, getConceptBySlug } from '@/data/guide/concepts';
@@ -49,6 +51,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ slug: 
     posts: { slug: string; title: string; note?: string }[];
   };
   const g = (GLOSSARY as Record<string, GlossaryEntry>)[slug];
+  const thread=threads().byId.get(slug);
   const passages = g?.passages?.length ? g.passages : concept.passages;
   const keyTexts = g?.posts?.length ? g.posts : concept.posts;
 
@@ -166,6 +169,10 @@ export default async function ConceptPage({ params }: { params: Promise<{ slug: 
         </section>
       )}
 
+      {thread && <section className="my-8 border-t border-[var(--hairline)] pt-5">
+        <a className="font-serif text-2xl text-[var(--accent)] hover:underline" href={`/corpus/${slug}`}>Trace {thread.name} through time →</a>
+        <Timeline thread={thread} base={`/corpus/${slug}`}/>
+      </section>}
       {/* Across the corpus — semantically-matched passages, ordered by date,
           showing how the concept develops over time. */}
       {atlas.length > 1 && (

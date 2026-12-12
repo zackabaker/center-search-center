@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { archiveMap, yearOf, type TextLink } from '@/lib/archive-map';
-import related from '@/data/related.json';
+import { relatedSlugs } from '@/lib/related';
 import meta from '@/data/post-meta.json';
 import { EYEBROW, H2, NOTE, Sentence } from '../../ui';
 
@@ -43,7 +43,7 @@ export default async function TextMapPage({ params }: { params: Promise<{ slug: 
   const mentions = map.mentions.filter((m) => m.slug === slug);
   const refs = map.references.filter((r) => r.slug === slug);
   const linked = new Set([...out.map((l) => l.to), ...inn.map((l) => l.from)]);
-  const near = ((related as Record<string, { slug: string; score: number }[]>)[slug] ?? [])
+  const near = relatedSlugs(slug, 20).map(slug => ({ slug }))
     .filter((r) => !linked.has(r.slug) && CORE.has(META[r.slug]?.source ?? '')).slice(0, 6);
   const mineY = yearOf(t.date);
 

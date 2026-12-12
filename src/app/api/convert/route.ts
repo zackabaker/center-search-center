@@ -1,3 +1,4 @@
+import { monday, DAY } from '@/lib/reading-cohorts';
 import { isSameOrigin, rateLimit, clientIp } from '@/lib/rate-limit';
 import { openCors } from '@/lib/cors';
 import { isOwnerRequest } from '@/lib/owner-mark';
@@ -38,6 +39,29 @@ export async function POST(request: Request) {
     body = await request.json();
   } catch {
     return Response.json({ error: 'Invalid JSON' }, { status: 400 });
+  }
+
+  if (body.event === 'cohort') {
+    const { week, fields } = body;
+    const current = monday(Math.floor(Date.now() / DAY));
+    if (typeof week !== 'number' || !Number.isInteger(week) || monday(week) !== week ||
+        week < 0 || week > current || !Array.isArray(fields) || fields.length > 5 ||
+        BOT_UA.test(request.headers.get('user-agent') ?? '') || body.mine === true) return stored(false);
+    const age = (current - week) / 7;
+    const kv = getKV();
+    if (!kv || await isOwnerRequest(kv, request)) return stored(false);
+    const pipe = kv.pipeline();
+    let added = false;
+    for (const f of new Set(fields)) {
+      if (!(f === 'active' || (f === 'new' && age === 0) || (f === 'd7' && age <= 1) ||
+        (f === 'd30' && age <= 5) || (f === `w${age}` && [1,4,8,12].includes(age)))) continue;
+      const key = `cohort:${f === 'active' ? current : week}`;
+      pipe.hincrby(key, f, 1);
+      pipe.expire(key, 400 * 86400);
+      added = true;
+    }
+    if (!added) return stored(false);
+    try { await pipe.exec(); return stored(true); } catch { return stored(false); }
   }
 
   // Two events keep their own (non-public) keys rather than the convert:*
@@ -92,6 +116,7 @@ export async function POST(request: Request) {
 }
 
 type Body = {
+  week?: unknown; fields?: unknown;
   event?: unknown; dest?: unknown; where?: unknown; gap?: unknown; src?: unknown; mine?: unknown;
   slug?: unknown; d?: unknown; t?: unknown; pd?: unknown; pt?: unknown;
   path?: unknown; probe?: unknown;

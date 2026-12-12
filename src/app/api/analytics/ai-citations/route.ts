@@ -1,3 +1,7 @@
+import { QUESTIONS } from '@/lib/ai-citations';
+import { grades, systems, reviewKey } from '@/lib/citation-reviews';
+import { isSameOrigin } from '@/lib/rate-limit';
+
 import { isOwner, mayRunJob } from '@/lib/analytics-auth';
 import { getKV } from '@/lib/kv';
 import { runCitationChecks } from '@/lib/ai-citations';
@@ -28,7 +32,44 @@ export async function GET(request: Request) {
   return Response.json({
     ok: true,
     ...(isOwner(request)
-      ? { checked: checks.map((c) => ({ id: c.id, searched: c.searched, cited: c.cited, seenRank: c.seenRank, top: c.top.map((t) => t.host), error: c.error })) }
+      ? {
+          checked: checks.map((c) => ({
+            id: c.id,
+            searched: c.searched,
+            cited: c.cited,
+            seenRank: c.seenRank,
+            top: c.top.map((t) => t.host),
+            error: c.error,
+          })),
+        }
       : {}),
   });
+}
+
+export async function POST(request: Request) {
+  if (!isOwner(request) || !isSameOrigin(request)) return new Response('Not found', { status: 404 });
+  const kv = getKV();
+  if (!kv) return new Response(null, { status: 503 });
+  const body = await request.json().catch(() => null);
+  const { id, system, grade, cited, answer, source } = body ?? {};
+  if (
+    !QUESTIONS.some((q) => q.id === id) ||
+    !systems.includes(system) ||
+    !grades.includes(grade) ||
+    typeof cited !== 'boolean' ||
+    typeof answer !== 'string' ||
+    !answer.trim() ||
+    answer.length > 4000 ||
+    typeof source !== 'string' ||
+    source.length > 500 ||
+    !/^https:\/\/center\.study\/(post|concepts|corpus|topics|author|generative-anthropology|q)\/[a-z0-9-]+(?:[/?#][^\s]*)?$/.test(
+      source,
+    )
+  )
+    return new Response(null, { status: 400 });
+  const pipe = kv.pipeline();
+  pipe.lpush(reviewKey, JSON.stringify({ id, system, grade, cited, at: Date.now(), answer, source }));
+  pipe.ltrim(reviewKey, 0, 299);
+  await pipe.exec();
+  return Response.json({ ok: true });
 }

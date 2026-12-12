@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
+import { advance, DAY, monday } from '@/lib/reading-cohorts';
 import { getSid } from '@/lib/session-id';
 
 // Logs each page a visitor opens to /api/activity under the tab's ephemeral
@@ -53,7 +54,7 @@ export default function ActivityTracker() {
       // Also once per session, with that first event: device class (phone
       // vs. larger, from viewport width) and the browser's primary language
       // subtag ("pt", not "pt-BR"). Coarse by design.
-      let first: { d?: string; l?: string } = {};
+      let first: { d?: string; l?: string; campaign?: string } = {};
       let human = false;
       try {
         human = !!sessionStorage.getItem(HUMAN);
@@ -66,7 +67,9 @@ export default function ActivityTracker() {
             try { sessionStorage.setItem(REF_HOST, new URL(r).hostname); } catch { /* not a URL */ }
           }
           const l = (navigator.language || '').split('-')[0].toLowerCase();
+          const campaign = new URLSearchParams(location.search).get('utm_campaign')?.toLowerCase() ?? '';
           first = {
+            ...(/^[a-z0-9-]{1,48}$/.test(campaign) ? { campaign } : {}),
             d: window.matchMedia('(max-width: 767px)').matches ? 'm' : 'd',
             ...(/^[a-z]{2,3}$/.test(l) ? { l } : {}),
           };
@@ -77,6 +80,28 @@ export default function ActivityTracker() {
       /* best-effort */
     }
   }, [pathname]);
+
+  useEffect(() => {
+    let checked = -1;
+    function count(e: Event) {
+      const day = Math.floor(Date.now() / DAY);
+      if (!e.isTrusted || checked === day || document.hidden || isConsole(location.pathname)) return;
+      checked = day;
+      try {
+        const key = 'csc-cohort-v1';
+        const old = JSON.parse(localStorage.getItem(key) || 'null');
+        if (old?.last >= day) return;
+        const { state, fields } = advance(old, day);
+        localStorage.setItem(key, JSON.stringify(state));
+        if (fields.length) fetch('/api/convert', {
+          method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ event: 'cohort', week: monday(state.first), fields, mine: !!localStorage.getItem('csc-mine') }),
+        }).catch(() => {});
+      } catch { /* anonymous metrics are optional */ }
+    }
+    for (const name of INPUTS) window.addEventListener(name, count, true);
+    return () => { for (const name of INPUTS) window.removeEventListener(name, count, true); };
+  }, []);
 
   // The first real input of the session.
   useEffect(() => {

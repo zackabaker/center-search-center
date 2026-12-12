@@ -61,7 +61,7 @@ export type AskHit = {
 
 export type SessionEvent = {
   t: number;
-  type: 'page' | 'search' | 'read' | 'follow' | 'begin' | 'pick' | 'stay' | 'listen' | 'share';
+  type: 'page' | 'search' | 'read' | 'follow' | 'begin' | 'pick' | 'stay' | 'listen' | 'share' | 'save';
   label: string;
   href?: string;
   mode?: string;
@@ -117,6 +117,7 @@ export type SearchDay = {
 };
 
 export type SessionView = {
+  campaign?: string;
   id: string;
   sid?: string; // the raw tab id — several episodes can share one (live only)
   kind: 'live' | 'legacy'; // legacy = pre-sid, reconstructed from search bursts
@@ -249,7 +250,7 @@ const CLEAN_PATH = /^\/(?![/\\])/;
 export const HUMAN_DAY = '2026-11-18';
 export const HUMAN_EPOCH = Date.parse(`${HUMAN_DAY}T00:00:00Z`);
 
-type RawActivity = { sid: string; path: string; mine?: boolean; ref?: string; ev?: string; d?: string; l?: string; h?: boolean; t: number };
+type RawActivity = { campaign?: string; sid: string; path: string; mine?: boolean; ref?: string; ev?: string; d?: string; l?: string; h?: boolean; t: number };
 type RawSearch = { q: string; mode: string; mine: boolean; n?: number; sid?: string; t: number };
 
 function buildSessions(activity: RawActivity[], searches: RawSearch[], begins: BeginHit[]): SessionView[] {
@@ -332,7 +333,7 @@ function buildSessions(activity: RawActivity[], searches: RawSearch[], begins: B
               readPaths.add(e.path);
               const p = postTitle(e.path);
               events.push({ t: e.t, type: 'read', label: p?.label ?? e.path, href: CLEAN_PATH.test(e.path) ? p?.href ?? e.path : undefined });
-            } else if (e.ev === 'listen' || e.ev === 'share') {
+            } else if (e.ev === 'listen' || e.ev === 'share' || e.ev === 'save') {
               const p = postTitle(e.path);
               events.push({ t: e.t, type: e.ev, label: p?.label ?? e.path, href: CLEAN_PATH.test(e.path) ? p?.href ?? e.path : undefined });
             } else if (e.ev.startsWith('follow')) {
@@ -425,6 +426,7 @@ function buildSessions(activity: RawActivity[], searches: RawSearch[], begins: B
       out.push({
         id: episodes.length > 1 ? `${sid}-${epIdx + 1}` : sid,
         sid, kind: 'live', start, end, mins, mine, crawler, ref, ai, device, human: sidHuman || undefined,
+        campaign: ep.find(r => r.a?.campaign)?.a?.campaign,
         pages, texts, searches: nSearches, badges, score,
         events: events.slice(0, 120), eventsTotal: events.length,
         ...(Object.keys(times).length ? { times } : {}),
@@ -497,6 +499,7 @@ function parseActivityLog(raw: unknown): RawActivity[] {
     .map((e) => ({
       sid: e.sid as string,
       path: e.path as string,
+      campaign: typeof e.campaign === "string" ? e.campaign : undefined,
       mine: e.mine === true,
       ref: typeof e.ref === 'string' ? e.ref : undefined,
       ev: typeof e.ev === 'string' ? e.ev : undefined,

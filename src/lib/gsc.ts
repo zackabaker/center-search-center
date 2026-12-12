@@ -15,6 +15,7 @@ export type GscRow = { key: string; clicks: number; impressions: number; ctr: nu
 // One (page, query) pair: what people typed on Google before landing on a page.
 export type GscPageQuery = { path: string; q: string; clicks: number; impressions: number; position: number };
 export type GscSnapshot = {
+  capped?: string[];
   fetchedAt: number;
   start: string;
   end: string;
@@ -34,7 +35,7 @@ export const gscConfigured = (): boolean => !!process.env.GSC_SERVICE_ACCOUNT_JS
 
 const b64url = (v: string | Buffer) => Buffer.from(v).toString('base64url');
 
-async function accessToken(): Promise<string> {
+export async function accessToken(): Promise<string> {
   const raw = process.env.GSC_SERVICE_ACCOUNT_JSON;
   if (!raw) throw new Error('GSC not configured');
   const sa = JSON.parse(raw) as { client_email?: string; private_key?: string };
@@ -93,18 +94,31 @@ export async function syncGsc(): Promise<GscSnapshot> {
   const start = day(29);
   const range = { startDate: start, endDate: end };
 
+  // Google sorts by clicks. Page beyond the clicked rows to find zero-click
+  // impressions. Bound both the daily job and the Redis snapshot.
+  const capped:string[]=[];
+  async function pagesOf(dimensions:string[]) {
+    const rows:ApiRow[]=[];
+    for(let i=0;i<5;i++){
+      const batch=await query(token,site,{...range,dimensions,rowLimit:2000,startRow:rows.length});
+      rows.push(...batch);
+      if(batch.length<2000) return rows;
+    }
+    capped.push(dimensions.join(' + '));
+    return rows;
+  }
   const [totals, prev, queries, pages, daily, pairs] = await Promise.all([
     query(token, site, range),
     query(token, site, { startDate: day(57), endDate: day(30) }),
-    query(token, site, { ...range, dimensions: ['query'], rowLimit: 100 }),
-    query(token, site, { ...range, dimensions: ['page'], rowLimit: 50 }),
+    pagesOf(['query']),
+    pagesOf(['page']),
     query(token, site, { startDate: day(92), endDate: end, dimensions: ['date'], rowLimit: 120 }),
-    query(token, site, { ...range, dimensions: ['page', 'query'], rowLimit: 1000 }),
+    pagesOf(['page', 'query']),
   ]);
 
   const t = toRow(totals[0] ?? {});
   const snapshot: GscSnapshot = {
-    fetchedAt: Date.now(),
+    fetchedAt: Date.now(), capped,
     start,
     end,
     totals: { clicks: t.clicks, impressions: t.impressions, ctr: t.ctr, position: t.position },

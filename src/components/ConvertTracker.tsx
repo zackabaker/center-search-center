@@ -35,7 +35,7 @@ function send(payload: Record<string, unknown>) {
 // Mirror an engagement event into the session trail (/api/activity), so a
 // visit's timeline on /study shows texts actually read and follows clicked,
 // not just pages opened. Aggregate counting stays /api/convert's job.
-function sendTrailEvent(ev: string, path?: string) {
+export function sendTrailEvent(ev: string, path?: string) {
   try {
     const sid = getSid();
     if (!sid) return;
@@ -119,50 +119,6 @@ export default function ConvertTracker() {
     }
   }, [pathname]);
 
-  // "read" — ≥50% depth AND ≥90s on one /post/* page, once per slug per session.
-  useEffect(() => {
-    if (!pathname.startsWith('/post/')) return;
-    const slug = pathname.split('/')[2] ?? '';
-    if (!slug) return;
-    try {
-      if (sessionStorage.getItem(`csc-read-${slug}`)) return;
-    } catch {
-      return;
-    }
-    let scrolled = false;
-    let elapsed = false;
-    let fired = false;
-    const maybeFire = () => {
-      if (fired || !scrolled || !elapsed) return;
-      fired = true;
-      try {
-        sessionStorage.setItem(`csc-read-${slug}`, '1');
-      } catch {
-        /* still count it */
-      }
-      send({ event: 'read' });
-      sendTrailEvent('read');
-    };
-    const onScroll = () => {
-      const el = document.scrollingElement;
-      if (!el) return;
-      if ((el.scrollTop + window.innerHeight) / el.scrollHeight >= 0.5) {
-        scrolled = true;
-        maybeFire();
-      }
-    };
-    const timer = window.setTimeout(() => {
-      elapsed = true;
-      maybeFire();
-    }, 90_000);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll(); // short posts can satisfy depth without scrolling
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener('scroll', onScroll);
-    };
-  }, [pathname]);
-
   // "depth" — how far down a text the reader got and how long they were
   // actively on it, reported when they leave (tab hidden, navigation,
   // unload). The last reported cell is kept per text in sessionStorage, so a
@@ -189,9 +145,20 @@ export default function ConvertTracker() {
     // at most IDLE_CAP. A text left open on a desk, or a tab the browser
     // froze in the background, must not read as a long attentive visit.
     const IDLE_CAP = 60_000;
-    let maxRatio = 0;
+    let maxRatio = (prior?.d ?? 0) / 100;
+    let fired = false;
+    try { fired = !!sessionStorage.getItem(`csc-read-${slug}`); } catch { /* unavailable */ }
     let activeMs = 0;
     let last = document.visibilityState === 'visible' ? Date.now() : 0; // 0 = not counting
+    const check = () => {
+      // Polling must never advance the idle window.
+      const pending = last ? Math.min(Date.now() - last, IDLE_CAP) : 0;
+      if (fired || maxRatio < .5 || (prior?.ms ?? 0) + activeMs + pending < 90000) return;
+      fired = true;
+      try { sessionStorage.setItem(`csc-read-${slug}`, '1'); } catch { /* unavailable */ }
+      send({ event: 'read' });
+      sendTrailEvent('read', `/post/${slug}`);
+    };
     const tick = () => {
       if (!last) return;
       const now = Date.now();
@@ -200,14 +167,16 @@ export default function ConvertTracker() {
     };
     const measure = () => {
       tick();
-      const el = document.scrollingElement;
-      if (!el) return;
-      const r = (el.scrollTop + window.innerHeight) / Math.max(1, el.scrollHeight);
+      if (!last) return;
+      const box = document.querySelector('main article')?.getBoundingClientRect();
+      if (!box?.height) return;
+      const r = (window.innerHeight - box.top) / box.height;
       if (r > maxRatio) maxRatio = r;
     };
     const report = () => {
       try {
         tick();
+        check();
         const ms = (prior?.ms ?? 0) + activeMs;
         if (ms < 3000) return; // an instant bounce says nothing about the text
         const reached =
@@ -236,6 +205,7 @@ export default function ConvertTracker() {
         last = 0;
       } else {
         last = Date.now();
+        measure();
       }
     };
     const ACTIVITY = ['pointermove', 'pointerdown', 'keydown', 'touchstart'] as const;
@@ -244,7 +214,9 @@ export default function ConvertTracker() {
     document.addEventListener('visibilitychange', onVisibility);
     window.addEventListener('pagehide', report);
     measure();
+    const timer = window.setInterval(check, 2000);
     return () => {
+      window.clearInterval(timer);
       report();
       window.removeEventListener('scroll', measure);
       for (const name of ACTIVITY) window.removeEventListener(name, tick);

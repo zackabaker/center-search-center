@@ -133,8 +133,7 @@ export function deriveBeginFunnel(sessions: SessionView[]): BeginFunnel {
     const read = after.some((e) => e.type === 'read');
     if (read || after.some((e) => e.type === 'page' && e.href?.startsWith('/post/'))) out.opened += 1;
     if (read) out.read += 1;
-    const returned =
-      s.badges.some((b) => b.startsWith('returning')) ||
+    const returned = read &&
       (s.sid !== undefined && (lastStartBySid.get(s.sid) ?? 0) > s.end);
     if (returned) out.returned += 1;
   }
@@ -318,7 +317,7 @@ export function buildInsights(input: {
     out.push({
       text:
         `Reading paths: ${begin.generated} generated → ${begin.opened} opened a text → ${begin.read} read one` +
-        (begin.returned > 0 ? ` → ${begin.returned} came back` : ''),
+        (begin.returned > 0 ? ` → ${begin.returned} revisited in the same tab` : ''),
       href: '/analytics/journeys',
     });
   }
@@ -331,7 +330,7 @@ export function buildInsights(input: {
   if (input.returns7 > 0 || input.returnsPrev7 > 0) {
     const p = pct(input.returns7, input.returnsPrev7);
     out.push({
-      text: `${input.returns7} returning visit${input.returns7 === 1 ? '' : 's'} this week` + (p !== null ? ` (${signed(p)})` : ''),
+      text: `${input.returns7} returning reader-day${input.returns7 === 1 ? '' : 's'} this week` + (p !== null ? ` (${signed(p)})` : ''),
       tone: p !== null ? (p >= 0 ? 'up' : 'down') : undefined,
     });
   }

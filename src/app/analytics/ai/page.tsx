@@ -1,3 +1,5 @@
+import Grade from './Grade';
+import {reviews,systems,grades} from '@/lib/citation-reviews';
 import Link from 'next/link';
 import { loadConsole } from '../load';
 import TrendChart from '../TrendChart';
@@ -14,7 +16,7 @@ export const dynamic = 'force-dynamic';
 export default async function AiPage() {
   const data = await loadConsole();
   if (!data) return <Unavailable />;
-  const report = await readCitations();
+  const [report,manual] = await Promise.all([readCitations(),reviews()]);
   const good = report.checks.filter((c) => !c.error);
   const cited = good.filter((c) => c.cited).length;
   const viaAi = data.allSessions
@@ -28,9 +30,21 @@ export default async function AiPage() {
         Three views of the same question — is center.study the source the AI systems reach for? What assistants cite when asked, the readers they send, and what their crawlers fetch.
       </RoomHead>
 
-      <h2 className={sub}>Do assistants cite you?</h2>
+      <h2 className={sub}>Answer fidelity</h2>
+      <p className="text-sm my-2">Review Claude’s saved answers or paste a response from another system. Counts use the latest manual review per question and system in the last 300 records.</p>
+      {systems.map(system=>{
+        const latest=[...new Map(manual.filter(m=>m.system===system).reverse().map(m=>[m.id,m])).values()];
+        return <details className="text-sm py-1" key={system}><summary className="cursor-pointer">{system} · {latest.length ? `${latest.filter(m=>m.grade==='Faithful').length}/${latest.length} faithful · ${latest.filter(m=>m.cited).length} cite the archive`:'unreviewed'}</summary>
+          {latest.map(r=><div key={r.id} className="my-3"><strong>{QUESTIONS.find(q=>q.id===r.id)?.q}</strong> · {r.grade} · {dayLabel(new Date(r.at).toISOString().slice(0,10))}<p>{r.answer}</p><a className="underline" href={r.source}>Check source</a></div>)}
+        </details>;
+      })}
+      <Grade systems={systems} grades={grades} questions={QUESTIONS.map(q=>{
+        const c=report.checks.find(c=>c.id===q.id);
+        return {...q,answer:c?.answer,cited:c?.cited};
+      })}/>
+      <h2 className={sub}>Does Claude cite the archive?</h2>
       <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-        {QUESTIONS.length}{' questions people ask about Generative Anthropology are put to Claude with web search on, two a day, so each is re-asked about once a week. For every answer: was center.study among the sources it cited, and who was cited instead?'}
+        {QUESTIONS.length}{' questions people ask about Generative Anthropology are put to Claude with web search on, two a day, so each is re-asked about every 25 days. For every answer: was center.study among the sources it cited, and who was cited instead?'}
       </p>
       {good.length === 0 ? (
         <p className="mt-3 text-sm text-gray-400">

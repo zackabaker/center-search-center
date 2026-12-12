@@ -45,7 +45,7 @@ export async function POST(request: Request) {
   }
 
   let body: {
-    sid?: unknown; path?: unknown; mine?: unknown; ref?: unknown; ev?: unknown;
+    campaign?: unknown; sid?: unknown; path?: unknown; mine?: unknown; ref?: unknown; ev?: unknown;
     d?: unknown; l?: unknown; h?: unknown; hr?: unknown;
   };
   try {
@@ -69,7 +69,7 @@ export async function POST(request: Request) {
   // "human" = the session's first real input (pointer, touch, wheel, key).
   // "stay:<seconds>" = time a search's results were in view (trail only).
   const ev =
-    typeof body.ev === 'string' && /^(follow|read|new|return|pick|human|stay|time|share|listen)(:[a-z0-9-]{1,20}){0,2}$/.test(body.ev)
+    typeof body.ev === 'string' && /^(follow|read|new|return|pick|human|stay|time|share|listen|save)(:[a-z0-9-]{1,20}){0,2}$/.test(body.ev)
       ? body.ev
       : undefined;
   // A page opened in a session already known to be human carries h:1; the
@@ -100,7 +100,8 @@ export async function POST(request: Request) {
 
   const mine = body.mine === true || (await isOwnerRequest(kv, request)) ? true : undefined;
   const now = Date.now();
-  const entry = JSON.stringify({ sid, path, mine, ref, ev, d: dev, l: lang, h: human && !ev ? 1 : undefined, t: now });
+  const campaign = !ev && typeof body.campaign === 'string' && /^[a-z0-9-]{1,48}$/.test(body.campaign) ? body.campaign : undefined;
+  const entry = JSON.stringify({ campaign, sid, path, mine, ref, ev, d: dev, l: lang, h: human && !ev ? 1 : undefined, t: now });
   const day = new Date(now).toISOString().slice(0, 10);
   const dayKey = `activity:day:${day}`;
   const uniqKey = `activity:uniq:${day}`;
