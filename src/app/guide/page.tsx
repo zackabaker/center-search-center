@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://center.study/guide' },
   title: 'Guide',
   description:
     'The ways into the archive: reading paths, concepts and glossary, search, lectures, and the complete text collections.',
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 
 const RESOURCES = [
   { href: '/guide/reading-paths', title: 'Reading paths', cta: 'Browse the paths' },
+  { href: '/corpus', title: 'Corpus', cta: 'Trace a concept through time' },
   { href: '/concepts', title: 'Concepts & Glossary', cta: 'Browse the vocabulary' },
   { href: '/search', title: 'Search', cta: 'Search the archive' },
   { href: '/ask', title: 'Ask AI', cta: 'Ask a question' },

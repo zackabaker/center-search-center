@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://center.study/faq' },
   title: 'FAQ & Objections',
   description:
     'Common questions about Center Study and Generative Anthropology, answered in verbatim passages from the texts, with links to each source.',

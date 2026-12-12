@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://center.study/lineage' },
   title: 'The Lineage: Girard → Gans → Katz',
   // Verbatim: Adam Katz, GABlog, "Anti-Semitism" (2010).
   description:

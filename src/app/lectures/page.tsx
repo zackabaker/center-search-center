@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://center.study/lectures' },
   title: 'Lecture Series',
   description: 'Five introductory lectures by Adam Katz for Center Study: Origin, Mimetic, Deferral of Violence, The Center, The Sign.',
 };

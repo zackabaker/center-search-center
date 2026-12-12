@@ -15,6 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!path) return {};
   return {
     title: `${path.title} — Reading Paths`,
+    alternates: { canonical: `https://center.study/guide/reading-paths/${slug}` },
     description: `${path.title}: ${path.posts.length} texts.`,
   };
 }

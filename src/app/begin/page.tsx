@@ -16,6 +16,7 @@ const TERM_CLASS =
 // (verified against posts-cache.json when authored).
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://center.study/begin' },
   title: 'Getting Started',
   description:
     'An introduction to Center Study in the archive’s own words: what the originary hypothesis is, what it can do — and a personal reading path into 1,900+ texts.',
