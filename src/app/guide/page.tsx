@@ -10,7 +10,6 @@ export const metadata: Metadata = {
 
 const RESOURCES = [
   { href: '/guide/reading-paths', title: 'Reading paths', cta: 'Browse the paths' },
-  { href: '/corpus', title: 'Corpus', cta: 'Trace a concept through time' },
   { href: '/concepts', title: 'Concepts & Glossary', cta: 'Browse the vocabulary' },
   { href: '/search', title: 'Search', cta: 'Search the archive' },
   { href: '/ask', title: 'Ask AI', cta: 'Ask a question' },

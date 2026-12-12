@@ -31,7 +31,7 @@ function flow(rows: Map<string, Flow>, name: string) {
 }
 const bump = (m: Map<string, number>, k: string) => m.set(k, (m.get(k) ?? 0) + 1);
 export const ranked = (m: Map<string, number>) => [...m].sort((a, b) => b[1] - a[1]);
-const slug = (path: string) => /^\/(?:concepts|corpus)\/([a-z0-9-]+)$/.exec(path)?.[1];
+const slug = (path: string) => /^\/concepts\/([a-z0-9-]+)$/.exec(path)?.[1];
 
 export function metrics(all: SessionView[], until: number, days = 7) {
   const since = until - days * DAY;

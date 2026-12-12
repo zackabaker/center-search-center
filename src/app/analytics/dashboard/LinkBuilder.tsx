@@ -2,7 +2,7 @@
 import { useState } from 'react';
 
 export default function LinkBuilder() {
-  const [url, setUrl] = useState('https://center.study/corpus');
+  const [url, setUrl] = useState('https://center.study/guide');
   const [tag, setTag] = useState('');
   let link = '';
   try {
@@ -11,7 +11,7 @@ export default function LinkBuilder() {
       u.origin === 'https://center.study' &&
       !u.username &&
       !u.password &&
-      /^\/(post|concepts|corpus|topics|guide|begin)(\/[a-z0-9-]+)*$/.test(u.pathname) &&
+      /^\/(post|concepts|topics|guide|begin)(\/[a-z0-9-]+)*$/.test(u.pathname) &&
       /^[a-z0-9-]{1,48}$/.test(tag)
     )
       link = `${u.origin}${u.pathname}?utm_campaign=${tag}`;

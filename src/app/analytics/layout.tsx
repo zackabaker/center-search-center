@@ -20,9 +20,9 @@ export default function AnalyticsLayout({ children }: { children: React.ReactNod
     // layout's flex column, so without a definite width any table's
     // min-width (even inside its own scroll container) widens the whole
     // page on phones.
-    <main className="mx-auto w-full max-w-4xl px-4 py-8 sm:py-12">
+    <main className="mx-auto w-full max-w-5xl px-4 py-6 sm:py-8">
       <header>
-        <Link href="/analytics" className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-gray-100">
+        <Link href="/analytics" className="font-serif text-3xl font-semibold tracking-tight text-gray-900 dark:text-gray-100">
           Analytics
         </Link>
         <RoomNav />

@@ -48,16 +48,6 @@ const nextConfig: NextConfig = {
     // The corpus vectors (~50 MB) are bundled ONLY into the semantic-search
     // function — never into every route — so they can't bloat or break others.
     "/api/semantic": ["./vectors/**"],
-    // The archive map reads its flat tables with fs at request time.
-    "/sitemap.xml": ["./src/data/map/**"],
-    "/api/analytics/daily": ["./src/data/map/**"],
-    "/corpus": ["./src/data/map/**"],
-    "/corpus/**": ["./src/data/map/**"],
-    "/post/**": ["./src/data/map/**"],
-    "/concepts/**": ["./src/data/map/**"],
-    "/map": ["./src/data/map/**"],
-    "/map/orbit/figure": ["./research/corpus-orbit/release/corpus-in-motion.html"],
-    "/map/**": ["./src/data/map/**"],
     // The tutor's paragraph vectors (~27 MB), read at runtime from a path
     // tracing can't see — bundled only into the tutor's own functions.
     "/api/tutor/**": ["./tutor/index/keys.json", "./tutor/index/vectors.f32.bin", "./tutor/prompt.md", "./tutor/introduction.md"],
@@ -88,6 +78,17 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      // Retired visualizations. Keep bookmarks useful without touching /api/corpus.
+      { source: '/corpus/originary-hypothesis', destination: '/concepts/originary-scene', permanent: true },
+      { source: '/corpus/mimetic-desire', destination: '/concepts/mimesis', permanent: true },
+      { source: '/corpus/originary-debt', destination: '/concepts/debt-and-credit', permanent: true },
+      { source: '/corpus/singularized-succession', destination: '/concepts/succession', permanent: true },
+      { source: '/corpus/imperative-exchange', destination: '/topics/imperative-exchange', permanent: true },
+      { source: '/corpus/the-center', destination: '/concepts/the-center', permanent: true },
+      { source: '/corpus/deferral', destination: '/concepts/deferral', permanent: true },
+      { source: '/corpus/:path*', destination: '/concepts', permanent: true },
+      { source: '/map/text/:slug', destination: '/post/:slug', permanent: true },
+      { source: '/map/:path*', destination: '/concepts', permanent: true },
       // Archive-first cleanup (2026-10): AI-prose surfaces removed; preserve
       // inbound links with permanent redirects to the surviving routes.
       { source: '/intro', destination: '/lectures', permanent: true },

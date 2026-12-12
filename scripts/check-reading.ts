@@ -4,7 +4,8 @@ import { advance, DAY, monday } from '../src/lib/reading-cohorts';
 import { metrics } from '../src/app/analytics/dashboard/metrics';
 import { deriveBeginFunnel } from '../src/app/analytics/derive';
 import type { SessionView } from '../src/app/analytics/data';
-import { threads, entries, indexed } from '../src/lib/threads';
+import { CONCEPTS } from '../src/data/guide/concepts';
+import { getPublicPosts } from '../src/lib/parser';
 import { readings, selection } from '../src/lib/source-readings';
 import { QUESTIONS } from '../src/lib/ai-citations';
 import { sampleUrls } from '../src/lib/index-health';
@@ -35,7 +36,7 @@ async function test() {
       type,
       t: now - 200000 + 20000 * i,
       label: 'Deferral',
-      href: i === 2 ? '/corpus/deferral' : '/post/test',
+      href: i === 2 ? '/concepts/deferral' : '/post/test',
     })),
   } as SessionView;
   const prior = {
@@ -58,32 +59,24 @@ async function test() {
   assert.equal(deriveBeginFunnel([s]).returned, 0);
   assert.equal(deriveBeginFunnel([s, { ...s, start: now, end: now + 1000, events: [] }]).returned, 1);
   assert.equal(new Set(QUESTIONS.map((q) => q.id)).size, 50);
-  const { byId, posts } = threads();
+  const posts = new Map(getPublicPosts().map(p => [p.slug, p]));
   const normalize = (s: string) => s.replace(/\s+/g, ' ').trim();
-  for (const t of byId.values()) {
-    assert.equal(t.n, new Set(t.rows.map((p) => p.slug)).size);
-    assert.equal(
-      t.n,
-      [...t.counts.values()].reduce((a, b) => a + b, 0),
-    );
-    assert.match(t.id, /^[a-z0-9-]+$/);
-  }
   for (const r of readings) {
     const item = selection(r.id)!;
     assert.equal(item.quotes.length, r.passages.length);
-    for (const id of r.threads) assert.ok(byId.has(id));
+    for (const id of r.concepts) assert.ok(CONCEPTS.some(c => c.slug === id));
     for (const p of item.quotes) assert.ok(normalize(posts.get(p.slug)!.content).includes(p.text));
   }
   const urls = (await sitemap()).map((i) => i.url);
   assert.equal(new Set(urls).size, urls.length);
-  for (const id of entries) assert.ok(indexed(id) && urls.includes(`https://center.study/corpus/${id}`));
+  assert.ok(!urls.some(u=>/^\/(corpus|map)(\/|$)/.test(new URL(u).pathname)));
   for (const path of ['/author/bouvard', '/search', '/corpus/the-center'])
     assert.ok(!urls.includes('https://center.study' + path));
   const sample = sampleUrls(urls, day);
   assert.ok(sample.length <= 18 && sample.some((r) => r.section === 'post'));
   assert.notDeepEqual(sample, sampleUrls(urls, day + 1));
   console.log(
-    `Passed metrics, retention, sitemap, AI panel, ${byId.size} threads and ${readings.length} source readings.`,
+    `Passed metrics, retention, sitemap, AI panel, ${readings.length} source readings.`,
   );
 }
 test().catch((e) => {

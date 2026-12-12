@@ -7,7 +7,7 @@ export const readings = [
   {
     id: 'girard-and-gans',
     title: 'René Girard and Eric Gans on mimesis and sacrifice',
-    threads: ['mimesis', 'scapegoating', 'ritual'],
+    concepts: ['mimesis', 'scapegoating', 'ritual'],
     passages: [
       ['composition-pedagogy', 'According to Gans’ hypothesis, the origin of human language'],
       ['the-holy-grammar-of-presence', 'Gans had already re-situated scapegoating'],
@@ -18,7 +18,7 @@ export const readings = [
   {
     id: 'origin-of-language',
     title: 'The origin of language and the first sign',
-    threads: ['originary-hypothesis', 'the-sign', 'originary-grammar'],
+    concepts: ['originary-scene', 'the-sign', 'originary-grammar'],
     passages: [
       ['anthropomorphics-origin-and-hypothesis', 'The originary hypothesis, advanced by Eric Gans'],
       ['anthropomorphics-a-grammar-of-the-social', 'Gans, in _The Origin of Language_'],
@@ -43,4 +43,9 @@ export function selection(id: string) {
     })
     .sort((a, b) => (postTime(a.date) ?? Infinity) - (postTime(b.date) ?? Infinity));
   if (quotes.length >= 3) return { ...reading, quotes };
+}
+
+/** Link to a passage: the post, opened at the quoted sentence. */
+export function passageHref(slug: string, sentence: string): string {
+  return `/post/${slug}?q=${encodeURIComponent(sentence.split(/\s+/).slice(0, 8).join(' '))}`;
 }

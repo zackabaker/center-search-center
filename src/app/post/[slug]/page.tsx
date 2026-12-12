@@ -1,4 +1,3 @@
-import TextConnections from '@/components/TextConnections';
 import { getPublicPosts, getPostBySlug } from '@/lib/parser';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -519,7 +518,6 @@ export default async function PostPage({
                 text ends where the text ends. */}
             <div className="print:hidden">
 
-            <TextConnections slug={slug}/>
             {/* End-of-read follow — X first (the live funnel), Substack quiet.
                 ConvertTracker logs these clicks as follow:x / follow:substack
                 with placement post-end; no wiring needed here. */}

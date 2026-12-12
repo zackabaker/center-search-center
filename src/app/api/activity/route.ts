@@ -1,3 +1,4 @@
+import { readingSteps } from '@/lib/reading-steps';
 import { isSameOrigin, rateLimit, clientIp } from '@/lib/rate-limit';
 import { maskSid } from '@/lib/sid-mask';
 import { isOwner } from '@/lib/analytics-auth';
@@ -68,6 +69,18 @@ export async function POST(request: Request) {
   // texts) or a cited text opened from an /ask answer.
   // "human" = the session's first real input (pointer, touch, wheel, key).
   // "stay:<seconds>" = time a search's results were in view (trail only).
+  if (typeof body.ev==='string' && body.ev.startsWith('step:')){
+    const step = body.ev.slice(5);
+    if (!Object.hasOwn(readingSteps,step) || body.mine === true) return Response.json({ok:true,stored:false});
+    const store=getKV();
+    if(!store || await isOwnerRequest(store,request)) return Response.json({ok:true,stored:false});
+    // Aggregate-only. No synthetic extra page or event in a reader's trail.
+    const key='activity:day:'+new Date().toISOString().slice(0,10);
+    try {
+      await store.pipeline().hincrby(key,body.ev,1).expire(key,400*86400).exec();
+      return Response.json({ok:true,stored:true});
+    }catch { return Response.json({ok:true,stored:false}); }
+  }
   const ev =
     typeof body.ev === 'string' && /^(follow|read|new|return|pick|human|stay|time|share|listen|save)(:[a-z0-9-]{1,20}){0,2}$/.test(body.ev)
       ? body.ev
@@ -116,7 +129,7 @@ export async function POST(request: Request) {
     pipe.ltrim(LOG_KEY, 0, LOG_CAP - 1);
     if (ev?.startsWith('stay') || ev?.startsWith('time')) {
       /* trail only: no daily counter */
-    } else if (ev === 'share' || ev === 'listen') {
+    } else if (ev === 'share' || ev === 'listen' || ev === 'save') {
       // Readers only: the owner's own shares stay in the trail, out of the counts.
       if (!mine) pipe.hincrby(dayKey, `ev:${ev}`, 1);
     } else if (ev) {

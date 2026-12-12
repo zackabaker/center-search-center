@@ -7,13 +7,14 @@ import { usePathname } from 'next/navigation';
 // page of its own, and a text or a visit opens under the room it belongs to.
 
 const ROOMS: [href: string, label: string, alsoUnder?: string][] = [
-  ['/analytics', 'Overview'],
-  ['/analytics/dashboard', 'Dashboard'],
+  ['/analytics', 'Dashboard', '/analytics/dashboard'],
   ['/analytics/searches', 'Searches'],
+  ['/analytics/reading', 'Reading', '/analytics/post/'],
   ['/analytics/sources', 'Sources'],
+  ['/analytics/history', 'Trends'],
+  ['/analytics/retention', 'Retention'],
   ['/analytics/x', 'X'],
   ['/analytics/growth', 'Growth'],
-  ['/analytics/reading', 'Reading', '/analytics/post/'],
   ['/analytics/journeys', 'Journeys', '/analytics/session/'],
   ['/analytics/ai', 'AI'],
   ['/analytics/people', 'People'],
@@ -28,7 +29,7 @@ export default function RoomNav() {
       {ROOMS.map(([href, label, alsoUnder]) => {
         const active =
           href === '/analytics'
-            ? pathname === href
+            ? pathname === href || pathname === alsoUnder
             : pathname === href || pathname.startsWith(`${href}/`) || (!!alsoUnder && pathname.startsWith(alsoUnder));
         return (
           <Link

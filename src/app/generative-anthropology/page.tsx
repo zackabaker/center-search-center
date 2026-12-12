@@ -138,7 +138,7 @@ export default function GenerativeAnthropologyPage() {
       <section className="mt-8 border-y border-[var(--hairline)] py-5">
         <h2 className={sectionLabel}>In the archive</h2>
         {readings.map(r=><a className="block font-serif text-xl py-1 text-[var(--accent)] hover:underline" key={r.id} href={`/generative-anthropology/${r.id}`}>{r.title} →</a>)}
-        <Link prefetch={false} className="block font-serif text-xl py-1 text-[var(--accent)] hover:underline" href="/corpus/originary-hypothesis">The originary hypothesis through time →</Link>
+        <Link prefetch={false} className="block font-serif text-xl py-1 text-[var(--accent)] hover:underline" href="/concepts/originary-scene">The originary scene →</Link>
       </section>
       <section className="mt-10">
         <p className={sectionLabel}>A short introduction</p>

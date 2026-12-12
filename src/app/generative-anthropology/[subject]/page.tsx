@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { selection, readings } from '@/lib/source-readings';
-import { passageHref } from '@/lib/archive-map';
+import { passageHref } from '@/lib/source-readings';
 type Props = { params: Promise<{ subject: string }> };
 export function generateStaticParams() {
   return readings.map((r) => ({ subject: r.id }));
@@ -57,9 +57,9 @@ export default async function Reading({ params }: Props) {
         ))}
       </ol>
       <nav className="flex gap-4 flex-wrap border-t border-[var(--hairline)] pt-5">
-        Trace in Corpus{' '}
-        {r.threads.map((id) => (
-          <a key={id} className="underline" href={`/corpus/${id}`}>
+        Related concepts{' '}
+        {r.concepts.map((id) => (
+          <a key={id} className="underline" href={`/concepts/${id}`}>
             {id.replaceAll('-', ' ')}
           </a>
         ))}

@@ -68,7 +68,7 @@ const navItems: NavItem[] = [
 // src/proxy.ts regardless.
 const analyticsItem: NavItem = {
   href: '/analytics',
-  label: 'Analytics',
+  label: 'Dashboard',
   icon: (
     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M3 20h18M6 16v-5m5 5V7m5 9v-8m5 8V4" />

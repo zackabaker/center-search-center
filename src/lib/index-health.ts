@@ -10,7 +10,7 @@ export function sampleUrls(urls: string[], day: number) {
   const groups = new Map<string, string[]>();
   for (const url of urls.sort()) {
     const key = new URL(url).pathname.split('/')[1];
-    const section = ['post', 'concepts', 'topics', 'guide', 'corpus'].includes(key) ? key : 'other';
+    const section = ['post', 'concepts', 'topics', 'guide', 'generative-anthropology'].includes(key) ? key : 'other';
     if (!groups.has(section)) groups.set(section, []);
     groups.get(section)!.push(url);
   }

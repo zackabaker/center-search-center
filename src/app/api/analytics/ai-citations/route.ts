@@ -62,7 +62,7 @@ export async function POST(request: Request) {
     answer.length > 4000 ||
     typeof source !== 'string' ||
     source.length > 500 ||
-    !/^https:\/\/center\.study\/(post|concepts|corpus|topics|author|generative-anthropology|q)\/[a-z0-9-]+(?:[/?#][^\s]*)?$/.test(
+    !/^https:\/\/center\.study\/(post|concepts|topics|author|generative-anthropology|q)\/[a-z0-9-]+(?:[/?#][^\s]*)?$/.test(
       source,
     )
   )

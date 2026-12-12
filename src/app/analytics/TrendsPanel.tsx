@@ -9,7 +9,7 @@ import TrendChart, { type TrendPoint } from './TrendChart';
 // (daily, delta vs last month), all time (weekly buckets). One filter row
 // scopes everything below it.
 //
-// "Readers" are people, not tabs: sessions that produced a real input, and
+// Readers are estimated from active tabs with input, and
 // for days before that was measured, visits that came from somewhere or did
 // more than load one page.
 //
@@ -21,6 +21,7 @@ export type TrendDay = {
   day: string; // YYYY-MM-DD (UTC)
   views: number | null;
   readers: number | null;
+  activeTabs?: number | null;
   searches: number;
   searchesMine: number;
   reads: number;
@@ -82,7 +83,9 @@ export default function TrendsPanel({
   const [range, setRange] = useState<RangeKey>('30d');
 
   const view = useMemo(() => {
-    const oldestFirst = [...days].reverse();
+    // Match the dashboard. Never compare a partial day with a complete day.
+    const completed = days.slice(1);
+    const oldestFirst = [...completed].reverse();
     const era = oldestFirst.filter((r) => r.views !== null); // instrumentation era only
     const counted = era.filter((r) => r.readers !== null);
     const win = range === '90d' ? 90 : 30;
@@ -126,25 +129,26 @@ export default function TrendsPanel({
     // Deltas: the current period against the one before it.
     const span = range === '30d' ? 7 : 30;
     const vs = range === '30d' ? 'vs last wk' : range === '90d' ? 'vs last mo' : 'vs prior 30d';
-    const delta = <T,>(rows: T[], f: (r: T) => number) => {
+    const delta = <T,>(rows: T[], f: (r: T) => number, valid: (r: T) => boolean = () => true) => {
       // rows are newest first
       const cur = rows.slice(0, span).reduce((a, r) => a + f(r), 0);
       const prev = rows.slice(span, span * 2).reduce((a, r) => a + f(r), 0);
-      return { cur, pct: prev > 0 ? Math.round(((cur - prev) / prev) * 100) : null };
+      const complete = rows.length >= span * 2 && rows.slice(0, span * 2).every(valid);
+      return { cur, pct: complete && prev > 0 ? Math.round(((cur - prev) / prev) * 100) : null };
     };
-    const dReaders = delta(days.filter((r) => r.readers !== null), (r) => r.readers ?? 0);
-    const dSearches = delta(days, readerSearches);
-    const dReads = delta(days, readerReads);
+    const dReaders = delta(completed, (r) => r.readers ?? 0, (r) => r.activeTabs != null);
+    const dSearches = delta(completed, readerSearches, (r) => r.views !== null);
+    const dReads = delta(completed, readerReads, (r) => r.views !== null);
     const dClicks = delta([...google].reverse(), (g) => g.clicks);
-    const dReturns = delta(days.filter((r) => r.returns !== null), (r) => r.returns ?? 0);
-    const dListens = delta(days.filter((r) => r.day >= LISTEN_DAY), (r) => r.listens ?? 0);
+    const dReturns = delta(completed, (r) => r.returns ?? 0, (r) => r.returns !== null);
+    const dListens = delta(completed.filter((r) => r.day >= LISTEN_DAY), (r) => r.listens ?? 0);
 
     // The headline is an average per unit the chart is titled in ("/ day",
     // "/ week"), so it reads on the same scale as the line under it. It used to
     // be the 7-day total under a "/ day" title (owner confusion, 2026-12-03).
     const total = (pts: TrendPoint[]) => pts.reduce((a, p) => a + p.value, 0);
     const head = (pts: TrendPoint[], d: { cur: number }) =>
-      Math.round(range === 'all' ? total(pts) / Math.max(1, pts.length) : d.cur / span);
+      Math.round(range === 'all' ? total(pts) / Math.max(1, pts.length) : d.cur / Math.min(span, Math.max(1, pts.length)));
     // With no earlier period to set the number against (the site's own
     // counting began in late October), say so instead of showing nothing.
     const since = (pts: TrendPoint[]) =>
@@ -186,7 +190,7 @@ export default function TrendsPanel({
 
       <div className={`mt-4 grid gap-x-8 gap-y-6 sm:grid-cols-2`}>
         <TrendChart
-          title={`Readers / ${per}`}
+          title={`Estimated readers / ${per}`}
           points={view.readers}
           colorClass="text-[#2a78d6] dark:text-[#3987e5]"
           headline={fmt(view.hReaders)}

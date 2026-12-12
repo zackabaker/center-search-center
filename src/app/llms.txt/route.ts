@@ -51,8 +51,7 @@ ${Object.entries(counts)
 
 ## Understanding the discourse
 
-- [Corpus](https://center.study/corpus) — dated quotations, connections and evidence. The first mapped passage is not necessarily the first use. Role labels are AI-assisted classifications.
-- [Originary hypothesis](https://center.study/corpus/originary-hypothesis)
+- [Originary hypothesis](https://center.study/concepts/originary-scene)
 - [Girard and Gans](https://center.study/generative-anthropology/girard-and-gans)
 - [Origin of language](https://center.study/generative-anthropology/origin-of-language)
 - [Adam Katz and Dennis Bouvard](https://center.study/author/katz)

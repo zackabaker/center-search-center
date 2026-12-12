@@ -1,6 +1,7 @@
 'use client';
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { readingStep } from '@/lib/reading-steps';
 import { getSid } from '@/lib/session-id';
 
 // Anonymous conversion events (counted by /api/convert): the landing page is
@@ -233,6 +234,11 @@ export default function ConvertTracker() {
         const target = e.target as Element | null;
         const a = target?.closest?.('a[href]');
         if (!(a instanceof HTMLAnchorElement)) return;
+        // Count in-page reading links without recording the URL, selection or query.
+        if (e.isTrusted && a.origin === location.origin && a.pathname !== location.pathname && a.closest('main')) {
+          const step = readingStep(location.pathname, a.pathname);
+          if (step) sendTrailEvent(`step:${step}`);
+        }
         // "pick" — a text opened from the search results (rank = its place
         // among the texts listed) or from an Ask answer's citations.
         // Trail-only: it shows up in the visit's timeline on /analytics.

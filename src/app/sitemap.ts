@@ -1,4 +1,3 @@
-import {entries,indexed} from '@/lib/threads';
 import {readings,selection} from '@/lib/source-readings';
 import { getPublicPosts } from '@/lib/parser';
 import { CONCEPTS } from '@/data/guide/concepts';
@@ -27,8 +26,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/companies`,           changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/download`,            changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/verify`,              changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/corpus` },
-    ...entries.filter(indexed).map(id=>({url:`${BASE_URL}/corpus/${id}`})),
     ...readings.filter(r=>selection(r.id)).map(r=>({url:`${BASE_URL}/generative-anthropology/${r.id}`})),
     { url: `${BASE_URL}/new`,                 changeFrequency: 'daily',   priority: 0.7 },
     { url: `${BASE_URL}/trending`,            changeFrequency: 'daily',   priority: 0.6 },

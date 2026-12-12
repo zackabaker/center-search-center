@@ -23,6 +23,7 @@ export type DayRow = {
   // input (from 2026-11-18), and before that the "engaged" estimate — visits
   // that came from somewhere or did more than load one page.
   readers: number | null;
+  activeTabs?: number | null; // confirmed human tab-days only, never the older engagement estimate
   searches: number;
   searchesMine: number;
   opens: number;
@@ -157,6 +158,8 @@ export type StudyData = {
   topRecent: TopPost[]; // rolling two-month window
   topAll: TopPost[];
   sessions: SessionView[];    // the 150 most notable, for the explorer
+  activityDays: Record<string, number>[]; // owner-excluded path counts, same offsets as days
+  trailStart: number;
   allSessions: SessionView[]; // every visit in the retained window (server-side only)
   episodes: Record<string, { id: string; start: number; end: number }[]>; // a tab's visits, by sid
   activitySince: string; // first day with activity data
@@ -938,6 +941,7 @@ async function loadStudyData(): Promise<StudyData | null> {
       // shows none while visits were plainly engaged means the signal didn't
       // arrive (a capture fault), so the estimate stands in rather than a
       // false zero.
+      activeTabs: hasActivity && day >= HUMAN_DAY && (humans > 0 || !engaged) ? humans : null,
       readers: !hasActivity ? null : day >= HUMAN_DAY && humans > 0 ? humans : engaged,
       // max() rather than prefer-aggregate: on the deploy day the aggregate
       // only counts post-deploy searches while the retained log has the
@@ -1102,7 +1106,7 @@ async function loadStudyData(): Promise<StudyData | null> {
 
   // --- sessions ---
   const tSess0 = Date.now();
-  const live = buildSessions(activityLog, searchLog, beginPaths);
+  const live = buildSessions(activityLog, searchLog.filter((s) => !isBurst(s)), beginPaths);
   const legacy = buildLegacySessions(searchLog);
   const allSessions = [...live, ...legacy];
   const sessions = [...allSessions].sort((a, b) => b.score - a.score).slice(0, 150);
@@ -1206,7 +1210,10 @@ async function loadStudyData(): Promise<StudyData | null> {
     for (const a of activityLog) {
       if (a.mine) continue;
       // newest-first log → the last row seen for a sid is its earliest
-      const r = bySid.get(a.sid) ?? { day: dayOf(a.t), t: a.t, human: false, pages: 0, deep: false, ret: false };
+      // A restored tab can return on several dates. Keep each day's
+      // return and supporting activity on the day it happened.
+      const key = a.sid + ':' + dayOf(a.t);
+      const r = bySid.get(key) ?? { day: dayOf(a.t), t: a.t, human: false, pages: 0, deep: false, ret: false };
       if (a.t <= r.t) { r.t = a.t; r.day = dayOf(a.t); }
       if (a.d && !r.d) r.d = a.d;
       if (a.l && !r.l) r.l = a.l;
@@ -1218,9 +1225,9 @@ async function loadStudyData(): Promise<StudyData | null> {
         const slug = a.ev.split(':')[2];
         if (slug) r.rsrc = slug;
       }
-      bySid.set(a.sid, r);
+      bySid.set(key, r);
     }
-    const searched = new Set(searchLog.filter((x) => !x.mine && x.sid).map((x) => x.sid as string));
+    const searched = new Set(searchLog.filter((x) => !x.mine && x.sid && !isBurst(x)).map((x) => x.sid + ':' + dayOf(x.t)));
     for (const [sid, r] of bySid) {
       if (r.ret) {
         const row = fromTrail.get(r.day) ?? blank(r.day);
@@ -1484,6 +1491,22 @@ async function loadStudyData(): Promise<StudyData | null> {
     topAll,
     sessions,
     allSessions,
+    trailStart: Math.max(
+      activityLog.length >= 20000 ? activityLog.at(-1)!.t : 0,
+      searchLog.length >= 5000 ? searchLog.at(-1)!.t : 0,
+      HUMAN_EPOCH,
+    ),
+    activityDays: actDays.slice(0, 57).map((raw) => {
+      const fields: Record<string, number> = {};
+      for (const [field, value] of Object.entries(raw)) {
+        if (field.startsWith('r:/post/')) {
+          fields[field] = Math.max(0, num(value) - num(raw['rm:' + field.slice(2)]));
+        } else if (field.startsWith('h:/') || field.startsWith('step:')) {
+          fields[field] = num(value);
+        }
+      }
+      return fields;
+    }),
     episodes,
     activitySince,
     sources,

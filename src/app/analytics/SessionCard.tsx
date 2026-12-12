@@ -92,7 +92,7 @@ export default function SessionCard({ s, linked = false }: { s: SessionView; lin
                 ) : (
                   <span className="min-w-0 break-words text-gray-700 dark:text-gray-300">
                     <span className="mr-1.5 text-xs uppercase tracking-wide text-gray-400 dark:text-gray-500">
-                      {e.type === 'read' ? 'read ✓' : e.href?.startsWith('/post/') ? 'open' : ''}
+                      {e.type === 'read' ? 'read ✓' : e.type === 'save' ? 'saved' : e.type === 'share' || e.type === 'listen' ? 'share pressed' : e.href?.startsWith('/post/') ? 'open' : ''}
                     </span>
                     {e.href ? (
                       <Link href={e.href} className="hover:underline">{e.label}</Link>
