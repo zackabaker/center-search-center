@@ -66,11 +66,11 @@ const nicknames: Record<string, string> = {
   '/ask': 'Ask',
   '/generative-anthropology': 'Generative Anthropology',
 };
-function pageTitle(path: string) {
+export function pageTitle(path: string) {
   if (path.startsWith('/post/')) return getPostMeta(path.slice(6))?.title ?? path.slice(6).replaceAll('-', ' ');
   return nicknames[path] ?? path.replace(/^\//, '').replaceAll('/', ' / ').replaceAll('-', ' ');
 }
-const visible = (path: string) =>
+export const visible = (path: string) =>
   /^\/[a-zA-Z0-9/_-]*$/.test(path) &&
   !/^\/(?:\/|analytics|study|map|corpus|api|auth|account|mine|begin\/p|oracle\/a\/private|tutoring-notes)(\/|$)/.test(
     path,
