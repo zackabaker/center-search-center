@@ -106,4 +106,15 @@ assert.equal(result.traces[0].q, 'center');
 assert.equal(result.activations, 1);
 assert.equal(result.compare, false);
 assert.equal(result.partial, false);
+const modes = visitReport(
+  [{
+    ...example,
+    events: ['keyword', 'meaning', 'ask'].map((mode, i) => ({
+      ...event(10 * i, 'search', 'same phrase', 0), mode,
+    })),
+  }],
+  end, 7, end - 14 * DAY,
+);
+assert.deepEqual(modes.queries.map(q => q.mode).sort(), ['Ask', 'Keyword', 'Meaning']);
+assert.equal(modes.missing.length, 2); // Ask doesn't return a result count.
 console.log('Dashboard comparisons, page rankings, exclusions, steps and query attribution passed.');

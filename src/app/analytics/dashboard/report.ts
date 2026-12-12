@@ -215,7 +215,7 @@ export function visitReport(all: SessionView[], end: number, count: number, trai
           .some((x) => x.type === 'pick' || (x.type === 'page' && content(x.href)))
       )
         continue;
-      const mode = e.mode === 'ask' ? 'Ask' : e.mode === 'semantic' ? 'Meaning' : 'Search';
+      const mode = e.mode === 'ask' ? 'Ask' : e.mode === 'meaning' ? 'Meaning' : 'Keyword';
       if (e.t >= end) {
         recent.push({ q: e.label, id: s.id, t: e.t, mode });
         continue;
