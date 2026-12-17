@@ -19,7 +19,7 @@ function Stat({ label, now, was, wasLabel }: { label: string; now: number; was: 
       <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{label}</p>
       <p className="mt-0.5 text-3xl font-semibold tabular-nums text-gray-900 dark:text-gray-100">{now}</p>
       <p className={`text-xs tabular-nums ${diff > 0 ? 'text-emerald-700 dark:text-emerald-400' : diff < 0 ? 'text-red-700 dark:text-red-400' : 'text-gray-500'}`}>
-        {diff > 0 ? `▲ ${diff} more` : diff < 0 ? `▼ ${-diff} fewer` : 'same'}{' than '}{wasLabel}{' ('}{was}{')'}
+        {diff > 0 ? `▲ ${diff} more than ` : diff < 0 ? `▼ ${-diff} fewer than ` : 'same as '}{wasLabel}{' ('}{was}{')'}
       </p>
     </div>
   );
