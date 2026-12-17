@@ -12,6 +12,7 @@ import { getKV } from '@/lib/kv';
 
 const KEYS: Record<string, (day: string) => string> = {
   crawler: (day) => `crawler:day:${day}`,
+  machine: (day) => `machine:day:${day}`,
   depth: (day) => `depth:${day}`,
   fof: (day) => `fof:${day}`,
   activity: (day) => `activity:day:${day}`,

@@ -68,3 +68,32 @@ export function aiReferrer(host: string | null | undefined): string | null {
   for (const [re, name] of REFERRERS) if (re.test(h)) return name;
   return null;
 }
+
+// Scripts and pipelines: programs people point at the site (a Python loader
+// feeding the corpus to a model, an agent framework, curl). They name
+// themselves by HTTP library, not by product. src/proxy.ts counts them on the
+// machine endpoints and, for the tokens repeated in its matcher, on pages.
+const TOOLS: [RegExp, string][] = [
+  [/langchain/i, 'LangChain'],
+  [/llama[-_ ]?index/i, 'LlamaIndex'],
+  [/firecrawl/i, 'Firecrawl'],
+  [/jina/i, 'Jina Reader'],
+  [/crawl4ai/i, 'Crawl4AI'],
+  [/tavily/i, 'Tavily'],
+  [/python-requests|python-httpx|Python-urllib|aiohttp|httpx|Scrapy/, 'Python script'],
+  [/curl\/|Wget\//, 'curl / wget'],
+  [/node-fetch|undici|axios\/|^node$|Bun\/|Deno\//, 'JavaScript script'],
+  [/Go-http-client/, 'Go script'],
+  [/okhttp|Java\//, 'Java script'],
+];
+
+/** Who is asking, for the machine-access counts: an AI agent family, a named
+ *  toolkit or HTTP library, "Browser", or "Unnamed program". */
+export function machineClient(ua: string | null | undefined): string {
+  const family = aiCrawlerFamily(ua);
+  if (family) return family;
+  if (!ua) return 'Unnamed program';
+  for (const [re, name] of TOOLS) if (re.test(ua)) return name;
+  if (/Mozilla\//.test(ua)) return 'Browser';
+  return 'Unnamed program';
+}

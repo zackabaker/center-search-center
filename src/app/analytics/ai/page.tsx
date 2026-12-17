@@ -13,6 +13,14 @@ import { QUESTIONS, readCitations } from '@/lib/ai-citations';
 
 export const dynamic = 'force-dynamic';
 
+const ENDPOINT_NAME: Record<string, string> = {
+  download: 'whole-archive download', index: 'corpus index', text: 'single texts', semantic: 'semantic search',
+  grep: 'phrase search', verify: 'quote check', guide: 'llms.txt and specs', pages: 'pages',
+};
+const ENDPOINTS: [string, string][] = [
+  ['download', 'whole-archive downloads'], ['text', 'single texts'], ['semantic', 'semantic searches'], ['grep', 'phrase searches'], ['verify', 'quote checks'],
+];
+
 export default async function AiPage() {
   const data = await loadConsole();
   if (!data) return <Unavailable />;
@@ -193,6 +201,62 @@ export default async function AiPage() {
           </table>
         </div>
       )}
+
+      <h2 id="pipelines" className={sub}>Scripts and pipelines</h2>
+      <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+        Programs people point at the archive: the bulk download, per-text JSON and Markdown, the search and quote-check endpoints, and scripts fetching pages. This is where someone loading the corpus into a model shows up. Requests are counted, not people; “sources” estimates distinct senders.
+      </p>
+      {data.machine.rows.length === 0 ? (
+        <p className="mt-3 text-sm text-gray-400">Counting began Dec 16. Requests appear here as they happen.</p>
+      ) : (
+        <>
+          <p className="mt-3 flex flex-wrap items-baseline gap-x-6 gap-y-1 text-sm text-gray-600 dark:text-gray-300">
+            {ENDPOINTS.map(([key, label]) => (
+              <span key={key}>
+                <span className="text-xl font-semibold tabular-nums text-gray-900 dark:text-gray-100">{data.machine.endpoints[key]?.d30 ?? 0}</span>{' '}{label}
+              </span>
+            ))}
+            <span>
+              <span className="text-xl font-semibold tabular-nums text-gray-900 dark:text-gray-100">{data.machine.sources30}</span>{' sources in 30 days ('}{data.machine.sources7}{' this week)'}
+            </span>
+          </p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[520px] text-sm tabular-nums">
+              <thead>
+                <tr className={thead}>
+                  <th className="py-1.5 pr-3 font-normal">Client</th>
+                  <th className="py-1.5 pr-3 font-normal text-right">Today</th>
+                  <th className="py-1.5 pr-3 font-normal text-right">7 days</th>
+                  <th className="py-1.5 pr-3 font-normal text-right">30 days</th>
+                  <th className="py-1.5 pr-0 font-normal">Asked for</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.machine.rows.map((r) => (
+                  <tr key={r.client} className="border-b border-gray-100 dark:border-gray-900 align-top">
+                    <td className="py-1.5 pr-3 whitespace-nowrap text-gray-900 dark:text-gray-100">{r.client}</td>
+                    <td className="py-1.5 pr-3 text-right text-gray-700 dark:text-gray-300">{r.d1 || '·'}</td>
+                    <td className="py-1.5 pr-3 text-right text-gray-700 dark:text-gray-300">{r.d7 || '·'}</td>
+                    <td className="py-1.5 pr-3 text-right text-gray-900 dark:text-gray-100">{r.d30}</td>
+                    <td className="py-1.5 pr-0 text-xs text-gray-600 dark:text-gray-300">
+                      {Object.entries(r.by).sort((a, b) => b[1] - a[1]).map(([e, n]) => `${ENDPOINT_NAME[e] ?? e} (${n})`).join(' · ')}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {data.machine.texts.length > 0 && (
+            <p className="mt-3 text-sm text-gray-600 dark:text-gray-300">
+              <span className="text-xs uppercase tracking-wide text-gray-400">Texts fetched most by programs</span>{' '}
+              {data.machine.texts.map((t) => `${t.label} (${t.n})`).join(' · ')}
+            </p>
+          )}
+        </>
+      )}
+      <p className="mt-2 text-xs text-gray-400 dark:text-gray-600">
+        What can’t be seen: once someone has the download, every question they ask their model happens on their machine. A program that calls itself a browser is listed as “Browser”.
+      </p>
     </>
   );
 }

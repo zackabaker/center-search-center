@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server';
 import type { NextFetchEvent, NextRequest } from 'next/server';
 import redirects from '@/data/slug-redirects.json';
 import { getUser, isOwnerUser } from '@/lib/auth';
-import { aiCrawlerFamily } from '@/lib/ai-agents';
+import { createHash } from 'node:crypto';
+import { aiCrawlerFamily, machineClient } from '@/lib/ai-agents';
 import { getKV } from '@/lib/kv';
 
 // AI crawlers and agents don't run JavaScript, so no client tracker ever sees
@@ -24,6 +25,45 @@ async function countCrawler(family: string, path: string): Promise<void> {
   }
 }
 
+// Machine access: the endpoints /llms.txt advertises (bulk download, per-text
+// JSON/Markdown, search and quote verification), plus scripted clients
+// fetching pages. These are people working on the archive through a program
+// or a model, and no client tracker sees them. Counted here because the proxy
+// runs ahead of the CDN cache. Per endpoint and client per day, which texts
+// were fetched, and a HyperLogLog of distinct sources per day (a keyed hash of
+// the address goes into the estimator; neither address nor hash is stored).
+const MACHINE: [RegExp, string][] = [
+  [/^\/api\/download\/?$/, 'download'],
+  [/^\/api\/corpus\/?$/, 'index'],
+  [/^\/api\/corpus\/[^/]+\/?$/, 'text'],
+  [/^\/api\/semantic\/?$/, 'semantic'],
+  [/^\/api\/grep\/?$/, 'grep'],
+  [/^\/api\/verify\/?$/, 'verify'],
+  [/^\/(llms\.txt|corpus-manifest\.json|openapi\.json)$/, 'guide'],
+];
+
+async function countMachine(endpoint: string, client: string, slug: string | null, ip: string): Promise<void> {
+  try {
+    const kv = getKV();
+    if (!kv) return;
+    const day = new Date().toISOString().slice(0, 10);
+    const dk = `machine:day:${day}`;
+    const ttl = 60 * 60 * 24 * 400;
+    const pipe = kv.pipeline();
+    pipe.hincrby(dk, `${endpoint}|${client}`, 1);
+    pipe.expire(dk, ttl);
+    if (slug) pipe.zincrby('machine:texts', 1, slug);
+    if (ip) {
+      const who = createHash('sha256').update(`${ip}|${process.env.STUDY_KEY ?? ''}`).digest('hex').slice(0, 16);
+      pipe.pfadd(`machine:who:${day}`, who);
+      pipe.expire(`machine:who:${day}`, ttl);
+    }
+    await pipe.exec();
+  } catch {
+    /* best-effort — never affect the response */
+  }
+}
+
 // Old source-prefixed slug → current canonical slug (generated at build by
 // scripts/generate-posts-cache.ts). Post URLs were standardized — the source
 // prefix was stripped (/post/pdf-there-is-no-economy → /post/there-is-no-economy-pdf)
@@ -38,7 +78,29 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
   // ?_probe is the self-test: it answers with the classification instead of
   // the page and never counts toward a real family (?_probe=count exercises
   // the write under the throwaway family "probe", which the console ignores).
-  const family = aiCrawlerFamily(request.headers.get('user-agent'));
+  const ua = request.headers.get('user-agent');
+  const family = aiCrawlerFamily(ua);
+  {
+    const p = request.nextUrl.pathname;
+    const endpoint = MACHINE.find(([re]) => re.test(p))?.[1];
+    const client = machineClient(ua);
+    // The site's own pages call search and verification from the browser;
+    // those are readers, already counted. The archive download is the
+    // exception: a person taking the whole corpus is what this measures.
+    const ownPage = request.headers.get('sec-fetch-site') === 'same-origin';
+    const scripted = !family && client !== 'Browser' && client !== 'Unnamed program';
+    const isOwnerReq = isOwnerUser(getUser(request)) || (!!process.env.STUDY_KEY && request.cookies.get('csc-study')?.value === process.env.STUDY_KEY);
+    if (request.method !== 'OPTIONS' && !isOwnerReq && request.nextUrl.searchParams.get('_probe') === null) {
+      const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim();
+      if (endpoint && (!ownPage || endpoint === 'download')) {
+        const slug = endpoint === 'text' ? decodeURIComponent(p.split('/')[3] ?? '').slice(0, 120) : null;
+        event.waitUntil(countMachine(endpoint, client, slug, ip));
+      } else if (!endpoint && scripted && !/\.[a-z0-9]{2,5}$/i.test(p)) {
+        const slug = p.startsWith('/post/') ? decodeURIComponent(p.slice(6)).slice(0, 120) : null;
+        event.waitUntil(countMachine('pages', client, slug, ip));
+      }
+    }
+  }
   if (family) {
     const p = request.nextUrl.pathname;
     const probe = request.nextUrl.searchParams.get('_probe');
@@ -139,6 +201,16 @@ export const config = {
     '/analytics',
     '/analytics/:path*',
     '/tutoring-notes',
+    // Machine endpoints (every client), counted in proxy() above.
+    '/api/download',
+    '/api/corpus',
+    '/api/corpus/:slug',
+    '/api/semantic',
+    '/api/grep',
+    '/api/verify',
+    '/llms.txt',
+    '/corpus-manifest.json',
+    '/openapi.json',
     // AI crawlers/agents ONLY (user-agent condition) — everyone else skips
     // the proxy on these paths, exactly as before. Tokens mirror
     // src/lib/ai-agents.ts; the value is matched against the whole header.
@@ -149,7 +221,7 @@ export const config = {
           type: 'header',
           key: 'user-agent',
           value:
-            '.*(ChatGPT-User|Claude-User|Perplexity-User|MistralAI-User|OAI-SearchBot|Claude-SearchBot|PerplexityBot|DuckAssistBot|YouBot|GPTBot|ClaudeBot|anthropic-ai|Claude-Web|meta-externalagent|Amazonbot|Bytespider|CCBot|cohere-ai|Diffbot).*',
+            '.*(ChatGPT-User|Claude-User|Perplexity-User|MistralAI-User|OAI-SearchBot|Claude-SearchBot|PerplexityBot|DuckAssistBot|YouBot|GPTBot|ClaudeBot|anthropic-ai|Claude-Web|meta-externalagent|Amazonbot|Bytespider|CCBot|cohere-ai|Diffbot|python-requests|python-httpx|Python-urllib|aiohttp|Scrapy|curl/|Wget/|node-fetch|undici|axios/|Go-http-client|okhttp|[Ll]ang[Cc]hain|[Ll]lama[Ii]ndex|[Ff]irecrawl|[Jj]ina|[Cc]rawl4|[Tt]avily).*',
         },
       ],
     },

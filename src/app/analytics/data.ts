@@ -70,6 +70,14 @@ export type SessionEvent = {
 };
 
 export type Mover = { slug: string; label: string; cur: number; prev: number }; // views, this 7d vs the 7 before
+export type MachineRow = { client: string; d1: number; d7: number; d30: number; by: Record<string, number> }; // by = endpoint → 30d
+export type Machine = {
+  rows: MachineRow[];
+  endpoints: Record<string, { d7: number; d30: number }>;
+  sources7: number; // distinct sources (estimated), 7d
+  sources30: number;
+  texts: (Ref & { n: number })[]; // most-fetched texts, all time
+};
 export type CrawlerRow = {
   family: string;
   kind: AiAgentKind | null;
@@ -178,6 +186,7 @@ export type StudyData = {
   followPosts: (Ref & { n: number })[]; // texts whose readers clicked a follow link
   movers: Mover[];
   crawlers: CrawlerRow[];
+  machine: Machine;
   depthPosts: DepthPost[];
   completion: { n: number; reach75: number }; // all texts, 30d
   missing: { path: string; n: number }[]; // 404s, 14d
@@ -1414,6 +1423,41 @@ async function loadStudyData(): Promise<StudyData | null> {
     })
     .sort((a, b) => b.d30 - a.d30);
 
+  // Scripts and pipelines on the machine endpoints (counted in src/proxy.ts).
+  const machine: Machine = { rows: [], endpoints: {}, sources7: 0, sources30: 0, texts: [] };
+  try {
+    const pm = kv.pipeline();
+    for (let i = 0; i < WIN; i++) pm.hgetall(`machine:day:${dayKeys[i]}`);
+    pm.pfcount(...(dayKeys.slice(0, 7).map((d) => `machine:who:${d}`) as [string, ...string[]]));
+    pm.pfcount(...(dayKeys.slice(0, WIN).map((d) => `machine:who:${d}`) as [string, ...string[]]));
+    pm.zrange('machine:texts', 0, 9, { rev: true, withScores: true });
+    const rm = await pm.exec();
+    const byClient = new Map<string, MachineRow>();
+    for (let i = 0; i < WIN; i++) {
+      for (const [field, raw] of Object.entries((rm[i] as Record<string, unknown> | null) ?? {})) {
+        const [endpoint, client] = field.split('|');
+        if (!client) continue;
+        const n = num(raw);
+        const row = byClient.get(client) ?? { client, d1: 0, d7: 0, d30: 0, by: {} };
+        row.d30 += n; if (i < 7) row.d7 += n; if (i === 0) row.d1 += n;
+        row.by[endpoint] = (row.by[endpoint] ?? 0) + n;
+        byClient.set(client, row);
+        const e = (machine.endpoints[endpoint] ??= { d7: 0, d30: 0 });
+        e.d30 += n; if (i < 7) e.d7 += n;
+      }
+    }
+    machine.rows = [...byClient.values()].sort((a, b) => b.d30 - a.d30);
+    machine.sources7 = num(rm[WIN]);
+    machine.sources30 = num(rm[WIN + 1]);
+    const flat = (rm[WIN + 2] as (string | number)[] | undefined) ?? [];
+    for (let j = 0; j < flat.length; j += 2) {
+      const slug = String(flat[j]);
+      machine.texts.push({ ...(postTitle(`/post/${slug}`) ?? { label: slug }), n: num(flat[j + 1]) });
+    }
+  } catch {
+    /* optional — the console renders without it */
+  }
+
   // Read depth: each (reader session, text) sits in one "<slug>|<d>.<t>"
   // cell; sum the window, then read the funnel off the cells.
   const depthCells = new Map<string, Map<string, number>>();
@@ -1518,6 +1562,7 @@ async function loadStudyData(): Promise<StudyData | null> {
     followPosts,
     movers,
     crawlers,
+    machine,
     depthPosts: depthPosts.slice(0, 60),
     completion,
     missing,
