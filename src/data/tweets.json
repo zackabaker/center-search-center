@@ -1,7 +1,5193 @@
 {
   "author_id": "1305857593433305095",
-  "fetched_at": "2026-12-06T00:25:58.692Z",
+  "fetched_at": "2026-12-17T14:08:00.824Z",
   "tweets": [
+    {
+      "conversation_id": "2133386478046650511",
+      "created_at": "2026-12-17T12:15:07.000Z",
+      "edit_history_tweet_ids": [
+        "2133536464679919835"
+      ],
+      "id": "2133536464679919835",
+      "in_reply_to_user_id": "116835497",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 27,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133386478046650511",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@AGHamilton29 Incitement law will need to be revised to account for the conditions of internet publication. It needs to be much more closely tied to defamation--lies about individuals or groups that justify committing acts of violence against those targets need to be prosecutable."
+    },
+    {
+      "conversation_id": "2133361672727429206",
+      "created_at": "2026-12-17T01:15:35.000Z",
+      "edit_history_tweet_ids": [
+        "2133370489682764094"
+      ],
+      "id": "2133370489682764094",
+      "in_reply_to_user_id": "36638077",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 70,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133361672727429206",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@gummibear737 The difficulty you point to is resolved if they are willing to lose a few elections as long as they can drive out their rivals and take over the party."
+    },
+    {
+      "conversation_id": "2133198710968352907",
+      "created_at": "2026-12-17T00:11:29.000Z",
+      "edit_history_tweet_ids": [
+        "2133354356850516453"
+      ],
+      "id": "2133354356850516453",
+      "in_reply_to_user_id": "2062347678541922304",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 24,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133351721430831290",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SiobhanShamwow @skenzyme @Will_Tanner_1 Maybe. It's an open question for me. That might be when they brought Vance on board. We'd have to trace the histories of these people further back. Then again, maybe I'm giving them too much credit. Maybe it's so brittle because they've thrown it together in such a rush."
+    },
+    {
+      "conversation_id": "2133198710968352907",
+      "created_at": "2026-12-16T23:56:37.000Z",
+      "edit_history_tweet_ids": [
+        "2133350618861650374"
+      ],
+      "id": "2133350618861650374",
+      "in_reply_to_user_id": "2062347678541922304",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 32,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133349656042344910",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SiobhanShamwow @skenzyme @Will_Tanner_1 The planning and preparation for this may go back further than we realize. It seems so rigid, like all the pieces can only go in one place and there's no contingency plan. Maybe Trump interrupted them but then they found a way to hitch a ride on him. Anyway, the seams are showing"
+    },
+    {
+      "conversation_id": "2133198710968352907",
+      "created_at": "2026-12-16T23:50:15.000Z",
+      "edit_history_tweet_ids": [
+        "2133349012891992065"
+      ],
+      "id": "2133349012891992065",
+      "in_reply_to_user_id": "2062347678541922304",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 25,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133348197213102140",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SiobhanShamwow @skenzyme @Will_Tanner_1 Obama, of course, had a plush media cushion that would be absent for Vance, so it would be a far greater risk. But there's more to it. Obama wanted some radical cred from Wright but things go much deeper with Vance eand Carlson."
+    },
+    {
+      "conversation_id": "2133198710968352907",
+      "created_at": "2026-12-16T23:48:01.000Z",
+      "edit_history_tweet_ids": [
+        "2133348454650790112"
+      ],
+      "id": "2133348454650790112",
+      "in_reply_to_user_id": "4099765941",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 17,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133346964133822482",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@skenzyme @SiobhanShamwow @Will_Tanner_1 Trying to ensure that Vance pays a price for helping this cretin remain \"inside the tent\" is also democracy."
+    },
+    {
+      "conversation_id": "2133225805433934250",
+      "created_at": "2026-12-16T23:44:06.000Z",
+      "edit_history_tweet_ids": [
+        "2133347468834165114"
+      ],
+      "id": "2133347468834165114",
+      "in_reply_to_user_id": "1619767977963913216",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 9,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133346466554937560",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@ExplodingBoner When I see Kevin Roberts of the Heritage Foundation speak about Carlson he seems to me extremely nervous and afraid of saying the wrong thing. Of course I can't tell for sure with people who stay behind the scenes, but I also see no signs of anyone cutting him loose."
+    },
+    {
+      "conversation_id": "2133198710968352907",
+      "created_at": "2026-12-16T23:41:10.000Z",
+      "edit_history_tweet_ids": [
+        "2133346728791421059"
+      ],
+      "id": "2133346728791421059",
+      "in_reply_to_user_id": "2062347678541922304",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 26,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133345410911453658",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SiobhanShamwow @skenzyme @Will_Tanner_1 If hasn't done it by now I have to believe he won't or can't. He wouldn't have to disavow him as a friend--he could just reject a list of claims he's made and attitudes he's stoked. Obama did something similar with Jeremiah Wright. But I think he won't. He's afraid of something."
+    },
+    {
+      "conversation_id": "2133225805433934250",
+      "created_at": "2026-12-16T23:37:18.000Z",
+      "edit_history_tweet_ids": [
+        "2133345755196953086"
+      ],
+      "id": "2133345755196953086",
+      "in_reply_to_user_id": "1619767977963913216",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 7,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133344953615241305",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@ExplodingBoner But it's that \"standing by him out of pure instinct\" that I question. They are afraid of him, and I don't know why. He has some kind of hold on very rich and powerful people that I don't understand. He must have something on them, but then there's something to be \"had.\""
+    },
+    {
+      "conversation_id": "2133286257883013327",
+      "created_at": "2026-12-16T23:34:13.000Z",
+      "edit_history_tweet_ids": [
+        "2133344979234005323"
+      ],
+      "id": "2133344979234005323",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 15,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133343961897226355",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 I just mean books published by university presses, and a couple of others, like Routledge."
+    },
+    {
+      "conversation_id": "2133198710968352907",
+      "created_at": "2026-12-16T23:32:32.000Z",
+      "edit_history_tweet_ids": [
+        "2133344554212364461"
+      ],
+      "id": "2133344554212364461",
+      "in_reply_to_user_id": "2062347678541922304",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 21,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133343743176781863",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SiobhanShamwow @skenzyme @Will_Tanner_1 It's comic book villain sinister which is why I still feel there is something my explanations, even the ones I'm most satisfied with, are not quite getting at. It's almost as if he wants to be disavowed, and is surprised at how far they are forcing him to go."
+    },
+    {
+      "conversation_id": "2133198710968352907",
+      "created_at": "2026-12-16T23:29:42.000Z",
+      "edit_history_tweet_ids": [
+        "2133343843667877917"
+      ],
+      "id": "2133343843667877917",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 22,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133343045773107531",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SiobhanShamwow @skenzyme @Will_Tanner_1 As I'll keep repeating, though, Carlson's self-demonization is irrelevant by itself--the real issue is that he is still honored by Vance, the Heritage Foundation, at least some of the NatConners, etc., and, presumably, the backers of all these entities."
+    },
+    {
+      "conversation_id": "2133198710968352907",
+      "created_at": "2026-12-16T23:26:32.000Z",
+      "edit_history_tweet_ids": [
+        "2133343045773107531"
+      ],
+      "id": "2133343045773107531",
+      "in_reply_to_user_id": "2062347678541922304",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 32,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 2,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133342493903327432",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SiobhanShamwow @skenzyme @Will_Tanner_1 He wants people disaffected from the system and despairing of any way to repair it, which would leave \"cleave to my broadcast for further instructions\" as the only possible attitude."
+    },
+    {
+      "conversation_id": "2133198710968352907",
+      "created_at": "2026-12-16T23:23:47.000Z",
+      "edit_history_tweet_ids": [
+        "2133342355486871904"
+      ],
+      "id": "2133342355486871904",
+      "in_reply_to_user_id": "4099765941",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 24,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 2,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133340092555002178",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@skenzyme @Will_Tanner_1 Carlson is not interested in comparing execution methods. Nor am I for that matter and I am dubious of the benefits of \"looking them in the eye.\" The comparison Carlson is making is that our leaders are supposedly \"executing\" us without acknowledging that they are doing so."
+    },
+    {
+      "conversation_id": "2133286257883013327",
+      "created_at": "2026-12-16T23:05:02.000Z",
+      "edit_history_tweet_ids": [
+        "2133337634764464544"
+      ],
+      "id": "2133337634764464544",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 18,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133336938199613563",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 I don't know how to quantify it, but enough to build a nice library, including a lot of academic stuff."
+    },
+    {
+      "conversation_id": "2133286257883013327",
+      "created_at": "2026-12-16T22:53:48.000Z",
+      "edit_history_tweet_ids": [
+        "2133334807903920420"
+      ],
+      "id": "2133334807903920420",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 48,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133334176565023220",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 Only if you were in the habit of downloading books from the internet--Anna's Archive was a widely used site providing extensive access to books."
+    },
+    {
+      "conversation_id": "2133286257883013327",
+      "created_at": "2026-12-16T22:46:33.000Z",
+      "edit_history_tweet_ids": [
+        "2133332984900276667"
+      ],
+      "id": "2133332984900276667",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 32,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133326803330871316",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 Are you asking what Anna's Archive is?"
+    },
+    {
+      "conversation_id": "2133284596318130466",
+      "created_at": "2026-12-16T20:01:01.000Z",
+      "edit_history_tweet_ids": [
+        "2133291327794098330"
+      ],
+      "id": "2133291327794098330",
+      "in_reply_to_user_id": "1523396503011827712",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 28,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133284596318130466",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@ChooseGoodKarma Maybe the government should look into how Carlson has acquired such precise, detailed knowledge of ISIS head-hacking practices."
+    },
+    {
+      "conversation_id": "2133223544091766892",
+      "created_at": "2026-12-16T19:54:09.000Z",
+      "edit_history_tweet_ids": [
+        "2133289599376011604"
+      ],
+      "id": "2133289599376011604",
+      "in_reply_to_user_id": "2062347678541922304",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 14,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133288592911081559",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SiobhanShamwow @TuckerMax There would be a lot of differentiations to be made in a study of the matter."
+    },
+    {
+      "conversation_id": "2133286257883013327",
+      "created_at": "2026-12-16T19:40:53.000Z",
+      "edit_history_tweet_ids": [
+        "2133286257883013327"
+      ],
+      "id": "2133286257883013327",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 306,
+        "like_count": 10,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133282029236007121",
+          "type": "quoted"
+        }
+      ],
+      "text": "If you want to speak about \"Crimes against Humanity\"...\nhttps://t.co/qGs4qB2SXh"
+    },
+    {
+      "conversation_id": "2133223544091766892",
+      "created_at": "2026-12-16T19:35:30.000Z",
+      "edit_history_tweet_ids": [
+        "2133284904108748827"
+      ],
+      "id": "2133284904108748827",
+      "in_reply_to_user_id": "2062347678541922304",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 15,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133283908464562414",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SiobhanShamwow @TuckerMax The Zoomers are the most propagandized generation ever, but it's not their fault because each of the last several generations has been the most propagandized ever since the propaganda keeps becoming more infiltrative and adhesive. \"Seeing through\" it *is* the propaganda."
+    },
+    {
+      "conversation_id": "2133223544091766892",
+      "created_at": "2026-12-16T19:26:08.000Z",
+      "edit_history_tweet_ids": [
+        "2133282547425513584"
+      ],
+      "id": "2133282547425513584",
+      "in_reply_to_user_id": "2062347678541922304",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 24,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133279598733394358",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SiobhanShamwow @TuckerMax There's also something off about accusing someone who spent much of his life *on* a TV screen of getting all of his opinions *from* the TV screen. Maybe Shatner has some experiential knowledge of what goes on behind the screen."
+    },
+    {
+      "conversation_id": "2133279873275973910",
+      "created_at": "2026-12-16T19:22:59.000Z",
+      "edit_history_tweet_ids": [
+        "2133281754001944786"
+      ],
+      "id": "2133281754001944786",
+      "in_reply_to_user_id": "18034061",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 80,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133279873275973910",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@shipwreckedcrew Yes, but it's still the nature of the confrontation that determines whether a fireman was legally or criminally used, or the use of force by an officer justified."
+    },
+    {
+      "conversation_id": "2133223544091766892",
+      "created_at": "2026-12-16T19:08:51.000Z",
+      "edit_history_tweet_ids": [
+        "2133278200180437152"
+      ],
+      "id": "2133278200180437152",
+      "in_reply_to_user_id": "3745781",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 43,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133223544091766892",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@TuckerMax If you think William Shatner is a boomer then\"boomer\" obviously means nothing more than \"gramps.\" At this point it's like 10 year olds  saying 30 years olds are \"old.\" The whole \"theory of boomer mind\" frame is zoomerist junk."
+    },
+    {
+      "conversation_id": "2133222139775828115",
+      "created_at": "2026-12-16T17:52:31.000Z",
+      "edit_history_tweet_ids": [
+        "2133258987848257936"
+      ],
+      "id": "2133258987848257936",
+      "in_reply_to_user_id": "619694374",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 18,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133258628656427213",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@xmikemac They are conjoined twins."
+    },
+    {
+      "conversation_id": "2133222139775828115",
+      "created_at": "2026-12-16T17:48:58.000Z",
+      "edit_history_tweet_ids": [
+        "2133258093790122411"
+      ],
+      "id": "2133258093790122411",
+      "in_reply_to_user_id": "619694374",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 43,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133222139775828115",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@xmikemac The most morally bankrupt take of his entire career *so far*. The point, though, is not Carlson, but Vance, 1789 Capital, Rockbridge and who knows what else--this entire, thoroughly rotten, enterprise based on the idea of seizing the GOP through anti-Jew incitement alone."
+    },
+    {
+      "conversation_id": "2133222435369726302",
+      "created_at": "2026-12-16T16:00:06.000Z",
+      "edit_history_tweet_ids": [
+        "2133230699456913859"
+      ],
+      "id": "2133230699456913859",
+      "in_reply_to_user_id": "2660586589",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 31,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133222435369726302",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@RavenGraceGtr Anyway, what, exactly, does he think ISIS told its victims? (How would he know?)"
+    },
+    {
+      "conversation_id": "2133225805433934250",
+      "created_at": "2026-12-16T15:40:40.000Z",
+      "edit_history_tweet_ids": [
+        "2133225805433934250"
+      ],
+      "id": "2133225805433934250",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 118,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "text": "Tucker Carlson has become an unfathomably bizarre figure, seemingly going out of his way to alienate those most inclined to defend him, but even more bizarre is the continued deference shown to him by the entire Vance campaign machinery."
+    },
+    {
+      "conversation_id": "2133198710968352907",
+      "created_at": "2026-12-16T14:12:11.000Z",
+      "edit_history_tweet_ids": [
+        "2133203540990468120"
+      ],
+      "id": "2133203540990468120",
+      "in_reply_to_user_id": "1504181287468339208",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 142,
+        "like_count": 5,
+        "quote_count": 0,
+        "reply_count": 2,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133198710968352907",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@Will_Tanner_1 They don't seem to be looking them in the face."
+    },
+    {
+      "conversation_id": "2133170787976905182",
+      "created_at": "2026-12-16T12:02:02.000Z",
+      "edit_history_tweet_ids": [
+        "2133170787976905182"
+      ],
+      "id": "2133170787976905182",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 134,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "The new strategy of the Vanceguard seems to be to flood the zone with assertions that Vance is a regular guy you'd like to have a beer with. Just rummaging through the detritus of past campaigns."
+    },
+    {
+      "conversation_id": "2133011063863943440",
+      "created_at": "2026-12-16T01:37:26.000Z",
+      "edit_history_tweet_ids": [
+        "2133013600361181338"
+      ],
+      "id": "2133013600361181338",
+      "in_reply_to_user_id": "1229437446",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 17,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2133012339066876401",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@MaryRoss815 @gummibear737 What he says s \"dignified\" is that they would look you in the face and tell you why they were beheading you, which I don't even think is true and, anyway, by that point, I think the beheadee would have figured it out."
+    },
+    {
+      "conversation_id": "2132965400686076330",
+      "created_at": "2026-12-16T00:49:24.000Z",
+      "edit_history_tweet_ids": [
+        "2133001511059734933"
+      ],
+      "id": "2133001511059734933",
+      "in_reply_to_user_id": "812135885328236551",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 53,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132965400686076330",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@RyanSaavedra \"Say what you will about ISIS, but it's an ethos.\""
+    },
+    {
+      "conversation_id": "2132900001378718097",
+      "created_at": "2026-12-15T19:48:26.000Z",
+      "edit_history_tweet_ids": [
+        "2132925771996102685"
+      ],
+      "id": "2132925771996102685",
+      "in_reply_to_user_id": "1383852370581278720",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 59,
+        "like_count": 4,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 2
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132924539244052897",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@gabrielepizzi @CMcdazzle As children grow skeptical trace him back to the original St. Nicholas and the fathers of the Church."
+    },
+    {
+      "conversation_id": "2132900001378718097",
+      "created_at": "2026-12-15T19:37:21.000Z",
+      "edit_history_tweet_ids": [
+        "2132922984482603480"
+      ],
+      "id": "2132922984482603480",
+      "in_reply_to_user_id": "1006012101482110976",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 28,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132917011596636498",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@CMcdazzle @gabrielepizzi Miracle on 34th St. gets it right-the government officially recognizes Santa's existence by delivering mail to him."
+    },
+    {
+      "conversation_id": "2132894862236344745",
+      "created_at": "2026-12-15T17:45:37.000Z",
+      "edit_history_tweet_ids": [
+        "2132894862236344745"
+      ],
+      "id": "2132894862236344745",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 102,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "A company that helps people overcome the restrictive gun laws in Democrat jurisdictions."
+    },
+    {
+      "conversation_id": "2132279757278707881",
+      "created_at": "2026-12-15T13:56:12.000Z",
+      "edit_history_tweet_ids": [
+        "2132837129105412554"
+      ],
+      "id": "2132837129105412554",
+      "in_reply_to_user_id": "1710718005410201600",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 13,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132279757278707881",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@yitzzzzz Angels are messengers and messengers are anyone with eyes and ears who communicate what they see and hear, which, properly understood, are imperatives from the center. That \"proper understanding\" is operational angelology."
+    },
+    {
+      "conversation_id": "2132813688381870315",
+      "created_at": "2026-12-15T13:51:23.000Z",
+      "edit_history_tweet_ids": [
+        "2132835915349336490"
+      ],
+      "id": "2132835915349336490",
+      "in_reply_to_user_id": "1710731665327206400",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 45,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132813688381870315",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@ViadelCorso2266 He's working on the hypothesis that the antagonism toward Israel is a result of poor PR by the Netanyahu government, and not of Israel defending itself. He lays this down clearly and, fortunately, it's a hypothesis that can be tested easily and quickly."
+    },
+    {
+      "conversation_id": "2132819274506936763",
+      "created_at": "2026-12-15T12:45:22.000Z",
+      "edit_history_tweet_ids": [
+        "2132819303393063324"
+      ],
+      "id": "2132819303393063324",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 53,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132819274506936763",
+          "type": "replied_to"
+        }
+      ],
+      "text": "https://t.co/CDK2SMAcwi"
+    },
+    {
+      "conversation_id": "2132819274506936763",
+      "created_at": "2026-12-15T12:45:15.000Z",
+      "edit_history_tweet_ids": [
+        "2132819274506936763"
+      ],
+      "id": "2132819274506936763",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 244,
+        "like_count": 4,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "text": "Debt as Mistakenness"
+    },
+    {
+      "conversation_id": "2132815138918953350",
+      "created_at": "2026-12-15T12:28:49.000Z",
+      "edit_history_tweet_ids": [
+        "2132815138918953350"
+      ],
+      "id": "2132815138918953350",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 113,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "If you subtract resentment toward neocons from what has crystallized as the Vance campaign, what remains? Something, surely, but mostly fragments retrieved from right wing politics of the past; nothing new or coherent. So, it's drawn to tried and tested accusations against Jews."
+    },
+    {
+      "conversation_id": "2132481492739620961",
+      "created_at": "2026-12-15T11:19:56.000Z",
+      "edit_history_tweet_ids": [
+        "2132797804380610900"
+      ],
+      "id": "2132797804380610900",
+      "in_reply_to_user_id": "1431130142785433600",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 28,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132776205221089636",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@Dynamite_Steps @truthteller_x1 @ChroniclesMag And Pat Buchanan claimed that only people supporting Israel could be in favor of driving Iraq out of Kuwait. Anyway, I'm not so interested in 25 year old grievances when every critic of Vance is accused of being an Israel Firster."
+    },
+    {
+      "conversation_id": "2132636967078596637",
+      "created_at": "2026-12-15T00:40:50.000Z",
+      "edit_history_tweet_ids": [
+        "2132636967078596637"
+      ],
+      "id": "2132636967078596637",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 111,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "Someone must have an estimate of the correlation between reduction in urban criminality and the lowering of the prices of housing and consumer goods. I.e., how much of the entire problem of \"affordability\" lies in meeting fairly easily attainable crime reduction benchmarks?"
+    },
+    {
+      "conversation_id": "2132513567605706828",
+      "created_at": "2026-12-15T00:34:43.000Z",
+      "edit_history_tweet_ids": [
+        "2132635430403076505"
+      ],
+      "id": "2132635430403076505",
+      "in_reply_to_user_id": "1022703670805377025",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 21,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132622949857317077",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@ariyaariIL @IshayYozevitch Are there policies or institutional arrangements that could promote this?"
+    },
+    {
+      "conversation_id": "2132622137857093829",
+      "created_at": "2026-12-15T00:07:04.000Z",
+      "edit_history_tweet_ids": [
+        "2132628472472445125"
+      ],
+      "id": "2132628472472445125",
+      "in_reply_to_user_id": "434634299",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 64,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132622137857093829",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@RLHeinrichs The assumption is that thinking Israel should exist is being \"israel First,\" thinking Jews should exist is \"Jewish Supremacism,\" etc. It's perfectly logical if your starting premise is that Jews shouldn't exist."
+    },
+    {
+      "conversation_id": "2132543250682847419",
+      "created_at": "2026-12-14T23:54:48.000Z",
+      "edit_history_tweet_ids": [
+        "2132625382620954668"
+      ],
+      "id": "2132625382620954668",
+      "in_reply_to_user_id": "912729106344579074",
+      "public_metrics": {
+        "bookmark_count": 1,
+        "impression_count": 78,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132543250682847419",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@L0m3z @paulegottfried He makes the current situation seem like a bit of a quagmire for both sides (a forever war, you might say), while being a bit vague on sources of power and money all around. He claims that Vance has stated his disagreements with Carlson but, like Vance, doesn't say what they are."
+    },
+    {
+      "conversation_id": "2132599387285303549",
+      "created_at": "2026-12-14T22:14:11.000Z",
+      "edit_history_tweet_ids": [
+        "2132600063629328715"
+      ],
+      "id": "2132600063629328715",
+      "in_reply_to_user_id": "1998944135211003905",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 39,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132599387285303549",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@losingthe20th And ideological opponents."
+    },
+    {
+      "conversation_id": "2132510871477699000",
+      "created_at": "2026-12-14T21:24:33.000Z",
+      "edit_history_tweet_ids": [
+        "2132587572593586557"
+      ],
+      "id": "2132587572593586557",
+      "in_reply_to_user_id": "102368728",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 164,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132510871477699000",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@wajacobson @JDVance It's good that, out of fear of Rubio, Carlson is making the Vance=Carlson equation unmistakable, well in advance of the campaign. Otherwise it might have been necessary to establish the equation in the face of much deflection and gaslighting."
+    },
+    {
+      "conversation_id": "2132576944864768064",
+      "created_at": "2026-12-14T21:20:59.000Z",
+      "edit_history_tweet_ids": [
+        "2132586675658489966"
+      ],
+      "id": "2132586675658489966",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 36,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132585847677669398",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 Why on this day in particular?"
+    },
+    {
+      "conversation_id": "2132576944864768064",
+      "created_at": "2026-12-14T21:16:11.000Z",
+      "edit_history_tweet_ids": [
+        "2132585467338272853"
+      ],
+      "id": "2132585467338272853",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 38,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132585109987668305",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 I can't predict whether \"groomer\" will continue to expand or contract--I haven't seen it much lately."
+    },
+    {
+      "conversation_id": "2132577525989863741",
+      "created_at": "2026-12-14T20:51:38.000Z",
+      "edit_history_tweet_ids": [
+        "2132579287739793874"
+      ],
+      "id": "2132579287739793874",
+      "in_reply_to_user_id": "18034061",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 155,
+        "like_count": 9,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 1
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132577525989863741",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@shipwreckedcrew Baris seems to think that people born between 1946 and 1964 were a majority of voters in the 1960s."
+    },
+    {
+      "conversation_id": "2132576944864768064",
+      "created_at": "2026-12-14T20:42:19.000Z",
+      "edit_history_tweet_ids": [
+        "2132576944864768064"
+      ],
+      "id": "2132576944864768064",
+      "public_metrics": {
+        "bookmark_count": 1,
+        "impression_count": 400,
+        "like_count": 8,
+        "quote_count": 1,
+        "reply_count": 1,
+        "retweet_count": 1
+      },
+      "text": "At some point \"Boomer\" will transition from referring specifically to Americans born 1946-64 to some kind of generic epithet that will probably mean something like \"someone who doesn't read the room.\""
+    },
+    {
+      "conversation_id": "2132481492739620961",
+      "created_at": "2026-12-14T20:29:02.000Z",
+      "edit_history_tweet_ids": [
+        "2132573600293306386"
+      ],
+      "id": "2132573600293306386",
+      "in_reply_to_user_id": "1906442828852707328",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 45,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132572337593876732",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@Realglobalpol2 @ChroniclesMag But it just has to work in some elections, then a few more elections, then a few more. If you have an apparatus to get people to the polls, harvest ballots, or whatever else you need to do, who needs a movement? Less enthusiasm, more delivery of promised services."
+    },
+    {
+      "conversation_id": "2132481492739620961",
+      "created_at": "2026-12-14T20:17:08.000Z",
+      "edit_history_tweet_ids": [
+        "2132570608516903083"
+      ],
+      "id": "2132570608516903083",
+      "in_reply_to_user_id": "1906442828852707328",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 95,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132568713681584601",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@Realglobalpol2 @ChroniclesMag I don't think the populists have much of a constituency, either. I think strict immigration enforcement/shutdown+law and order+shutting down DEI and antifa should be plenty to agree on and then you could argue about trade, foreign policy, etc. But that doesn't seem to satisfy."
+    },
+    {
+      "conversation_id": "2132481492739620961",
+      "created_at": "2026-12-14T20:07:08.000Z",
+      "edit_history_tweet_ids": [
+        "2132568091246940385"
+      ],
+      "id": "2132568091246940385",
+      "in_reply_to_user_id": "67693241",
+      "public_metrics": {
+        "bookmark_count": 1,
+        "impression_count": 643,
+        "like_count": 8,
+        "quote_count": 0,
+        "reply_count": 2,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132481492739620961",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@ChroniclesMag Gottfried's article shows how much of the new \"mobilized populist right\" is driven by sheer resentment of neoconservatives. All the new right wants \"is a return to much of what the U.S. was before the leftist takeover of the 1960s.\" If that's true, someone else will win."
+    },
+    {
+      "conversation_id": "2132374312837386583",
+      "created_at": "2026-12-14T19:27:36.000Z",
+      "edit_history_tweet_ids": [
+        "2132558139727782155"
+      ],
+      "id": "2132558139727782155",
+      "in_reply_to_user_id": "1786060167697604608",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 182,
+        "like_count": 3,
+        "quote_count": 1,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132544985312416165",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@colonialbot3 @pegobry_en Everything they're having Vance say is intended to set up some stupid trap leading conservatives critical of Vance to say things that make them sound \"uncaring,\" etc.; presumably so that Vance can run on being the one who cares about you vs. those who don't."
+    },
+    {
+      "conversation_id": "2132452284810629337",
+      "created_at": "2026-12-14T15:31:51.000Z",
+      "edit_history_tweet_ids": [
+        "2132498814674014650"
+      ],
+      "id": "2132498814674014650",
+      "in_reply_to_user_id": "1362368612",
+      "public_metrics": {
+        "bookmark_count": 1,
+        "impression_count": 56,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132452284810629337",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@MaxAbrahms Yes, but he's part of a much larger network that sees this as a strategy for taking over the GOP--Rockbridge, 1789 Capital and whoever else. And, of course, JD Vance. A great deal of money and power and many careers depend on clearing the way for Vance."
+    },
+    {
+      "conversation_id": "2132166195394892008",
+      "created_at": "2026-12-13T18:59:09.000Z",
+      "edit_history_tweet_ids": [
+        "2132188591858295173"
+      ],
+      "id": "2132188591858295173",
+      "in_reply_to_user_id": "10292132",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 223,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132166195394892008",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@joelpollak @mdubowitz It's based on the belief that reading scripts written by Israel's most prominent opponents will have apotropaic effects."
+    },
+    {
+      "conversation_id": "2132127159950967068",
+      "created_at": "2026-12-13T15:13:26.000Z",
+      "edit_history_tweet_ids": [
+        "2132131790118957383"
+      ],
+      "id": "2132131790118957383",
+      "in_reply_to_user_id": "1682425063432134658",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 39,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132127159950967068",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@Shoshana51728 A strictly enforced US visa system would have ripple effects for law and order across the world. Anyone who ever hopes to visit America would have to keep their record clean."
+    },
+    {
+      "conversation_id": "2132129702932619435",
+      "created_at": "2026-12-13T15:05:08.000Z",
+      "edit_history_tweet_ids": [
+        "2132129702932619435"
+      ],
+      "id": "2132129702932619435",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 192,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "It doesn't take a lot to morph Make America Great Again into Great America over Little America, which might be a potent slogan in intra-GOP struggles. It may be necessary to make the (perhaps implicit) case for Empire. Implicit here is also America First vs. America Only."
+    },
+    {
+      "conversation_id": "2132097631669141603",
+      "created_at": "2026-12-13T13:43:18.000Z",
+      "edit_history_tweet_ids": [
+        "2132109108559888759"
+      ],
+      "id": "2132109108559888759",
+      "in_reply_to_user_id": "1356605650265133057",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 28,
+        "like_count": 4,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132108819430031581",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@siaxares And if they do you can just say you don't know--you're just exploring all these unanswered question."
+    },
+    {
+      "conversation_id": "2132097631669141603",
+      "created_at": "2026-12-13T13:06:48.000Z",
+      "edit_history_tweet_ids": [
+        "2132099923537801463"
+      ],
+      "id": "2132099923537801463",
+      "in_reply_to_user_id": "1356605650265133057",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 90,
+        "like_count": 5,
+        "quote_count": 0,
+        "reply_count": 2,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132097631669141603",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@siaxares The cloud of unknowing he spews over himself also enables him to repeat bizarre and long discredited claims as if he's a young innocent on a journey of discovery, marveling at revealing all that's supposedly been hidden."
+    },
+    {
+      "conversation_id": "2132078644369428691",
+      "created_at": "2026-12-13T13:04:17.000Z",
+      "edit_history_tweet_ids": [
+        "2132099288788316192"
+      ],
+      "id": "2132099288788316192",
+      "in_reply_to_user_id": "1317142166901301248",
+      "public_metrics": {
+        "bookmark_count": 1,
+        "impression_count": 111,
+        "like_count": 5,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2132080743895769148",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SaysSimulation Maybe it wasn't cowardice; maybe too many in those countries sympathized with the Nazis to make coherent opposition possible. (Spain would have been more likely to enter on the side of the Nazis.) Do we really know how average citizens in those countries felt or feel now?"
+    },
+    {
+      "conversation_id": "2131956875469967574",
+      "created_at": "2026-12-13T03:38:23.000Z",
+      "edit_history_tweet_ids": [
+        "2131956875469967574"
+      ],
+      "id": "2131956875469967574",
+      "public_metrics": {
+        "bookmark_count": 1,
+        "impression_count": 267,
+        "like_count": 8,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 1
+      },
+      "text": "I saw this analogy on X and don't know to whom to attribute it but I think it's good: asking whether AI thinks or is conscious is like asking whether a submarine swims. It doesn't detract from or limit what submarines might be capable of to say that \"swim\" pertains to the living."
+    },
+    {
+      "conversation_id": "2131945310087791002",
+      "created_at": "2026-12-13T03:31:39.000Z",
+      "edit_history_tweet_ids": [
+        "2131955178446479433"
+      ],
+      "id": "2131955178446479433",
+      "in_reply_to_user_id": "387472346",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 506,
+        "like_count": 16,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 1
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131945310087791002",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@DanielDiMartino Mike Tyson should be ashamed of allowing himself to be sullied by such company."
+    },
+    {
+      "conversation_id": "2131452274476208152",
+      "created_at": "2026-12-13T03:29:03.000Z",
+      "edit_history_tweet_ids": [
+        "2131954524202127650"
+      ],
+      "id": "2131954524202127650",
+      "in_reply_to_user_id": "1845953699757412357",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 117,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 1
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131452274476208152",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@AutisticClip The flip side of Carlson pretending not to know and understand things is him granting himself the innocence of \"discovery\" of things long known and long shown to be false. He presents himself as a new born babe encountering the world and its marvels and horrors for the first time"
+    },
+    {
+      "conversation_id": "2131951959246786619",
+      "created_at": "2026-12-13T03:19:14.000Z",
+      "edit_history_tweet_ids": [
+        "2131952054000112037"
+      ],
+      "id": "2131952054000112037",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 57,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131951959246786619",
+          "type": "replied_to"
+        }
+      ],
+      "text": "Sorry, 2021, of course."
+    },
+    {
+      "conversation_id": "2131951959246786619",
+      "created_at": "2026-12-13T03:18:51.000Z",
+      "edit_history_tweet_ids": [
+        "2131951959246786619"
+      ],
+      "id": "2131951959246786619",
+      "public_metrics": {
+        "bookmark_count": 1,
+        "impression_count": 215,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "text": "Netanyahu taking up a quasi-insurrectional stance is a very new role for him. The issue is not, except marginally, voter fraud, but in a way it's a kind of Israeli version of Jan 6, 2020."
+    },
+    {
+      "conversation_id": "2131549803897147460",
+      "created_at": "2026-12-13T03:01:18.000Z",
+      "edit_history_tweet_ids": [
+        "2131947541046645101"
+      ],
+      "id": "2131947541046645101",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 39,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131945701198237773",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 I don’t object to trolling and may not even be above it myself but this doesn’t seem to me to have anything to do with my post. That AI warning us about AI is a modern version of the Cretan Liar paradox is not a troll nor is my reading of the paradox."
+    },
+    {
+      "conversation_id": "2131842398850261164",
+      "created_at": "2026-12-13T02:20:25.000Z",
+      "edit_history_tweet_ids": [
+        "2131937254973063402"
+      ],
+      "id": "2131937254973063402",
+      "in_reply_to_user_id": "1845953699757412357",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 339,
+        "like_count": 6,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131842398850261164",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@AutisticClip So much of being in the Carlson network involves pretending not to know what things are and what they mean."
+    },
+    {
+      "conversation_id": "2131549803897147460",
+      "created_at": "2026-12-13T00:53:56.000Z",
+      "edit_history_tweet_ids": [
+        "2131915489530052873"
+      ],
+      "id": "2131915489530052873",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 32,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131914399233573273",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 I don't know what you're getting at."
+    },
+    {
+      "conversation_id": "2131749229253271691",
+      "created_at": "2026-12-12T18:17:38.000Z",
+      "edit_history_tweet_ids": [
+        "2131815756287623673"
+      ],
+      "id": "2131815756287623673",
+      "in_reply_to_user_id": "47725849",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 30,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131812565046964672",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@joshualightman @DejahThoris47 Yes, there is something ritualistic about declaring support for a Palestinian state. Only the Israelis really need to take it seriously."
+    },
+    {
+      "conversation_id": "2131749229253271691",
+      "created_at": "2026-12-12T14:31:59.000Z",
+      "edit_history_tweet_ids": [
+        "2131758970188541995"
+      ],
+      "id": "2131758970188541995",
+      "in_reply_to_user_id": "1801768578758082560",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 27,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131758347133268107",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@DejahThoris47 They have always been reliable in this one regard and I don't see that anything has changed."
+    },
+    {
+      "conversation_id": "2131749229253271691",
+      "created_at": "2026-12-12T14:28:38.000Z",
+      "edit_history_tweet_ids": [
+        "2131758126663643492"
+      ],
+      "id": "2131758126663643492",
+      "in_reply_to_user_id": "1801768578758082560",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 61,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131749229253271691",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@DejahThoris47 Israel's greatest ally in preventing the establishment of a Palestinian state is always the Palestinians, who have no interest in statehood and the responsibilities it entails and will sabotage it at every point in the face of pleadings and remonstrances."
+    },
+    {
+      "conversation_id": "2131757184262328373",
+      "created_at": "2026-12-12T14:24:53.000Z",
+      "edit_history_tweet_ids": [
+        "2131757184262328373"
+      ],
+      "id": "2131757184262328373",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 185,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "It might be good if 2028 turns into a contest between Big America and Little America. Who knows, maybe Little America (populism, multipolarity) wins, in which case many hypotheses will be tested."
+    },
+    {
+      "conversation_id": "2131756343421767929",
+      "created_at": "2026-12-12T14:21:33.000Z",
+      "edit_history_tweet_ids": [
+        "2131756343421767929"
+      ],
+      "id": "2131756343421767929",
+      "public_metrics": {
+        "bookmark_count": 1,
+        "impression_count": 644,
+        "like_count": 7,
+        "quote_count": 1,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "Sovereigns constrained by firms; firms approximating sovereignty. Sovereignty first. Establish justice by giving weights to and deciding firmly between opposing claims and grievances. Defer the vendetta and bring calls to the vendetta within the justice system."
+    },
+    {
+      "conversation_id": "2131751227335872983",
+      "created_at": "2026-12-12T14:01:13.000Z",
+      "edit_history_tweet_ids": [
+        "2131751227335872983"
+      ],
+      "id": "2131751227335872983",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 176,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "Does the Vanceguard object, specifically, to the blockade of Iran; or do they just stick with generic anti-Iran war talking points? This is what makes them amateurs--rather than a full menu of positions across the board, they can only repeat the most narrowly targeted slogans."
+    },
+    {
+      "conversation_id": "2131748663349117272",
+      "created_at": "2026-12-12T13:53:56.000Z",
+      "edit_history_tweet_ids": [
+        "2131749395075072500"
+      ],
+      "id": "2131749395075072500",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 41,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131748663349117272",
+          "type": "replied_to"
+        }
+      ],
+      "text": "government that can and will prevent terrorist attacks that frighten the normie investors and \"stakeholders\" as a kind of final \"patch\" once the arrangements are in place will never not be funny and, in a way, reassuring to those who suspect they don't know what they're doing."
+    },
+    {
+      "conversation_id": "2131748663349117272",
+      "created_at": "2026-12-12T13:51:01.000Z",
+      "edit_history_tweet_ids": [
+        "2131748663349117272"
+      ],
+      "id": "2131748663349117272",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 181,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "text": "If you map it out and do a power calculation you can see  why a comprehensive Middle East deal centered on Palestinian statehood makes sense to power brokers. They control the pieces and know where they all need to go. That such plans always treat the necessity for a Palestinian"
+    },
+    {
+      "conversation_id": "2131660825765032215",
+      "created_at": "2026-12-12T13:43:11.000Z",
+      "edit_history_tweet_ids": [
+        "2131746691854238032"
+      ],
+      "id": "2131746691854238032",
+      "in_reply_to_user_id": "884070744333922305",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 31,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131660825765032215",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@Bweezie81 This has been tried before. The Palestinians do not want to play, and are incapable of playing, along. They cannot construct even the fakest state to meet the most minimal standards. As always, this will end in humiliation for all involved. If the report is true, of course."
+    },
+    {
+      "conversation_id": "2131492971531145404",
+      "created_at": "2026-12-12T13:39:11.000Z",
+      "edit_history_tweet_ids": [
+        "2131745683031912598"
+      ],
+      "id": "2131745683031912598",
+      "in_reply_to_user_id": "15455253",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 23,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131492971531145404",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@nedryun \"Let me tell you the real reason you don't like JD Vance.\""
+    },
+    {
+      "conversation_id": "2131545914238017671",
+      "created_at": "2026-12-12T12:52:48.000Z",
+      "edit_history_tweet_ids": [
+        "2131734010695176554"
+      ],
+      "id": "2131734010695176554",
+      "in_reply_to_user_id": "1924463692743118848",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 27,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 1
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131557844420067588",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@LuntzTom @LizaRosen0000 It goes well beyond Carlson or even Vance--think Rockbridge, 1789 Capital, etc. A new power structure, exploiting Trump's success and trying to take over the GOP by targeting Jews obsessively."
+    },
+    {
+      "conversation_id": "2131712385261994291",
+      "created_at": "2026-12-12T12:48:43.000Z",
+      "edit_history_tweet_ids": [
+        "2131732982796833120"
+      ],
+      "id": "2131732982796833120",
+      "in_reply_to_user_id": "537709549",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 79,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131712385261994291",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@LauraLoomer @marcorubio @DailyCaller Yes, this is right. Carlson is not some rogue agent, \"going retard\" or whatever. He is a central node in an insidious power structure which, fortunately, at this point seems more likely to crash itself than do too much damage to the country. But they should be helped along."
+    },
+    {
+      "conversation_id": "2131503613583237316",
+      "created_at": "2026-12-12T12:15:06.000Z",
+      "edit_history_tweet_ids": [
+        "2131724522202206209"
+      ],
+      "id": "2131724522202206209",
+      "in_reply_to_user_id": "1758168883159040000",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 110,
+        "like_count": 4,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131503613583237316",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@ByHisGrace Tucker himself is an irrelevant kook; look into his relations with Vance, Rockbridge, 1789 Capital, Heritage, etc.--extensive power networks aiming at taking power by targeting Jews. They keep Carlson around, and it's worth wondering why."
+    },
+    {
+      "conversation_id": "2131561967337050452",
+      "created_at": "2026-12-12T01:29:10.000Z",
+      "edit_history_tweet_ids": [
+        "2131561967337050452"
+      ],
+      "id": "2131561967337050452",
+      "public_metrics": {
+        "bookmark_count": 1,
+        "impression_count": 121,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "Maybe the 2028 GOP primary will be a referendum on US global power--military spending and commitments, allies, the dollar, all of it."
+    },
+    {
+      "conversation_id": "2131548146622718370",
+      "created_at": "2026-12-12T01:20:16.000Z",
+      "edit_history_tweet_ids": [
+        "2131559727016374598"
+      ],
+      "id": "2131559727016374598",
+      "in_reply_to_user_id": "3099960622",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 254,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131548146622718370",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@Khaledhzakariah Since the Palestinians will refuse, as usual, to cooperate, this will just lead to humiliation for all involved. Just imagine Ararat’s grin hovering over the proceedings."
+    },
+    {
+      "conversation_id": "2131549803897147460",
+      "created_at": "2026-12-12T00:40:50.000Z",
+      "edit_history_tweet_ids": [
+        "2131549803897147460"
+      ],
+      "id": "2131549803897147460",
+      "public_metrics": {
+        "bookmark_count": 1,
+        "impression_count": 527,
+        "like_count": 6,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 1
+      },
+      "text": "AI avatars warning us about AI are the contemporary manifestation of the Cretan Liar's paradox, which can be resolved if we assume the Cretan is an informer against his people adducing insider knowledge available only to Cretans. This oscillation is the future of AI art."
+    },
+    {
+      "conversation_id": "2131452851574686034",
+      "created_at": "2026-12-12T00:32:28.000Z",
+      "edit_history_tweet_ids": [
+        "2131547698990121448"
+      ],
+      "id": "2131547698990121448",
+      "in_reply_to_user_id": "4686170306",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 48,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131452851574686034",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@AP4Liberty All indications point to yes."
+    },
+    {
+      "conversation_id": "2131542070951350492",
+      "created_at": "2026-12-12T00:10:06.000Z",
+      "edit_history_tweet_ids": [
+        "2131542070951350492"
+      ],
+      "id": "2131542070951350492",
+      "public_metrics": {
+        "bookmark_count": 2,
+        "impression_count": 857,
+        "like_count": 10,
+        "quote_count": 2,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "text": "Maybe firm to firm relationships will build a better international order than government to government relationships; or, rather, firm to firm is the layer underneath and constraining government to government (for now)."
+    },
+    {
+      "conversation_id": "2131474855883100390",
+      "created_at": "2026-12-11T22:47:23.000Z",
+      "edit_history_tweet_ids": [
+        "2131521253479677957"
+      ],
+      "id": "2131521253479677957",
+      "in_reply_to_user_id": "4564109238",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 82,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131474855883100390",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@noam_dworman @RabbiWolpe It's probably not so much Tucker himself as the broader donor, media and influence networks he (and Vance) are part of that have decided to rely on Qatar money."
+    },
+    {
+      "conversation_id": "2131495488289714613",
+      "created_at": "2026-12-11T21:36:35.000Z",
+      "edit_history_tweet_ids": [
+        "2131503435350511900"
+      ],
+      "id": "2131503435350511900",
+      "in_reply_to_user_id": "38495835",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 86,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131495488289714613",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@marklevinshow Why don't you look into his networks of friends and business partners? If he's just a kook, it doesn't matter; it's his partnership with the VP and a significant part of the GOP donor class and media that's important."
+    },
+    {
+      "conversation_id": "2131500805190488404",
+      "created_at": "2026-12-11T21:26:07.000Z",
+      "edit_history_tweet_ids": [
+        "2131500805190488404"
+      ],
+      "id": "2131500805190488404",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 136,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "You can bribe and coerce some Middle Eastern states and other entities to sign a piece of paper but you can't prevent a few well placed bombs from blowing the arrangements up. It's a very dubious hook to hang your legacy on."
+    },
+    {
+      "conversation_id": "2131485360404472007",
+      "created_at": "2026-12-11T21:10:27.000Z",
+      "edit_history_tweet_ids": [
+        "2131496859088912807"
+      ],
+      "id": "2131496859088912807",
+      "in_reply_to_user_id": "1180578228588748800",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 200,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 1
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131485360404472007",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@EFischberger Carlson alone is a loon; Carlson with Vance, Rockbridge and 1789 Capital and their spawn is part of an emergent power structure that wants to restart the vendetta against Jews to acquire political power."
+    },
+    {
+      "conversation_id": "2131475295979098458",
+      "created_at": "2026-12-11T19:59:17.000Z",
+      "edit_history_tweet_ids": [
+        "2131478952606851376"
+      ],
+      "id": "2131478952606851376",
+      "in_reply_to_user_id": "793542678377926656",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 46,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131475295979098458",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@CynicalPublius Yes, but it all has a bit of a Potemkin village quality to it because it's not built on top of layers of institutional and bureaucratic power and authority (unions [including government], universities, major media, etc.). So it's desperate and obsessed with intra-party disputes."
+    },
+    {
+      "conversation_id": "2131144058924052934",
+      "created_at": "2026-12-11T17:49:32.000Z",
+      "edit_history_tweet_ids": [
+        "2131446298851045738"
+      ],
+      "id": "2131446298851045738",
+      "in_reply_to_user_id": "1245226694400598023",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 28,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131144058924052934",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@nick_matau On some level they may be thinking, look how well BLM and MeToo worked for the left--maybe we need the equivalent on our side. And this is what they came up with. But there's a larger power network involved, not just a few kooks. All the \"New Right\" can do is copy the left."
+    },
+    {
+      "conversation_id": "2130733106592395461",
+      "created_at": "2026-12-11T11:02:27.000Z",
+      "edit_history_tweet_ids": [
+        "2131343852711686405"
+      ],
+      "id": "2131343852711686405",
+      "in_reply_to_user_id": "2241109232",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 161,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130733106592395461",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@AriEmanuel Philip Roth put this argument in the mouth of a Palestinian-American professor (probably modeled on Edward Said) congratulating the Philip Roth in the novel, who he mistakenly believes is promoting the ideology of \"Disaporism,\" aimed at encouraging Israel Jews to emigrate."
+    },
+    {
+      "conversation_id": "2131128831096565933",
+      "created_at": "2026-12-10T20:53:47.000Z",
+      "edit_history_tweet_ids": [
+        "2131130277254840641"
+      ],
+      "id": "2131130277254840641",
+      "in_reply_to_user_id": "1366284957203763200",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 58,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131128831096565933",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@Yiddish_Liberty Yes, the world is more than two countries but I don’t see such an acknowledgement from fervent Vance supporters. Vance is clear that we must change our relation to Israel—what is his view on the issues you mention here?"
+    },
+    {
+      "conversation_id": "2131100934117728416",
+      "created_at": "2026-12-10T20:40:45.000Z",
+      "edit_history_tweet_ids": [
+        "2131126996360945865"
+      ],
+      "id": "2131126996360945865",
+      "in_reply_to_user_id": "1366284957203763200",
+      "public_metrics": {
+        "bookmark_count": 1,
+        "impression_count": 50,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131126421582217466",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@Yiddish_Liberty @HAHazony I'm just explaining where I think this particular argument equating (almost) Rubio and Vance by the NatCons and Vance supporters is coming from and what it's meant to do."
+    },
+    {
+      "conversation_id": "2131100934117728416",
+      "created_at": "2026-12-10T20:30:48.000Z",
+      "edit_history_tweet_ids": [
+        "2131124492684665330"
+      ],
+      "id": "2131124492684665330",
+      "in_reply_to_user_id": "1366284957203763200",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 746,
+        "like_count": 1,
+        "quote_count": 1,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2131110067969622109",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@Yiddish_Liberty @HAHazony The NatCon Rubio=Vance argument serves a polemical purpose--the only difference is on foreign policy (i.e., Israel), so if you like Rubio but not Vance that's all you care about. Of course, the claim cuts both ways."
+    },
+    {
+      "conversation_id": "2130865582274744406",
+      "created_at": "2026-12-10T03:21:59.000Z",
+      "edit_history_tweet_ids": [
+        "2130865582274744406"
+      ],
+      "id": "2130865582274744406",
+      "public_metrics": {
+        "bookmark_count": 1,
+        "impression_count": 166,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "Some more normal Vance supporters are getting a bit concerned about some of his rhetoric but they're missing the point--he wants to be accused of being a socialist so his gang can lob back accusations of being Israel Firsters. It may not be brilliant, but it's what they've got."
+    },
+    {
+      "conversation_id": "2130852203715834011",
+      "created_at": "2026-12-10T03:17:17.000Z",
+      "edit_history_tweet_ids": [
+        "2130864401909506082"
+      ],
+      "id": "2130864401909506082",
+      "in_reply_to_user_id": "2062347678541922304",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 36,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130863971393573321",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SiobhanShamwow I think it's likely. The more 2028 seems out of reach the more they'll play the long game, which means breaking up the GOP and trying to build a new party out of the rubble."
+    },
+    {
+      "conversation_id": "2130842911801741362",
+      "created_at": "2026-12-10T03:13:18.000Z",
+      "edit_history_tweet_ids": [
+        "2130863400691679535"
+      ],
+      "id": "2130863400691679535",
+      "in_reply_to_user_id": "1117210361592205312",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 37,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130842911801741362",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@VividProwess @POTUS Start with the Trita Parsi."
+    },
+    {
+      "conversation_id": "2130852203715834011",
+      "created_at": "2026-12-10T03:10:32.000Z",
+      "edit_history_tweet_ids": [
+        "2130862702004433029"
+      ],
+      "id": "2130862702004433029",
+      "in_reply_to_user_id": "2062347678541922304",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 37,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130862276391719287",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SiobhanShamwow That won't do it, I think. Nothing less than \"this guy is utterly crazy and I want nothing to do with him\" from not only Vance but across all the networks. But, I agree, this won't happen--they'll go down with the ship."
+    },
+    {
+      "conversation_id": "2130852203715834011",
+      "created_at": "2026-12-10T03:06:55.000Z",
+      "edit_history_tweet_ids": [
+        "2130861790607069318"
+      ],
+      "id": "2130861790607069318",
+      "in_reply_to_user_id": "2062347678541922304",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 36,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130861218495857097",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SiobhanShamwow And we're not even out of 2026 yet. If everyone doesn't cut Carlson loose real soon, it must mean he's got some kind of powerful hold on them."
+    },
+    {
+      "conversation_id": "2130852203715834011",
+      "created_at": "2026-12-10T03:03:21.000Z",
+      "edit_history_tweet_ids": [
+        "2130860896750616926"
+      ],
+      "id": "2130860896750616926",
+      "in_reply_to_user_id": "2062347678541922304",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 158,
+        "like_count": 7,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130852203715834011",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SiobhanShamwow The Vance campaign is really just in the sewer by now."
+    },
+    {
+      "conversation_id": "2130813095799091548",
+      "created_at": "2026-12-09T23:53:25.000Z",
+      "edit_history_tweet_ids": [
+        "2130813095799091548"
+      ],
+      "id": "2130813095799091548",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 168,
+        "like_count": 4,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "We could use a meme like that one with the Third World foreigner saying \"let me tell you about your country\" but for Vance advocates: \"let me tell you the real reason why you don't like Vance.\""
+    },
+    {
+      "conversation_id": "2130783480984576456",
+      "created_at": "2026-12-09T22:27:04.000Z",
+      "edit_history_tweet_ids": [
+        "2130791364472225891"
+      ],
+      "id": "2130791364472225891",
+      "in_reply_to_user_id": "779497280651071488",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 380,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130783480984576456",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@WillManidis Maybe there's an idea here for a start-up serving as a kind of devil's advocate within tech, initiating lawsuits and inviting other companies to join (or daring them not to)."
+    },
+    {
+      "conversation_id": "2130780385718005983",
+      "created_at": "2026-12-09T21:45:15.000Z",
+      "edit_history_tweet_ids": [
+        "2130780842125631511"
+      ],
+      "id": "2130780842125631511",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 64,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130780385718005983",
+          "type": "replied_to"
+        }
+      ],
+      "text": "ZOGizing they'd be a lot closer to whatever it is they want than they are now--those laws impinge directly upon every facet of life that tops the list of RW Zoomer grievances. And you might be able to make a moderate sounding case that they are simply unnecessary."
+    },
+    {
+      "conversation_id": "2130780385718005983",
+      "created_at": "2026-12-09T21:43:26.000Z",
+      "edit_history_tweet_ids": [
+        "2130780385718005983"
+      ],
+      "id": "2130780385718005983",
+      "public_metrics": {
+        "bookmark_count": 1,
+        "impression_count": 171,
+        "like_count": 4,
+        "quote_count": 1,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "text": "If the alt-right and then the dissident right and America First and the nationalist right, etc., had spent the last decade building arguments and a constituency for repealing or at least neutralizing anti-discrimination law rather than exploring racial hierarchies and"
+    },
+    {
+      "conversation_id": "2130776373127958930",
+      "created_at": "2026-12-09T21:29:06.000Z",
+      "edit_history_tweet_ids": [
+        "2130776777442394430"
+      ],
+      "id": "2130776777442394430",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 34,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130776373127958930",
+          "type": "replied_to"
+        }
+      ],
+      "text": "mean it, take on the biggest government-inflating and intrusive legislation of all, all the anti-discrimination laws. Do you have the courage to hate the Americans with Disabilities Act?"
+    },
+    {
+      "conversation_id": "2130776373127958930",
+      "created_at": "2026-12-09T21:27:29.000Z",
+      "edit_history_tweet_ids": [
+        "2130776373127958930"
+      ],
+      "id": "2130776373127958930",
+      "public_metrics": {
+        "bookmark_count": 1,
+        "impression_count": 120,
+        "like_count": 4,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "text": "If conservatives really insist on \"small\" or \"limited\" government being central to their political identity despite neither being real for a very long time why not \"modernize\" the principle to mean fraud hunting and using technology to eliminate bureaucracy? And, if you really"
+    },
+    {
+      "conversation_id": "2130746278422458736",
+      "created_at": "2026-12-09T19:50:38.000Z",
+      "edit_history_tweet_ids": [
+        "2130751998857511173"
+      ],
+      "id": "2130751998857511173",
+      "in_reply_to_user_id": "1620787320885592064",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 148,
+        "like_count": 5,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130746278422458736",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@RealSKeshel Both GA Senate elections were stolen that year and I never hear anyone speak of it."
+    },
+    {
+      "conversation_id": "2130744281308725311",
+      "created_at": "2026-12-09T19:39:18.000Z",
+      "edit_history_tweet_ids": [
+        "2130749144767910188"
+      ],
+      "id": "2130749144767910188",
+      "in_reply_to_user_id": "1790595878702714880",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 85,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130748279373935006",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@VladimirSuvor So this implicates Siskel as well--in the instances I remember, Siskel simply refused to believe he was actually saying what he was saying. Maybe Ebert was bored by the 90s."
+    },
+    {
+      "conversation_id": "2130744281308725311",
+      "created_at": "2026-12-09T19:29:53.000Z",
+      "edit_history_tweet_ids": [
+        "2130746777561358739"
+      ],
+      "id": "2130746777561358739",
+      "in_reply_to_user_id": "1790595878702714880",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 94,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130745845587005865",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@VladimirSuvor It seemed to me more like a player throwing games occasionally. When Ebert was really into a movie or really appalled by one, he could be interesting. But I was never a regular viewer. I'll check out what he said about some movies from the 70s or 80s I'm thinking of watching."
+    },
+    {
+      "conversation_id": "2130744281308725311",
+      "created_at": "2026-12-09T19:23:40.000Z",
+      "edit_history_tweet_ids": [
+        "2130745213639709135"
+      ],
+      "id": "2130745213639709135",
+      "in_reply_to_user_id": "1790595878702714880",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 467,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130744281308725311",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@VladimirSuvor I remember thinking at the time that he was getting paid off for some of his reviews. There were some inexplicable ones."
+    },
+    {
+      "conversation_id": "2130743763735900275",
+      "created_at": "2026-12-09T19:19:03.000Z",
+      "edit_history_tweet_ids": [
+        "2130744048621125800"
+      ],
+      "id": "2130744048621125800",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 36,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130743763735900275",
+          "type": "replied_to"
+        }
+      ],
+      "text": "and expanded US power and world leadership, rather than the resentful, constricted, and timid appeals mostly on display so far."
+    },
+    {
+      "conversation_id": "2130743763735900275",
+      "created_at": "2026-12-09T19:17:55.000Z",
+      "edit_history_tweet_ids": [
+        "2130743763735900275"
+      ],
+      "id": "2130743763735900275",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 120,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "text": "I see creeping demoralization in the Vanceguard, even while some go through the motions of proclaiming his inevitability and telling us what he really meant. If the wheels come off now, there's still time for someone to surprise us by offering young Americans a share in renewed"
+    },
+    {
+      "conversation_id": "2130711012227633590",
+      "created_at": "2026-12-09T19:11:27.000Z",
+      "edit_history_tweet_ids": [
+        "2130742137230709121"
+      ],
+      "id": "2130742137230709121",
+      "in_reply_to_user_id": "2062347678541922304",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 20,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130742050513461697",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SiobhanShamwow Old reliable."
+    },
+    {
+      "conversation_id": "2130711012227633590",
+      "created_at": "2026-12-09T19:10:26.000Z",
+      "edit_history_tweet_ids": [
+        "2130741881445458316"
+      ],
+      "id": "2130741881445458316",
+      "in_reply_to_user_id": "2062347678541922304",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 20,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130741561478848941",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SiobhanShamwow Tucker won't let us down. There will be many more opportunities."
+    },
+    {
+      "conversation_id": "2130711012227633590",
+      "created_at": "2026-12-09T17:09:36.000Z",
+      "edit_history_tweet_ids": [
+        "2130711474779939040"
+      ],
+      "id": "2130711474779939040",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 36,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130711012227633590",
+          "type": "replied_to"
+        }
+      ],
+      "text": "This is a test to be applied to any satire, which should always be close enough to the original being satirized to make us wonder while simultaneously enabling us to see the absurdity in the original in a way we couldn't have otherwise."
+    },
+    {
+      "conversation_id": "2130711012227633590",
+      "created_at": "2026-12-09T17:07:46.000Z",
+      "edit_history_tweet_ids": [
+        "2130711012227633590"
+      ],
+      "id": "2130711012227633590",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 112,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 2,
+        "retweet_count": 0
+      },
+      "text": "So, the Tucker Carlson clip where he claims Christians have more rights in Qatar than anywhere else is fake. Is there a way of measuring how good a fake it is--i.e., is it \"close enough\" to other grotesque fabrications from Carlson to make crediting it reasonable?"
+    },
+    {
+      "conversation_id": "2130700637176201576",
+      "created_at": "2026-12-09T16:42:38.000Z",
+      "edit_history_tweet_ids": [
+        "2130704686282068082"
+      ],
+      "id": "2130704686282068082",
+      "in_reply_to_user_id": "1682425063432134658",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 26,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130700637176201576",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@Shoshana51728 This may be AI generated."
+    },
+    {
+      "conversation_id": "2130671300259573948",
+      "created_at": "2026-12-09T15:54:35.000Z",
+      "edit_history_tweet_ids": [
+        "2130692595408158849"
+      ],
+      "id": "2130692595408158849",
+      "in_reply_to_user_id": "106711386",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 24,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130671300259573948",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@NoahPollak Keep in mind how good AI is getting, please. Sometimes if it's too good to be true, it is."
+    },
+    {
+      "conversation_id": "2130654106863984753",
+      "created_at": "2026-12-09T15:53:20.000Z",
+      "edit_history_tweet_ids": [
+        "2130692281175060812"
+      ],
+      "id": "2130692281175060812",
+      "in_reply_to_user_id": "499696436",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 59,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130654106863984753",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@GrayConnolly Money for Carlson himself, no; a sustained source of money for the broader networks he hopes to exercise influence through, yes. Money from Qatar to help take over the US Right in exchange for green-lighting the Muslim Brotherhood in the US and elsewhere."
+    },
+    {
+      "conversation_id": "2130526687444021409",
+      "created_at": "2026-12-09T15:46:19.000Z",
+      "edit_history_tweet_ids": [
+        "2130690515746369844"
+      ],
+      "id": "2130690515746369844",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 21,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130630911930626281",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@KosherChutzpah I've seen it reported that this video is AI generated, which is certainly easy to believe, but since I could point (and have pointed) to many other cartoonish moments from Carlson I won't delete or alter the above post (which doesn't even specifically refer to this video)."
+    },
+    {
+      "conversation_id": "2130677958373220616",
+      "created_at": "2026-12-09T15:43:31.000Z",
+      "edit_history_tweet_ids": [
+        "2130689807453974542"
+      ],
+      "id": "2130689807453974542",
+      "in_reply_to_user_id": "274699227",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 28,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130677958373220616",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@Doranimated I have seen it reported that this is AI, so proceed with caution."
+    },
+    {
+      "conversation_id": "2130526687444021409",
+      "created_at": "2026-12-09T15:21:10.000Z",
+      "edit_history_tweet_ids": [
+        "2130684183504994701"
+      ],
+      "id": "2130684183504994701",
+      "in_reply_to_user_id": "103993513",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 16,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130681470071234630",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@phalmer @KosherChutzpah Ok, thanks. So that fits my hypothesis."
+    },
+    {
+      "conversation_id": "2130526687444021409",
+      "created_at": "2026-12-09T14:52:39.000Z",
+      "edit_history_tweet_ids": [
+        "2130677009923592376"
+      ],
+      "id": "2130677009923592376",
+      "in_reply_to_user_id": "103993513",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 27,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130666603406831656",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@phalmer @KosherChutzpah I don’t know—why or why not? There seem to be many ways of sharing and transferring wealth."
+    },
+    {
+      "conversation_id": "2130639315361202522",
+      "created_at": "2026-12-09T12:26:11.000Z",
+      "edit_history_tweet_ids": [
+        "2130640148631290017"
+      ],
+      "id": "2130640148631290017",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 33,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130639315361202522",
+          "type": "replied_to"
+        }
+      ],
+      "text": "This is a simplifying and rather obvious assumption and one which would explain Carlson constantly voicing the politics of the \"Arab Street.\" I'll stick with it and see what it explains and if it leaves anything unexplained."
+    },
+    {
+      "conversation_id": "2130639315361202522",
+      "created_at": "2026-12-09T12:22:52.000Z",
+      "edit_history_tweet_ids": [
+        "2130639315361202522"
+      ],
+      "id": "2130639315361202522",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 140,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "text": "Maybe it's not Tucker Carlson himself but the larger networks--Rockbridge, 1789 Capital, etc.--that want long or at least medium term access to Qatari and other Gulf Arab money. They would probably be expected in turn to support Muslim immigration to and empowerment in the US."
+    },
+    {
+      "conversation_id": "2130282998796837044",
+      "created_at": "2026-12-09T12:14:23.000Z",
+      "edit_history_tweet_ids": [
+        "2130637180397605029"
+      ],
+      "id": "2130637180397605029",
+      "in_reply_to_user_id": "229141520",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 15,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130282998796837044",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SteveCortes More from the Vance whisperers."
+    },
+    {
+      "conversation_id": "2130526687444021409",
+      "created_at": "2026-12-09T11:49:29.000Z",
+      "edit_history_tweet_ids": [
+        "2130630911930626281"
+      ],
+      "id": "2130630911930626281",
+      "in_reply_to_user_id": "1525017140713115649",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 148,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 2,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130526687444021409",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@KosherChutzpah He's turned himself into a cartoon, but why? He's part of a larger team, very much including Vance, Rockbridge, 1789 Capital, etc. How does this advance their agenda? Ridiculing Carlson is easy; figuring out the game is more challenging."
+    },
+    {
+      "conversation_id": "2130466333154545954",
+      "created_at": "2026-12-09T00:55:30.000Z",
+      "edit_history_tweet_ids": [
+        "2130466333154545954"
+      ],
+      "id": "2130466333154545954",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 138,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "I suppose you can never have too much money, but I don't believe that's Tucker Carlson's motivation. There may be obscure resentments involved but he's playing a leading role on a team and he has some sense of what victory would look like, and where he might be as a result."
+    },
+    {
+      "conversation_id": "2130461992385167750",
+      "created_at": "2026-12-09T00:38:15.000Z",
+      "edit_history_tweet_ids": [
+        "2130461992385167750"
+      ],
+      "id": "2130461992385167750",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 215,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "text": "The boldest thing the GOP could do would be to promise to abolish all civil rights legislation. It's unnecessary, a cause of government bloat, massive injustice and economic stagnation. Justice is the end of government--argue for every individual receiving justice."
+    },
+    {
+      "conversation_id": "2130413844602503556",
+      "created_at": "2026-12-08T22:32:22.000Z",
+      "edit_history_tweet_ids": [
+        "2130430312161193995"
+      ],
+      "id": "2130430312161193995",
+      "in_reply_to_user_id": "986232040021549056",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 55,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130413844602503556",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@MarinaMedvin And use exactly the same line--Vance is inevitable, you'd better get onboard or else, etc."
+    },
+    {
+      "conversation_id": "2130429718172209353",
+      "created_at": "2026-12-08T22:30:00.000Z",
+      "edit_history_tweet_ids": [
+        "2130429718172209353"
+      ],
+      "id": "2130429718172209353",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 101,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "It should also be said that if the Vanceguard has been as successful as it has in at least infiltrating GOP spaces and bending them towards its goals it's because they've been predators entering a garden filled with plump herbivores. I.e., the party was already tottering."
+    },
+    {
+      "conversation_id": "2130414836903555566",
+      "created_at": "2026-12-08T21:47:27.000Z",
+      "edit_history_tweet_ids": [
+        "2130419009216757906"
+      ],
+      "id": "2130419009216757906",
+      "in_reply_to_user_id": "1790595878702714880",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 277,
+        "like_count": 6,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130414836903555566",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@VladimirSuvor Yes, it's a weird humiliation ritual--some Vance supporters are catching on but there's nothing they can do about it, as they also realize."
+    },
+    {
+      "conversation_id": "2130418231475368357",
+      "created_at": "2026-12-08T21:44:22.000Z",
+      "edit_history_tweet_ids": [
+        "2130418231475368357"
+      ],
+      "id": "2130418231475368357",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 147,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "I would expect there to be a direct proportion between the blandness and emptiness of the Vanceguard's mewling about the economic difficulties of young people and the intensity of the vitriol they direct toward their factional enemies. The former is a set up for the latter."
+    },
+    {
+      "conversation_id": "2130119289151558006",
+      "created_at": "2026-12-08T16:54:17.000Z",
+      "edit_history_tweet_ids": [
+        "2130345230977380362"
+      ],
+      "id": "2130345230977380362",
+      "in_reply_to_user_id": "1560341081576939524",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 64,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130119289151558006",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@DefiyantlyFree If only they had decided to replace it with something better rather than something far worse."
+    },
+    {
+      "conversation_id": "2130336368186491137",
+      "created_at": "2026-12-08T16:21:22.000Z",
+      "edit_history_tweet_ids": [
+        "2130336944647545221"
+      ],
+      "id": "2130336944647545221",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 40,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130336368186491137",
+          "type": "replied_to"
+        }
+      ],
+      "text": "about widely shared (partial) solutions, which, in fact, are being vigorously implemented, like shutting down immigration--because that doesn't help you demonize your opponents. The problem with this strategy is its transparency, and the fact that it will melt away under pressure"
+    },
+    {
+      "conversation_id": "2130336368186491137",
+      "created_at": "2026-12-08T16:19:04.000Z",
+      "edit_history_tweet_ids": [
+        "2130336368186491137"
+      ],
+      "id": "2130336368186491137",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 92,
+        "like_count": 4,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "text": "If you speak vaguely about needing to understand where young people are coming from you give yourself an edge against enemy factions who are defined by NOT CARING. If you propose something specific you make yourself vulnerable to criticism, so avoid that. And don't say much"
+    },
+    {
+      "conversation_id": "2130078806715085119",
+      "created_at": "2026-12-08T14:40:32.000Z",
+      "edit_history_tweet_ids": [
+        "2130311572744798474"
+      ],
+      "id": "2130311572744798474",
+      "in_reply_to_user_id": "1553532973307219968",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 23,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130308234292637794",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@shrlckhmlck @adam_louis52328 Beria method"
+    },
+    {
+      "conversation_id": "2130299044606181476",
+      "created_at": "2026-12-08T13:50:45.000Z",
+      "edit_history_tweet_ids": [
+        "2130299044606181476"
+      ],
+      "id": "2130299044606181476",
+      "public_metrics": {
+        "bookmark_count": 1,
+        "impression_count": 134,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "Pretty much all the denunciations of Tucker Carlson are true and justified but maybe also beside the point because he's there to soften up the public for something less cartoonish, something that will be installed precisely as a supposed response to the denunciations."
+    },
+    {
+      "conversation_id": "2130268197517508785",
+      "created_at": "2026-12-08T11:53:11.000Z",
+      "edit_history_tweet_ids": [
+        "2130269455439515704"
+      ],
+      "id": "2130269455439515704",
+      "in_reply_to_user_id": "537709549",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 112,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130268197517508785",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@LauraLoomer Maybe not the best time to jump on the Vance train."
+    },
+    {
+      "conversation_id": "2130219936987402529",
+      "created_at": "2026-12-08T11:33:39.000Z",
+      "edit_history_tweet_ids": [
+        "2130264540864737603"
+      ],
+      "id": "2130264540864737603",
+      "in_reply_to_user_id": "1077527394897006592",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 32,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130263302475337980",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@HAHazony It's a problem Tucker and those who have supported and tolerated him have mightily contributed to but that problem will be solved by turning the GOP into a party supporting innovation that creates new opportunities for young people. So, *that's* really the problem."
+    },
+    {
+      "conversation_id": "2130229755844694341",
+      "created_at": "2026-12-08T11:28:01.000Z",
+      "edit_history_tweet_ids": [
+        "2130263124540293215"
+      ],
+      "id": "2130263124540293215",
+      "in_reply_to_user_id": "1366284957203763200",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 31,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130229755844694341",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@Yiddish_Liberty @KevinRobertsTX I think we have to look beyond Heritage to Rockbridge and 1789 Capital and, who knows, maybe other networks. There is really a large-scale attempt here to commandeer the Republican Party"
+    },
+    {
+      "conversation_id": "2130219936987402529",
+      "created_at": "2026-12-08T11:21:18.000Z",
+      "edit_history_tweet_ids": [
+        "2130261432646189178"
+      ],
+      "id": "2130261432646189178",
+      "in_reply_to_user_id": "1077527394897006592",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 55,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130259606433595627",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@HAHazony No other candidate will have a problem unequivocally repudiating Tucker Carlson. Carlson himself will do the heavy lifting for them. If you're thinking the GOP can't win without the \"Israel is the enemy\" contingent that's way more than a Tucker problem, but give it time."
+    },
+    {
+      "conversation_id": "2130219936987402529",
+      "created_at": "2026-12-08T11:11:53.000Z",
+      "edit_history_tweet_ids": [
+        "2130259062319206558"
+      ],
+      "id": "2130259062319206558",
+      "in_reply_to_user_id": "1077527394897006592",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 49,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130219936987402529",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@HAHazony It's only a hard problem for you because it's the Vance problem."
+    },
+    {
+      "conversation_id": "2130071941700612579",
+      "created_at": "2026-12-08T03:20:57.000Z",
+      "edit_history_tweet_ids": [
+        "2130140547243520269"
+      ],
+      "id": "2130140547243520269",
+      "in_reply_to_user_id": "2078944828159938560",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 28,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130122478752305329",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@TimothyZed02u @colonialbot3 Well, we'll see."
+    },
+    {
+      "conversation_id": "2129679834817216944",
+      "created_at": "2026-12-08T01:58:03.000Z",
+      "edit_history_tweet_ids": [
+        "2130119685471707489"
+      ],
+      "id": "2130119685471707489",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 39,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130119029247680734",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 \"I'm quite prepared to believe\" would have its uses and permutations but that is a very unlikely title for me."
+    },
+    {
+      "conversation_id": "2130118729254289834",
+      "created_at": "2026-12-08T01:54:15.000Z",
+      "edit_history_tweet_ids": [
+        "2130118729254289834"
+      ],
+      "id": "2130118729254289834",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 119,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "If you've broken with Tucker Carlson you will have to break with JD Vance. Obviously. The only question is when. The sooner you do so the less this pair will drag you through one humiliation after another and the easier it will be to detach and re-network."
+    },
+    {
+      "conversation_id": "2130080986373517337",
+      "created_at": "2026-12-07T23:46:29.000Z",
+      "edit_history_tweet_ids": [
+        "2130086576357286024"
+      ],
+      "id": "2130086576357286024",
+      "in_reply_to_user_id": "134321104",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 38,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130080986373517337",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@JTLonsdale What Would China Do?"
+    },
+    {
+      "conversation_id": "2129679834817216944",
+      "created_at": "2026-12-07T23:40:17.000Z",
+      "edit_history_tweet_ids": [
+        "2130085014226542808"
+      ],
+      "id": "2130085014226542808",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 40,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130083672774869268",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 Sometimes it's already close to that."
+    },
+    {
+      "conversation_id": "2130043772943626467",
+      "created_at": "2026-12-07T23:27:29.000Z",
+      "edit_history_tweet_ids": [
+        "2130081796293619788"
+      ],
+      "id": "2130081796293619788",
+      "in_reply_to_user_id": "1771582378827223041",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 91,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130043772943626467",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@NicholasLissack It's more accurate to say that Vance serves Rockbridge and 1789 Capital so the question is, what stake do those networks have in protecting the Islamic Republic?"
+    },
+    {
+      "conversation_id": "2130078806715085119",
+      "created_at": "2026-12-07T23:24:07.000Z",
+      "edit_history_tweet_ids": [
+        "2130080947882135628"
+      ],
+      "id": "2130080947882135628",
+      "in_reply_to_user_id": "1922265718961115137",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 155,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 2,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130078806715085119",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@adam_louis52328 Show me the country I'll show you the genocide."
+    },
+    {
+      "conversation_id": "2129679834817216944",
+      "created_at": "2026-12-07T23:18:54.000Z",
+      "edit_history_tweet_ids": [
+        "2130079632976392519"
+      ],
+      "id": "2130079632976392519",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 40,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130079239290716551",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 I'd prefer these guys doing war cries in Congress to what have now."
+    },
+    {
+      "conversation_id": "2130071941700612579",
+      "created_at": "2026-12-07T23:15:56.000Z",
+      "edit_history_tweet_ids": [
+        "2130078886562050162"
+      ],
+      "id": "2130078886562050162",
+      "in_reply_to_user_id": "1786060167697604608",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 56,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 1
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130071941700612579",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@colonialbot3 The entire network around Carlson/Vance is so desperate to ensure the Islamic Republic survives that they're willing to see Vance compromised this completely and RW media could justify its existence by inquiring into why that is."
+    },
+    {
+      "conversation_id": "2129679834817216944",
+      "created_at": "2026-12-07T23:08:49.000Z",
+      "edit_history_tweet_ids": [
+        "2130077098106904981"
+      ],
+      "id": "2130077098106904981",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 36,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130076460589400152",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 Derrida's English was not very good when I encountered him but that was the early 80s so I would have thought years of teaching in American universities improved it at least somewhat but maybe not."
+    },
+    {
+      "conversation_id": "2129679834817216944",
+      "created_at": "2026-12-07T23:06:36.000Z",
+      "edit_history_tweet_ids": [
+        "2130076537198367077"
+      ],
+      "id": "2130076537198367077",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 30,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130076145903423608",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 OK, that's the guy's name, I don't want to be cruel about it."
+    },
+    {
+      "conversation_id": "2130071634749120901",
+      "created_at": "2026-12-07T23:04:22.000Z",
+      "edit_history_tweet_ids": [
+        "2130075978680385977"
+      ],
+      "id": "2130075978680385977",
+      "in_reply_to_user_id": "1648141395171893249",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 58,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130071634749120901",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@Awesome_Jew_ Why not demand that Trump resign and Vance take over already?"
+    },
+    {
+      "conversation_id": "2129679834817216944",
+      "created_at": "2026-12-07T23:02:46.000Z",
+      "edit_history_tweet_ids": [
+        "2130075576375595272"
+      ],
+      "id": "2130075576375595272",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 21,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130074820297826772",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 Theory basically involves giving words new roles to play in sentences."
+    },
+    {
+      "conversation_id": "2129679834817216944",
+      "created_at": "2026-12-07T22:52:47.000Z",
+      "edit_history_tweet_ids": [
+        "2130073060795658362"
+      ],
+      "id": "2130073060795658362",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 32,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130072205468049756",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 Yes--I saw a while back that, according to Jan Assmann,  the word for \"scene\" in Greek might come from the Hebrew word \"mishkan,\" which means tabernacle. I've mentioned that, but I'm not going to do so every time I use the word."
+    },
+    {
+      "conversation_id": "2130047177741447196",
+      "created_at": "2026-12-07T22:47:15.000Z",
+      "edit_history_tweet_ids": [
+        "2130071669356286127"
+      ],
+      "id": "2130071669356286127",
+      "in_reply_to_user_id": "1758168883159040000",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 36,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130047177741447196",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@ByHisGrace Tucker Carlson, JD Vance, Rockbridge, 1789 Capital--what is happening here? They are trying to remake the American Right in a very odd way--how, exactly, and why?"
+    },
+    {
+      "conversation_id": "2129679834817216944",
+      "created_at": "2026-12-07T22:44:44.000Z",
+      "edit_history_tweet_ids": [
+        "2130071034409677158"
+      ],
+      "id": "2130071034409677158",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 22,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130070684856635864",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 It'll be more exciting if they're allusions you don't get."
+    },
+    {
+      "conversation_id": "2129993742048210997",
+      "created_at": "2026-12-07T22:43:31.000Z",
+      "edit_history_tweet_ids": [
+        "2130070731404788016"
+      ],
+      "id": "2130070731404788016",
+      "in_reply_to_user_id": "18379614",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 19,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129993742048210997",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@RubinReport He is first of all associated with Rockbridge and 1789 Capital, but conservative critics of Carlson seem less interested in pushing the inquiry in that direction."
+    },
+    {
+      "conversation_id": "2129679834817216944",
+      "created_at": "2026-12-07T22:38:52.000Z",
+      "edit_history_tweet_ids": [
+        "2130069560040755433"
+      ],
+      "id": "2130069560040755433",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 23,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130069279303414244",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 Allusions are necessarily exclusionary, so it's a question of how many or who you want to exclude or are willing to risk excluding."
+    },
+    {
+      "conversation_id": "2129679834817216944",
+      "created_at": "2026-12-07T22:37:46.000Z",
+      "edit_history_tweet_ids": [
+        "2130069284042965164"
+      ],
+      "id": "2130069284042965164",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 17,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130068936364597575",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 I think I came across that username today."
+    },
+    {
+      "conversation_id": "2129614552941629512",
+      "created_at": "2026-12-07T22:36:40.000Z",
+      "edit_history_tweet_ids": [
+        "2130069005012476380"
+      ],
+      "id": "2130069005012476380",
+      "in_reply_to_user_id": "1485978825787858946",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 21,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130068126368719263",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@Shadow_Rebbe Yes, that's a possible implication."
+    },
+    {
+      "conversation_id": "2129679834817216944",
+      "created_at": "2026-12-07T22:33:34.000Z",
+      "edit_history_tweet_ids": [
+        "2130068225010639157"
+      ],
+      "id": "2130068225010639157",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 22,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130067477350740307",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 If allusions are explained they are no longer allusions and in that case there's no need to bother with the allusion, which takes its meaning from others' recognizing the family resemblance across scenes."
+    },
+    {
+      "conversation_id": "2129679834817216944",
+      "created_at": "2026-12-07T22:28:44.000Z",
+      "edit_history_tweet_ids": [
+        "2130067010390458546"
+      ],
+      "id": "2130067010390458546",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 19,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130065692842205258",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 If there were those with the political motivation to make a case and those with the political motivation to take it seriously, there would be a case."
+    },
+    {
+      "conversation_id": "2129679834817216944",
+      "created_at": "2026-12-07T22:21:45.000Z",
+      "edit_history_tweet_ids": [
+        "2130065253274951711"
+      ],
+      "id": "2130065253274951711",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 21,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130063866554093885",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 That just means the genocide activists have not been applying themselves."
+    },
+    {
+      "conversation_id": "2129679834817216944",
+      "created_at": "2026-12-07T22:21:00.000Z",
+      "edit_history_tweet_ids": [
+        "2130065061641404882"
+      ],
+      "id": "2130065061641404882",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 22,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130064078450376999",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 There's always a risk, but if you spell some things out too explicitly there's no point to it."
+    },
+    {
+      "conversation_id": "2129679834817216944",
+      "created_at": "2026-12-07T22:05:24.000Z",
+      "edit_history_tweet_ids": [
+        "2130061137844801738"
+      ],
+      "id": "2130061137844801738",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 25,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130060468643606730",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 No natives there with inflatable grievances?"
+    },
+    {
+      "conversation_id": "2129679834817216944",
+      "created_at": "2026-12-07T22:04:23.000Z",
+      "edit_history_tweet_ids": [
+        "2130060881610338381"
+      ],
+      "id": "2130060881610338381",
+      "in_reply_to_user_id": "1784142550355599360",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 36,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 2,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130060162048360748",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@slooperbia50068 I'm transposing the line attributed to Beria, head of Stalin's secret police (\"show me the man I'll show you the crime\") to the uses of genocide accusations."
+    },
+    {
+      "conversation_id": "2130054837182071022",
+      "created_at": "2026-12-07T21:59:09.000Z",
+      "edit_history_tweet_ids": [
+        "2130059565404233898"
+      ],
+      "id": "2130059565404233898",
+      "in_reply_to_user_id": "2062347678541922304",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 13,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130057935086813388",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SiobhanShamwow @willchamberlain They don't even try to deny it--they just ignore it now. But I expect more from Chamberlain."
+    },
+    {
+      "conversation_id": "2130054837182071022",
+      "created_at": "2026-12-07T21:49:38.000Z",
+      "edit_history_tweet_ids": [
+        "2130057169714450773"
+      ],
+      "id": "2130057169714450773",
+      "in_reply_to_user_id": "2062347678541922304",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 20,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130056735620780294",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SiobhanShamwow @willchamberlain April 2025. I wonder if they're still so sure that the future is following their orders/"
+    },
+    {
+      "conversation_id": "2130054837182071022",
+      "created_at": "2026-12-07T21:46:41.000Z",
+      "edit_history_tweet_ids": [
+        "2130056427960140090"
+      ],
+      "id": "2130056427960140090",
+      "in_reply_to_user_id": "21722318",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 30,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130054837182071022",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@willchamberlain Carlson=Vance"
+    },
+    {
+      "conversation_id": "2130048100601385330",
+      "created_at": "2026-12-07T21:29:54.000Z",
+      "edit_history_tweet_ids": [
+        "2130052205797650549"
+      ],
+      "id": "2130052205797650549",
+      "in_reply_to_user_id": "176761848",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 59,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130048100601385330",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@aryehazan Keep protesting--outside Gracie Mansion, outside the DA's house, threaten lawsuits or anything you can think of, be inventive--until the killer is tried as an adult and given the maximum sentence. And then move onto the laws and judges that let him to be out in the first place."
+    },
+    {
+      "conversation_id": "2130040525231452336",
+      "created_at": "2026-12-07T21:21:11.000Z",
+      "edit_history_tweet_ids": [
+        "2130050011895316708"
+      ],
+      "id": "2130050011895316708",
+      "in_reply_to_user_id": "970229532",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 23,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130040525231452336",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@MirabelleW18 He tacitly acknowledges that Trump's is the real one and his own is the fantasy one."
+    },
+    {
+      "conversation_id": "2130032274628563290",
+      "created_at": "2026-12-07T21:07:24.000Z",
+      "edit_history_tweet_ids": [
+        "2130046543537340522"
+      ],
+      "id": "2130046543537340522",
+      "in_reply_to_user_id": "1786060167697604608",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 39,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130032274628563290",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@colonialbot3 He's so craven."
+    },
+    {
+      "conversation_id": "2130034603054567789",
+      "created_at": "2026-12-07T21:01:16.000Z",
+      "edit_history_tweet_ids": [
+        "2130044999312052720"
+      ],
+      "id": "2130044999312052720",
+      "in_reply_to_user_id": "1560341081576939524",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 489,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130034603054567789",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@DefiyantlyFree He doesn't need to be stopped but he can be rendered irrelevant by enough people ensuring that his disciples do not get anywhere near any positions of power."
+    },
+    {
+      "conversation_id": "2129558599294751085",
+      "created_at": "2026-12-07T20:57:01.000Z",
+      "edit_history_tweet_ids": [
+        "2130043926895866239"
+      ],
+      "id": "2130043926895866239",
+      "in_reply_to_user_id": "301094663",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 15,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130042637755535480",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SteveGoldstein1 @skedeschi I'd like to see DEI and Affirmative Action abolished but I'd prefer to reject them on the ground of illegality and unconstitutionality because once we try to discern the assumptions behind anyone's decisions about whom to hire or associate with we're acting destructively."
+    },
+    {
+      "conversation_id": "2130042212499235015",
+      "created_at": "2026-12-07T20:50:12.000Z",
+      "edit_history_tweet_ids": [
+        "2130042212499235015"
+      ],
+      "id": "2130042212499235015",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 146,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "Since his interview with Sean Spicer, I don't think i've seen any Vance supporters assert that he has no significant relation to Tucker Carlson. Now they just ignore the issue, but at least there are limits to outright lying about it."
+    },
+    {
+      "conversation_id": "2130037933008687453",
+      "created_at": "2026-12-07T20:47:42.000Z",
+      "edit_history_tweet_ids": [
+        "2130041584179974510"
+      ],
+      "id": "2130041584179974510",
+      "in_reply_to_user_id": "1935358894777450501",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 48,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130037933008687453",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@nataliearbatman @Doranimated @TheFP @GovMikeHuckabee I don't think Carlson is using that ruse anymore. He's been way too explicit for too long and has probably been shedding the more generic anti-establishment viewers for the more hard-core. Analyses of what he is doing and for/with whom, need to be updated."
+    },
+    {
+      "conversation_id": "2129558599294751085",
+      "created_at": "2026-12-07T20:38:40.000Z",
+      "edit_history_tweet_ids": [
+        "2130039311844438155"
+      ],
+      "id": "2130039311844438155",
+      "in_reply_to_user_id": "301094663",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 11,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130038052076621993",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SteveGoldstein1 @skedeschi This, like all the other egregious examples come from legalized segregation (or, further back, slavery), i.e., we're not talking about opinions. Since segregation is long gone, what now counts as the kind of unequivocal racism anyone needs to worry about?"
+    },
+    {
+      "conversation_id": "2130024725443186815",
+      "created_at": "2026-12-07T20:06:10.000Z",
+      "edit_history_tweet_ids": [
+        "2130031131986993519"
+      ],
+      "id": "2130031131986993519",
+      "in_reply_to_user_id": "1327829216583442432",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 202,
+        "like_count": 11,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130024725443186815",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@JewishWarrior13 Since we don't need Vance to tell us that Trump makes the decision the only purpose of this is to disavow in advance any responsibility for \"major operations.\""
+    },
+    {
+      "conversation_id": "2129558599294751085",
+      "created_at": "2026-12-07T20:04:27.000Z",
+      "edit_history_tweet_ids": [
+        "2130030700250227064"
+      ],
+      "id": "2130030700250227064",
+      "in_reply_to_user_id": "301094663",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 11,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130028644298862717",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SteveGoldstein1 @skedeschi I don't think the concept of \"racism\" can be used coherently because it is intrisnically tied to the labeling of political enemies. There might be agreement on some egregious examples but there is no way of sorting out the many areas of real disagreement."
+    },
+    {
+      "conversation_id": "2130000032762085452",
+      "created_at": "2026-12-07T19:07:40.000Z",
+      "edit_history_tweet_ids": [
+        "2130016407731503406"
+      ],
+      "id": "2130016407731503406",
+      "in_reply_to_user_id": "17847906",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 71,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2130000032762085452",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@karol The way to address Carlson without feeling the need to critique, refute or get outraged by his obviously deliberate cartoonishness is by turning the questions toward his associates in Rockbridge and 1789 Capital. What is their interest in a grotesquely weaponized Carlson?"
+    },
+    {
+      "conversation_id": "2129979728350359858",
+      "created_at": "2026-12-07T17:29:48.000Z",
+      "edit_history_tweet_ids": [
+        "2129991782607827015"
+      ],
+      "id": "2129991782607827015",
+      "in_reply_to_user_id": "1560341081576939524",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 54,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129979728350359858",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@DefiyantlyFree No one who insists about how brave and truthful Carlson is ever quotes any of the truthful things he says. Through the pipeline grotesques lies are laundered and translated as poll-tested cliches. There's a similar pattern with Vance, as many are on hand to explain what he means."
+    },
+    {
+      "conversation_id": "2129558599294751085",
+      "created_at": "2026-12-07T17:18:10.000Z",
+      "edit_history_tweet_ids": [
+        "2129988851225551024"
+      ],
+      "id": "2129988851225551024",
+      "in_reply_to_user_id": "301094663",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 16,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129979154401554506",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SteveGoldstein1 @skedeschi Try defining \"racism\" in a way that covers all the things you want to call \"racism\" and only those things--you will find it quite a challenge."
+    },
+    {
+      "conversation_id": "2129558599294751085",
+      "created_at": "2026-12-07T15:59:59.000Z",
+      "edit_history_tweet_ids": [
+        "2129969179277283450"
+      ],
+      "id": "2129969179277283450",
+      "in_reply_to_user_id": "301094663",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 11,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129961103748648975",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SteveGoldstein1 @skedeschi I will just note that you have given examples, not definitions."
+    },
+    {
+      "conversation_id": "2129924474833117563",
+      "created_at": "2026-12-07T15:25:33.000Z",
+      "edit_history_tweet_ids": [
+        "2129960514017255684"
+      ],
+      "id": "2129960514017255684",
+      "in_reply_to_user_id": "1362368612",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 63,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129924474833117563",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@MaxAbrahms Government in exile."
+    },
+    {
+      "conversation_id": "2129943755679543338",
+      "created_at": "2026-12-07T15:24:56.000Z",
+      "edit_history_tweet_ids": [
+        "2129960357422903623"
+      ],
+      "id": "2129960357422903623",
+      "in_reply_to_user_id": "1116152599575769088",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 35,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 1
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129943755679543338",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@realJEXITusa Figure out what is going on with the big players, like Rockbridge and 1789 Capital. Why do they want to save the Islamic Republic and help propagandize for Islam in the US? The influencers are way downstream of them."
+    },
+    {
+      "conversation_id": "2129558599294751085",
+      "created_at": "2026-12-07T15:00:50.000Z",
+      "edit_history_tweet_ids": [
+        "2129954293994365338"
+      ],
+      "id": "2129954293994365338",
+      "in_reply_to_user_id": "301094663",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 17,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129952571900964993",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SteveGoldstein1 @skedeschi Even so, it was important to them to have reasons and, perhaps, they didn't even consider themselves \"racists.\" So, there are some disagreements here which I couldn't judge without knowing the specifics. But my point is that \"racism\" is a pre-weaponized concept which I avoid."
+    },
+    {
+      "conversation_id": "2129558599294751085",
+      "created_at": "2026-12-07T14:39:49.000Z",
+      "edit_history_tweet_ids": [
+        "2129949003920101844"
+      ],
+      "id": "2129949003920101844",
+      "in_reply_to_user_id": "301094663",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 15,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129947899752505778",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SteveGoldstein1 @skedeschi I said \"if,\" because you called them \"good excuses.\" So, what were they? What made them good, and how good were they? If an \"excuse\" is good enough, it becomes hard to distinguish it from a \"justification.\""
+    },
+    {
+      "conversation_id": "2129558599294751085",
+      "created_at": "2026-12-07T14:31:21.000Z",
+      "edit_history_tweet_ids": [
+        "2129946871170728398"
+      ],
+      "id": "2129946871170728398",
+      "in_reply_to_user_id": "301094663",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 21,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129945795415638282",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@SteveGoldstein1 @skedeschi I'm not interested in either condemning or justifying whatever you want to call \"racism\" but if those good excuses were, in fact, beliefs that were justified, that creates a dilemma, doesn't it?"
+    },
+    {
+      "conversation_id": "2129933884062122477",
+      "created_at": "2026-12-07T14:18:34.000Z",
+      "edit_history_tweet_ids": [
+        "2129943655108456852"
+      ],
+      "id": "2129943655108456852",
+      "in_reply_to_user_id": "67328110",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 77,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129933884062122477",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@MichaelRCaputo But it doesn't take much of an effort to \"smear\" JD Vance with Tucker Carlson's ravings, does it? Reagan could easily deny any link to the Liberty Lobby; could Vance do the same with Carlson? Has he given any sign of wanting to?"
+    },
+    {
+      "conversation_id": "2129781995806818521",
+      "created_at": "2026-12-07T14:14:46.000Z",
+      "edit_history_tweet_ids": [
+        "2129942697569882551"
+      ],
+      "id": "2129942697569882551",
+      "in_reply_to_user_id": "45255841",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 44,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129781995806818521",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@AlispeaksX Nothing of what Carlson says bears any relation to reality (could he give an example of Huckabee justifying murdering children?) and that has to be deliberate. You need to enter an unreal world, impervious to reality, with Tucker, so you can be under his \"spell,\" as is the VP."
+    },
+    {
+      "conversation_id": "2129935367524720662",
+      "created_at": "2026-12-07T13:45:38.000Z",
+      "edit_history_tweet_ids": [
+        "2129935367524720662"
+      ],
+      "id": "2129935367524720662",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 220,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "I think it would be better if arguments about tariffs began with the question of why we have trade agreements with other countries and, given that we have such agreements, how should they be approached? Multilateral or bilateral? Should they involve leverage?"
+    },
+    {
+      "conversation_id": "2129933270423052655",
+      "created_at": "2026-12-07T13:37:18.000Z",
+      "edit_history_tweet_ids": [
+        "2129933270423052655"
+      ],
+      "id": "2129933270423052655",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 120,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "The problem for the new Israeli government is that, having formed a government without Netanyahu, they have already achieved their only real goal. So, what now? Maintain a government without Netanyahu for as long as possible?"
+    },
+    {
+      "conversation_id": "2129930378324418685",
+      "created_at": "2026-12-07T13:30:07.000Z",
+      "edit_history_tweet_ids": [
+        "2129931464259313844"
+      ],
+      "id": "2129931464259313844",
+      "in_reply_to_user_id": "118567880",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 50,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129930378324418685",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@davereaboi Yes, but what other approach is available to them?"
+    },
+    {
+      "conversation_id": "2129733194924646498",
+      "created_at": "2026-12-07T00:22:16.000Z",
+      "edit_history_tweet_ids": [
+        "2129733194924646498"
+      ],
+      "id": "2129733194924646498",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 161,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "Why might it be so important for Rockbridge and 1789 Capital that the Islamic Republic survive? And where are the NatConners on this little Qatar junket of some RW media celebrities? Are they silent because they see nothing here that helps them smear Vance's critics?"
+    },
+    {
+      "conversation_id": "2129715327412109313",
+      "created_at": "2026-12-06T23:11:16.000Z",
+      "edit_history_tweet_ids": [
+        "2129715327412109313"
+      ],
+      "id": "2129715327412109313",
+      "public_metrics": {
+        "bookmark_count": 1,
+        "impression_count": 231,
+        "like_count": 4,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "Historically, a lot of nationalism must have been empires inciting rebellious national minorities to weaken opposing empires."
+    },
+    {
+      "conversation_id": "2129691471548981709",
+      "created_at": "2026-12-06T22:35:01.000Z",
+      "edit_history_tweet_ids": [
+        "2129706205064933477"
+      ],
+      "id": "2129706205064933477",
+      "in_reply_to_user_id": "1362368612",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 306,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129691471548981709",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@MaxAbrahms The up side of this might be that they're getting really desperate because they realize the Islamic Republic is in serious danger. This is a rescue operation."
+    },
+    {
+      "conversation_id": "2129692814678122643",
+      "created_at": "2026-12-06T21:41:49.000Z",
+      "edit_history_tweet_ids": [
+        "2129692814678122643"
+      ],
+      "id": "2129692814678122643",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 200,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "Just like when someone MAGA or adjacent acknowledged who Carlson was tells you what you need to know about them, so does the point at which someone there admits that Vance and Carlson are a unit. The longer it takes the more mistrust is appropriate."
+    },
+    {
+      "conversation_id": "2129690510608449728",
+      "created_at": "2026-12-06T21:38:17.000Z",
+      "edit_history_tweet_ids": [
+        "2129691926047641943"
+      ],
+      "id": "2129691926047641943",
+      "in_reply_to_user_id": "36638077",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 84,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129690510608449728",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@gummibear737 Vance himself makes no effort to deny it."
+    },
+    {
+      "conversation_id": "2129676263392760040",
+      "created_at": "2026-12-06T21:29:20.000Z",
+      "edit_history_tweet_ids": [
+        "2129689671416598829"
+      ],
+      "id": "2129689671416598829",
+      "in_reply_to_user_id": "1674077686929448961",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 164,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129676263392760040",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@REVIVALNATIONAL Yes, yes, but the (much) bigger fish are Rockbridge and 1789 Capital and their bots in the media and GOP."
+    },
+    {
+      "conversation_id": "2129668981258903758",
+      "created_at": "2026-12-06T21:24:27.000Z",
+      "edit_history_tweet_ids": [
+        "2129688445995909464"
+      ],
+      "id": "2129688445995909464",
+      "in_reply_to_user_id": "41427221",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 58,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129668981258903758",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@JayTC53 Carlson is a cutout, but of what, exactly?"
+    },
+    {
+      "conversation_id": "2129618916054061491",
+      "created_at": "2026-12-06T21:14:59.000Z",
+      "edit_history_tweet_ids": [
+        "2129686061144223760"
+      ],
+      "id": "2129686061144223760",
+      "in_reply_to_user_id": "1595868404866506754",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 67,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129618916054061491",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@realZOLA1611 Yes, but the larger question is the strategy and goals of Rockbridge and 1789 Capital--they seem to be the ones \"partnering\" with Qatar."
+    },
+    {
+      "conversation_id": "2129679834817216944",
+      "created_at": "2026-12-06T20:50:14.000Z",
+      "edit_history_tweet_ids": [
+        "2129679834817216944"
+      ],
+      "id": "2129679834817216944",
+      "public_metrics": {
+        "bookmark_count": 5,
+        "impression_count": 766,
+        "like_count": 13,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 2
+      },
+      "text": "Show me the country, I'll show you the genocide."
+    },
+    {
+      "conversation_id": "2129679138772733984",
+      "created_at": "2026-12-06T20:47:28.000Z",
+      "edit_history_tweet_ids": [
+        "2129679138772733984"
+      ],
+      "id": "2129679138772733984",
+      "public_metrics": {
+        "bookmark_count": 1,
+        "impression_count": 258,
+        "like_count": 5,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "Tucker Carlson is a much smaller question than what the Rockbridge network and 1789 Capital are doing with him. What, exactly, are these very wealthy and powerful donors doing, and why? What near future America are they betting on?"
+    },
+    {
+      "conversation_id": "2129671786820149437",
+      "created_at": "2026-12-06T20:41:47.000Z",
+      "edit_history_tweet_ids": [
+        "2129677707529146610"
+      ],
+      "id": "2129677707529146610",
+      "in_reply_to_user_id": "179245596",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 105,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129671786820149437",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@DavidLimbaugh He's a white male Ilhan Omar."
+    },
+    {
+      "conversation_id": "2129666940465549389",
+      "created_at": "2026-12-06T20:40:10.000Z",
+      "edit_history_tweet_ids": [
+        "2129677301864362406"
+      ],
+      "id": "2129677301864362406",
+      "in_reply_to_user_id": "21722318",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 148,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129666940465549389",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@willchamberlain Sure, and maybe his good friend and ever loyal protege JD Vance will follow."
+    },
+    {
+      "conversation_id": "2129672738457460741",
+      "created_at": "2026-12-06T20:25:03.000Z",
+      "edit_history_tweet_ids": [
+        "2129673494355194250"
+      ],
+      "id": "2129673494355194250",
+      "in_reply_to_user_id": "36638077",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 92,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129672738457460741",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@gummibear737 Assume he'd be Chief-of-Staff or Press Secretary or something similar in a Vance administration."
+    },
+    {
+      "conversation_id": "2129614552941629512",
+      "created_at": "2026-12-06T20:21:47.000Z",
+      "edit_history_tweet_ids": [
+        "2129672672644599812"
+      ],
+      "id": "2129672672644599812",
+      "in_reply_to_user_id": "2091544343400116224",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 17,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129651685194694987",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@yuckysuckyusa Makes sense. Maybe every people believes it's chosen in some sense. A little ethno-narcissism never hurt anyone."
+    },
+    {
+      "conversation_id": "2129631626502254931",
+      "created_at": "2026-12-06T18:04:47.000Z",
+      "edit_history_tweet_ids": [
+        "2129638197076599054"
+      ],
+      "id": "2129638197076599054",
+      "in_reply_to_user_id": "1593841276201451521",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 46,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129631626502254931",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@sheTHINKSfreely And Carlson = Vance, NatCon and postliberalism."
+    },
+    {
+      "conversation_id": "2129635024806789397",
+      "created_at": "2026-12-06T17:58:51.000Z",
+      "edit_history_tweet_ids": [
+        "2129636704348766362"
+      ],
+      "id": "2129636704348766362",
+      "in_reply_to_user_id": "15221589",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 36,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129635024806789397",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@onthemainline Yes, that’s part of it."
+    },
+    {
+      "conversation_id": "2129614552941629512",
+      "created_at": "2026-12-06T17:30:36.000Z",
+      "edit_history_tweet_ids": [
+        "2129629593460162624"
+      ],
+      "id": "2129629593460162624",
+      "in_reply_to_user_id": "402883123",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 68,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129626886896795740",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@truepeers Well, this doesn’t imply any objection to keeping in shape."
+    },
+    {
+      "conversation_id": "2129614552941629512",
+      "created_at": "2026-12-06T16:30:50.000Z",
+      "edit_history_tweet_ids": [
+        "2129614552941629512"
+      ],
+      "id": "2129614552941629512",
+      "public_metrics": {
+        "bookmark_count": 7,
+        "impression_count": 858,
+        "like_count": 15,
+        "quote_count": 1,
+        "reply_count": 3,
+        "retweet_count": 0
+      },
+      "text": "I do think Judaic anti-Hellenism derives from a resentment of the Hellenistic valorization of beauty, physical strength, athleticism, even heroism. There is an intuition here that such valorization leads to spiraling mimetic rivalry and crisis, making it all \"vain.\""
+    },
+    {
+      "conversation_id": "2129604414222569932",
+      "created_at": "2026-12-06T15:50:33.000Z",
+      "edit_history_tweet_ids": [
+        "2129604414222569932"
+      ],
+      "id": "2129604414222569932",
+      "public_metrics": {
+        "bookmark_count": 5,
+        "impression_count": 850,
+        "like_count": 8,
+        "quote_count": 1,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "The ancient Greeks believed nothing lasts but great deeds can be commemorated and so became “classical”; ancient Israel claimed to be eternal and Jews still exist, albeit unclassically. There is basic dispute here."
+    },
+    {
+      "conversation_id": "2129584884918239612",
+      "created_at": "2026-12-06T15:27:48.000Z",
+      "edit_history_tweet_ids": [
+        "2129598691812196630"
+      ],
+      "id": "2129598691812196630",
+      "in_reply_to_user_id": "1327829216583442432",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 42,
+        "like_count": 3,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129584884918239612",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@JewishWarrior13 Carlson = Vance"
+    },
+    {
+      "conversation_id": "2129558599294751085",
+      "created_at": "2026-12-06T14:44:13.000Z",
+      "edit_history_tweet_ids": [
+        "2129587723438883071"
+      ],
+      "id": "2129587723438883071",
+      "in_reply_to_user_id": "1240595589064282115",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 58,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129585127298613483",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@skedeschi If one is more interested in politics than morality one makes finer distinctions."
+    },
+    {
+      "conversation_id": "2129584537122336827",
+      "created_at": "2026-12-06T14:31:34.000Z",
+      "edit_history_tweet_ids": [
+        "2129584537122336827"
+      ],
+      "id": "2129584537122336827",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 217,
+        "like_count": 4,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "Anyone associated with Tucker Carlson is trying to dismantle American institutions and the only reason for doing that is you think you have a better chance of gaining power over the pieces than by working through a more intact system."
+    },
+    {
+      "conversation_id": "2129558599294751085",
+      "created_at": "2026-12-06T14:29:49.000Z",
+      "edit_history_tweet_ids": [
+        "2129584096791708011"
+      ],
+      "id": "2129584096791708011",
+      "in_reply_to_user_id": "1240595589064282115",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 69,
+        "like_count": 0,
+        "quote_count": 0,
+        "reply_count": 2,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129582293396128097",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@skedeschi I wouldn’t compare antisemitism to “anti-black racism” because antisemites see themselves as combatting a powerful group of elites, which is not the way anyone sees blacks. Antisemitism is a kind of delusional vendetta."
+    },
+    {
+      "conversation_id": "2129411146440737211",
+      "created_at": "2026-12-06T14:06:11.000Z",
+      "edit_history_tweet_ids": [
+        "2129578150745325785"
+      ],
+      "id": "2129578150745325785",
+      "in_reply_to_user_id": "1518847713689088000",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 101,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 1
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129411146440737211",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@TheMilkBarTV It cannot be said enough times that Carlson is only important because he exercises irresistible influence on Vance and remains central to power networks (Rockbridge, 1789 Capital) trying to take over the American right. He is an index to whatever they are doing and attempting."
+    },
+    {
+      "conversation_id": "2129573966322803144",
+      "created_at": "2026-12-06T14:02:14.000Z",
+      "edit_history_tweet_ids": [
+        "2129577157366042924"
+      ],
+      "id": "2129577157366042924",
+      "in_reply_to_user_id": "1305857593433305095",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 35,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129575813674828007",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@RogueScholarPr Exposure and subtle (i.e., legally defensible) harassment of family, friends, and associates of the criminals might be part of such a process. A lot of room for innovation here."
+    },
+    {
+      "conversation_id": "2129573966322803144",
+      "created_at": "2026-12-06T13:56:54.000Z",
+      "edit_history_tweet_ids": [
+        "2129575813674828007"
+      ],
+      "id": "2129575813674828007",
+      "in_reply_to_user_id": "1264199016088317953",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 37,
+        "like_count": 2,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129575039188312151",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@RogueScholarPr Better means must be designed than just roughing up (or worse) the criminals in turn, because the Corleones won't be able to maintain impunity themselves. More legally fortified approaches will be necessary."
+    },
+    {
+      "conversation_id": "2129574206136594690",
+      "created_at": "2026-12-06T13:50:30.000Z",
+      "edit_history_tweet_ids": [
+        "2129574206136594690"
+      ],
+      "id": "2129574206136594690",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 218,
+        "like_count": 4,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0
+      },
+      "text": "Violent crime would only be slightly more difficult to deal with decisively and successfully than the border turned out to be."
+    },
+    {
+      "conversation_id": "2129573966322803144",
+      "created_at": "2026-12-06T13:49:33.000Z",
+      "edit_history_tweet_ids": [
+        "2129573966322803144"
+      ],
+      "id": "2129573966322803144",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 501,
+        "like_count": 10,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 1
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129303512559632753",
+          "type": "quoted"
+        }
+      ],
+      "text": "There will be vigilante companies, paid through crowdsourcing, that find innovative, legal means of tracking, marking and penalizing criminals left undealt with by the justice system; in the end it may be a new justice system.\nhttps://t.co/pzJe6cFnTU"
+    },
+    {
+      "conversation_id": "2129558599294751085",
+      "created_at": "2026-12-06T13:44:32.000Z",
+      "edit_history_tweet_ids": [
+        "2129572702520217690"
+      ],
+      "id": "2129572702520217690",
+      "in_reply_to_user_id": "1240595589064282115",
+      "public_metrics": {
+        "bookmark_count": 0,
+        "impression_count": 198,
+        "like_count": 1,
+        "quote_count": 0,
+        "reply_count": 1,
+        "retweet_count": 0
+      },
+      "referenced_tweets": [
+        {
+          "id": "2129558599294751085",
+          "type": "replied_to"
+        }
+      ],
+      "text": "@skedeschi Over the top denials of antisemitism are in many cases a kind of revenge for what were perceived as over the top accusations of antisemitism. Whether the denials retroactively justify many of the accusations is for each to decide."
+    },
     {
       "conversation_id": "2129297234759934210",
       "created_at": "2026-12-05T19:29:55.000Z",
