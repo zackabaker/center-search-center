@@ -120,6 +120,51 @@ export default function ConvertTracker() {
     }
   }, [pathname]);
 
+  // Active time on every page that is not a text (texts are timed by the
+  // "depth" effect below): the same visible-and-doing-something clock, sent to
+  // the visit's trail as "time:<seconds>:<percent scrolled>" on leaving.
+  useEffect(() => {
+    if (pathname.startsWith('/post/') || pathname.startsWith('/analytics')) return;
+    const path = pathname;
+    const IDLE_CAP = 60_000;
+    let total = 0;
+    let unsent = 0;
+    let maxRatio = 0;
+    let last = document.visibilityState === 'visible' ? Date.now() : 0;
+    const tick = () => {
+      if (!last) return;
+      const now = Date.now();
+      const add = Math.min(now - last, IDLE_CAP);
+      total += add; unsent += add; last = now;
+    };
+    const measure = () => {
+      tick();
+      const h = document.documentElement.scrollHeight;
+      if (h > 0) maxRatio = Math.max(maxRatio, Math.min(1, (window.scrollY + window.innerHeight) / h));
+    };
+    const report = () => {
+      tick();
+      if (total < 5000 || unsent < 1000) return;
+      unsent = 0;
+      sendTrailEvent(`time:${Math.min(21600, Math.round(total / 1000))}:${Math.round(maxRatio * 4) * 25}`, path);
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') { report(); last = 0; } else { last = Date.now(); }
+    };
+    const ACTIVITY = ['pointermove', 'pointerdown', 'keydown', 'touchstart'] as const;
+    window.addEventListener('scroll', measure, { passive: true });
+    for (const name of ACTIVITY) window.addEventListener(name, tick, { passive: true });
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('pagehide', report);
+    return () => {
+      report();
+      window.removeEventListener('scroll', measure);
+      for (const name of ACTIVITY) window.removeEventListener(name, tick);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('pagehide', report);
+    };
+  }, [pathname]);
+
   // "depth" — how far down a text the reader got and how long they were
   // actively on it, reported when they leave (tab hidden, navigation,
   // unload). The last reported cell is kept per text in sessionStorage, so a

@@ -1,21 +1,25 @@
 import Link from 'next/link';
 import { topEngaged } from '@/lib/user-store';
+import { loadFreshSearches } from '../fresh';
 import { loadConsole } from '../load';
 import { Unavailable } from '../ui';
 import { growth, paths } from './paths';
 import { dayLabel, pageReport } from './report';
+import Pulse from './Pulse';
 import ReaderDesk from './ReaderDesk';
 import css from './desk.module.css';
 
 export const dynamic = 'force-dynamic';
 
 export default async function Dashboard() {
-  const [data, accounts] = await Promise.all([loadConsole(), topEngaged(8).catch(() => null)]);
+  const [data, accounts, fresh] = await Promise.all([loadConsole(), topEngaged(8).catch(() => null), loadFreshSearches(400)]);
   if (!data?.days.length) return <Unavailable />;
   const recent = paths(data.allSessions, data.generatedAt, data.askAnswers);
   const from = Math.max(data.trailStart, data.generatedAt - 30 * 86400000);
   const top = pageReport(data.activityDays, 7).mostRead.slice(0, 6);
   return (
+    <>
+    <Pulse data={data} fresh={fresh} />
     <div className={css.desk}>
       <ReaderDesk
         rows={recent}
@@ -51,5 +55,6 @@ export default async function Dashboard() {
         </section>
       </ReaderDesk>
     </div>
+    </>
   );
 }
