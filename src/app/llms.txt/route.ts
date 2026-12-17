@@ -27,6 +27,7 @@ than treating a role label or a search snippet as the author's words.
 
 ## Machine access (start here)
 
+- MCP server: https://center.study/mcp (Model Context Protocol, Streamable HTTP, no key). Add it as a custom connector in Claude, ChatGPT, Cursor or any MCP client. Tools: search_archive, find_phrase, read_text, verify_quote, list_texts. This is the easiest way to work on the archive with a model.
 - [Corpus index (JSON)](https://center.study/api/corpus): every text with metadata and per-format URLs. Filter with ?source=gablog,substack,book,pdf,reddit,twitter,chronicle,ap
 - Single text: https://center.study/api/corpus/SLUG (JSON), ?format=md (Markdown with front matter), ?format=txt (plain text)
 - [OpenAPI spec](https://center.study/openapi.json) · [Developer guide](https://center.study/developers): open CORS, no keys

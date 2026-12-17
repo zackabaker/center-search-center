@@ -22,6 +22,22 @@ export default function DevelopersPage() {
         orientation for LLMs at <a href="/llms.txt" className="text-blue-600 dark:text-blue-400 hover:underline">/llms.txt</a>.
       </p>
 
+      <h2 className={H}>MCP server</h2>
+      <p className="text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl mb-3">
+        The simplest way to work on the archive with a model. Add this address to any MCP client (Claude, ChatGPT, Cursor and others) as a custom connector. No key, no sign-in.
+      </p>
+      <pre className={CODE}>{`https://center.study/mcp
+
+# Claude Code
+claude mcp add --transport http center-study https://center.study/mcp
+
+# tools
+search_archive   passages by meaning and wording, with links to the paragraph
+find_phrase      every text containing an exact phrase, with counts
+read_text        a text in full, in numbered paragraphs
+verify_quote     is this quotation verbatim, and where is it from
+list_texts       titles by source, year or words in the title`}</pre>
+
       <h2 className={H}>Corpus</h2>
       <pre className={CODE}>{`# list all texts (slug, title, source, date, words)
 curl https://center.study/api/corpus

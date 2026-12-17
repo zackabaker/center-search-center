@@ -95,7 +95,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
       if (endpoint && (!ownPage || endpoint === 'download')) {
         const slug = endpoint === 'text' ? decodeURIComponent(p.split('/')[3] ?? '').slice(0, 120) : null;
         event.waitUntil(countMachine(endpoint, client, slug, ip));
-      } else if (!endpoint && scripted && !/\.[a-z0-9]{2,5}$/i.test(p)) {
+      } else if (!endpoint && scripted && p !== '/mcp' && !/\.[a-z0-9]{2,5}$/i.test(p)) {
         const slug = p.startsWith('/post/') ? decodeURIComponent(p.slice(6)).slice(0, 120) : null;
         event.waitUntil(countMachine('pages', client, slug, ip));
       }
@@ -108,7 +108,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
       if (probe === 'count') event.waitUntil(countCrawler('probe', p.slice(0, 200)));
       return NextResponse.json({ aiAgent: family });
     }
-    const isPage = !/\.[a-z0-9]{2,5}$/i.test(p) || p.endsWith('.txt') || p.endsWith('.xml');
+    const isPage = p !== '/mcp' && (!/\.[a-z0-9]{2,5}$/i.test(p) || p.endsWith('.txt') || p.endsWith('.xml')); // /mcp calls have their own log
     if (isPage) event.waitUntil(countCrawler(family, p.slice(0, 200)));
   }
 

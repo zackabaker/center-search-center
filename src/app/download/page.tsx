@@ -195,6 +195,7 @@ export default function DownloadPage() {
 
         <div className="space-y-3 text-sm">
           {[
+            { code: 'https://center.study/mcp', desc: 'MCP server. Add this address as a custom connector in Claude, ChatGPT, Cursor or any MCP client and your model can search the archive, find exact phrases, read texts and verify quotations. No key.' },
             { code: 'GET /api/corpus', desc: 'JSON index of every text — slugs, metadata, per-format URLs. Filter with ?source=gablog,substack' },
             { code: 'GET /api/corpus/{slug}', desc: 'One text as JSON. Add ?format=md for Markdown with front matter, ?format=txt for plain text' },
             { code: 'GET /api/download?format=json', desc: 'The entire archive in one file (also format=txt, ?sources= to filter)' },

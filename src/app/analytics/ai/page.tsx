@@ -5,6 +5,7 @@ import { loadConsole } from '../load';
 import TrendChart from '../TrendChart';
 import { RoomHead, Unavailable, dayLabel, duration, sub, thead, timeET } from '../ui';
 import { QUESTIONS, readCitations } from '@/lib/ai-citations';
+import { getKV } from '@/lib/kv';
 
 // /analytics/ai — how the AI systems see the site, in the three places it
 // can be measured: whether assistants cite it when asked (the mission's own
@@ -12,6 +13,49 @@ import { QUESTIONS, readCitations } from '@/lib/ai-citations';
 // agents fetch.
 
 export const dynamic = 'force-dynamic';
+
+const TOOL_NAME: Record<string, string> = {
+  search_archive: 'searched', find_phrase: 'looked for the phrase', read_text: 'read', verify_quote: 'checked the quote', list_texts: 'listed texts',
+};
+type McpCall = { t: number; tool: string; q: string; client: string; err?: boolean };
+
+// Calls to the MCP server (src/app/mcp/route.ts): 30 days of counts, the
+// distinct-sender estimates and the latest calls with what was asked.
+async function loadMcp(): Promise<{ d1: number; d7: number; d30: number; who7: number; who30: number; clients: [string, number][]; tools: [string, number][]; recent: McpCall[] }> {
+  const out = { d1: 0, d7: 0, d30: 0, who7: 0, who30: 0, clients: [] as [string, number][], tools: [] as [string, number][], recent: [] as McpCall[] };
+  const kv = getKV();
+  if (!kv) return out;
+  try {
+    const days = Array.from({ length: 30 }, (_, i) => new Date(Date.now() - i * 86400000).toISOString().slice(0, 10));
+    const pipe = kv.pipeline();
+    for (const d of days) pipe.hgetall(`mcp:day:${d}`);
+    pipe.pfcount(...(days.slice(0, 7).map((d) => `mcp:who:${d}`) as [string, ...string[]]));
+    pipe.pfcount(...(days.map((d) => `mcp:who:${d}`) as [string, ...string[]]));
+    pipe.lrange('mcp:log', 0, 59);
+    const r = await pipe.exec();
+    const clients = new Map<string, number>();
+    const tools = new Map<string, number>();
+    days.forEach((_, i) => {
+      for (const [field, raw] of Object.entries((r[i] as Record<string, unknown> | null) ?? {})) {
+        const [tool, client] = field.split('|');
+        const n = Number(raw) || 0;
+        out.d30 += n; if (i < 7) out.d7 += n; if (i === 0) out.d1 += n;
+        clients.set(client, (clients.get(client) ?? 0) + n);
+        tools.set(tool, (tools.get(tool) ?? 0) + n);
+      }
+    });
+    out.who7 = Number(r[30]) || 0;
+    out.who30 = Number(r[31]) || 0;
+    out.clients = [...clients].sort((a, b) => b[1] - a[1]);
+    out.tools = [...tools].sort((a, b) => b[1] - a[1]);
+    out.recent = ((r[32] as unknown[]) ?? []).flatMap((x) => {
+      try { return [(typeof x === 'string' ? JSON.parse(x) : x) as McpCall]; } catch { return []; }
+    });
+  } catch {
+    /* optional */
+  }
+  return out;
+}
 
 const ENDPOINT_NAME: Record<string, string> = {
   download: 'whole-archive download', index: 'corpus index', text: 'single texts', semantic: 'semantic search',
@@ -24,7 +68,7 @@ const ENDPOINTS: [string, string][] = [
 export default async function AiPage() {
   const data = await loadConsole();
   if (!data) return <Unavailable />;
-  const [report,manual] = await Promise.all([readCitations(),reviews()]);
+  const [report,manual,mcp] = await Promise.all([readCitations(),reviews(),loadMcp()]);
   const good = report.checks.filter((c) => !c.error);
   const cited = good.filter((c) => c.cited).length;
   const viaAi = data.allSessions
@@ -200,6 +244,37 @@ export default async function AiPage() {
             </tbody>
           </table>
         </div>
+      )}
+
+      <h2 id="mcp" className={sub}>Asked through the MCP server</h2>
+      <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+        People who added center.study/mcp to Claude, ChatGPT, Cursor or another client. Each line is one thing their model asked the archive for. Anonymous; your own calls are left out when the request carries your key.
+      </p>
+      {mcp.d30 === 0 ? (
+        <p className="mt-3 text-sm text-gray-400">Opened Dec 17. Calls appear here as they happen.</p>
+      ) : (
+        <>
+          <p className="mt-3 flex flex-wrap items-baseline gap-x-6 gap-y-1 text-sm text-gray-600 dark:text-gray-300">
+            <span><span className="text-xl font-semibold tabular-nums text-gray-900 dark:text-gray-100">{mcp.d1}</span>{' calls today'}</span>
+            <span><span className="text-xl font-semibold tabular-nums text-gray-900 dark:text-gray-100">{mcp.d7}</span>{' in 7 days'}</span>
+            <span><span className="text-xl font-semibold tabular-nums text-gray-900 dark:text-gray-100">{mcp.d30}</span>{' in 30 days'}</span>
+            <span><span className="text-xl font-semibold tabular-nums text-gray-900 dark:text-gray-100">{mcp.who30}</span>{' senders in 30 days ('}{mcp.who7}{' this week)'}</span>
+          </p>
+          <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
+            <span className="text-xs uppercase tracking-wide text-gray-400">Clients</span>{' '}{mcp.clients.map(([c, n]) => `${c} (${n})`).join(' · ')}
+            <span className="ml-4 text-xs uppercase tracking-wide text-gray-400">Tools</span>{' '}{mcp.tools.map(([t, n]) => `${t} (${n})`).join(' · ')}
+          </p>
+          <ol className="mt-3 text-sm">
+            {mcp.recent.map((c, i) => (
+              <li key={i} className="flex flex-wrap items-baseline gap-x-2 border-b border-gray-100 py-1.5 dark:border-gray-900">
+                <span className="w-28 shrink-0 text-xs tabular-nums text-gray-500">{timeET.format(c.t)}</span>
+                <span className="text-xs text-gray-500 dark:text-gray-400">{TOOL_NAME[c.tool] ?? c.tool}</span>
+                <span className="min-w-0 break-words text-gray-900 dark:text-gray-100">{c.q}</span>
+                <span className="text-xs text-gray-400">{c.client}{c.err ? ' · failed' : ''}</span>
+              </li>
+            ))}
+          </ol>
+        </>
       )}
 
       <h2 id="pipelines" className={sub}>Scripts and pipelines</h2>
