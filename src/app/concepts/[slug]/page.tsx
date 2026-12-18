@@ -1,238 +1,123 @@
-import { conceptParams } from '@/data/guide/concept-directory';
-import TermPage, { RelatedTerms, termMetadata } from '../TermPage';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { CONCEPTS, getConceptBySlug } from '@/data/guide/concepts';
-import { atlasPassages } from '@/lib/concept-atlas';
-import GLOSSARY from '@/data/guide/concept-glossary.json';
+import { notFound, permanentRedirect } from 'next/navigation';
+import { cache } from 'react';
+import { conceptParams } from '@/data/guide/concept-directory';
+import { conceptNotes } from '@/data/guide/concept-notes';
+import { GLOSSARY } from '@/data/guide/glossary';
+import { getConceptArticle } from '@/lib/concept-article';
+import { conceptSlugForTitle } from '@/lib/query-shape';
+import { PassageProvider, PinnedButton } from '@/components/PassageReader';
 import ConceptExplanation from '@/components/ConceptExplanation';
 import GoBack from '@/components/GoBack';
-import { parsePostDate, postTime } from '@/lib/dates';
-import type { Metadata } from 'next';
-
-function atlasYear(date: string | null): string {
-  const d = parsePostDate(date);
-  return d ? String(d.getFullYear()) : '—';
-}
-
-// Meta descriptions must not clip mid-word.
-function clipDescription(text: string, max = 160): string {
-  if (text.length <= max) return text;
-  return text.slice(0, max).replace(/\s+\S*$/, '') + '…';
-}
+import ConceptPassage from '../ConceptPassage';
+import MoreSources from '../MoreSources';
+import { ShareTerm } from '@/components/ConceptDirectory';
 
 export function generateStaticParams() {
   return conceptParams();
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+type Props = { params: Promise<{ slug: string }> };
+const load = cache((slug: string) => {
+  const article = getConceptArticle(slug);
+  if (article) return article;
+  const alias = GLOSSARY.find(e => e.slug === slug)?.concept;
+  if (alias) permanentRedirect('/concepts/' + alias);
+  notFound();
+});
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const concept = getConceptBySlug(slug);
-  if (!concept) return termMetadata({ params });
-  // Description is the verbatim defining quote only — never AI-written text.
-  const dq = (GLOSSARY as Record<string, { definitionQuote?: string }>)[slug]?.definitionQuote;
+  const { term, definition } = load(slug);
+  const quote = definition.text.replace(/\s+/g, ' ');
   return {
-    // Titled the way the question is asked ("what does X mean in generative
-    // anthropology?"), so search engines and AI assistants match it to the page.
-    title: `${concept.title}: meaning in Generative Anthropology`,
-    ...(dq ? { description: clipDescription(dq) } : {}),
-    alternates: { canonical: `https://center.study/concepts/${slug}` },
+    title: term + ' in Center Study',
+    description: quote.length <= 160 ? quote : quote.slice(0, 160).replace(/\s+\S*$/, '') + '…',
+    alternates: { canonical: 'https://center.study/concepts/' + slug },
   };
 }
 
-export default async function ConceptPage({ params }: { params: Promise<{ slug: string }> }) {
+const label = 'text-[13px] font-medium uppercase tracking-[0.115em] text-[var(--ink-2)]';
+const section = 'border-t border-[var(--hairline)] pt-5 mt-8';
+const body = 'mt-2.5 font-serif text-[1.16rem] leading-[1.55] sm:text-xl';
+
+export default async function ConceptPage({ params }: Props) {
   const { slug } = await params;
-  const concept = getConceptBySlug(slug);
-  if (!concept) return <TermPage params={params} />;
+  const article = load(slug);
+  const { term, definition, related, essential } = article;
+  const notes = conceptNotes[slug];
+  const url = 'https://center.study/concepts/' + slug;
 
-  // Verbatim glossary data — defining quote + passages + key texts, all from the archive.
-  type GlossaryEntry = {
-    definitionQuote: string; definitionSource: string; definitionSlug: string; definitionAuthor: string;
-    passages: { text: string; source: string; sourceSlug: string }[];
-    posts: { slug: string; title: string; note?: string }[];
-  };
-  const g = (GLOSSARY as Record<string, GlossaryEntry>)[slug];
-  const passages = g?.passages?.length ? g.passages : concept.passages;
-  const keyTexts = g?.posts?.length ? g.posts : concept.posts;
-
-  // Chronicle dates ("July 6th, 1995") defeated the atlas build's sort — order
-  // chronologically here with the robust parser so the timeline reads correctly.
-  const atlas = [...atlasPassages(slug)].sort((a, b) => {
-    const ta = postTime(a.date);
-    const tb = postTime(b.date);
-    if (ta !== null && tb !== null) return ta - tb;
-    if (ta !== null) return -1;
-    if (tb !== null) return 1;
-    return 0;
-  });
-
-  const relatedConcepts = concept.relations
-    .map((s) => CONCEPTS.find((c) => c.slug === s))
-    .filter(Boolean);
-
-  // Machine-readable controlled vocabulary: each concept is a DefinedTerm keyed
-  // to its verbatim sourced definition (never AI text), plus a breadcrumb trail.
-  const definitionText = g?.definitionQuote || '';
-  const definedTermJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'DefinedTerm',
-    '@id': `https://center.study/concepts/${slug}#term`,
-    name: concept.title,
-    ...(definitionText ? { description: definitionText } : {}),
-    url: `https://center.study/concepts/${slug}`,
-    inDefinedTermSet: 'https://center.study/concepts',
-    ...(g?.definitionSlug
-      ? { subjectOf: { '@type': 'CreativeWork', name: g.definitionSource, url: `https://center.study/post/${g.definitionSlug}` } }
-      : {}),
-  };
-  const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://center.study' },
-      { '@type': 'ListItem', position: 2, name: 'Concepts', item: 'https://center.study/concepts' },
-      { '@type': 'ListItem', position: 3, name: concept.title, item: `https://center.study/concepts/${slug}` },
-    ],
-  };
+  // Citations, share cards and metadata draw from primary materials only.
+  const schema = [
+    {
+      '@context': 'https://schema.org', '@type': 'DefinedTerm', '@id': url + '#term',
+      name: term, description: definition.text, url, inDefinedTermSet: 'https://center.study/concepts',
+      subjectOf: { '@type': 'CreativeWork', name: definition.title, url: 'https://center.study' + definition.url },
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [['Home', 'https://center.study'], ['Concepts', 'https://center.study/concepts'], [term, url]]
+        .map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+    },
+  ];
 
   return (
-    <main className="max-w-3xl w-full mx-auto px-4 py-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(definedTermJsonLd).replace(/</g, '\\u003c') }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }} />
-      {/* Header */}
-      <div className="mb-8">
-        <GoBack fallback="/concepts" label="← Back" />
-        <p className="text-xs font-mono text-gray-400 dark:text-gray-500 uppercase tracking-widest mt-4 mb-1">
-          Concept
-        </p>
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold leading-tight text-gray-900 dark:text-white">
-          {concept.title}
-        </h1>
-
-        <ConceptExplanation term={concept.title} slug={slug} />
-      </div>
-
-      {/* Definition — a verbatim defining quote from the archive (never an AI summary) */}
-      {g?.definitionQuote && (
-        <section className="mb-10">
-          <blockquote className="border-l-2 border-amber-600 dark:border-amber-500 pl-5" style={{ fontFamily: 'var(--prose-font-family)' }}>
-            <p className="text-gray-900 dark:text-gray-100 text-lg sm:text-xl leading-relaxed">
-              &ldquo;{g.definitionQuote}&rdquo;
-            </p>
-            <footer className="mt-2.5 text-sm">
-              <Link href={`/post/${g.definitionSlug}`} className="text-blue-600 dark:text-blue-400 hover:underline font-medium">
-                {g.definitionSource}
-              </Link>
-              <span className="text-gray-400 dark:text-gray-500"> · {g.definitionAuthor}</span>
-            </footer>
-          </blockquote>
-        </section>
-      )}
-
-      {/* Passages — primary content, verbatim from the archive (verified) */}
-      {passages.length > 0 && (
-        <section className="mb-10">
-          <h2 className="text-xs font-mono text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-5">
-            From the Archive
-          </h2>
-          <div className="space-y-6">
-            {passages.map((p, i) => (
-              <blockquote key={i} className="border-l-2 border-gray-300 dark:border-gray-600 pl-5 py-0.5">
-                <p className="text-gray-800 dark:text-gray-200 leading-relaxed mb-3 text-[15px]">
-                  &ldquo;{p.text}&rdquo;
-                </p>
-                <footer className="flex items-center gap-1.5 text-xs text-gray-400 dark:text-gray-500">
-                  <Link
-                    href={`/post/${p.sourceSlug}`}
-                    className="text-blue-600 dark:text-blue-400 hover:underline font-medium"
-                  >
-                    {p.source}
-                  </Link>
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                </footer>
-              </blockquote>
-            ))}
+    <main className="mx-auto w-full max-w-[45rem] px-5 pb-16 pt-3 sm:pt-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
+      <PassageProvider>
+        <nav aria-label="Concept navigation" className="flex items-center gap-4 text-sm text-[var(--ink-2)]">
+          <GoBack fallback="/concepts" className="min-h-11 hover:underline" />
+          <Link className="mr-auto inline-flex min-h-11 items-center hover:underline" href="/concepts">All concepts</Link>
+          <PinnedButton />
+          <ShareTerm slug={slug} term={term} />
+        </nav>
+        <header className="mt-6 sm:mt-10">
+          <div className={'flex items-center gap-2 ' + label}>
+            <span aria-hidden className="size-2 rounded-full bg-[var(--center)]" />
+            Concept · AI-assisted study note
           </div>
+          <h1 className="mt-2 font-serif text-[2.6rem] font-medium leading-[1.06] tracking-tight [overflow-wrap:anywhere] sm:text-[3.5rem]">{term}</h1>
+          <p className="mt-4 font-serif text-[1.32rem] leading-[1.42] text-[var(--foreground)] sm:text-2xl">{notes.intro}</p>
+          <ConceptExplanation term={term} slug={conceptSlugForTitle(term)} />
+        </header>
+        <section className={section}>
+          <h2 className={label}>An example</h2>
+          <p className={body}>{notes.example}</p>
+          <h2 className={'mt-6 ' + label}>Why it matters</h2>
+          <p className={body}>{notes.stakes}</p>
         </section>
-      )}
-
-      {/* Across the corpus — semantically-matched passages, ordered by date,
-          showing how the concept develops over time. */}
-      {atlas.length > 1 && (
-        <section className="mb-10">
-          <h2 className="text-xs font-mono text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1">
-            Across the Corpus
-          </h2>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">
-            How this idea is developed elsewhere in the archive, earliest to latest.
-          </p>
-          <div className="relative border-l border-gray-200 dark:border-gray-700 ml-2 space-y-6">
-            {atlas.map((p, i) => (
-              <div key={i} className="relative pl-6">
-                <span className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-gray-300 dark:bg-gray-600" />
-                <div className="flex items-baseline gap-2 mb-1">
-                  <span className="text-xs font-mono text-gray-400 dark:text-gray-500 tabular-nums">{atlasYear(p.date)}</span>
-                  <Link href={`/post/${p.slug}`} className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline min-w-0 break-words sm:truncate">
-                    {p.title}
-                  </Link>
-                </div>
-                <p className="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed">
-                  &ldquo;{p.text.length > 360 ? p.text.slice(0, 360).replace(/\s+\S*$/, '') + '…' : p.text}&rdquo;
-                </p>
-              </div>
+        <section className={section}>
+          <h2 className={label}>In the original text</h2>
+          <ConceptPassage passage={definition} />
+        </section>
+        <section className={section}>
+          <h2 className={label}>Essential reading</h2>
+          <ol className="divide-y divide-[var(--hairline)]">
+            {essential.map(({ slug: id, title, url, cue }, i) => (
+              <li key={id}>
+                <Link href={url} prefetch={false} className="group flex gap-4 py-4">
+                  <span aria-hidden className="pt-1 text-sm tabular-nums text-[var(--ink-2)]">0{i + 1}</span>
+                  <span className="min-w-0">
+                    <span className="block font-serif text-xl font-medium leading-tight text-[var(--accent)] group-hover:underline sm:text-2xl">{title} →</span>
+                    <span className="mt-1 block text-[15px] leading-relaxed text-[var(--ink-2)]">{cue}</span>
+                  </span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ol>
+          <MoreSources article={article} />
         </section>
-      )}
-
-      {/* Archive posts */}
-      {keyTexts.length > 0 && (
-        <section className="mb-10">
-          <h2 className="text-xs font-mono text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-4">Key Texts</h2>
-          <div className="space-y-3">
-            {keyTexts.map((post) => (
-              <div key={post.slug} className="flex gap-3">
-                <div className="w-1.5 h-1.5 rounded-full bg-gray-300 dark:bg-gray-600 flex-shrink-0 mt-2" />
-                <div>
-                  <Link
-                    href={`/post/${post.slug}`}
-                    className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline"
-                  >
-                    {post.title}
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
+        <section className={section}>
+          <h2 className={label}>Related concepts</h2>
+          <ul className="mt-2 flex flex-wrap gap-x-6">
+            {related.map(x => <li key={x.slug}>
+              <Link href={'/concepts/' + x.slug} prefetch={false} className="inline-flex min-h-11 items-center py-1 font-serif text-lg text-[var(--accent)] hover:underline">{x.term} →</Link>
+            </li>)}
+          </ul>
         </section>
-      )}
-
-      <RelatedTerms slug={slug} quote={g?.definitionQuote} />
-
-      {/* Related concepts */}
-      {relatedConcepts.length > 0 && (
-        <section className="mb-10">
-          <h2 className="text-xs font-mono text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-4">Related Concepts</h2>
-          <div className="flex flex-wrap gap-2">
-            {relatedConcepts.map((c) => (
-              <Link
-                key={c!.slug}
-                href={`/concepts/${c!.slug}`}
-                className="px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full text-sm text-gray-700 dark:text-gray-300 hover:border-gray-400 dark:hover:border-gray-500 hover:text-gray-900 dark:hover:text-white transition-all"
-              >
-                {c!.title}
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Bottom nav */}
-      <div className="border-t border-gray-200 dark:border-gray-800 pt-6 flex items-center justify-between text-sm">
-        <GoBack fallback="/concepts" label="← Back" />
-        <Link href="/concepts" className="text-gray-500 dark:text-gray-400 hover:text-blue-500 transition-colors">All concepts →</Link>
-      </div>
+      </PassageProvider>
     </main>
   );
 }

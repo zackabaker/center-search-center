@@ -5,10 +5,10 @@ import Link from 'next/link';
 import type { directory } from '@/data/guide/concept-directory';
 import { conceptSlugForTitle, explainAction } from '@/lib/query-shape';
 
-function ShareTerm({ slug, term }: { slug: string; term: string }) {
+export function ShareTerm({ slug, term }: { slug: string; term: string }) {
   const [copied, setCopied] = useState(false);
-  const url = `https://center.study/concepts/${slug}`;
   const share = async () => {
+    const url = new URL('/concepts/' + slug, window.location.origin).href;
     try {
       if (navigator.share) {
         await navigator.share({ title: `${term} — Center Study`, url });
@@ -25,11 +25,11 @@ function ShareTerm({ slug, term }: { slug: string; term: string }) {
     <button
       onClick={share}
       title={`Share “${term}”`}
-      aria-label={`Share the term ${term}`}
+      aria-label={copied ? 'Link copied' : `Share ${term}`}
       className="grid size-11 shrink-0 place-items-center text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
     >
       {copied ? (
-        <span className="text-[11px] text-green-600 dark:text-green-400">copied</span>
+        <span className="text-[13px] text-[var(--accent)]">copied</span>
       ) : (
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
           <path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
@@ -41,17 +41,18 @@ function ShareTerm({ slug, term }: { slug: string; term: string }) {
 
 const normalize = (s: string) => s.toLowerCase().replace(/[-–—]/g, ' ').trim().replace(/\s+/g, ' ');
 
-export default function ConceptDirectory({ entries }: { entries: typeof directory }) {
+export default function ConceptDirectory({ entries }: { entries: (typeof directory[number] & { intro: string })[] }) {
   const [query, setQuery] = useState('');
   const q = normalize(query);
   const named = (e: typeof entries[number]) => [e.term, ...e.aliases.map(a => a.term)].some(name => normalize(name).includes(q));
   const filtered = q ? entries.filter(named) : entries;
-  const mentions = q ? entries.filter(e => !named(e) && normalize(e.quote).includes(q)) : [];
+  const mentions = q ? entries.filter(e => !named(e) && (normalize(e.intro).includes(q) || normalize(e.quote).includes(q))) : [];
   const letters = Array.from(new Set(entries.map(e => e.sortName[0])));
   const action = explainAction(query, conceptSlugForTitle(query));
 
   function row(e: typeof entries[number], i: number) {
     const letter = e.sortName[0];
+    const showQuote = q && !named(e) && !normalize(e.intro).includes(q);
     const aliases = e.aliases.filter(a => normalize(a.term) !== normalize(e.sortName));
     return (
       <div key={e.slug} id={e.slug} className="scroll-mt-20">
@@ -64,8 +65,8 @@ export default function ConceptDirectory({ entries }: { entries: typeof director
             <h3 className="font-serif text-[22px] leading-tight font-medium group-hover:text-[var(--accent)]">
               {e.term} <span aria-hidden="true" className="text-base text-[var(--accent)]">→</span>
             </h3>
-            {aliases.length > 0 && <p className="text-xs text-[var(--accent)] mt-1">{aliases.map(a => a.term).join(' · ')}</p>}
-            <p className="mt-1 font-serif text-base leading-snug text-[var(--ink-2)] line-clamp-2">“{e.quote}”</p>
+            {aliases.length > 0 && <p className="text-[13px] text-[var(--accent)] mt-1">{aliases.map(a => a.term).join(' · ')}</p>}
+            <p className="mt-1 font-serif text-base leading-snug text-[var(--ink-2)] line-clamp-3">{showQuote ? '“' + e.quote + '”' : e.intro}</p>
           </Link>
           <ShareTerm term={e.term} slug={e.slug} />
         </div>
@@ -77,10 +78,10 @@ export default function ConceptDirectory({ entries }: { entries: typeof director
     <>
       <input type="search" value={query} onChange={e => setQuery(e.target.value)}
         placeholder="Find a concept or definition" aria-label="Find a concept or definition"
-        className="w-full min-h-12 px-4 border border-[var(--hairline)] rounded-lg bg-transparent text-base focus:outline-[var(--accent)]" />
+        className="w-full min-h-12 px-4 border border-[var(--hairline)] bg-transparent text-base focus:outline-[var(--accent)]" />
       {!q ? (
         <nav aria-label="Jump to letter" className="flex flex-wrap mt-3">
-          {letters.map(l => <a key={l} href={'#letter-' + l} className="grid place-items-center min-h-10 w-[10%] sm:w-[5%] text-sm font-medium hover:underline text-[var(--accent)]">{l}</a>)}
+          {letters.map(l => <a key={l} href={'#letter-' + l} className="grid place-items-center min-h-10 w-[12.5%] sm:w-[5%] text-sm font-medium hover:underline text-[var(--accent)]">{l}</a>)}
         </nav>
       ) : (
         <Link data-search-action="ux:directory-ai" href={action.href} prefetch={false} className="flex items-center justify-between gap-3 py-3 px-4 border-b border-[var(--hairline)] text-[var(--accent)] hover:underline">

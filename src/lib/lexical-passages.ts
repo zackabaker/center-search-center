@@ -71,7 +71,7 @@ function stem(w: string): string {
   return w;
 }
 
-function termRegex(base: string, flags: string): RegExp {
+export function termRegex(base: string, flags: string): RegExp {
   return new RegExp(`(?<![a-z0-9])${escapeRe(base)}(?:s|es|ed|ing|y|ies)?(?![a-z0-9])`, flags);
 }
 
@@ -128,7 +128,7 @@ function singleTermPassages(base: string, k: number): LexicalPassage[] {
     scored.push({ slug: doc.slug, title: doc.title, source: doc.source, text, coverage: 1, rank });
   }
   scored.sort((a, b) => b.rank - a.rank);
-  return scored.slice(0, k).map(({ rank: _rank, ...p }) => p);
+  return scored.slice(0, k).map(({ slug, title, source, text, coverage }) => ({ slug, title, source, text, coverage }));
 }
 
 export function lexicalPassages(query: string, k = 3, rememberedLine = false): LexicalPassage[] {
@@ -222,4 +222,20 @@ export function lexicalPassages(query: string, k = 3, rememberedLine = false): L
     .sort((a, b) => b.coverage - a.coverage || a.span - b.span)
     .slice(0, k)
     .map((f) => ({ slug: f.slug, title: f.title, source: f.source, text: f.text, coverage: f.coverage }));
+}
+
+// Look for all requested phrases within the same reader paragraph.
+// Keep this bounded and reuse the lexical index, including its source policy.
+export function linkedPassages(patterns: RegExp[], allow?: Set<string>) {
+  const hits: { slug: string; index: number }[] = [];
+  for (const doc of docs()) {
+    if (allow && !allow.has(doc.source)) continue;
+    if (!patterns.every(re => re.test(doc.lower))) continue;
+    for (let index = 0; index < doc.paras.length; index++) {
+      const p = doc.paras[index];
+      if (patterns.every(re => re.test(p))) hits.push({ slug: doc.slug, index });
+      if (hits.length >= 60) return hits;
+    }
+  }
+  return hits;
 }

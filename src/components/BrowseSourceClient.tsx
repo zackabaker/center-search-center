@@ -1,9 +1,11 @@
 'use client';
 
-import { useState, useMemo, useCallback, useEffect } from 'react';
+import { useState, useMemo, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { ContentSource } from '@/lib/types';
+import { ARCHIVAL_SOURCES, type ContentSource } from '@/lib/types';
+import { publishedYear as fmtYear } from '@/app/browse/catalog';
+import { useReadingList } from '@/hooks/useReadingList';
 
 // Slim post shape — the server page maps full posts down to this so the
 // client payload stays small (full content previously made /browse/chronicle
@@ -14,12 +16,12 @@ export interface BrowsePost {
   slug: string;
   title: string;
   date: string | null;
+  order: number | null;
   source: ContentSource;
   excerpt: string;
   wordCount: number;
   searchText: string;
 }
-import { useReadingList } from '@/hooks/useReadingList';
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
@@ -36,31 +38,9 @@ const SOURCE_LABELS: Record<string, string> = {
   pdf:       'Essay', reddit: 'Reddit', twitter: 'X',
   ap:        'AP Journal', chronicle: 'CLR',
 };
-const SOURCE_COLORS: Record<string, string> = {
-  gablog:    'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-  substack:  'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-  book:      'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-  pdf:       'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-  reddit:    'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-  twitter:   'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-  ap:        'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-  chronicle: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-};
-
-// ── Helpers ───────────────────────────────────────────────────────────────────
-
-function wordCount(content: string): number {
-  return content.split(/\s+/).filter(Boolean).length;
-}
-
 function fmtWords(n: number): string {
   if (n < 1000) return `~${n}w`;
   return `~${(n / 1000).toFixed(1).replace(/\.0$/, '')}k`;
-}
-
-function fmtYear(dateStr: string): number | null {
-  const m = dateStr.match(/\b(19|20)\d{2}\b/);
-  return m ? parseInt(m[0], 10) : null;
 }
 
 function highlightText(text: string, query: string): React.ReactNode {
@@ -69,7 +49,7 @@ function highlightText(text: string, query: string): React.ReactNode {
   const regex = new RegExp(`(${escaped})`, 'gi');
   const parts = text.split(regex);
   return parts.map((part, i) =>
-    regex.test(part)
+    i % 2 === 1
       ? <mark key={i} className="bg-yellow-200 dark:bg-yellow-700/60 text-yellow-900 dark:text-yellow-100 rounded-sm px-0.5">{part}</mark>
       : part
   );
@@ -82,11 +62,8 @@ function groupByYear(posts: BrowsePost[]): [string, BrowsePost[]][] {
     if (!groups.has(year)) groups.set(year, []);
     groups.get(year)!.push(p);
   }
-  return [...groups.entries()].sort(([a], [b]) => {
-    if (a === 'Undated') return 1;
-    if (b === 'Undated') return -1;
-    return parseInt(b) - parseInt(a);
-  });
+  // The input is already ordered by the reader's chosen direction.
+  return [...groups.entries()];
 }
 
 async function fetchFullContent(slug: string): Promise<string> {
@@ -142,27 +119,29 @@ interface Props {
 
 // ── Main component ────────────────────────────────────────────────────────────
 
-export default function BrowseSourceClient({ posts, source, totalCount }: Props) {
+function readYear(value: string | null) {
+  return value && /^(19|20)\d{2}$/.test(value) ? Number(value) : '';
+}
+
+// YearNav changes only the query string. Reset filter state for the new
+// range without reading request-time searchParams on the server page.
+export default function BrowseSourceClient(props: Props) {
+  const sp = useSearchParams();
+  const from = readYear(sp.get('from'));
+  const to = readYear(sp.get('to'));
+  return <Index key={props.source + '-' + from + '-' + to} {...props} from={from} to={to} />;
+}
+
+function Index({ posts, source, totalCount, from, to }: Props & { from: number | ''; to: number | '' }) {
+  const results = useRef<HTMLDivElement>(null);
+  const [primaryOnly, setPrimaryOnly] = useState(false);
   const [query, setQuery]         = useState('');
   const [sortBy, setSortBy]       = useState<'newest' | 'oldest' | 'longest'>('newest');
-  const [yearFrom, setYearFrom]   = useState<number | ''>('');
-  const [yearTo, setYearTo]       = useState<number | ''>('');
+  const [yearFrom, setYearFrom]   = useState(from);
+  const [yearTo, setYearTo]       = useState(to);
   const [page, setPage]           = useState(0);
   const [selectMode, setSelectMode] = useState(false);
   const [selected, setSelected]   = useState<Set<string>>(new Set());
-
-  // ?from=&to= comes from the year-chip links. Read reactively — a chip click
-  // is a same-pathname query navigation that does NOT remount this component,
-  // so a one-time useState seed would go stale. (The server page deliberately
-  // never reads searchParams: that would void its ISR cache.)
-  const sp = useSearchParams();
-  useEffect(() => {
-    const f = sp.get('from');
-    const t = sp.get('to');
-    setYearFrom(f ? parseInt(f, 10) : '');
-    setYearTo(t ? parseInt(t, 10) : '');
-    setPage(0);
-  }, [sp]);
 
   const { isSaved, toggle: toggleSave } = useReadingList();
 
@@ -180,86 +159,61 @@ export default function BrowseSourceClient({ posts, source, totalCount }: Props)
   }, [posts]);
 
   const hasDates = availableYears.length > 0;
-  const minYear  = availableYears[0] ?? 2000;
-  const maxYear  = availableYears[availableYears.length - 1] ?? new Date().getFullYear();
-
   // ── Filtering + sorting ──────────────────────────────────────────────────
   const filtered = useMemo(() => {
     let result = [...posts];
     const q = query.trim().toLowerCase();
 
-    // Decade shortcuts on /browse/all reflect the primary corpus only —
-    // Chronicles/AP would otherwise dominate every year view. (Was done
-    // server-side when the page still read searchParams.)
-    if (source === 'all' && (yearFrom !== '' || yearTo !== '')) {
-      result = result.filter((p) => p.source !== 'chronicle' && p.source !== 'ap');
+    if (source === 'all' && primaryOnly) {
+      result = result.filter(p => !ARCHIVAL_SOURCES.includes(p.source));
     }
 
     if (q) {
-      const lq = q.toLowerCase();
       result = result.filter((p) =>
-        p.title.toLowerCase().includes(lq) ||
-        p.excerpt.toLowerCase().includes(lq) ||
-        p.searchText.includes(lq)
+        p.title.toLowerCase().includes(q) ||
+        p.excerpt.toLowerCase().includes(q) ||
+        p.searchText.includes(q)
       );
     }
-    if (yearFrom !== '') {
-      result = result.filter((p) => {
-        if (!p.date) return q === ''; // keep undated only when not text-filtering
+    if (yearFrom !== '' || yearTo !== '') {
+      result = result.filter(p => {
         const y = fmtYear(p.date);
-        return y !== null && y >= (yearFrom as number);
-      });
-    }
-    if (yearTo !== '') {
-      result = result.filter((p) => {
-        if (!p.date) return q === '';
-        const y = fmtYear(p.date);
-        return y !== null && y <= (yearTo as number);
+        return y !== null && (yearFrom === '' || y >= yearFrom) && (yearTo === '' || y <= yearTo);
       });
     }
 
     result.sort((a, b) => {
-      if (sortBy === 'longest') {
-        return (wcMap.get(b.slug) ?? 0) - (wcMap.get(a.slug) ?? 0);
-      }
-      const ta = a.date ? new Date(a.date).getTime() : 0;
-      const tb = b.date ? new Date(b.date).getTime() : 0;
-      if (ta && tb) return sortBy === 'newest' ? tb - ta : ta - tb;
-      if (ta) return sortBy === 'newest' ? -1 : 1;
-      if (tb) return sortBy === 'newest' ? 1 : -1;
-      return a.title.localeCompare(b.title);
+      if (sortBy === 'longest') return b.wordCount - a.wordCount;
+      if (a.order === null && b.order === null) return a.title.localeCompare(b.title);
+      if (a.order === null) return 1;
+      if (b.order === null) return -1;
+      return sortBy === 'newest' ? b.order - a.order : a.order - b.order;
     });
 
     return result;
-  }, [posts, source, query, yearFrom, yearTo, sortBy, wcMap]);
+  }, [posts, source, primaryOnly, query, yearFrom, yearTo, sortBy]);
 
-  const isFiltering = query.trim().length > 0 || yearFrom !== '' || yearTo !== '';
-  const activeFilterCount = [
-    query.trim().length > 0 ? 1 : 0,
-    yearFrom !== '' ? 1 : 0,
-    yearTo !== '' ? 1 : 0,
-    sortBy !== 'newest' ? 1 : 0,
-  ].reduce((a, b) => a + b, 0);
-
-  const totalPages = isFiltering ? 1 : Math.ceil(filtered.length / PAGE_SIZE);
-  const displayPosts = isFiltering
-    ? filtered
-    : filtered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
-
-  const useYearGroups =
-    !isFiltering && sortBy !== 'longest' && hasDates && page === 0;
-  const yearGroups = useYearGroups ? groupByYear(displayPosts) : null;
+  const isFiltering = primaryOnly || query.trim().length > 0 || yearFrom !== '' || yearTo !== '';
+  const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+  const displayPosts = filtered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
+  const yearGroups = sortBy === 'longest' || !hasDates ? null : groupByYear(displayPosts);
+  function goToPage(next: number) {
+    setPage(next);
+    results.current?.focus({ preventScroll: true });
+    results.current?.scrollIntoView({ block: 'start' });
+  }
 
   // ── Selection helpers ────────────────────────────────────────────────────
   const toggleSelect = useCallback((slug: string) => {
     setSelected((prev) => {
       const next = new Set(prev);
-      next.has(slug) ? next.delete(slug) : next.add(slug);
+      if (next.has(slug)) next.delete(slug);
+      else next.add(slug);
       return next;
     });
   }, []);
 
-  const selectAll = () => setSelected(new Set(displayPosts.map((p) => p.slug)));
+  const selectAll = () => setSelected(prev => new Set([...prev, ...displayPosts.map(p => p.slug)]));
   const clearSelected = () => setSelected(new Set());
 
   const exitSelectMode = () => { setSelectMode(false); clearSelected(); };
@@ -307,6 +261,7 @@ export default function BrowseSourceClient({ posts, source, totalCount }: Props)
 
   const clearAll = () => {
     setQuery('');
+    setPrimaryOnly(false);
     setSortBy('newest');
     setYearFrom('');
     setYearTo('');
@@ -323,7 +278,7 @@ export default function BrowseSourceClient({ posts, source, totalCount }: Props)
       {/* ── Toolbar row ── */}
       <div className="flex items-center gap-2 mb-3 flex-wrap">
         {/* Search input */}
-        <div className="relative flex-1 min-w-[180px]">
+        <div className="relative basis-full sm:basis-auto sm:flex-1 min-w-0">
           <svg className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none"
             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -331,12 +286,13 @@ export default function BrowseSourceClient({ posts, source, totalCount }: Props)
           <input
             type="text" value={query}
             onChange={(e) => handleQuery(e.target.value)}
-            placeholder="Filter by title or topic…"
-            className="w-full pl-9 pr-8 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-base sm:text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent"
+            aria-label="Filter titles and opening passages"
+            placeholder="Filter titles and opening passages…"
+            className="w-full min-h-11 pl-9 pr-8 py-2 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-base sm:text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent"
           />
           {query && (
-            <button onClick={() => handleQuery('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 p-0.5 rounded">
+            <button aria-label="Clear search" onClick={() => handleQuery('')}
+              className="absolute right-0 w-11 h-11 grid place-items-center top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 p-0.5 rounded">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -346,9 +302,10 @@ export default function BrowseSourceClient({ posts, source, totalCount }: Props)
 
         {/* Sort */}
         <select
+          aria-label="Sort texts"
           value={sortBy}
           onChange={(e) => handleSort(e.target.value as 'newest' | 'oldest' | 'longest')}
-          className="py-2 pl-3 pr-7 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-base sm:text-sm text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none cursor-pointer"
+          className="min-h-11 py-2 pl-3 pr-7 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-base sm:text-sm text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none cursor-pointer"
           style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 8px center' }}
         >
           <option value="newest">Newest first</option>
@@ -359,7 +316,8 @@ export default function BrowseSourceClient({ posts, source, totalCount }: Props)
         {/* Select mode toggle */}
         <button
           onClick={() => { setSelectMode((v) => !v); clearSelected(); }}
-          className={`px-3 py-2 rounded-xl border text-sm font-medium transition-colors ${
+          aria-pressed={selectMode}
+          className={`min-h-11 px-4 py-2 border text-sm font-medium transition-colors ${
             selectMode
               ? 'bg-gray-900 dark:bg-white text-white dark:text-gray-900 border-transparent'
               : 'border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-gray-400 dark:hover:border-gray-500 bg-white dark:bg-gray-900'
@@ -369,76 +327,57 @@ export default function BrowseSourceClient({ posts, source, totalCount }: Props)
         </button>
       </div>
 
-      {/* ── Topic chips ── */}
-      <div className="overflow-x-auto scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0 mb-3">
-        <div className="flex gap-1.5 min-w-max pb-0.5">
-          {TOPIC_CHIPS.map((topic) => {
-            const isActive = query.toLowerCase() === topic.toLowerCase();
-            return (
-              <button
-                key={topic}
-                type="button"
-                onClick={() => handleQuery(isActive ? '' : topic)}
-                className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-all border ${
-                  isActive
-                    ? 'bg-gray-900 dark:bg-white text-white dark:text-gray-900 border-transparent'
-                    : 'border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-gray-400 dark:hover:border-gray-500 hover:text-gray-900 dark:hover:text-gray-200 bg-white dark:bg-gray-900'
-                }`}
-              >
-                {topic}
-              </button>
-            );
-          })}
-        </div>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm mb-4">
+        {hasDates && availableYears.length > 1 && (
+          <div className="flex items-center gap-3">
+            <select className="min-h-11 text-base sm:text-sm bg-[var(--background)] border-b border-[var(--hairline)]"
+              aria-label="Earliest year" value={yearFrom}
+              onChange={e => handleYearFrom(readYear(e.target.value))}>
+              <option value="">From…</option>
+              {availableYears.map(y => <option key={y} value={y}>{y}</option>)}
+            </select>
+            <span aria-hidden="true" className="text-[var(--ink-2)]">–</span>
+            <select className="min-h-11 text-base sm:text-sm bg-[var(--background)] border-b border-[var(--hairline)]"
+              aria-label="Latest year" value={yearTo}
+              onChange={e => handleYearTo(readYear(e.target.value))}>
+              <option value="">To…</option>
+              {[...availableYears].reverse().map(y => <option key={y} value={y}>{y}</option>)}
+            </select>
+          </div>
+        )}
+        {source === 'all' && (
+          <label className="flex items-center gap-2 cursor-pointer min-h-11">
+            <input type="checkbox" checked={primaryOnly}
+              onChange={e => { setPrimaryOnly(e.target.checked); setPage(0); }} />
+            Exclude reference works
+          </label>
+        )}
+        <details className="group">
+          <summary className="edition-link min-h-11 flex items-center cursor-pointer group-open:underline">Filter by subject</summary>
+          <div className="flex flex-wrap gap-x-5">
+            {TOPIC_CHIPS.map(topic => {
+              const active = query.toLowerCase() === topic.toLowerCase();
+              return (
+                <button key={topic} type="button" aria-pressed={active} className="edition-link min-h-11 aria-pressed:underline"
+                  onClick={() => handleQuery(active ? '' : topic)}>{topic}</button>
+              );
+            })}
+          </div>
+        </details>
+        {(isFiltering || sortBy !== 'newest') && (
+          <button onClick={clearAll} className="edition-link min-h-11 underline">Reset filters</button>
+        )}
       </div>
-
-      {/* ── Date range filter ── */}
-      {hasDates && (
-        <div className="flex items-center gap-2 mb-4 flex-wrap">
-          <span className="text-xs text-gray-400 dark:text-gray-500">Year</span>
-          <select
-            value={yearFrom}
-            onChange={(e) => handleYearFrom(e.target.value === '' ? '' : parseInt(e.target.value, 10))}
-            className="py-1.5 pl-2 pr-6 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-base sm:text-xs text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none cursor-pointer"
-            style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 6px center' }}
-          >
-            <option value="">From…</option>
-            {availableYears.map((y) => <option key={y} value={y}>{y}</option>)}
-          </select>
-          <span className="text-xs text-gray-400 dark:text-gray-600">to</span>
-          <select
-            value={yearTo}
-            onChange={(e) => handleYearTo(e.target.value === '' ? '' : parseInt(e.target.value, 10))}
-            className="py-1.5 pl-2 pr-6 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-base sm:text-xs text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none cursor-pointer"
-            style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 6px center' }}
-          >
-            <option value="">To…</option>
-            {[...availableYears].reverse().map((y) => <option key={y} value={y}>{y}</option>)}
-          </select>
-          {activeFilterCount > 0 && (
-            <button onClick={clearAll}
-              className="text-xs text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 underline underline-offset-2 transition-colors">
-              Clear {activeFilterCount} filter{activeFilterCount > 1 ? 's' : ''}
-            </button>
-          )}
-        </div>
-      )}
-
-      {/* ── Filter result summary ── */}
       {isFiltering && (
-        <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
-          {filtered.length === 0
-            ? 'No posts match current filters'
-            : `${filtered.length.toLocaleString()} of ${totalCount.toLocaleString()} posts`}
-          {query.trim() && (
-            <span className="text-gray-400 dark:text-gray-600"> matching &ldquo;{query.trim()}&rdquo;</span>
-          )}
+        <p role="status" className="edition-muted mb-4 [overflow-wrap:anywhere]">
+          {filtered.length.toLocaleString('en-US')} of {totalCount.toLocaleString('en-US')} texts
+          {query.trim() && <> · <Link href={`/search?q=${encodeURIComponent(query.trim())}`} className="edition-link">Search full text →</Link></>}
         </p>
       )}
 
       {/* ── Selection toolbar ── */}
       {selectMode && (
-        <div className={`flex items-center gap-3 mb-4 p-3 rounded-xl border transition-all ${
+        <div className={`flex flex-wrap items-center gap-3 mb-4 p-3 border transition-all ${
           selected.size > 0
             ? 'border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/30'
             : 'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900'
@@ -450,22 +389,22 @@ export default function BrowseSourceClient({ posts, source, totalCount }: Props)
             {selected.size > 0 ? (
               <>
                 <button onClick={selectAll}
-                  className="text-xs px-2.5 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-gray-400 dark:hover:border-gray-500 transition-colors">
-                  Select all {displayPosts.length}
+                  className="min-h-11 text-sm px-2.5 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-gray-400 dark:hover:border-gray-500 transition-colors">
+                  Select these {displayPosts.length}
                 </button>
                 <button onClick={clearSelected}
-                  className="text-xs px-2.5 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-500 hover:border-gray-400 transition-colors">
+                  className="min-h-11 text-sm px-2.5 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-500 hover:border-gray-400 transition-colors">
                   Clear
                 </button>
                 <button onClick={handleDownload}
-                  className="text-xs px-3 py-1.5 rounded-lg bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:opacity-80 transition-opacity font-medium flex items-center gap-1.5">
+                  className="min-h-11 text-sm px-3 py-1.5 rounded-lg bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:opacity-80 transition-opacity font-medium flex items-center gap-1.5">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                   </svg>
                   Download .txt
                 </button>
                 <button onClick={handlePrint}
-                  className="text-xs px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium flex items-center gap-1.5">
+                  className="min-h-11 text-sm px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium flex items-center gap-1.5">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
                   </svg>
@@ -475,11 +414,11 @@ export default function BrowseSourceClient({ posts, source, totalCount }: Props)
             ) : (
               <>
                 <button onClick={selectAll}
-                  className="text-xs px-2.5 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-gray-400 dark:hover:border-gray-500 transition-colors">
-                  Select all {displayPosts.length}
+                  className="min-h-11 text-sm px-2.5 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-gray-400 dark:hover:border-gray-500 transition-colors">
+                  Select these {displayPosts.length}
                 </button>
                 <button onClick={exitSelectMode}
-                  className="text-xs text-gray-400 dark:text-gray-600 hover:text-gray-600 dark:hover:text-gray-400 transition-colors">
+                  className="min-h-11 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-400 transition-colors">
                   Cancel
                 </button>
               </>
@@ -491,7 +430,7 @@ export default function BrowseSourceClient({ posts, source, totalCount }: Props)
       {/* ── Empty state ── */}
       {displayPosts.length === 0 && (
         <div className="py-16 text-center">
-          <p className="text-sm text-gray-400 dark:text-gray-500 mb-3">No posts match current filters</p>
+          <p className="edition-muted mb-3">{yearFrom && yearTo && yearFrom > yearTo ? 'The first year is later than the last. Choose a wider range.' : 'No texts match these filters.'}</p>
           <button onClick={clearAll}
             className="text-xs text-blue-600 dark:text-blue-400 hover:underline">
             Clear all filters
@@ -499,83 +438,51 @@ export default function BrowseSourceClient({ posts, source, totalCount }: Props)
         </div>
       )}
 
-      {/* ── Post list ── */}
-      {displayPosts.length > 0 && (
-        yearGroups ? (
-          // Year-grouped (default view for dated sources)
-          <div className="space-y-7">
-            {yearGroups.map(([year, yearPosts]) => (
-              <div key={year}>
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-mono font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-widest">
-                    {year}
-                  </span>
-                  <span className="text-[10px] text-gray-300 dark:text-gray-700">{yearPosts.length}</span>
-                </div>
-                <div className="border-t border-gray-900 dark:border-gray-200">
-                  {yearPosts.map((post, i) => (
-                    <PostRow
-                      key={post.slug}
-                      post={post}
-                      backParam={backParam}
-                      wc={wcMap.get(post.slug) ?? 0}
-                      query={query}
-                      isSelected={selected.has(post.slug)}
-                      onToggleSelect={toggleSelect}
-                      isSaved={isSaved(post.slug)}
-                      onToggleSave={() => toggleSave({ slug: post.slug, title: post.title, source: post.source, date: post.date, savedAt: '' })}
-                      isLast={i === yearPosts.length - 1}
-                      selectMode={selectMode}
-                      showSource={showSource}
-                    />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          // Flat list (filtered, sorted by length, or undated source)
-          <div className="border-t border-gray-900 dark:border-gray-200">
-            {displayPosts.map((post, i) => (
-              <PostRow
-                key={post.slug}
-                post={post}
-                backParam={backParam}
-                wc={wcMap.get(post.slug) ?? 0}
-                query={query}
-                isSelected={selected.has(post.slug)}
-                onToggleSelect={toggleSelect}
-                isSaved={isSaved(post.slug)}
-                onToggleSave={() => toggleSave({ slug: post.slug, title: post.title, source: post.source, date: post.date, savedAt: '' })}
-                isLast={i === displayPosts.length - 1}
-                selectMode={selectMode}
-                showSource={showSource}
-              />
-            ))}
-          </div>
-        )
-      )}
+      <div ref={results} tabIndex={-1} className="scroll-mt-24 focus:outline-none" role="region" aria-label="Texts">
+        {(yearGroups ?? [['', displayPosts] as const]).map(([year, rows]) => (
+          <section key={year}>
+            {year && <h2 className="edition-label mt-8 mb-3">{year}</h2>}
+            <div className="border-t border-[var(--foreground)]">
+              {rows.map(post => (
+                <PostRow
+                  key={post.slug}
+                  post={post}
+                  backParam={backParam}
+                  wc={post.wordCount}
+                  query={query}
+                  isSelected={selected.has(post.slug)}
+                  onToggleSelect={toggleSelect}
+                  isSaved={isSaved(post.slug)}
+                  onToggleSave={() => toggleSave({ slug: post.slug, title: post.title, source: post.source, date: post.date, savedAt: '' })}
+                  selectMode={selectMode}
+                  showSource={showSource}
+                />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
 
       {/* ── Pagination ── */}
-      {!isFiltering && totalPages > 1 && (
-        <div className="mt-6 flex items-center justify-between">
+      {totalPages > 1 && (
+        <div className="mt-6 flex flex-wrap gap-3 items-center justify-between">
           <div className="flex gap-2">
             <button
-              onClick={() => setPage((p) => Math.max(0, p - 1))}
+              onClick={() => goToPage(page - 1)}
               disabled={page === 0}
-              className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-11 px-4 py-2 border border-gray-200 dark:border-gray-700 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
             >
-              ← Newer
+              ← Previous
             </button>
             <button
-              onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+              onClick={() => goToPage(page + 1)}
               disabled={page === totalPages - 1}
-              className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-11 px-4 py-2 border border-gray-200 dark:border-gray-700 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
             >
-              Older →
+              Next →
             </button>
           </div>
-          <span className="text-xs text-gray-400 dark:text-gray-500">
+          <span className="text-sm text-[var(--ink-2)]">
             Page {page + 1} of {totalPages}
           </span>
         </div>
@@ -595,17 +502,16 @@ interface PostRowProps {
   onToggleSelect: (slug: string) => void;
   isSaved: boolean;
   onToggleSave: () => void;
-  isLast: boolean;
   selectMode: boolean;
   showSource: boolean;
 }
 
 function PostRow({
   post, backParam, wc, query, isSelected, onToggleSelect,
-  isSaved, onToggleSave, isLast, selectMode, showSource,
+  isSaved, onToggleSave, selectMode, showSource,
 }: PostRowProps) {
   return (
-    <div className={`group flex items-start gap-3 py-4 transition-colors border-b border-gray-200 dark:border-gray-700 ${
+    <div className={`group flex items-start gap-2 py-5 transition-colors border-b border-[var(--hairline)] ${
       isSelected ? 'bg-blue-50 dark:bg-blue-950/20' : ''
     }`}>
 
@@ -613,12 +519,12 @@ function PostRow({
       {selectMode && (
         <button
           onClick={() => onToggleSelect(post.slug)}
-          className={`flex-shrink-0 mt-0.5 w-4 h-4 rounded border transition-colors ${
+          className={`relative flex-shrink-0 mt-1 w-6 h-6 after:absolute after:-inset-2.5 border transition-colors ${
             isSelected
               ? 'bg-blue-600 border-blue-600'
               : 'border-gray-300 dark:border-gray-600 hover:border-blue-400'
           } flex items-center justify-center`}
-          aria-label={isSelected ? 'Deselect' : 'Select'}
+          aria-label={`Select ${post.title}`} aria-pressed={isSelected}
         >
           {isSelected && (
             <svg className="w-2.5 h-2.5 text-white" viewBox="0 0 10 10" fill="none">
@@ -631,47 +537,26 @@ function PostRow({
       {/* Main content — clicking goes to post */}
       <Link
         href={`/post/${post.slug}${backParam}`}
-        className="flex-1 min-w-0 block"
+        className="flex-1 min-w-0 block [overflow-wrap:anywhere]" prefetch={false}
       >
-        {/* Title row */}
-        <div className="flex items-start justify-between gap-3 mb-1">
-          <div className="flex items-start gap-2 flex-1 min-w-0">
-            {showSource && post.source in SOURCE_LABELS && (
-              <span className={`flex-shrink-0 text-[10px] px-1.5 py-0.5 rounded font-medium mt-0.5 ${SOURCE_COLORS[post.source] ?? ''}`}>
-                {SOURCE_LABELS[post.source]}
-              </span>
-            )}
-            <h3 className="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
-              {highlightText(post.title, query)}
-            </h3>
-          </div>
-          <div className="flex items-center gap-2 flex-shrink-0 mt-0.5">
-            <span className="hidden sm:inline text-[11px] text-gray-400 dark:text-gray-600 tabular-nums">
-              {fmtWords(wc)}
-            </span>
-            {post.date && (
-              <span className="text-[11px] text-gray-400 dark:text-gray-500 tabular-nums whitespace-nowrap">
-                {post.date}
-              </span>
-            )}
-          </div>
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[13px] leading-5 text-[var(--ink-2)]">
+          {showSource && <span className="edition-label">{SOURCE_LABELS[post.source] ?? post.source}</span>}
+          {post.date && <span>{post.date}</span>}
+          <span>{Math.max(1, Math.ceil(wc / 230))} min read</span>
         </div>
-
-        {/* Excerpt */}
-        <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed line-clamp-2">
-          {highlightText(post.excerpt, query)}
-        </p>
+        <h3 className="font-serif font-medium text-xl sm:text-2xl leading-tight mt-1 mb-2 group-hover:text-[var(--accent)]">
+          {highlightText(post.title, query)}
+        </h3>
+        <p className="edition-muted line-clamp-2">{highlightText(post.excerpt, query)}</p>
       </Link>
 
       {/* Bookmark button */}
       <button
         onClick={(e) => { e.stopPropagation(); onToggleSave(); }}
         title={isSaved ? 'Remove from reading list' : 'Save to reading list'}
-        className={`flex-shrink-0 p-1.5 rounded-lg transition-colors mt-0.5 ${
-          isSaved
-            ? 'text-blue-500 dark:text-blue-400'
-            : 'text-gray-300 dark:text-gray-700 hover:text-gray-500 dark:hover:text-gray-400 sm:opacity-0 sm:group-hover:opacity-100'
-        }`}
+        aria-label={`${isSaved ? 'Remove from reading list' : 'Save to reading list'} — ${post.title}`}
+        aria-pressed={isSaved}
+        className={`shrink-0 w-11 h-11 grid place-items-center transition-colors hover:text-[var(--accent)] ${isSaved ? 'text-[var(--accent)]' : 'text-[var(--ink-2)]'}`}
       >
         <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill={isSaved ? 'currentColor' : 'none'} viewBox="0 0 24 24" stroke="currentColor" strokeWidth={isSaved ? 0 : 2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />

@@ -58,14 +58,14 @@ test('delivery totals exclude cache reopens and shares, times are weighted acros
   const days = [
     {'ev:ux:live': 1, 'ev:ux:live:timed': 1, 'ev:ux:live:firstMs': 3000, 'ev:ux:live:totalMs': 8000},
     {'ev:ux:live': 3, 'ev:ux:live:timed': 3, 'ev:ux:live:firstMs': 5000, 'ev:ux:live:totalMs': 12000,
-      'ev:ux:saved': 4, 'ev:ux:cached': 11, 'ev:ux:history': 6, 'ev:ux:link': 3, 'ev:ux:received': 9},
+      'ev:ux:saved': 4, 'ev:ux:cached': 11, 'ev:ux:history': 6, 'ev:ux:more-excerpts': 2, 'ev:ux:link': 3, 'ev:ux:received': 9},
   ];
   const totals = actionTotals(days);
   assert.equal(totals.answers, 8);
   assert.equal(totals.first, 2);
   assert.equal(totals.total, 5);
   assert.equal(actionTotals([]).first, null);
-  assert.match(answerBrief(days)[0], /8 answers.*6 past answers.*3 links.*9 times.*2.0s/);
+  assert.match(answerBrief(days)[0], /8 answers.*expanded related excerpts 2 times.*6 past answers.*3 links.*9 times.*2.0s/);
   assert.deepEqual(answerBrief([]), []);
 });
 

@@ -116,7 +116,7 @@ export default function SemanticResults({
     return (
       <div className="py-12 text-center text-sm text-gray-500 dark:text-gray-400">
         <p>Meaning search isn&rsquo;t available right now.</p>
-        <p className="mt-1 text-xs">Try Keyword Search, or ask the question in Ask AI.</p>
+        <p className="mt-1 text-xs">Try Text search or AI answer.</p>
       </div>
     );
   }
@@ -127,7 +127,7 @@ export default function SemanticResults({
   return (
     <div>
       <p className="text-xs text-gray-400 dark:text-gray-500 mb-4">
-        {results.length} passages by meaning — closest first
+        {results.length} {results.length === 1 ? 'passage' : 'passages'} · closest matches first
       </p>
       <div className={RESULT_LIST}>
         {results.map((r, i) => (

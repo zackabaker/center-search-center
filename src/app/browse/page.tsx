@@ -1,333 +1,176 @@
-import { getAllPosts } from '@/lib/parser';
-import Link from 'next/link';
-import { TERM_TO_CONCEPT_SLUG } from '@/lib/cs-terms';
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { getPublicPosts } from '@/lib/parser';
+import { TERM_TO_CONCEPT_SLUG } from '@/lib/cs-terms';
+import type { Post } from '@/lib/types';
+import { collections, dateSpan, inCollection, mainCollections, publicationOrder, publishedYear, referenceCollections, type Collection } from './catalog';
+import styles from './library.module.css';
 
 export const metadata: Metadata = {
-  title: 'Archive',
-  description: 'Browse the complete Center Study archive: GABlog, Substack, Essays & Articles, Anthropomorphics, Threads & Q&A, Chronicles of Love and Resentment, and the Anthropoetics Journal.',
+  title: 'Library',
+  description: 'Explore the Center Study archive of essays, books, lectures and conversations by Adam Katz, with Eric Gans’s Chronicles and the journal Anthropoetics.',
   alternates: { canonical: 'https://center.study/browse' },
 };
-
 export const revalidate = 3600;
 
-const CORE_SOURCES = [
-  {
-    slug: 'gablog',
-    label: 'GABlog',
-    author: 'Adam Katz',
-    dot: 'bg-blue-400',
-    badge: 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300',
-    ring: 'hover:ring-2 hover:ring-blue-300 dark:hover:ring-blue-700',
-    accent: '',
-  },
-  {
-    slug: 'substack',
-    label: 'Substack',
-    author: 'Dennis Bouvard (Adam Katz)',
-    dot: 'bg-orange-400',
-    badge: 'bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300',
-    ring: 'hover:ring-2 hover:ring-orange-300 dark:hover:ring-orange-700',
-    accent: '',
-  },
-  {
-    slug: 'pdf',
-    label: 'Essays & Articles',
-    author: 'Adam Katz',
-    dot: 'bg-green-400',
-    badge: 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300',
-    ring: 'hover:ring-2 hover:ring-green-300 dark:hover:ring-green-700',
-    accent: '',
-  },
-  {
-    slug: 'book',
-    label: 'Anthropomorphics',
-    author: 'Adam Katz',
-    dot: 'bg-purple-400',
-    badge: 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300',
-    ring: 'hover:ring-2 hover:ring-purple-300 dark:hover:ring-purple-700',
-    accent: '',
-  },
-  {
-    slug: 'threads',
-    label: 'Threads & Q&A',
-    author: 'Dennis Bouvard (Adam Katz)',
-    dot: 'bg-violet-400',
-    badge: 'bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-300',
-    ring: 'hover:ring-2 hover:ring-violet-300 dark:hover:ring-violet-700',
-    accent: '',
-    isVirtual: true,
-  },
-] as const;
-
-const ARCHIVE_SOURCES = [
-  {
-    slug: 'chronicle',
-    label: 'Chronicles of Love and Resentment',
-    shortLabel: 'Chronicles',
-    author: 'Eric Gans',
-    dot: 'bg-amber-400',
-    badge: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300',
-    ring: 'hover:ring-2 hover:ring-amber-300 dark:hover:ring-amber-700',
-    accent: '',
-  },
-  {
-    slug: 'ap',
-    label: 'Anthropoetics Journal',
-    shortLabel: 'AP Journal',
-    author: 'Van Oort, Bartlett, Dennis, Gans, and others',
-    dot: 'bg-teal-400',
-    badge: 'bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300',
-    ring: 'hover:ring-2 hover:ring-teal-300 dark:hover:ring-teal-700',
-    accent: '',
-  },
-] as const;
-
-const TOPIC_SHORTCUTS = [
-  'the center', 'resentment', 'deferral', 'sovereignty', 'succession',
-  'the sacred', 'scapegoating', 'language', 'AI', 'media', 'money',
-  'power', 'originary', 'governance', 'technology',
+const topics = [
+  'the center', 'resentment', 'deferral', 'sovereignty', 'succession', 'the sacred',
+  'scapegoating', 'language', 'AI', 'media', 'money', 'power', 'originary', 'governance', 'technology',
 ];
 
-const DECADE_LINKS = [
-  { label: '1990s', from: 1995, to: 1999 },
-  { label: '2000s', from: 2000, to: 2009 },
-  { label: '2010s', from: 2010, to: 2019 },
-  { label: '2020s', from: 2020, to: 2029 },
+const authors = [
+  ['katz', 'Adam Katz', 'Also writing as Dennis Bouvard'],
+  ['gans', 'Eric Gans', 'Founder of Generative Anthropology'],
+  ['baker', 'Zack Baker', 'Introductions and collaborations'],
 ];
 
-export default async function BrowsePage() {
-  const posts = getAllPosts();
+const captions = {
+  substack: 'Dennis Bouvard',
+  gablog: 'Adam Katz',
+  pdf: 'Adam Katz and collaborators',
+  threads: 'Reddit and X',
+  chronicle: 'Eric Gans',
+  ap: 'Journal of Generative Anthropology',
+} satisfies Partial<Record<Collection, string>>;
 
-  const countsBySource = posts.reduce<Record<string, number>>((acc, p) => {
-    acc[p.source] = (acc[p.source] ?? 0) + 1;
-    return acc;
-  }, {});
+function CollectionRow({ posts, source }: { posts: Post[]; source: keyof typeof captions }) {
+  const entries = inCollection(posts, source);
+  const latest = entries.map(p => ({ p, time: publicationOrder(p.date) }))
+    .filter(item => item.time !== null)
+    .sort((a, b) => Number(b.time) - Number(a.time))
+    .slice(0, source === 'chronicle' || source === 'ap' ? 2 : 3);
+  return (
+    <li className={styles.collection}>
+      <Link href={`/browse/${source}`} prefetch={false} className={styles.collectionLink}>
+        <div>
+          <h3>{collections[source].title}</h3>
+          <p>{[captions[source], dateSpan(entries)].filter(Boolean).join(' · ')}</p>
+        </div>
+        <span>{entries.length.toLocaleString('en-US')} <span className="sr-only">texts</span></span>
+        <span aria-hidden="true">→</span>
+      </Link>
+      {latest.length > 0 && (
+        <details className={styles.recent}>
+          <summary>Recent titles<span className="sr-only"> from {collections[source].title}</span></summary>
+          {latest.map(({ p }) => (
+            <Link key={p.slug} href={`/post/${p.slug}`} prefetch={false}>
+              <span>{p.title}</span><small>{publishedYear(p.date)}</small>
+            </Link>
+          ))}
+        </details>
+      )}
+    </li>
+  );
+}
 
-  const threadsCount = (countsBySource['reddit'] ?? 0) + (countsBySource['twitter'] ?? 0);
-  const totalAll = posts.length;
-
-  // Most recent 3 posts per source
-  const recentBySource: Record<string, typeof posts> = {};
-  for (const s of CORE_SOURCES) {
-    if (s.slug === 'threads') {
-      recentBySource['threads'] = posts
-        .filter((p) => p.source === 'reddit' || p.source === 'twitter')
-        .sort((a, b) => {
-          if (a.date && b.date) return new Date(b.date).getTime() - new Date(a.date).getTime();
-          return 0;
-        })
-        .slice(0, 3);
-    } else {
-      recentBySource[s.slug] = posts
-        .filter((p) => p.source === s.slug)
-        .sort((a, b) => {
-          if (a.date && b.date) return new Date(b.date).getTime() - new Date(a.date).getTime();
-          return 0;
-        })
-        .slice(0, 3);
-    }
-  }
-  for (const s of ARCHIVE_SOURCES) {
-    recentBySource[s.slug] = posts
-      .filter((p) => p.source === s.slug)
-      .sort((a, b) => {
-        if (a.date && b.date) return new Date(b.date).getTime() - new Date(a.date).getTime();
-        return 0;
-      })
-      .slice(0, 2);
-  }
+export default function BrowsePage() {
+  const posts = getPublicPosts();
+  const chapters = inCollection(posts, 'book').filter(p => p.slug !== 'anthropomorphics-book');
+  const years = posts.map(p => publishedYear(p.date)).filter((y): y is number => y !== null);
+  const decades = [...new Set(years.map(y => Math.floor(y / 10) * 10))].sort((a, b) => a - b);
 
   return (
-    <main className="max-w-5xl w-full mx-auto px-4 py-8 sm:py-12 pb-24 sm:pb-12">
-
-      {/* ── Header ── */}
-      <div className="mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold mt-2 mb-2 text-gray-900 dark:text-white">Archive</h1>
-        <p className="text-gray-500 dark:text-gray-400 text-sm mb-4">
-          {(totalAll - (countsBySource['chronicle'] ?? 0) - (countsBySource['ap'] ?? 0)).toLocaleString()} texts
-          by Adam Katz, plus {((countsBySource['chronicle'] ?? 0) + (countsBySource['ap'] ?? 0)).toLocaleString()}{' '}reference
-          texts (Gans&rsquo;s Chronicles &amp; Anthropoetics) — browse by source, topic, or year
+    <main className="edition-page">
+      <header>
+        <p className="edition-label">{posts.length.toLocaleString('en-US')} texts · {dateSpan(posts)}</p>
+        <h1 className="edition-title">Library</h1>
+        <p className="edition-deck">
+          The writings of Adam Katz, also known as Dennis Bouvard, alongside Eric Gans’s <em>Chronicles</em>{" "}and the journal <em>Anthropoetics</em>.
         </p>
-        {/* Utility links */}
-        <div className="flex items-center gap-3 flex-wrap text-xs">
-          <Link href="/browse/all" className="inline-flex items-center gap-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" /></svg>
-            All chronologically
-          </Link>
-          <span className="text-gray-200 dark:text-gray-800">·</span>
-          <Link href="/search" className="inline-flex items-center gap-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-            Full-text search
-          </Link>
-          <span className="text-gray-200 dark:text-gray-800">·</span>
-          <Link href="/concepts" className="inline-flex items-center gap-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-            Concepts
-          </Link>
-          <span className="text-gray-200 dark:text-gray-800">·</span>
-          <Link href="/anthropomorphics" className="inline-flex items-center gap-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-            The book
-          </Link>
-          <span className="text-gray-200 dark:text-gray-800">·</span>
-          <Link href="/reading-list" className="inline-flex items-center gap-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>
-            Reading list
-          </Link>
-          <span className="text-gray-200 dark:text-gray-800">·</span>
-          <Link href="/download" className="inline-flex items-center gap-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
-            Download corpus
-          </Link>
+        <nav aria-label="Find a text" className={styles.tools}>
+          <Link href="/browse/all" prefetch={false} className="edition-link gap-1.5">Complete archive <span aria-hidden="true">→</span></Link>
+          <Link href="/new" className="edition-link">New arrivals</Link>
+          <Link href="/search" className="edition-link">Full-text search</Link>
+        </nav>
+      </header>
+
+      <div className={styles.index}>
+        <div>
+          <section>
+            <h2 className="edition-section">Essays &amp; conversations</h2>
+            <ul className={styles.list}>
+              {mainCollections.filter(s => s !== 'book').map(s => <CollectionRow key={s} source={s} posts={posts} />)}
+            </ul>
+          </section>
+          <section>
+            <h2 className="edition-section">Reference collections</h2>
+            <ul className={styles.list}>
+              {referenceCollections.map(s => <CollectionRow key={s} source={s} posts={posts} />)}
+            </ul>
+          </section>
+        </div>
+
+        <div>
+          <section>
+            <h2 className="edition-section">Books &amp; lectures</h2>
+            <div className={styles.list}>
+              <div className={styles.book}>
+                <Link className={styles.collectionLink} href="/anthropomorphics">
+                  <div>
+                    <h3><em>Anthropomorphics</em></h3>
+                    <p>An Originary Grammar of the Center</p>
+                    <p>Dennis Bouvard · 2020</p>
+                  </div>
+                  <span aria-hidden="true">→</span>
+                </Link>
+                <div className={styles.bookLinks}>
+                  <Link className="edition-link" href="/post/anthropomorphics-book" prefetch={false}>Full text</Link>
+                  <Link className="edition-link" href="/browse/book" prefetch={false}>Browse {chapters.length} chapters</Link>
+                </div>
+              </div>
+              <Link className="edition-row" href="/lectures">
+                <div><h3>Five lectures</h3><p>Adam Katz introduces the origin of language, imitation, deferral, the center and the sign.</p></div>
+              </Link>
+              <Link className="edition-row" href="/intro-center-study-zack-baker">
+                <div><h3>Introduction to Center Study</h3><p>Zack Baker · Illustrated talk at Avalon</p></div>
+              </Link>
+            </div>
+          </section>
+
+          <section>
+            <h2 className="edition-section">Authors</h2>
+            <div className={styles.list}>
+              {authors.map(([href, name, description]) => (
+                <Link className="edition-row" key={href} href={`/author/${href}`}>
+                  <div><h3>{name}</h3><p>{description}</p></div>
+                </Link>
+              ))}
+            </div>
+          </section>
         </div>
       </div>
 
-      {/* ── Browse by topic ── */}
-      <section className="mb-10">
-        <p className="text-xs font-mono uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3">Browse by topic</p>
-        <div className="overflow-x-auto scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0">
-          <div className="flex gap-2 min-w-max flex-wrap sm:flex-nowrap">
-            {TOPIC_SHORTCUTS.map((topic) => {
-              // Topics that ARE curated concepts route to the quote-first hub;
-              // the rest fall back to keyword search.
-              const conceptSlug = TERM_TO_CONCEPT_SLUG[topic.toLowerCase()];
-              const href = conceptSlug
-                ? `/concepts/${conceptSlug}`
-                : `/search?q=${encodeURIComponent(topic)}`;
-              return (
-                <Link
-                  key={topic}
-                  href={href}
-                  className="px-3 py-1.5 rounded-full border border-gray-200 dark:border-gray-700 text-xs text-gray-600 dark:text-gray-400 hover:border-gray-400 dark:hover:border-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition-all whitespace-nowrap bg-white dark:bg-gray-900"
-                >
-                  {topic}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Browse by decade ── */}
-      <section className="mb-10">
-        <p className="text-xs font-mono uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3">Browse by decade</p>
-        <div className="grid grid-cols-4 gap-4">
-          {DECADE_LINKS.map(({ label, from, to }) => (
-            <Link
-              key={label}
-              href={`/browse/all?from=${from}&to=${to}`}
-              className="group flex flex-col py-3 border-t border-gray-900 dark:border-gray-200 hover:border-blue-600 transition-colors"
-            >
-              <span className="font-serif text-xl font-medium text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">{label}</span>
-              <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 tabular-nums">{from}–{to}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Browse by source — core ── */}
-      <section className="mb-10">
-        <p className="text-xs font-mono uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-4">Browse by source</p>
-        <div className="border-t border-gray-900 dark:border-gray-200">
-          {CORE_SOURCES.map((source) => {
-            const count = source.slug === 'threads' ? threadsCount : (countsBySource[source.slug] ?? 0);
-            const recent = recentBySource[source.slug] ?? [];
-
+      <section className={styles.browseBy}>
+        <h2 className="edition-section">By decade</h2>
+        <div className={styles.decades}>
+          {decades.map(decade => {
+            const dates = years.filter(y => y >= decade && y < decade + 10);
             return (
-              <Link
-                key={source.slug}
-                href={`/browse/${source.slug}`}
-                className="group block border-b border-gray-200 dark:border-gray-700"
-              >
-                <div className="py-5">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-baseline justify-between gap-4 mb-0.5">
-                        <span className="font-serif text-2xl font-medium leading-tight text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                          {source.label}
-                        </span>
-                        <span className="text-sm text-gray-600 dark:text-gray-300 tabular-nums flex-shrink-0">
-                          {count.toLocaleString()}
-                        </span>
-                      </div>
-                      <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">{source.author}</p>
-
-                      {/* Recent post titles */}
-                      {recent.length > 0 && (
-                        <div className="mt-3 space-y-1">
-                          {recent.map((post) => (
-                            <div key={post.slug} className="flex items-baseline gap-3">
-                              <span className="text-sm text-gray-600 dark:text-gray-300 leading-snug min-w-0">
-                                {post.title}
-                              </span>
-                              {post.date && (
-                                <span className="text-xs text-gray-400 dark:text-gray-500 flex-shrink-0 tabular-nums ml-auto">
-                                  {post.date.match(/\b(19|20)\d{2}\b/)?.[0] ?? ''}
-                                </span>
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
-                  </div>
-                </div>
+              <Link key={decade} href={`/browse/all?from=${Math.min(...dates)}&to=${Math.max(...dates)}`} prefetch={false}>
+                <span>{decade}s</span>
+                <small>{dates.length.toLocaleString('en-US')} texts</small>
               </Link>
             );
           })}
         </div>
       </section>
 
-      {/* ── Reference shelf — Eric Gans ── */}
-      <section>
-        <div className="flex items-center gap-3 mb-4">
-          <p className="text-xs font-mono uppercase tracking-widest text-gray-400 dark:text-gray-500">Reference — Eric Gans</p>
-          <div className="flex-1 h-px bg-gray-100 dark:bg-gray-800" />
-          <p className="text-[10px] text-gray-400 dark:text-gray-600">Opt-in in search</p>
-        </div>
-        <div className="grid sm:grid-cols-2 gap-x-8 border-t border-gray-900 dark:border-gray-200">
-          {ARCHIVE_SOURCES.map((source) => {
-            const count = countsBySource[source.slug] ?? 0;
-            const recent = recentBySource[source.slug] ?? [];
-
-            return (
-              <Link
-                key={source.slug}
-                href={`/browse/${source.slug}`}
-                className="group block border-b border-gray-200 dark:border-gray-700"
-              >
-                <div className="py-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-baseline justify-between gap-4 mb-0.5">
-                        <span className="font-serif text-xl font-medium leading-tight text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                          {source.shortLabel}
-                        </span>
-                        <span className="text-sm text-gray-600 dark:text-gray-300 tabular-nums flex-shrink-0">
-                          {count.toLocaleString()}
-                        </span>
-                      </div>
-                      <p className="text-sm text-gray-500 dark:text-gray-400 mb-1.5">{source.author}</p>
-                      {recent.length > 0 && (
-                        <div className="mt-2 space-y-0.5">
-                          {recent.map((post) => (
-                            <div key={post.slug}>
-                              <span className="text-sm text-gray-600 dark:text-gray-300 leading-snug">{post.title}</span>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </Link>
-            );
+      <section className={styles.browseBy}>
+        <h2 className="edition-section">By subject</h2>
+        <div className={styles.topics}>
+          {topics.map(topic => {
+            const concept = TERM_TO_CONCEPT_SLUG[topic.toLowerCase().replace(/^the /, '')];
+            const href = concept ? `/concepts/${concept}` : `/search?q=${encodeURIComponent(topic)}`;
+            return <Link key={topic} className="edition-link" prefetch={false} href={href}>{topic}</Link>;
           })}
         </div>
       </section>
-
+      <nav className={styles.tools} aria-label="More library tools">
+        <Link href="/topics" className="edition-link">All topics</Link>
+        <Link href="/concepts" className="edition-link">Concepts</Link>
+        <Link href="/reading-list" className="edition-link">Reading list</Link>
+        <Link href="/download" className="edition-link">Download corpus</Link>
+      </nav>
     </main>
   );
 }

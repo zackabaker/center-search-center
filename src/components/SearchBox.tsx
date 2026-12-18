@@ -114,7 +114,7 @@ export default function SearchBox({ query, change, submit, picked, home, busy, r
       {query && <button type="button" className="min-w-11 min-h-11 text-xl" aria-label="Clear search"
         onClick={() => { change(''); dismiss(); input.current?.focus(); }}>×</button>}
       <button type="button" onClick={run} disabled={busy} className="mr-1.5 min-h-11 px-3 sm:px-5 rounded-lg text-sm font-semibold bg-[var(--foreground)] text-[var(--background)] whitespace-nowrap">
-        {mode === 'answer' ? 'Ask AI' : mode === 'similar' ? 'Find similar' : 'Search'}
+        {mode === 'answer' ? 'Ask AI' : 'Search'}
       </button>
     </div>
     {shown && <div ref={menu} id={id} role="listbox" aria-label="Suggestions"

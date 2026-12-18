@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import HighlightedContent from './HighlightedContent';
 import { PostContent } from './PostContent';
+import { resumeFromLocation } from '@/lib/reading-position';
 import { useFrozenSearchQ } from './useFrozenSearchQ';
 
 interface Props {
@@ -71,9 +72,36 @@ export default function PostSearchContext({ content, postTitle, postUrl }: Props
       if (!marked && full.length <= 2000) el.classList.add('excerpt-target');
       if (fromHash) el.scrollIntoView({ block: 'center' });
     };
-    const t = setTimeout(apply, 350);
+    const article = document.querySelector('article[data-reader]');
+    const params = new URLSearchParams(location.search);
+    let observer: ResizeObserver | undefined;
+    let frame = 0;
+    let stopped = false;
+    const gestures = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
+    function stop() {
+      stopped = true;
+      observer?.disconnect();
+      cancelAnimationFrame(frame);
+      gestures.forEach(event => window.removeEventListener(event, stop));
+    }
+    // Restore after hydration, and compensate for line wrapping as fonts
+    // and highlights arrive. Any deliberate input immediately takes priority.
+    function restore() {
+      if (stopped) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(resumeFromLocation);
+    }
+    if (article && params.has('resume') && !location.hash && !params.has('hl') && !params.has('q')) {
+      gestures.forEach(event => window.addEventListener(event, stop, { passive: true }));
+      observer = new ResizeObserver(restore);
+      observer.observe(article);
+      document.fonts.ready.then(restore);
+      restore();
+    }
+    const t = setTimeout(observer ? stop : apply, observer ? 2000 : 350);
     window.addEventListener('hashchange', apply);
     return () => {
+      stop();
       clearTimeout(t);
       window.removeEventListener('hashchange', apply);
     };
@@ -105,7 +133,7 @@ export function BackButton() {
   const back = searchParams.get('back') ?? '';
 
   // Sanitise: only allow same-origin relative paths starting with /
-  const safeBack = back.startsWith('/') && !back.startsWith('//') ? back : '';
+  const safeBack = back.startsWith('/') && !back.startsWith('//') && !back.includes('\\') ? back : '';
 
   let href = '/';
   let label = 'Back';

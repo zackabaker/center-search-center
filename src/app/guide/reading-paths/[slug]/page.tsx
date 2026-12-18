@@ -32,17 +32,17 @@ export default async function ReadingPathPage({ params }: { params: Promise<{ sl
         <Link href="/guide/reading-paths" className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">
           ← Reading paths
         </Link>
-        <h1 className="text-2xl sm:text-3xl font-bold leading-tight mt-4 text-gray-900 dark:text-white">{path.title}</h1>
+        <h1 className="edition-title">{path.title}</h1>
       </div>
 
       <PathOrientation />
 
-      <ol className="list-decimal pl-6 space-y-3">
+      <ol className="list-decimal pl-6 marker:text-[var(--accent)] marker:tabular-nums">
         {path.posts.map((post) => (
-          <li key={post.slug} className="text-gray-900 dark:text-gray-100">
+          <li key={post.slug} className="py-5 border-t border-[var(--hairline)] pl-2">
             <Link
               href={`/post/${post.slug}`}
-              className="font-semibold hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+              className="font-serif font-medium text-[22px] leading-tight hover:text-[var(--accent)] transition-colors"
             >
               {post.title}
             </Link>{' '}

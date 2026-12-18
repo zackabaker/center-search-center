@@ -22,31 +22,38 @@ interface PostPick {
 
 export default function RandomPostButton() {
   const [picks, setPicks] = useState<PostPick[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [attempt, setAttempt] = useState(0);
+  const [failed, setFailed] = useState(false);
 
-  async function shuffle() {
+  function shuffle() {
+    setFailed(false);
     setLoading(true);
-    try {
-      const res = await fetch('/api/random?n=3');
-      const data = await res.json();
-      setPicks(data);
-    } catch {
-      // silently fail
-    } finally {
-      setLoading(false);
-    }
+    setAttempt(n => n + 1);
   }
 
-  useEffect(() => { shuffle(); }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    fetch('/api/random?n=3', { signal })
+      .then(response => {
+        if (!response.ok) throw new Error('Discovery unavailable');
+        return response.json();
+      })
+      .then(data => { if (!signal.aborted) setPicks(data); })
+      .catch(() => { if (!signal.aborted) setFailed(true); })
+      .finally(() => { if (!signal.aborted) setLoading(false); });
+    return () => controller.abort();
+  }, [attempt]);
 
   return (
     <div>
       <div className="flex items-end justify-between mb-3">
         <div>
-          <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
+          <h2 className="font-serif text-[1.625rem] font-medium leading-tight">
             Discover
-          </h3>
-          <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+          </h2>
+          <p className="text-sm text-[var(--ink-2)] mt-1">
             Three texts from the archive — different every visit
           </p>
         </div>
@@ -63,7 +70,7 @@ export default function RandomPostButton() {
       </div>
 
       <div className="border-t border-gray-900 dark:border-gray-200">
-        {picks.length === 0 && !loading && null}
+        {failed && <p role="status" className="text-sm py-3">Couldn’t load new essays. Try Shuffle again.</p>}
         {loading && picks.length === 0 && (
           <div className="space-y-2">
             {[0, 1, 2].map((i) => (

@@ -169,6 +169,17 @@ function findClosestTerm(term: string, vocab: string[]): string | null {
   return best;
 }
 
+// Hide the last settled value immediately when a different query arrives.
+// A timer only publishes the value if the reader has stopped typing.
+function useSettledText(value: string, delay: number) {
+  const [settled, setSettled] = useState('');
+  useEffect(() => {
+    const timer = setTimeout(() => setSettled(value), delay);
+    return () => clearTimeout(timer);
+  }, [value, delay]);
+  return settled === value ? value : '';
+}
+
 export default function SearchPageClient({
   entries,
   totalPosts,
@@ -193,12 +204,11 @@ export default function SearchPageClient({
   const askSuggested = !viewPick && queryShape(query) === 'question';
   const [committed, setCommitted] = useState(initialQ ? commitQuery(initialQ) : '');
   const [page, setPage] = useState(0);
-  // Never show a spelling correction or empty state for a query still loading.
-  const [resolvedQuery, setResolvedQuery] = useState('');
-  const isSearching = resolvedQuery !== committed || committed !== commitQuery(query);
-  const [results, setResults] = useState<SearchResult[]>([]);
-  const [corpusCount, setCorpusCount] = useState<number | null>(null);
-  const [recentSearches, setRecentSearches] = useState<string[]>([]);
+  // The local results are derived from the committed query. While the
+  // input debounce is running, suppress spelling suggestions and empty states.
+  const isSearching = committed !== commitQuery(query);
+  // SearchIndexLoader only mounts this component once the client index loads.
+  const [recentSearches, setRecentSearches] = useState<string[]>(getRecent);
   // What other readers search — from the anonymous search log (best-effort).
   const [popularSearches, setPopularSearches] = useState<string[]>([]);
   // Result ordering: relevance (default) or by publication date.
@@ -216,13 +226,7 @@ export default function SearchPageClient({
     refOccurrences?: number;
     posts: { slug: string; title: string; source: string; date: string; count: number; snippet: string }[];
   };
-  const [grep, setGrep] = useState<GrepData | null>(null);
-  const [grepStatus, setGrepStatus] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
-
-  // The meaning section runs on SETTLED queries only (~1s after the last
-  // commit), so live typing never hits the embedding endpoint; explicit
-  // operators suppress it — power users asked for exactness, not neighbors.
-  const [semanticQ, setSemanticQ] = useState('');
+  const [scan, setScan] = useState<{ url: string; data: GrepData | null } | null>(null);
 
   useEffect(() => {
     fetch('/api/search-log')
@@ -244,7 +248,19 @@ export default function SearchPageClient({
 
   // Gans's Chronicles and Anthropoetics stay reachable from the one quiet
   // link in the count line, for this visit only (it is not remembered).
-  const toggleArchives = () => setIncludeArchives((v) => !v);
+  const toggleArchives = () => {
+    setIncludeArchives(!includeArchives);
+    setPage(0);
+    // Start this fetch once per explicit opt-in. A failed request should
+    // not spin in the background retrying until the reader leaves the page.
+    if (includeArchives || archiveEntries.length || archiveLoading) return;
+    setArchiveLoading(true);
+    fetch(`/api/search-index?scope=archives&v=${process.env.NEXT_PUBLIC_INDEX_V}`)
+      .then((r) => r.ok ? r.json() : Promise.reject())
+      .then((d) => { if (Array.isArray(d.entries)) setArchiveEntries(hydrateWireEntries(d.entries)); })
+      .catch(() => {})
+      .finally(() => setArchiveLoading(false));
+  };
 
   // Sources searched by meaning (semantic) mode — core (Adam's writing) is always
   // on; Reddit/X and Chronicles/AP are opt-in via the same toggles as keyword, so
@@ -256,36 +272,19 @@ export default function SearchPageClient({
     return s;
   }, [includeThreads, includeArchives]);
 
-  // Lazy-load the Chronicles + AP index the first time archives are enabled
-  useEffect(() => {
-    if (!includeArchives || archiveEntries.length > 0 || archiveLoading) return;
-    setArchiveLoading(true);
-    fetch(`/api/search-index?scope=archives&v=${process.env.NEXT_PUBLIC_INDEX_V}`)
-      .then((r) => r.ok ? r.json() : Promise.reject())
-      .then((d) => { if (Array.isArray(d.entries)) setArchiveEntries(hydrateWireEntries(d.entries)); })
-      .catch(() => {})
-      .finally(() => setArchiveLoading(false));
-  }, [includeArchives, archiveEntries.length, archiveLoading]);
-
   // Separate inverted indexes for core and archives so the two corpora are
   // searched independently. Built client-side; archive index built only once
   // the archive entries have loaded.
   const coreWordIndex = useMemo<WordIndex>(() => buildWordIndex(entries), [entries]);
   const archiveWordIndex = useMemo<WordIndex>(() => buildWordIndex(archiveEntries), [archiveEntries]);
 
-  useEffect(() => { setRecentSearches(getRecent()); }, []);
   useEffect(() => () => clearTimeout(liveDebounceRef.current), []);
 
   // Run search when the query or the active source set changes. Archives are
   // ADDITIVE — core results are computed independently and never displaced by
   // archive matches; archive results (when enabled) are appended after.
-  useEffect(() => {
-    if (!committed.trim()) {
-      setResults([]);
-      setCorpusCount(null);
-      setResolvedQuery('');
-      return;
-    }
+  const { results, corpusCount } = useMemo(() => {
+    if (!committed.trim()) return { results: [], corpusCount: null };
     let found = searchEntries(entries, committed, coreWordIndex).filter((r) => {
       const s = r.entry.source;
       if ((s === 'reddit' || s === 'twitter') && !includeThreads) return false;
@@ -296,10 +295,8 @@ export default function SearchPageClient({
     }
     const cleanQ = committed.replace(/"/g, '').replace(/\b(AND|OR|NOT)\b/gi, '').trim();
     const firstTerm = cleanQ.split(/\s+/)[0];
-    setResults(found);
-    setPage(0);
-    setCorpusCount(firstTerm && firstTerm === cleanQ ? countPostsWithTerm(entries, firstTerm) : null);
-    setResolvedQuery(committed);
+    const count = firstTerm && firstTerm === cleanQ ? countPostsWithTerm(entries, firstTerm) : null;
+    return { results: found, corpusCount: count };
   }, [committed, entries, coreWordIndex, archiveEntries, archiveWordIndex, includeThreads, includeArchives]);
 
   // Sync URL
@@ -354,6 +351,7 @@ export default function SearchPageClient({
     setViewPick(picked);
     const normalized = commitQuery(q.trim());
     setCommitted(normalized);
+    setPage(0);
     const raw = q.trim();
     if (raw) { saveRecent(raw); setRecentSearches(getRecent()); logAccountEvent({ type: 'query', q: raw, kind: 'search' }); }
     // An explicit submit means "show me results" — dismiss the phone keyboard
@@ -370,10 +368,12 @@ export default function SearchPageClient({
     if (liveDebounceRef.current) clearTimeout(liveDebounceRef.current);
     if (!value.trim()) {
       setCommitted('');
+      setPage(0);
       return;
     }
     liveDebounceRef.current = setTimeout(() => {
       setCommitted(commitQuery(value.trim()));
+      setPage(0);
     }, 100);
   }, []);
 
@@ -444,29 +444,30 @@ export default function SearchPageClient({
   // healthy-looking local result list silently misses deep-only occurrences
   // (the exact failure the scan exists to fix). Single terms already match
   // full content via the word index, so they skip it.
+  const scanUrl = committed && (quotedPhrase || committed.includes('"')) &&
+    grepPhrase.replace(/[^a-z0-9]/gi, '').length >= 4
+    ? `/api/grep?q=${encodeURIComponent(grepPhrase)}&archives=${includeArchives ? '1' : '0'}`
+    : '';
+  const grep = scan?.url === scanUrl ? scan.data : null;
+  const grepStatus = !scanUrl ? 'idle' : scan?.url !== scanUrl ? 'loading' : grep ? 'done' : 'error';
   useEffect(() => {
-    setGrep(null);
-    setGrepStatus('idle');
-    if (!committed) return;
-    if (!(quotedPhrase || committed.includes('"'))) return;
-    if (grepPhrase.replace(/[^a-z0-9]/gi, '').length < 4) return;
+    if (!scanUrl) return;
     const ctl = new AbortController();
-    setGrepStatus('loading');
-    fetch(`/api/grep?q=${encodeURIComponent(grepPhrase)}&archives=${includeArchives ? '1' : '0'}`, { signal: ctl.signal })
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d) => { setGrep(d); setGrepStatus('done'); })
-      .catch(() => { if (!ctl.signal.aborted) setGrepStatus('error'); });
+    fetch(scanUrl, { signal: ctl.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => { if (!ctl.signal.aborted) setScan({ url: scanUrl, data }); })
+      .catch(() => { if (!ctl.signal.aborted) setScan({ url: scanUrl, data: null }); });
     return () => ctl.abort();
-  }, [committed, quotedPhrase, grepPhrase, includeArchives]);
+  }, [scanUrl]);
 
   // Single words skip the scan above (the word index already finds them), but
   // the reader still wants the headline number — how many times, in how many
   // texts. Fetch just those totals from the same (day-cached) endpoint once
   // typing settles; the result list is untouched.
-  const [termTotals, setTermTotals] = useState<{ occ: number; posts: number } | null>(null);
+  const [totals, setTotals] = useState<{ term: string; occ: number; posts: number } | null>(null);
+  const term = committed.trim();
+  const termTotals = totals?.term === term ? totals : null;
   useEffect(() => {
-    setTermTotals(null);
-    const term = committed.trim();
     if (!term || quotedPhrase || /["“”\s]/.test(term) || /\b(AND|OR|NOT)\b/.test(term)) return;
     if (term.replace(/[^a-z0-9]/gi, '').length < 4) return;
     const ctl = new AbortController();
@@ -474,8 +475,9 @@ export default function SearchPageClient({
       fetch(`/api/grep?q=${encodeURIComponent(term)}&archives=0`, { signal: ctl.signal })
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => {
-          if (!d || typeof d.totalOccurrences !== 'number') return;
-          setTermTotals({
+          if (ctl.signal.aborted || !d || typeof d.totalOccurrences !== 'number') return;
+          setTotals({
+            term,
             occ: d.totalOccurrences - (d.refOccurrences ?? 0),
             posts: d.totalPosts - (d.refPosts ?? 0),
           });
@@ -483,16 +485,14 @@ export default function SearchPageClient({
         .catch(() => {});
     }, 500);
     return () => { clearTimeout(t); ctl.abort(); };
-  }, [committed, quotedPhrase]);
+  }, [term, quotedPhrase]);
 
-  // Explicitly choosing similar passages overrides the operator default.
-  useEffect(() => {
-    setSemanticQ('');
-    if (!committed) return;
-    if (askSuggested || (userOperators && view !== 'similar')) return;
-    const t = setTimeout(() => setSemanticQ(grepPhrase || committed), view === 'similar' ? 300 : 1000);
-    return () => clearTimeout(t);
-  }, [committed, userOperators, grepPhrase, view, askSuggested]);
+  // Explicitly choosing meaning overrides the operator default. Delay the
+  // background request longer than the dedicated meaning view.
+  const semanticQ = useSettledText(
+    !committed || askSuggested || (userOperators && view !== 'similar') ? '' : grepPhrase || committed,
+    view === 'similar' ? 300 : 1000,
+  );
 
   // Corpus-true occurrence counts by slug (overrides the opening-only N×)
   const grepCounts = useMemo(
@@ -561,22 +561,15 @@ export default function SearchPageClient({
 
   // Screen-reader announcement — results were previously silent to AT.
   // Settled states only, debounced so as-you-type re-renders don't spam.
-  const [announcement, setAnnouncement] = useState('');
-  useEffect(() => {
-    if (!committed) { setAnnouncement(''); return; }
-    if (isSearching || grepStatus === 'loading') { setAnnouncement('Searching…'); return; }
-    const t = setTimeout(() => {
-      setAnnouncement(
-        hasResults
-          ? `${visibleResults.length} result${visibleResults.length === 1 ? '' : 's'} for ${committed}`
-          : deepMatches.length > 0
-          ? `${grep?.totalPosts ?? deepMatches.length} texts found by full-text scan`
-          : `No results for ${committed}`
-      );
-    }, 600);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [committed, isSearching, grepStatus, hasResults, visibleResults.length, deepMatches.length]);
+  const searching = isSearching || grepStatus === 'loading';
+  const resultMessage = !committed || searching ? ''
+    : hasResults
+    ? `${visibleResults.length} result${visibleResults.length === 1 ? '' : 's'} for ${committed}`
+    : deepMatches.length > 0
+    ? `${grep?.totalPosts ?? deepMatches.length} texts found by full-text scan`
+    : `No results for ${committed}`;
+  const settledMessage = useSettledText(resultMessage, 600);
+  const announcement = committed && searching ? 'Searching…' : settledMessage;
 
   return (
     <main className="max-w-4xl w-full mx-auto px-4 pt-6 pb-24 sm:py-10"
@@ -606,7 +599,7 @@ export default function SearchPageClient({
           <div className="mt-2">
             <SearchViews
               q={query.trim() || committed}
-              active={askSuggested ? 'answer' : view}
+              active={view}
               onPick={(v) => {
                 if (v === 'answer') {
                   clearTimeout(liveDebounceRef.current);
@@ -624,7 +617,7 @@ export default function SearchPageClient({
 
       {askSuggested && (
         <p className="my-5 text-sm">
-          Choose <strong>Ask AI</strong>{' '}for a sourced answer. Keyword matches are shown below as you type.
+          Choose <strong>Ask AI</strong>{' '}to answer your question. Text matches appear below as you type.
         </p>
       )}
       {view === 'exact' && !askSuggested && hasQuery && !userOperators && !quotedPhrase && (
@@ -639,18 +632,17 @@ export default function SearchPageClient({
           chose that view); exact-word results follow below. */}
       {hasQuery && view === 'similar' && (
         <section className="mt-5 mb-10">
-          <h2 className="text-xs font-mono uppercase tracking-widest text-gray-900 dark:text-gray-100 mb-1">Meaning search</h2>
           <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
-            Close wording first, then related passages.
+            Find the same idea expressed in different words.
           </p>
           {committed.replace(/\s/g, '').length < 2 ? (
-            <p className="text-sm">Type at least two characters to find similar passages.</p>
+            <p className="text-sm">Type at least two characters to search by meaning.</p>
           ) : semanticQ ? (
             <SemanticResults query={semanticQ} sources={allowedSources} noClientFallback onCount={meaningCount} />
           ) : (
-            <p className="text-sm text-gray-500 dark:text-gray-400">Finding similar passages…</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">Searching by meaning…</p>
           )}
-          <h2 className="text-xs font-mono uppercase tracking-widest text-gray-900 dark:text-gray-100 mt-10">Keyword search</h2>
+          <h2 className="text-xs font-mono uppercase tracking-widest text-gray-900 dark:text-gray-100 mt-10">Text search</h2>
         </section>
       )}
 
@@ -884,7 +876,7 @@ export default function SearchPageClient({
           {!hasResults && !isSearching && visibleResults.length === 0 &&
            grepStatus !== 'loading' && deepMatches.length === 0 && (
             <div className="text-center py-12 text-gray-400">
-              <p className="text-base mb-2">{quotedPhrase ? 'No exact match' : 'No keyword matches'} for {committed}</p>
+              <p className="text-base mb-2">{quotedPhrase ? 'No exact match' : 'No text matches'} for {committed}</p>
               {didYouMean && (
                 <p className="text-sm mb-3">
                   Did you mean{' '}
@@ -930,7 +922,7 @@ export default function SearchPageClient({
               {userOperators && view !== 'similar' && (
                 <div className="mt-10 text-left">
                   <p className="text-[11px] font-mono uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3 text-center">
-                    Closest similar passages
+                    Related passages
                   </p>
                   <SemanticResults query={grepPhrase || committed} sources={allowedSources} noClientFallback />
                 </div>

@@ -12,12 +12,13 @@ type Item = { label: string; sub?: string; href: string; group: 'Pages' | 'Conce
 
 const PAGES: Item[] = [
   { label: 'Getting Started', href: '/begin', group: 'Pages' },
-  { label: 'Guide', href: '/guide', group: 'Pages' },
+  { label: 'Explore', href: '/guide', group: 'Pages' },
   { label: 'Concepts', href: '/concepts', group: 'Pages' },
   { label: 'Topics', href: '/topics', group: 'Pages' },
   { label: 'Search', href: '/search', group: 'Pages' },
   { label: 'Ask AI', href: '/ask', group: 'Pages' },
-  { label: 'Archive', href: '/browse', group: 'Pages' },
+  { label: 'My Study', href: '/my-study', group: 'Pages' },
+  { label: 'Library · Archive', href: '/browse', group: 'Pages' },
   { label: 'New in the archive', href: '/new', group: 'Pages' },
   { label: 'Trending', href: '/trending', group: 'Pages' },
   { label: 'Reading paths', href: '/guide/reading-paths', group: 'Pages' },
@@ -55,6 +56,8 @@ export default function CommandPalette() {
     const handler = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
+        setQ('');
+        setSel(0);
         setOpen((o) => !o);
       }
       if (e.key === 'Escape') setOpen(false);
@@ -90,9 +93,8 @@ export default function CommandPalette() {
       openerRef.current = null;
     }
     if (open) {
-      setQ('');
-      setSel(0);
-      setTimeout(() => inputRef.current?.focus(), 0);
+      const timer = setTimeout(() => inputRef.current?.focus(), 0);
+      return () => clearTimeout(timer);
     }
   }, [open]);
 

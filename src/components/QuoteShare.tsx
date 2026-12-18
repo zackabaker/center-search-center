@@ -1,156 +1,182 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { parsePostDate } from '@/lib/dates';
-import { saveIdiom } from '@/lib/idioms';
+import { isSaved, saveIdiom } from '@/lib/idioms';
+import { shareHighlight } from '@/lib/community-client';
+import PassageStudy from './reader/PassageStudy';
 
-interface QuoteShareProps {
+interface Props {
   title: string;
   author: string;
   date: string | null;
   url: string;
-  /** Post slug + source — needed to file a selection in the idiom archive. */
-  slug?: string;
-  source?: string;
+  slug: string;
+  source: string;
 }
 
-interface Sel {
+interface Selection {
   text: string;
   x: number;
   y: number;
-  anchorId: string | null; // the #p-N paragraph the selection starts in
+  anchor: string;
+  range: Range;
 }
 
-// Walk up from the selection anchor to the nearest paragraph carrying a stable
-// #p-N id, so a copied quote links to the exact paragraph, not just the post.
-function paragraphAnchor(node: Node | null): string | null {
-  let el: HTMLElement | null =
-    node?.nodeType === Node.ELEMENT_NODE ? (node as HTMLElement) : node?.parentElement ?? null;
-  while (el && el.tagName !== 'ARTICLE') {
-    if (el.id && /^p-\d+$/.test(el.id)) return el.id;
-    el = el.parentElement;
-  }
-  return null;
+function selectedPassage(): Selection | null {
+  const selection = window.getSelection();
+  if (!selection || selection.isCollapsed || !selection.rangeCount) return null;
+  const range = selection.getRangeAt(0);
+  const article = document.querySelector('article[data-reader]');
+  if (!article?.contains(range.commonAncestorContainer)) return null;
+  const start = range.startContainer;
+  const el = start instanceof Element ? start : start.parentElement;
+  const anchor = el?.closest('[id^="p-"]')?.id;
+  if (!anchor || !/^p-\d+$/.test(anchor)) return null;
+  const text = selection.toString().replace(/¶/g, ' ').replace(/\s+/g, ' ').trim();
+  if (text.length < 2) return null;
+  const rect = range.getBoundingClientRect();
+  if (rect.width === 0 || rect.height === 0 || rect.bottom <= 0 || rect.top >= window.innerHeight) return null;
+  const half = Math.min(168, window.innerWidth / 2 - 6);
+  const x = Math.max(half + 6, Math.min(rect.left + rect.width / 2, window.innerWidth - half - 6));
+  const y = rect.top > 112 ? rect.top - 56 : Math.min(rect.bottom + 8, window.innerHeight - 60);
+  return { text, x, y, anchor, range: range.cloneRange() };
 }
 
-// When the reader selects text inside the article, a small floating button
-// appears that copies the passage with a formatted citation attached — so a
-// quote can be pulled out of any essay and shared without losing attribution.
-export default function QuoteShare({ title, author, date, url, slug, source }: QuoteShareProps) {
-  const [sel, setSel] = useState<Sel | null>(null);
-  const [copied, setCopied] = useState(false);
-  // After a save the pill is replaced by a short-lived confirmation that
-  // links to the archive, independent of the (now cleared) selection.
-  // Ref, not the copied state — the selectionchange effect closes over
-  // [refresh] and would capture `copied` stale. Guards the pill through the
-  // selection collapse a touch-tap causes, so the feedback stays visible.
-  const copiedRef = useRef(false);
-
-  const refresh = useCallback(() => {
-    const s = window.getSelection();
-    if (!s || s.isCollapsed) { setSel(null); return; }
-    const text = s.toString().replace(/\s+/g, ' ').trim();
-    // Ignore stray clicks and tiny selections; cap absurdly long ones.
-    if (text.length < 12) { setSel(null); return; }
-    const anchor = s.anchorNode;
-    const article = document.querySelector('article');
-    if (!article || !anchor || !article.contains(anchor)) { setSel(null); return; }
-    const rect = s.getRangeAt(0).getBoundingClientRect();
-    if (!rect || (rect.width === 0 && rect.height === 0)) { setSel(null); return; }
-    setSel({ text, x: rect.left + rect.width / 2, y: rect.top, anchorId: paragraphAnchor(anchor) });
-    setCopied(false);
-  }, []);
+export default function QuoteShare({ title, author, date, url, slug, source }: Props) {
+  const [selection, setSelection] = useState<Selection | null>(null);
+  const [study, setStudy] = useState<{ start: 'ask' | 'explain'; selected: Selection } | null>(null);
+  const [notice, setNotice] = useState<{ message: string; saved?: boolean; manual?: string } | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const tapping = useRef(false);
 
   useEffect(() => {
-    const onUp = () => setTimeout(refresh, 0);
-    // Touch selection (iOS/Android long-press) never fires mouseup — debounce
-    // selectionchange and refresh once the handles stop moving, so the copy
-    // pill appears on phones too.
-    let selTimer: ReturnType<typeof setTimeout> | undefined;
-    const onSelChange = () => {
-      const s = window.getSelection();
-      // A tap on the copy button itself collapses the selection — keep the
-      // pill up through the copied-feedback window instead of yanking it.
-      if (!s || s.isCollapsed) { if (!copiedRef.current) setSel(null); return; }
-      clearTimeout(selTimer);
-      selTimer = setTimeout(refresh, 350);
-    };
-    const onScroll = () => setSel(null);
-    document.addEventListener('mouseup', onUp);
-    document.addEventListener('selectionchange', onSelChange);
-    window.addEventListener('scroll', onScroll, { passive: true });
+    const article = document.querySelector('article[data-reader]');
+    let pending: ReturnType<typeof setTimeout>;
+    function update() {
+      clearTimeout(pending);
+      if (study || tapping.current) return;
+      if (window.getSelection()?.isCollapsed) {
+        setSelection(null);
+        return;
+      }
+      pending = setTimeout(() => setSelection(selectedPassage()), 190);
+    }
+    function scroll() {
+      clearTimeout(pending);
+      setSelection(null);
+      if (!window.getSelection()?.isCollapsed) update();
+    }
+    function escape(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setSelection(null);
+        setNotice(null);
+      }
+    }
+    function release() { tapping.current = false; }
+    document.addEventListener('selectionchange', update);
+    document.addEventListener('keydown', escape);
+    document.addEventListener('pointerup', release);
+    document.addEventListener('pointercancel', release);
+    window.addEventListener('scroll', scroll, { passive: true });
+    window.addEventListener('resize', scroll);
+    if (study && article && window.CSS?.highlights && typeof Highlight !== 'undefined') {
+      const mark = new Highlight(study.selected.range);
+      mark.priority = 3;
+      CSS.highlights.set('reader-active', mark);
+    }
     return () => {
-      clearTimeout(selTimer);
-      document.removeEventListener('mouseup', onUp);
-      document.removeEventListener('selectionchange', onSelChange);
-      window.removeEventListener('scroll', onScroll);
+      clearTimeout(pending);
+      document.removeEventListener('selectionchange', update);
+      document.removeEventListener('keydown', escape);
+      document.removeEventListener('pointerup', release);
+      document.removeEventListener('pointercancel', release);
+      window.removeEventListener('scroll', scroll);
+      window.removeEventListener('resize', scroll);
+      window.CSS?.highlights?.delete('reader-active');
     };
-  }, [refresh]);
+  }, [study]);
 
-  if (!sel) return null;
+  useEffect(() => () => clearTimeout(timer.current), []);
 
-  const year = (() => {
-    // parsePostDate handles the Chronicle "July 6th, 1995" ordinal format
-    // that Date.parse rejects — otherwise all 855 Chronicles lose their year.
-    const d = parsePostDate(date);
-    return d ? d.getFullYear() : null;
-  })();
+  function hint(message: string, saved = false, manual?: string) {
+    clearTimeout(timer.current);
+    setNotice({ message, saved, manual });
+    if (!manual) timer.current = setTimeout(() => setNotice(null), 3200);
+  }
 
-  const copy = () => {
-    // Link to the exact paragraph when we found its anchor — the manifest
-    // promises stable #p-N anchors, so the citation resolves to the sentence.
-    const citeUrl = sel.anchorId ? `${url}#${sel.anchorId}` : url;
-    const citation = `— ${author}, "${title}"${year ? ` (${year})` : ''}\n${citeUrl}`;
-    const payload = `"${sel.text}"\n\n${citation}`;
-    // Every copied quotation is also filed in the Idiom Archive
-    // (owner direction, 2026-11-29).
-    if (slug) saveIdiom({ text: sel.text, slug, title, source: source ?? '', anchor: sel.anchorId });
-    navigator.clipboard.writeText(payload).then(() => {
-      copiedRef.current = true;
-      setCopied(true);
-      setTimeout(() => {
-        copiedRef.current = false;
-        setCopied(false);
-        setSel(null);
-        window.getSelection()?.removeAllRanges();
-      }, 1800);
-    }).catch(() => { /* clipboard blocked — leave the button up */ });
-  };
+  function action(kind: 'explain' | 'ask' | 'save' | 'share' | 'copy') {
+    if (!selection) return;
+    const { text, anchor } = selection;
+    setSelection(null);
+    setNotice(null);
+    window.getSelection()?.removeAllRanges();
+    if (text.length > 2000) {
+      hint('Select a shorter passage, up to 2,000 characters.');
+      return;
+    }
+    if (kind === 'ask' || kind === 'explain') {
+      setStudy({ start: kind, selected: selection });
+      return;
+    }
+    if (kind === 'save') {
+      const existing = isSaved(slug, text);
+      saveIdiom({ text, slug, title, source, anchor });
+      const saved = isSaved(slug, text);
+      if (!existing && saved) void shareHighlight(slug, anchor, text);
+      hint(saved ? 'Saved to My Study' : 'Storage unavailable. Try copying instead.', saved);
+      return;
+    }
+    const year = parsePostDate(date)?.getFullYear();
+    const link = url + '#' + anchor;
+    const citation = '“' + text + '”\n\n— ' + author + ', “' + title + '”' + (year ? ' (' + year + ')' : '');
+    async function copy() {
+      const payload = citation + '\n' + link;
+      try {
+        await navigator.clipboard.writeText(payload);
+        hint('Copied with citation');
+      } catch {
+        hint('Copy this citation', false, payload);
+      }
+    }
+    if (kind === 'share' && !navigator.share) {
+      if (!navigator.clipboard) hint('Share this link', false, link);
+      else void navigator.clipboard.writeText(link)
+        .then(() => hint('Passage link copied'))
+        .catch(() => hint('Share this link', false, link));
+    } else if (kind === 'share') {
+      void navigator.share({ title, text: citation, url: link }).catch(error => {
+        if (error?.name !== 'AbortError') hint('Share this link', false, link);
+      });
+    } else void copy();
+  }
 
-
-
-  // Keep the buttons on-screen near the selection's top edge.
-  const half = 110;
-  const left = Math.min(Math.max(sel.x, half), Math.max(half, window.innerWidth - half));
-  const top = Math.max(sel.y - 46, 8);
-
-  return (
-    <div
-      style={{ position: 'fixed', left, top, transform: 'translateX(-50%)', zIndex: 60 }}
-      className="print:hidden flex items-center gap-1.5"
-      onMouseDown={(e) => e.preventDefault()}
-    >
-      <button
-        onClick={copy}
-        // touchend fires BEFORE the tap's default action collapses the
-        // selection (and before synthesized mouse events, which
-        // preventDefault suppresses so copy() can't double-fire) — without
-        // it the pill self-destructs before the tap lands on iOS.
-        onTouchEnd={(e) => { e.preventDefault(); copy(); }}
-        className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg text-xs font-medium shadow-lg bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:opacity-90 transition-opacity"
-      >
-        {copied ? (
-          <>
-            <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-            {slug ? 'Copied · saved to your idioms' : 'Copied with citation'}
-          </>
-        ) : (
-          <>
-            <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
-            Copy with citation
-          </>
-        )}
-      </button>
-    </div>
-  );
+  return <>
+    {selection && !study && <div role="group" aria-label="Selected passage" className="reader-selection-menu print:hidden"
+      style={{ left: selection.x, top: selection.y }}
+      onPointerDown={e => { tapping.current = true; e.preventDefault(); }}
+      onMouseDown={e => e.preventDefault()}>
+      {(['explain', 'ask', 'save', 'copy', 'share'] as const).map(kind =>
+        <button key={kind} type="button" title={kind === 'copy' ? 'Copy with citation' : undefined}
+          onClick={() => action(kind)}
+          onTouchEnd={e => {
+            e.preventDefault();
+            tapping.current = false;
+            action(kind);
+          }}>{kind[0].toUpperCase() + kind.slice(1)}</button>
+      )}
+    </div>}
+    {notice && <div className="reader-notice print:hidden" role="status">
+      {notice.message}
+      {notice.saved && <Link href="/my-study?tab=passages" className="ml-2 underline">Open ↗</Link>}
+      {notice.manual && <>
+        <textarea aria-label="Citation" className="w-full mt-2" readOnly rows={5} value={notice.manual} onFocus={e => e.target.select()} />
+        <button onClick={() => setNotice(null)} className="underline">Close</button>
+      </>}
+    </div>}
+    {study && <PassageStudy start={study.start} close={() => setStudy(null)} source={{
+      title, author, slug, anchor: study.selected.anchor, text: study.selected.text,
+    }} />}
+  </>;
 }

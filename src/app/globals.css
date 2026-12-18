@@ -10,11 +10,12 @@
    nothing under 13px. Most of the site inherits this from the token remaps
    below rather than from per-component classes. */
 :root {
-  --background: #f8f8f5;   /* paper */
-  --foreground: #141414;   /* ink */
+  --background: #f7f6f1;   /* paper */
+  --foreground: #191918;   /* ink */
   --ink-2: #4f4f4b;        /* second ink — 8:1 on paper */
-  --hairline: #d8d8d4;
-  --accent: #1b4f6e;       /* Prussian */
+  --hairline: #dcd9cd;
+  --accent: #193f57;       /* Prussian */
+  --center: #b86b22;
   --mark: #f3e6a0;         /* search / passage highlight */
 
   /* Legacy font variable names, still referenced inline across components. */
@@ -32,14 +33,14 @@
      ≈2.9:1 on white; it is now 4.7:1 on paper, and gray-500 is the second ink. */
   --color-gray-50: #f1f1ed;
   --color-gray-100: #e6e6e1;
-  --color-gray-200: #d8d8d4;
+  --color-gray-200: #dcd9cd;
   --color-gray-300: #bdbdb7;
   --color-gray-400: #6e6e69;
   --color-gray-500: #4f4f4b;
   --color-gray-600: #3f3f3b;
   --color-gray-700: #2b2b28;
   --color-gray-800: #1f1f1d;
-  --color-gray-900: #141414;
+  --color-gray-900: #191918;
   --color-gray-950: #0c0c0b;
 
   /* The one accent. Blue utilities (links, focus, active states) resolve to
@@ -51,7 +52,7 @@
   --color-blue-300: #8fb3c6;
   --color-blue-400: #4d829d;
   --color-blue-500: #2a6585;
-  --color-blue-600: #1b4f6e;
+  --color-blue-600: #193f57;
   --color-blue-700: #153f58;
   --color-blue-800: #113347;
   --color-blue-900: #0d2838;
@@ -76,12 +77,13 @@
   --foreground: #e9e9e4;
   --ink-2: #a6a6a0;
   --hairline: #33332f;
-  --accent: #86b3c9;
+  --accent: #9bc1d4;
+  --center: #e9a457;
 
   /* Neutral ramp, dark: the same un-tinted family, light end for text. */
   --color-gray-50: #f5f5f2;
   --color-gray-100: #e9e9e4;
-  --color-gray-200: #d8d8d4;
+  --color-gray-200: #dcd9cd;
   --color-gray-300: #c4c4be;
   --color-gray-400: #a6a6a0;
   --color-gray-500: #7d7d77;
@@ -379,6 +381,9 @@ code, kbd, pre, samp {
 html[data-reading-mode="sepia"] {
   --background: #f7f3ea;
   --foreground: #2c1a0e;
+  --ink-2: #674c36;
+  --hairline: #d5c7b0;
+  --accent: #23495d;
 }
 
 /* The reader layout's fixed full-viewport background is a Tailwind-colored
@@ -527,17 +532,6 @@ span[class*="rounded-full"][class*="px-"] {
    accent in the system, that signal is the accent. */
 [class*="border-amber-"][class*="border-l"] {
   border-left-color: var(--accent);
-}
-
-/* Ask: indeterminate bar while an answer is being written. It runs inside a
-   track that is always 2px tall, so starting and stopping moves nothing. */
-@keyframes ask-loading {
-  0%   { transform: translateX(-100%); }
-  100% { transform: translateX(400%); }
-}
-.ask-loading-bar { animation: ask-loading 1.3s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .ask-loading-bar { animation: none !important; width: 100%; opacity: 0.45; }
 }
 
 /* RollingLoader — the site's mark rolling along a hairline. The wheel is

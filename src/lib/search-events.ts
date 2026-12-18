@@ -8,8 +8,8 @@ export const searchActions = {
   'suggest-question': 'Chose a saved question in search',
   'concept-ai': 'Asked for a concept explanation',
   'directory-ai': 'Asked from the concept directory',
-  'switch-exact': 'Switched to keywords',
-  'switch-similar': 'Switched to similar passages',
+  'switch-exact': 'Switched to text search',
+  'switch-similar': 'Switched to meaning search',
   'switch-answer': 'Switched to an AI answer',
   'preview': 'Opened a passage in context',
   'pin': 'Pinned a passage',
@@ -19,12 +19,17 @@ export const searchActions = {
   'saved': 'Received a saved AI answer',
   'cached': 'Reused an answer in this browser',
   'followup': 'Asked a follow-up',
+  'in-depth': 'Requested an in-depth answer',
+  'bookmark-answer': 'Saved an answer to My Study',
+  'remove-answer-bookmark': 'Removed a saved answer from My Study',
   'retry': 'Retried a failed or stopped answer',
   'regenerate': 'Requested a new version',
   'blocked': 'Reached the sign-in limit',
   'failed': 'Answer failed',
   'stopped': 'Stopped generation',
   'truncated': 'Answer reached the length limit',
+  'more-excerpts': 'Expanded related excerpts',
+  // Keep the previous reading controls recognizable in historical trails.
   'waiting': 'Opened passages while waiting',
   'sources': 'Opened answer passages',
   'return': 'Returned from passages to the answer',
@@ -80,7 +85,11 @@ export function actionTotals(days: Record<string, number>[]) {
 
 export function answerBrief(days: Record<string, number>[]) {
   const { count, answers, first } = actionTotals(days);
-  if (!answers && !count('history', 'received', 'link', 'failed', 'cached')) return [];
-  return [`AI search delivered ${answers} answers (${count('saved')} saved). Readers opened passages while waiting ${count('waiting')} times, revisited ${count('history')} past answers and created ${count('link')} links. Shared answers were opened ${count('received')} times.` +
+  const bookmarks = count('bookmark-answer');
+  const deep = count('in-depth');
+  if (!answers && !bookmarks && !deep && !count('history', 'received', 'link', 'failed', 'cached')) return [];
+  return [`AI search delivered ${answers} answers (${count('saved')} saved). Readers expanded related excerpts ${count('more-excerpts')} times, revisited ${count('history')} past answers and created ${count('link')} links. Shared answers were opened ${count('received')} times.` +
+    (bookmarks ? ` Readers saved ${bookmarks} ${bookmarks === 1 ? 'answer' : 'answers'} to My Study.` : '') +
+    (deep ? ` Readers requested ${deep} in-depth ${deep === 1 ? 'answer' : 'answers'}.` : '') +
     (first === null ? '' : ` New answers took ${first.toFixed(1)}s on average to start.`)];
 }

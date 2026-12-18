@@ -5,7 +5,7 @@ import AskClient from './AskClient';
 
 export const metadata: Metadata = {
   title: 'Ask AI',
-  description: 'Put a question to the whole archive: the closest verbatim passages, retrieved by meaning, with a brief AI note.',
+  description: 'Ask a question and get an AI answer with citations and related excerpts from the Center Study archive.',
   robots: { index: false, follow: true },
 };
 

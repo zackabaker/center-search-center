@@ -4,29 +4,33 @@ import { READING_PATHS } from '@/data/guide/reading-paths';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://center.study/guide/reading-paths' },
-  title: 'Reading Paths',
-  description: `${READING_PATHS.length} reading paths through the Center Study archive.`,
+  title: 'Reading paths',
+  description: 'Guided sequences through the Center Study archive.',
+};
+
+const prompts: Record<string,string> = {
+  'start-here':'How can the origin of language help explain power, desire and social order?',
+  'lectures':'Hear the argument unfold from the origin of language to the first sign.',
+  'foundation':'What does a group do in the instant before a fight breaks out?',
+  'sacred-and-social':'How does shared attention become ritual?',
+  'political':'What does the choice of a successor tell us about an institution?',
+  'juridical':'Who decides what counts as an act and what counts as an accident?',
+  'debt-credit-economic':'What do we owe before we ever borrow money?',
+  'language-and-grammar':'How do we get from pointing at something to making a statement about it?',
+  'technology-and-scenic-design':'What does a technology teach us to notice?',
+  'self-referential':'How does Center Study put its own ideas to work?',
 };
 
 export default function ReadingPathsPage() {
-  return (
-    <main className="max-w-4xl w-full mx-auto px-4 py-10 pb-24">
-      <h1 className="text-2xl sm:text-3xl font-bold mb-10 text-gray-900 dark:text-white">Reading Paths</h1>
-
-      <div className="grid sm:grid-cols-2 gap-3">
-        {READING_PATHS.map((p) => (
-          <Link
-            key={p.slug}
-            href={`/guide/reading-paths/${p.slug}`}
-            className="group block p-5 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-gray-400 dark:hover:border-gray-500 hover:shadow-sm transition-all bg-white dark:bg-gray-900"
-          >
-            <p className="text-base font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mb-1">
-              {p.title}
-            </p>
-            <p className="text-xs text-gray-400 dark:text-gray-500">{p.posts.length} texts</p>
-          </Link>
-        ))}
-      </div>
-    </main>
-  );
+  const paths = READING_PATHS.toSorted((a,b)=>Number(b.slug==='start-here')-Number(a.slug==='start-here'));
+  return <main className="edition-page">
+    <Link href="/guide" className="edition-link text-sm">← Explore</Link>
+    <h1 className="edition-title">Reading paths</h1>
+    <p className="edition-deck">Follow a question through the archive, or <Link className="edition-link underline" href="/begin#generate">build a path of your own</Link>.</p>
+    <div className="mt-10">{paths.map(p=>
+      <Link key={p.slug} href={'/guide/reading-paths/'+p.slug} className="edition-row">
+        <div className="flex-1"><h2>{p.title}</h2><p>{prompts[p.slug]}</p></div>
+        <span className="text-sm text-[var(--ink-2)]">{p.posts.length} texts</span>
+      </Link>)}</div>
+  </main>;
 }

@@ -2,22 +2,24 @@
 
 import { logAction } from '@/lib/log-action';
 
-import { useState, useRef, useEffect, memo, useCallback } from 'react';
+import { useState, useRef, useEffect, memo, useCallback, useMemo } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { RESULT_LIST, RESULT_META, RESULT_TAG, RESULT_TITLE, RESULT_TEXT, MARK } from '@/components/SearchResultRow';
-import { CONCEPT_TITLES, CS_TERMS_SORTED, extractFollowUps, TERM_TO_CONCEPT_SLUG } from '@/lib/cs-terms';
-import { PinnedButton, usePreview } from '@/components/PassageReader';
+import { CONCEPT_TITLES, CS_TERMS_SORTED, extractFollowUps } from '@/lib/cs-terms';
+import { PinnedButton } from '@/components/PassageReader';
 import ShareAnswer from '@/components/ShareAnswer';
-import { rememberAnswer } from '@/lib/answer-record';
+import { rememberAnswer, type AnswerRecord } from '@/lib/answer-record';
+import { answerConcepts, conceptForTerm, citations, safeArchiveHref, throughQuestion } from '@/lib/answer-reading';
+import TutorWaiting from '../oracle/TutorWaiting';
+import AnswerStarters from '@/components/AnswerStarters';
+import { BookmarkAnswer, ExcerptControls, TutorControls, type TutorDetails } from '@/components/AnswerControls';
 import SearchViews from '@/components/SearchViews';
 import { Mentions } from '@/components/ConceptCard';
 import { comparison, explanationTerm, searchHref } from '@/lib/query-shape';
 import { ASK_MODEL_LABEL } from '@/lib/ask-model';
-import { GLOSSARY_LINK_TERMS } from '@/data/guide/glossary-link-terms';
 import { logSearch } from '@/lib/log-search';
-import SceneMark from '@/components/SceneMark';
-import { passageHref, rememberPassage, saveIdiom } from '@/lib/idioms';
+import { passageHref, rememberPassage } from '@/lib/idioms';
 import { logAccountEvent, signInUrl } from '@/lib/account-client';
 import { ASK_HIGHLIGHT_STOPWORDS } from '@/lib/stopwords';
 
@@ -39,9 +41,15 @@ interface Passage {
 
 // A retrieval excerpt — corpus text found by meaning across the whole index.
 // Verbatim by construction (chunks come straight from the posts cache).
-interface Excerpt { slug: string; title: string; source: string; text: string; score: number; anchor?: string | null; before?: string; after?: string; }
+interface Excerpt { slug: string; title: string; source: string; text: string; anchor: string; curated?: boolean; }
 
+type Origin = 'prepared' | 'shared' | 'history' | 'bookmark';
+export type InitialAnswer = AnswerRecord & { origin: Origin; tutor?: TutorDetails };
 interface Answer {
+  origin?: Origin;
+  studyNote?: boolean;
+  full?: boolean;
+  tutor?: TutorDetails;
   content: string;
   saved?: boolean;
   sources?: Source[];
@@ -112,70 +120,12 @@ function highlightQuery(text: string, query: string): React.ReactNode {
   );
 }
 
-// Drawn from what readers actually ask most (per the search log), not a
-// hand-guessed list. Two are shown per visit, rotated at random on mount.
-const SUGGESTED = [
-  'What is deferral in Center Study?',
-  'What is the originary scene and how does it found language?',
-  'What is attentional space?',
-  'What does "there is no economy" mean?',
-  'How do prediction markets relate to the center?',
-  'What is the relationship between resentment and the sacred in Center Study?',
-  'How does money relate to the debt to the center?',
-  'What does succession mean in Center Study?',
-];
-
-// The texts the answer itself cited, as deep links that land on the quoted
-// passage. The sources cards below the answer show what retrieval FOUND;
-// this shows what the synthesis actually USED — the natural next reads.
-function extractCitations(md: string): { href: string; title: string }[] {
-  const out: { href: string; title: string }[] = [];
-  const seen = new Set<string>();
-  const re = /\[([^\]]{2,120})\]\((\/post\/[a-z0-9-]+(?:\?q=[^)\s]*)?)\)/g;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(md)) !== null) {
-    const slug = m[2].split('?')[0];
-    if (seen.has(slug)) continue;
-    seen.add(slug);
-    out.push({ href: m[2], title: m[1] });
-    if (out.length >= 4) break;
-  }
-  return out;
-}
-
-// Rotates two suggested questions per visit. Initial render uses the first
-// two (stable for SSR hydration); the shuffle happens after mount.
-function SuggestedChips({ onPick }: { onPick: (q: string) => void }) {
-  const [picks, setPicks] = useState<string[]>(() => SUGGESTED.slice(0, 2));
-  useEffect(() => {
-    const pool = [...SUGGESTED];
-    for (let i = pool.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [pool[i], pool[j]] = [pool[j], pool[i]];
-    }
-    setPicks(pool.slice(0, 2));
-  }, []);
-  return (
-    <>
-      {picks.map((q) => (
-        <button
-          key={q}
-          onClick={() => onPick(q)}
-          className="text-left text-sm px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-gray-400 dark:hover:border-gray-500 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 transition-all"
-        >
-          {q}
-        </button>
-      ))}
-    </>
-  );
-}
-
 type FontSize = 'sm' | 'md' | 'lg';
 
 const FONT_SIZES: Record<FontSize, { prose: string; quote: string; list: string; h2: string; h3: string }> = {
-  sm: { prose: 'text-sm leading-relaxed',   quote: 'text-sm',   list: 'text-sm',   h2: 'text-base', h3: 'text-sm'  },
-  md: { prose: 'text-base leading-relaxed', quote: 'text-base', list: 'text-base', h2: 'text-lg',   h3: 'text-base' },
-  lg: { prose: 'text-lg leading-loose',     quote: 'text-lg',   list: 'text-lg',   h2: 'text-xl',   h3: 'text-lg'  },
+  sm: { prose: 'text-base leading-relaxed', quote: 'text-base', list: 'text-base', h2: 'text-xl', h3: 'text-lg' },
+  md: { prose: 'text-[18px] sm:text-[19px] leading-[1.60]', quote: 'text-[18px]', list: 'text-[18px]', h2: 'text-2xl', h3: 'text-xl' },
+  lg: { prose: 'text-[21px] leading-[1.65]', quote: 'text-xl', list: 'text-xl', h2: 'text-[27px]', h3: 'text-2xl' },
 };
 
 // Build a single regex that matches all CS terms, longest first
@@ -183,11 +133,6 @@ const termPattern = CS_TERMS_SORTED.map(t =>
   t.term.replace(/[-/[\]{}()*+?.,\\^$|#\s]/g, '\\$&')
 ).join('|');
 const TERM_REGEX = new RegExp(`\\b(${termPattern})\\b`, 'gi');
-
-// term (lowercased) → glossary page slug, for terms without a concept hub
-const TERM_TO_GLOSSARY_SLUG: Record<string, string> = Object.fromEntries(
-  GLOSSARY_LINK_TERMS.map((t) => [t.term.toLowerCase(), t.anchor])
-);
 
 function linkTerms(
   text: string,
@@ -199,7 +144,7 @@ function linkTerms(
     const lower = part.toLowerCase();
     const match = CS_TERMS_SORTED.find(t => t.term.toLowerCase() === lower);
     if (match) {
-      const conceptSlug = TERM_TO_CONCEPT_SLUG[lower] ?? TERM_TO_GLOSSARY_SLUG[lower];
+      const conceptSlug = conceptForTerm(lower);
       if (conceptSlug) {
         return (
           <Link
@@ -243,9 +188,11 @@ function inlineMarkdown(
       return <code key={i} className="font-mono text-[0.85em] bg-gray-100 dark:bg-gray-700 px-1 rounded">{part.slice(1, -1)}</code>;
     if (/^\[[^\]]+\]\([^)]+\)$/.test(part)) {
       const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+      // Answer snapshots may have been supplied by another reader.
+      if (m && !safeArchiveHref(m[2])) return <span key={i}>{m[1]}</span>;
       if (m) return (
-        <Link key={i} href={m[2]}
-          className="text-blue-600 dark:text-blue-400 hover:underline text-sm font-medium">
+        <Link key={i} href={m[2]} prefetch={false} data-search-action="ux:citation"
+          className="text-[var(--accent)] underline underline-offset-4 decoration-[var(--hairline)] hover:decoration-current">
           {m[1]}
         </Link>
       );
@@ -293,7 +240,7 @@ function renderMarkdown(
         i++;
       }
       elements.push(
-        <blockquote key={key++} className={`border-l-2 border-amber-400 pl-4 my-4 text-gray-700 dark:text-gray-300 italic ${sz.quote}`}>
+        <blockquote key={key++} className={`border-l-2 border-[var(--accent)] pl-4 my-5 text-gray-700 dark:text-gray-300 italic ${sz.quote}`}>
           {quoteLines.map((ql, qi) => (
             <span key={qi}>{inlineMarkdown(ql, onTerm, key * 100 + qi)}{qi < quoteLines.length - 1 && <br />}</span>
           ))}
@@ -377,7 +324,19 @@ interface ThreadSnapshot {
 function loadThread(): { qs: string[]; history: ThreadSnapshot['history']; answers: Map<string, Answer> } | null {
   try {
     const raw = sessionStorage.getItem(THREAD_KEY);
-    if (!raw) return null;
+    if (!raw) {
+      // Preserve a tab's existing tutor conversation after consolidating the
+      // readers. Only migrate completed turns, never partial streams.
+      const old = JSON.parse(sessionStorage.getItem('csc-oracle-thread') ?? '[]');
+      if (!Array.isArray(old)) return null;
+      const turns = old.filter(t => t?.done && !t.error && typeof t.q === 'string' && typeof t.a === 'string' && t.a).slice(-12);
+      if (!turns.length) return null;
+      return {
+        qs: turns.map(t => t.q),
+        history: turns.flatMap(t => [{ role: 'user', content: t.q }, { role: 'assistant', content: t.a }]),
+        answers: new Map(turns.map(t => [t.q, { content: t.a, full: true, tutor: {sources:t.sources || [], whole:t.whole || []} }])),
+      };
+    }
     const t = JSON.parse(raw) as ThreadSnapshot;
     const msgOk = (m: ThreadSnapshot['history'][number]) =>
       !!m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string';
@@ -393,7 +352,7 @@ function loadThread(): { qs: string[]; history: ThreadSnapshot['history']; answe
     }
     return { qs: t.qs, history: t.history, answers: new Map(t.answers) };
   } catch {
-    try { sessionStorage.removeItem(THREAD_KEY); } catch {}
+    try { sessionStorage.removeItem(THREAD_KEY); sessionStorage.removeItem('csc-oracle-thread'); } catch {}
     return null;
   }
 }
@@ -417,6 +376,8 @@ function saveThread(
       }),
     };
     sessionStorage.setItem(THREAD_KEY, JSON.stringify(snap));
+    sessionStorage.removeItem('csc-oracle-thread');
+    return true;
   } catch { /* storage full/unavailable — the thread just won't survive a reload */ }
 }
 
@@ -425,10 +386,7 @@ function sourceFromSlug(slug: string): string {
   return SOURCE_LABELS[prefix] ?? prefix;
 }
 
-// Split the synthesized prose from the trailing "## Excerpts" block.
-// The short answer shown above the passages: the synthesis's opening
-// paragraph as plain text (links, emphasis and any half-streamed markdown
-// stripped). The full synthesis stays below the passages.
+// Optional short view of a finished answer.
 function briefOf(content: string): string {
   const prose = splitAnswer(content).prose;
   const first = prose
@@ -505,7 +463,7 @@ function parsePassages(content: string): Passage[] {
   let title = '';
   const flush = (href: string) => {
     const q = quote.trim().replace(/^["“”']+|["“”']+$/g, '').trim();
-    if (q.length >= 20) {
+    if (q.length >= 20 && safeArchiveHref(href)) {
       const slug = href.match(/\/post\/([^?#)]+)/)?.[1] ?? '';
       out.push({ quote: q, title: title.trim() || slug, slug, source: sourceFromSlug(slug), href });
     }
@@ -547,32 +505,33 @@ const AnswerBlock = memo(function AnswerBlock({ text, size, onTerm }: {
   return <>{renderMarkdown(text, size, onTerm)}</>;
 });
 
-export default function AskClient() {
-  const preview = usePreview();
-  const [currentQuestion, setCurrentQuestion] = useState('');
+export default function AskClient({ initial }: { initial?: InitialAnswer }) {
+  // Kept answers, history and reader shares all use this same reader. A
+  // snapshot never picks up another conversation, even on back navigation.
+  const seed = useMemo<Answer | null>(() => initial ? {
+    content: initial.content, origin: initial.origin, saved: true, tutor: initial.tutor,
+    full: initial.origin === 'prepared', studyNote: initial.studyNote,
+    followUps: extractFollowUps(initial.content, initial.question),
+    passages: initial.origin === 'prepared' ? parsePassages(initial.content) : [],
+  } : null, [initial]);
+  const [currentQuestion, setCurrentQuestion] = useState(initial?.question ?? '');
   const pair = comparison(currentQuestion);
-  const [answer, setAnswer] = useState<Answer | null>(null);
-  // The primary result (owner direction, 2026-10): the closest verbatim
-  // excerpts from the whole corpus, retrieved by meaning — null = loading.
+  const [answer, setAnswer] = useState<Answer | null>(seed);
+  // Supporting excerpts are verified against individual archive paragraphs.
   const [excerpts, setExcerpts] = useState<Excerpt[] | null>(null);
-  const excerptQRef = useRef('');
-  const [copiedExcerpt, setCopiedExcerpt] = useState<number | null>(null);
+  const [expandedExcerpts, setExpandedExcerpts] = useState(false);
   // Real error state — an error must never impersonate a synthesis.
+  const [offline, setOffline] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // Brief hold on "Try again" after a rate-limit error
   const [coolingDown, setCoolingDown] = useState(false);
-  // Coarse-pointer (touch) devices: Enter makes a newline (no Shift key on
-  // phone keyboards — the send button submits) and the placeholder drops the
-  // keyboard-shortcut hint that wraps and clips at 375px.
-  const [isTouch, setIsTouch] = useState(false);
-  useEffect(() => {
-    try { setIsTouch(window.matchMedia('(pointer: coarse)').matches); } catch {}
-  }, []);
   // Start at 0 on both server and client to avoid a hydration mismatch, then
   // hydrate the real lifetime count from localStorage after mount.
   const [askCount, setAskCount] = useState<number>(0);
   useEffect(() => {
-    try { setAskCount(parseInt(localStorage.getItem(ASK_COUNT_KEY) || '0', 10)); } catch {}
+    queueMicrotask(() => {
+      try { setAskCount(parseInt(localStorage.getItem(ASK_COUNT_KEY) || '0', 10)); } catch {}
+    });
   }, []);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -582,23 +541,19 @@ export default function AskClient() {
   // Set when the server says this reader has used the day's free answers:
   // the message to show beside a "Sign in with Google" button.
   const [signInWall, setSignInWall] = useState<string | null>(null);
-  const [readingSources, setReadingSources] = useState(false);
-  const inPassages = useRef(false);
-  const latestDraft = useRef<Answer | null>(null);
-  useEffect(() => {
-    inPassages.current = readingSources;
-  }, [readingSources]);
-  const readingBar = useRef<HTMLDivElement>(null);
   const [showFull, setShowFull] = useState(true);
   const [fontSize, setFontSize] = useState<FontSize>('md');
   // Concept seed: set when arriving from a concept page
   const [conceptSeed, setConceptSeed] = useState<string | null>(null);
   const term = explanationTerm(currentQuestion);
-  const askHref = searchHref(currentQuestion, 'answer') +
-    (conceptSeed ? '&concept=' + encodeURIComponent(conceptSeed) : '');
+
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const searchParams = useSearchParams();
   const router = useRouter();
+  const [full, setFull] = useState(initial?.origin === 'prepared' || (!initial && searchParams.get('depth') === 'full'));
+  const askHref = searchHref(currentQuestion, 'answer') +
+    (conceptSeed ? '&concept=' + encodeURIComponent(conceptSeed) : '') + (full ? '&depth=full' : '');
+  const openedSeed = useRef(false);
   // Tracks the last question auto-submitted from the URL ?q= param. We compare
   // against it (rather than a one-time boolean) so a *new* ?q= — e.g. a second
   // search from the home box or a clicked term — actually re-runs instead of
@@ -618,7 +573,7 @@ export default function AskClient() {
   // revisiting, and the ordered list of questions shown as a thread strip.
   const historyRef = useRef<{ role: 'user' | 'assistant'; content: string }[]>([]);
   const sessionAnswersRef = useRef<Map<string, Answer>>(new Map());
-  const [sessionQs, setSessionQs] = useState<string[]>([]);
+  const [sessionQs, setSessionQs] = useState<string[]>(initial ? [initial.question] : []);
   // Mirror of sessionQs for use inside async callbacks without stale closures.
   const sessionQsRef = useRef<string[]>([]);
   // Server Retry-After for the 429 cooldown (was a fixed 20s regardless).
@@ -636,7 +591,12 @@ export default function AskClient() {
       sessionQsRef.current = [...sessionQsRef.current, question];
       setSessionQs(sessionQsRef.current);
     }
-    saveThread(sessionQsRef.current, historyRef.current, sessionAnswersRef.current);
+    const persisted = saveThread(sessionQsRef.current, historyRef.current, sessionAnswersRef.current);
+    // Keep the original share/history URL intact until a follow-up succeeds.
+    // The destination can rehydrate without generating another answer.
+    if (initial && persisted && question !== initial.question) {
+      router.push(searchHref(question, 'answer') + (full ? '&depth=full' : ''), { scroll: false });
+    }
   }
   useEffect(() => {
     // Set true on every (re)mount — not just initial — so a StrictMode or HMR
@@ -650,59 +610,65 @@ export default function AskClient() {
   // in place when the URL question re-runs — the restore is then an instant
   // session hit with the model-visible history intact.
   useEffect(() => {
+    if (initial && seed) {
+      if (openedSeed.current) return;
+      openedSeed.current = true;
+      historyRef.current = [
+        { role: 'user', content: initial.question },
+        { role: 'assistant', content: splitAnswer(initial.content).prose },
+      ];
+      sessionAnswersRef.current = new Map([[initial.question, seed]]);
+      sessionQsRef.current = [initial.question];
+      if (initial.origin === 'prepared') {
+        rememberAnswer(initial);
+        logAction('saved');
+      }
+      return;
+    }
     const t = loadThread();
     if (!t || t.qs.length === 0) return;
     historyRef.current = t.history;
     sessionAnswersRef.current = t.answers;
     sessionQsRef.current = t.qs;
-    setSessionQs(t.qs);
-    // No ?q= in the URL → land on the last question of the restored thread.
-    if (!searchParams.get('q')) {
+    queueMicrotask(() => {
+      // Only restore when this is still the active thread.
+      if (!mountedRef.current || sessionAnswersRef.current !== t.answers) return;
+      setSessionQs(t.qs);
+      if (searchParams.get('q')) return;
       const last = t.qs[t.qs.length - 1];
-      const a = sessionAnswersRef.current.get(last);
+      const a = t.answers.get(last);
       if (a) {
         setCurrentQuestion(last);
         setAnswer(a);
-        fetchExcerpts(last);
       }
-    }
+    });
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    const q = searchParams.get('q');
-    const concept = searchParams.get('concept');
-    if (q) setConceptSeed(concept);
+    if (initial) return;
+    const q = searchParams.get('q')?.trim().slice(0, 4000);
+    const hint = searchParams.get('concept');
+    const concept = hint && /^[a-z0-9-]{1,100}$/.test(hint) ? hint : null;
     if (q && q !== lastAutoQ.current) {
       lastAutoQ.current = q;
-      // A question arriving by URL that is NOT already in the restored thread
-      // is a NEW search (the home box, the search page, a link) — not a
-      // follow-up. Start a fresh thread, or it is sent to the model with the
-      // previous conversation attached and answered in that conversation's
-      // terms: a reader who asked about one topic, went back, and searched
-      // another got the first topic again. Follow-ups made on this page call
-      // submit() directly and never pass through here; a question that IS in
-      // the thread (reload, back-navigation) restores as before.
-      if (!sessionAnswersRef.current.has(q)) {
-        abortRef.current?.abort();
-        historyRef.current = [];
-        sessionAnswersRef.current.clear();
-        sessionQsRef.current = [];
-        setSessionQs([]);
-        setAnswer(null);
-        setRegenFailed(null);
-        try { sessionStorage.removeItem(THREAD_KEY); } catch {}
-      }
-      // Headless crawlers follow /ask?q= links and used to auto-fire real,
-      // credit-burning generations. They get the question staged, not run.
-      if (typeof navigator !== 'undefined' && navigator.webdriver) {
-        setInput(q);
-        return;
-      }
-      // Defer the external request through React's development mount/cleanup
-      // cycle. Otherwise cleanup aborts it and lastAutoQ suppresses the retry.
+      // Wait through React's development remount. A URL search starts a
+      // clean conversation unless this exact turn was restored from the tab.
       queueMicrotask(() => {
-        if (mountedRef.current && lastAutoQ.current === q) submit(q, concept ?? undefined);
+        if (!mountedRef.current || lastAutoQ.current !== q) return;
+        setConceptSeed(concept);
+        if (!sessionAnswersRef.current.has(q)) {
+          abortRef.current?.abort();
+          historyRef.current = [];
+          sessionAnswersRef.current.clear();
+          sessionQsRef.current = [];
+          setSessionQs([]);
+          setAnswer(null);
+          setRegenFailed(null);
+          try { sessionStorage.removeItem(THREAD_KEY); sessionStorage.removeItem('csc-oracle-thread'); } catch {}
+        }
+        if (navigator.webdriver) { setInput(q); return; }
+        void submit(q, concept ?? undefined);
       });
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -723,36 +689,34 @@ export default function AskClient() {
   });
   const handleTermClick = useCallback((q: string) => termAction.current(q), []);
 
-  // Retrieval embeds the QUESTION ALONE (owner direction, 2026-10-27): the
-  // earlier question+synthesis query diluted the search term — the embed cap
-  // left ~450 of 500 chars to markdown prose full of link URLs, dragging in
-  // passages related to the answer's tangents rather than the question.
-  // Ranked, deduped, paragraph-expanded server-side (expand: true); shows the
-  // strong tail only: within 0.10 of the top score, floor 0.40, cap 10.
-  function fetchExcerpts(question: string) {
-    excerptQRef.current = question;
-    setExcerpts(null);
+  // Give the answer a head start. Fetch related texts once prose starts
+  // arriving, or as a fallback if the answer is unavailable.
+  const isSnapshot = !!answer?.origin && answer.origin !== 'prepared';
+  // Reading a private copy never sends its question to semantic retrieval.
+  const excerptQuery = !isSnapshot && (!isLoading || answer?.content) ? currentQuestion : '';
+  useEffect(() => {
+    if (!excerptQuery) return;
+    const controller = new AbortController();
     fetch('/api/semantic', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ q: explanationTerm(question) ?? question, expand: true }),
+      body: JSON.stringify({ q: excerptQuery, expand: true, intent: 'answer' }),
+      signal: controller.signal,
     })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        if (excerptQRef.current !== question) return;
-        const all = (d?.results ?? []) as Excerpt[];
-        const top = all[0]?.score ?? 0;
-        const kept = all.filter((x) => x.score >= Math.max(0.4, top - 0.1)).slice(0, 10);
-        setExcerpts(kept.length > 0 ? kept : all.slice(0, 3));
+        if (controller.signal.aborted) return;
+        setExcerpts(d?.results ?? []);
       })
       .catch(() => {
-        if (excerptQRef.current === question) setExcerpts([]);
+        if (!controller.signal.aborted) setExcerpts([]);
       });
-  }
+    return () => controller.abort();
+  }, [excerptQuery]);
 
   async function submit(q: string, concept?: string, opts?: { fresh?: boolean; isRetry?: boolean; manualRetry?: boolean; started?: number }) {
-    if (!q.trim()) return;
-    const question = q.trim();
+    if (q.trim().length < 2) return;
+    const question = q.trim().slice(0, 4000);
     // A deliberate regenerate — the Regenerate button, or re-sending the exact
     // question already on screen. Bypasses the caches (which made every "redo"
     // return byte-identical text) and tells the server to vary the answer.
@@ -760,9 +724,10 @@ export default function AskClient() {
       opts?.fresh === true ||
       (!opts?.isRetry && question === currentQuestion && !!answer?.content);
     setInput('');
+    setOffline(false);
     setStopped(false);
     setSignInWall(null);
-    if (question !== currentQuestion) setShowFull(true);
+    setShowFull(true);
     setCurrentQuestion(question);
     // Clear any previous failure up front — the cache-hit early returns below
     // never reach the later setError(null), and the error state has render
@@ -771,7 +736,8 @@ export default function AskClient() {
     setRegenFailed(null);
 
     if (!opts?.isRetry) {
-      setReadingSources(false);
+      setExpandedExcerpts(false);
+      setExcerpts(null);
       textareaRef.current?.blur();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
@@ -780,22 +746,24 @@ export default function AskClient() {
     // so a still-streaming previous answer can't keep updating the screen.
     abortRef.current?.abort();
 
-    // Excerpts are independent of the answer — fire immediately so they load
-    // while the synthesis streams (and for cache hits too).
-    if (!opts?.isRetry) fetchExcerpts(question);
-
     // Keep the question in the URL: back from a post restores this answer
     // (cache/session makes it instant), refresh re-runs it, and the page is
     // addressable. lastAutoQ stops the searchParams effect from re-submitting.
     if (lastAutoQ.current !== question) {
       lastAutoQ.current = question;
-      router.replace(`/ask?q=${encodeURIComponent(question)}`, { scroll: false });
+      if (!initial) router.replace(searchHref(question, 'answer') + (full ? '&depth=full' : ''), { scroll: false });
     }
 
     // History sent to the model so a follow-up builds on the conversation.
     // 12 messages = 6 exchanges — at 6, a standing instruction like "answer
     // in Portuguese" fell out of the window after three follow-ups.
-    const sentHistory = historyRef.current.slice(-12);
+    const prior = currentQuestion && historyRef.current.length ? throughQuestion(historyRef.current, currentQuestion) : [];
+    const visibleAnswer = sessionAnswersRef.current.get(currentQuestion);
+    const history = prior.length ? prior : visibleAnswer ? [
+      { role: 'user' as const, content: currentQuestion },
+      { role: 'assistant' as const, content: splitAnswer(visibleAnswer.content).prose },
+    ] : historyRef.current;
+    const sentHistory = history.slice(-12);
 
     // A regenerate of a standalone question (history is exactly this
     // question's own exchange) must overwrite the 24h cache — otherwise a
@@ -817,7 +785,7 @@ export default function AskClient() {
       }
       // Cache hit — only for standalone questions. Follow-ups depend on the
       // conversation, so they must not collide with the question-keyed cache.
-      if (sentHistory.length === 0) {
+      if (sentHistory.length === 0 && !full) {
         const cached = getCached(question);
         if (cached) {
           abortRef.current = null;
@@ -842,6 +810,7 @@ export default function AskClient() {
         logSearch(question, 'ask');
         logAccountEvent({ type: 'query', q: question, kind: 'ask' });
         if (sentHistory.length) logAction('followup');
+        if (full) logAction('in-depth');
       }
     }
     const started = opts?.started ?? performance.now();
@@ -849,7 +818,6 @@ export default function AskClient() {
 
     setIsLoading(true);
     setError(null);
-    latestDraft.current = null;
     setAnswer({ content: '' });
 
     // Fresh controller for this request
@@ -864,7 +832,7 @@ export default function AskClient() {
     } catch {}
 
     try {
-      const res = await fetch('/api/chat', {
+      const res = await fetch(full ? '/api/tutor/chat' : '/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -898,6 +866,7 @@ export default function AskClient() {
           }
           return;
         }
+        if (code === 'offline' && abortRef.current === ac) setOffline(true);
         throw new Error(msg);
       }
 
@@ -909,16 +878,15 @@ export default function AskClient() {
       let truncated = false;
       let model: string | undefined;
       let saved = false;
+      let studyNote = false;
+      let tutor: TutorDetails | undefined;
+      let streamError: string | undefined;
       let buffer = '';
 
       // Update in batches. The reference list is independent of the prose
       // and the Excerpts block is parsed just once, when complete.
       let lastFlush = 0;
-      const flush = () => {
-        const firstText = !latestDraft.current?.content && content;
-        latestDraft.current = { content, sources, model, saved };
-        if (!inPassages.current || firstText) setAnswer(latestDraft.current);
-      };
+      const flush = () => setAnswer({ content, sources, model, saved, tutor, full });
 
       while (true) {
         const { done, value } = await reader.read();
@@ -938,10 +906,18 @@ export default function AskClient() {
               content += data.text;
               dirty = true;
             }
-            if (data.sources) {
-              sources = data.sources;
+            if (Array.isArray(data.sources)) {
+              if (full || data.kept) {
+                tutor = { sources: data.sources, whole: data.whole ?? [], archived: data.archived, kept: data.kept };
+                if (data.archived) saved = true;
+              } else {
+                sources = data.sources;
+              }
               dirty = true;
             }
+            if (tutor && data.check) { tutor.check = data.check; tutor.cost = data.cost; }
+            if (data.studyNote) studyNote = true;
+            if (typeof data.error === 'string') streamError = data.error;
             if (data.saved === true) saved = true;
             if (data.truncated) truncated = true;
             if (typeof data.model === 'string') model = data.model;
@@ -955,24 +931,25 @@ export default function AskClient() {
 
 
       if (!mountedRef.current || abortRef.current !== ac || ac.signal.aborted) return;
+      if (streamError) throw new Error(streamError);
       if (!content.trim()) throw new Error('No answer was returned.');
       const followUps = extractFollowUps(content, question);
       const passages = parsePassages(content);
-      const finalAnswer: Answer = { content, sources, followUps, passages, saved, ...(model ? { model } : {}), ...(truncated ? { truncated: true } : {}) };
+      const finalAnswer: Answer = { content, sources, followUps, passages, saved, studyNote, tutor, full, ...(model ? { model } : {}), ...(truncated ? { truncated: true } : {}) };
       const totalMs = performance.now() - started;
       if (truncated) logAction('truncated');
       else logAction(saved ? 'saved' : 'live', { firstMs: firstMs ?? totalMs, totalMs });
       setAnswer(finalAnswer);
-      if (!truncated && hasSubstance(content)) rememberAnswer({ question, content });
+      if (!truncated && hasSubstance(content)) rememberAnswer({ question, content, studyNote });
       // Record the turn: cache standalone answers, remember every answer for the
       // session thread, and append to the model-visible history (prose only, to
       // keep follow-up context lean).
-      if (standalone) setCache(question, finalAnswer);
+      if (standalone && !full && !truncated) setCache(question, finalAnswer);
       sessionAnswersRef.current.set(question, finalAnswer);
       // If the immediately preceding exchange is this same question (any
       // regenerate path, including one restored from a snapshot), replace its
       // answer instead of appending a consecutive duplicate exchange.
-      const h = historyRef.current;
+      const h = historyRef.current = sentHistory.slice();
       if (h.length >= 2 && h[h.length - 2].role === 'user' && h[h.length - 2].content === question && h[h.length - 1].role === 'assistant') {
         h[h.length - 1] = { role: 'assistant', content: splitAnswer(content).prose };
       } else {
@@ -984,14 +961,14 @@ export default function AskClient() {
       // streaming — never blocks the answer, aborts on navigation). Checks
       // BOTH the Excerpts passages and the quotes inside the synthesis prose:
       // the prose is what most readers take away, so it can't be exempt.
-      const inlineQuotes = extractInlineQuotes(splitAnswer(content).prose);
+      const inlineQuotes = studyNote ? [] : extractInlineQuotes(splitAnswer(content).prose);
       if (passages.length > 0 || inlineQuotes.length > 0) {
         const combined = [
           ...passages.map((p) => ({ kind: 'passage' as const, quote: p.quote })),
           ...inlineQuotes.map((q) => ({ kind: 'inline' as const, quote: q })),
         ].slice(0, 30);
         verifyPassages(combined as unknown as Passage[], ac.signal).then((verified) => {
-          if (!verified || !mountedRef.current) return;
+          if (!verified || !mountedRef.current || ac.signal.aborted) return;
           const passageVerified = verified.slice(0, passages.length);
           const inlineVerified = verified.slice(passages.length);
           const failed = inlineVerified.filter((v) => v === false).length;
@@ -1001,7 +978,7 @@ export default function AskClient() {
             inlineUnverified: inlineVerified.length > 0 ? { failed, checked: inlineVerified.length } : undefined,
           };
           setAnswer((prev) => (prev && prev.content === content ? withVerify : prev));
-          if (standalone) setCache(question, withVerify);
+          if (standalone && !full && !truncated) setCache(question, withVerify);
           sessionAnswersRef.current.set(question, withVerify);
           saveThread(sessionQsRef.current, historyRef.current, sessionAnswersRef.current);
         });
@@ -1048,7 +1025,10 @@ export default function AskClient() {
   }
 
   function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
-    if (e.key === 'Enter' && !e.shiftKey && !isTouch) { e.preventDefault(); submit(input); }
+    if (e.key !== 'Enter' || e.nativeEvent.isComposing || e.shiftKey || isLoading) return;
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+    e.preventDefault();
+    if (input.trim().length >= 2) void submit(input);
   }
 
   function downloadAnswer() {
@@ -1063,701 +1043,451 @@ export default function AskClient() {
     URL.revokeObjectURL(url);
   }
 
+  const concepts = useMemo(() => !isLoading && answer?.content
+    ? answerConcepts(currentQuestion, answer.content) : [], [currentQuestion, isLoading, answer?.content]);
+  const citedTexts = useMemo(() => !isLoading && answer?.content ? citations(answer.content) : [], [isLoading, answer?.content]);
   const visibleThread = currentQuestion && !sessionQs.includes(currentQuestion) ? [...sessionQs, currentQuestion] : sessionQs;
   const ready = !isLoading && !error && !stopped && !signInWall && !!answer?.content;
+  const found = answer?.tutor
+    ? new Set([...answer.tutor.sources, ...answer.tutor.whole].map(s => s.url.split(/[?#]/)[0])).size
+    : answer?.sources?.length ?? 0;
   const status = isLoading
-    ? answer?.content ? 'Writing the answer…' : excerpts?.length ? 'Reading the passages…' : 'Searching the archive…'
+    ? answer?.content ? 'Writing your answer…' : 'Preparing your answer…'
     : stopped ? 'Generation stopped' : error || signInWall ? 'Answer unavailable' : 'Answer ready';
 
   const showNamesHint = askCount >= NAMES_THRESHOLD || NAMES_REGEX.test(currentQuestion);
 
-  // "Top posts" excludes posts already shown as Passages above — no duplication.
+  // Keep sources already shown in the AI excerpts out of the additional reading list.
+  const visibleExcerpts = expandedExcerpts ? excerpts : excerpts?.slice(0, 2);
   const passageSlugs = new Set((answer?.passages ?? []).map((p) => p.slug));
+  for (const x of visibleExcerpts ?? []) passageSlugs.add(x.slug);
+  for (const x of citedTexts) passageSlugs.add(x.href.split(/[?#]/)[0].slice(6));
   const topPosts = (answer?.sources ?? []).filter((s) => !passageSlugs.has(s.slug)).slice(0, 6);
 
+  const provenance = answer?.origin === 'shared' ? 'Answer shared by a reader'
+    : answer?.studyNote ? 'AI-assisted study note · from the concept guide'
+    : answer?.origin === 'history' ? 'AI answer · from your history'
+    : answer?.origin === 'bookmark' ? 'AI answer · saved in My Study'
+    : answer?.saved ? 'AI answer · prepared in advance'
+    : `AI answer · ${answer?.model ?? (answer?.full ? 'Center Study tutor' : ASK_MODEL_LABEL)}`;
+  const composer = (
+    <form
+      className="mb-6"
+      onSubmit={e => { e.preventDefault(); if (!isLoading && input.trim().length >= 2) void submit(input); }}
+    >
+      <div className="flex items-end gap-1 p-1 border border-[var(--ink-2)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--accent)]">
+        <textarea
+          ref={textareaRef}
+          aria-label={currentQuestion ? 'Ask a follow-up' : 'Your question'}
+          value={input} onChange={e => setInput(e.target.value)} onKeyDown={handleKeyDown}
+          placeholder={currentQuestion ? 'Ask a follow-up…' : 'Ask a question about the archive…'}
+          rows={1} maxLength={4000}
+          className="min-w-0 flex-1 resize-none bg-transparent py-2.5 px-2 text-base leading-6 focus:outline-none"
+        />
+        <button type="submit" disabled={isLoading || input.trim().length < 2}
+          className="inline-flex shrink-0 items-center justify-center gap-2 min-h-11 px-4 text-sm font-medium bg-[var(--accent)] text-[var(--background)] disabled:opacity-50">
+          Ask <span aria-hidden>→</span>
+        </button>
+      </div>
+      <div className="flex flex-wrap gap-x-4 justify-between items-center text-[13px] text-[var(--ink-2)]">
+        <label className="flex gap-2 items-center min-h-11 cursor-pointer">
+          <input type="checkbox" className="size-4 accent-[var(--accent)]" checked={full} onChange={e => setFull(e.target.checked)} />
+          In-depth answer
+        </label>
+        {currentQuestion && <span>{isSnapshot ? 'A follow-up sends this question and answer as context.' : 'Uses this conversation for context.'}</span>}
+      </div>
+    </form>
+  );
+
+  function newConversation() {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    lastAutoQ.current = null;
+    historyRef.current = [];
+    sessionAnswersRef.current.clear();
+    sessionQsRef.current = [];
+    try { sessionStorage.removeItem(THREAD_KEY); sessionStorage.removeItem('csc-oracle-thread'); } catch {}
+    setIsLoading(false);
+    setFull(false);
+    setInput('');
+    setError(null);
+    setStopped(false);
+    setExcerpts(null);
+    setSessionQs([]);
+    setConceptSeed(null);
+    setCurrentQuestion('');
+    setAnswer(null);
+    setRegenFailed(null);
+    if (initial) router.push('/ask');
+    else router.replace('/ask', { scroll: false });
+  }
+
   return (
-    // Use the document as the only scroller, including on desktop. Readers
-    // can scroll from the margins and the status stays below the site nav.
-    <div className="bg-white dark:bg-gray-950 sm:flex sm:flex-col sm:min-h-[calc(100dvh-3rem)]">
-      {/* Header */}
-      <header className="border-b border-gray-100 dark:border-gray-800 px-4 py-1 sm:py-2 flex flex-wrap items-center justify-between max-w-4xl mx-auto w-full flex-shrink-0 gap-2">
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          <button
-            onClick={() => router.back()}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 font-medium transition-colors text-sm"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
-            </svg>
-            Back
-          </button>
-          <h1 className="sr-only">Ask AI</h1>
-          <Link href="/past-questions" className="inline-flex min-h-11 items-center text-sm whitespace-nowrap text-[var(--accent)] hover:underline">Past questions</Link>
+    <main className="w-full max-w-3xl mx-auto px-4 sm:px-6 pb-28">
+      <header className="border-b border-[var(--hairline)] flex flex-wrap items-center justify-between min-h-12 gap-2 text-sm text-[var(--accent)]">
+        <div className="flex gap-4 items-center">
+          <button onClick={() => router.back()} className="hidden sm:inline-flex items-center min-h-11 hover:underline">← Back</button>
+          <Link href="/my-study?tab=questions" className="inline-flex min-h-11 items-center hover:underline">Past questions</Link>
         </div>
-        <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
-          {/* Font size — desktop only; it crowded the mobile header into overlap */}
-          <div className="hidden sm:flex items-center gap-0.5 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
-            {(['sm', 'md', 'lg'] as FontSize[]).map(s => (
-              <button
-                key={s}
-                onClick={() => setFontSize(s)}
-                className={`px-2 py-1 text-xs font-medium transition-colors ${
-                  fontSize === s
-                    ? 'bg-gray-900 dark:bg-white text-white dark:text-gray-900'
-                    : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800'
-                }`}
-              >
-                <span className={s === 'sm' ? 'text-xs' : s === 'md' ? 'text-sm' : 'text-base'}>A</span>
-              </button>
-            ))}
-          </div>
-          {/* Regenerate — a fresh generation for the question on screen.
-              Before this, re-asking returned byte-identical cached text.
-              Desktop-only: a 4th header button overflowed the 375px header;
-              on phones, re-sending the same question regenerates (and the
-              truncation note has its own inline regenerate link). */}
-          {answer?.content && !isLoading && (
-            <button
-              onClick={() => submit(currentQuestion, conceptSeed ?? undefined, { fresh: true })}
-              className="text-xs text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 hidden sm:flex items-center gap-1 px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-              title="Generate a fresh answer to this question"
-            >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M1 4v6h6M23 20v-6h-6"/>
-                <path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/>
-              </svg>
-              <span className="hidden sm:inline">Regenerate</span>
-            </button>
-          )}
-          {/* Download */}
-          {answer?.content && !isLoading && (
-            <button
-              onClick={downloadAnswer}
-              className="text-xs text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 flex items-center gap-1 px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-              title="Download as .md"
-            >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
-              </svg>
-              {/* icon-only on phones — the 375px header is the historical collision zone */}
-              <span className="hidden sm:inline">Save .md</span>
-            </button>
-          )}
-          <PinnedButton />
-          {/* New question — clears the conversation thread */}
-          {currentQuestion && (
-            <button
-              onClick={() => {
-                abortRef.current?.abort();
-                abortRef.current = null;
-                lastAutoQ.current = null;
-                setIsLoading(false);
-                setReadingSources(false);
-                router.replace('/ask', { scroll: false });
-                historyRef.current = [];
-                sessionAnswersRef.current.clear();
-                sessionQsRef.current = [];
-                setSessionQs([]);
-                setConceptSeed(null);
-                setCurrentQuestion('');
-                setAnswer(null);
-                setRegenFailed(null);
-                try { sessionStorage.removeItem(THREAD_KEY); } catch {}
-              }}
-              className="text-xs text-gray-400 hover:text-gray-600 dark:hover:text-gray-400 px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-            >
-              New
-            </button>
-          )}
-        </div>
-      </header>
-
-      {/* Main scroll area */}
-      <main className="sm:flex-1">
-        {/* Screen-reader status for the async answer (WCAG 4.1.3) */}
-        <div className="sr-only" aria-live="polite" role="status">
-          {currentQuestion ? status : ''}
-        </div>
-        <div className="max-w-3xl mx-auto px-4 py-8">
-
-          {!currentQuestion ? (
-            /* ── Landing / empty state ── */
-            <div className="py-12 text-center">
-              <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-2">Center Study Center</p>
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">Ask AI</h2>
-              <p className="text-sm text-gray-500 dark:text-gray-400 max-w-md mx-auto mb-8 leading-relaxed">
-                Describe what you&apos;re looking for and the AI will surface the best direct quotes from the archive — passages you wouldn&apos;t find with keyword search.
-              </p>
-              <div className="grid sm:grid-cols-2 gap-2 max-w-2xl mx-auto text-left">
-                <SuggestedChips onPick={(q) => submit(q)} />
-              </div>
-              {showNamesHint && (
-                <div className="mt-6">
-                  <Link
-                    href="/names"
-                    className="text-xs text-gray-300 dark:text-gray-600 hover:text-gray-400 dark:hover:text-gray-500 transition-colors"
-                  >
-                    there is a book of names
-                  </Link>
-                </div>
-              )}
-            </div>
-          ) : (
-            /* ── Question + Answer view ── */
-            <div>
-              {/* Conversation thread — prior questions in this session. Click to
-                  revisit an answer instantly; new questions build on this context. */}
-              {visibleThread.length > 1 && (
-                <div className="mb-5 flex flex-wrap gap-1.5 items-center">
-                  <span className="text-[11px] font-mono uppercase tracking-widest text-gray-400 dark:text-gray-500 mr-1">Thread</span>
-                  {visibleThread.map((q, qi) => (
-                    <button
-                      key={qi}
-                      disabled={q === currentQuestion}
-                      onClick={() => submit(q)}
-                      title={q}
-                      className={`max-w-[14rem] truncate text-[11px] px-2 py-1 rounded-full border transition-colors ${
-                        q === currentQuestion
-                          ? 'border-gray-400 dark:border-gray-500 text-gray-900 dark:text-white bg-gray-100 dark:bg-gray-800'
-                          : 'border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-gray-400 dark:hover:border-gray-500'
-                      }`}
-                    >
-                      {qi + 1}. {q}
-                    </button>
+        <div className="flex items-center gap-3 ml-auto">
+          {currentQuestion && <button onClick={newConversation} className="min-h-11 hover:underline">New question</button>}
+          {ready && (
+            <details className="relative">
+              <summary className="cursor-pointer min-h-11 list-none flex items-center justify-center min-w-11 text-lg" aria-label="Answer options">Aa</summary>
+              <div className="absolute right-0 z-20 w-56 p-3 bg-[var(--background)] border border-[var(--hairline)]">
+                <p className="text-[var(--ink-2)]">Text size</p>
+                <div className="flex mb-2">
+                  {(['sm', 'md', 'lg'] as FontSize[]).map((f,i) => (
+                    <button key={f} onClick={() => setFontSize(f)} aria-label={['Small text','Medium text','Large text'][i]}
+                      aria-pressed={fontSize === f} className={`flex-1 min-h-11 font-serif aria-pressed:bg-[var(--accent)] aria-pressed:text-[var(--background)] ${['text-sm', 'text-base', 'text-xl'][i]}`}>A</button>
                   ))}
                 </div>
-              )}
-              {/* Prominent question heading */}
-              {conceptSeed && (
-                <div className="mb-3">
-                  <Link
-                    href={`/concepts/${conceptSeed}`}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 hover:border-purple-400 transition-colors"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
-                    </svg>
-                    {CONCEPT_TITLES[conceptSeed] ?? conceptSeed.replace(/-/g, ' ')}
-                  </Link>
-                </div>
-              )}
-              <h2 className="text-[1.9rem] font-medium text-gray-900 dark:text-white mb-4 leading-[1.12] tracking-tight">
-                {currentQuestion}
-              </h2>
-
-              {/* The same three readings offered on the search page; a
-                  question lands here, on Answer. */}
-              <div className="mb-6">
-                <SearchViews q={term ?? currentQuestion} active="answer" answerHref={askHref} />
+                <button onClick={downloadAnswer} className="block min-h-11 hover:underline">Download Markdown</button>
+                {!isSnapshot && <button
+                  onClick={e => { e.currentTarget.closest('details')?.removeAttribute('open'); void submit(currentQuestion, conceptSeed ?? undefined, { fresh: true }); }}
+                  className="block min-h-11 hover:underline">Regenerate</button>}
               </div>
-
-              {pair && (
-                <div className="grid grid-cols-2 gap-4 mb-4 border-b border-[var(--hairline)]">
-                  {pair.map((term, i) => <Mentions key={i} compact term={term} />)}
-                </div>
-              )}
-
-              {/* While the model writes, readers can open an independent
-                  passage list. Completing the answer never switches them back. */}
-              <div ref={readingBar} className={`flex justify-between items-center gap-2 bg-[var(--background)] min-h-12 scroll-mt-14 ${readingSources || isLoading ? 'sticky top-12 z-10 border-b border-[var(--hairline)]' : ''}`}>
-                <span className="text-[13px] text-[var(--ink-2)] truncate">
-                  {isLoading || readingSources || !ready ? status : answer?.saved
-                    ? 'Saved AI explanation · Center Study'
-                    : `Written by ${answer?.model ?? ASK_MODEL_LABEL}`}
-                </span>
-                <button type="button" className="min-h-11 text-sm text-[var(--accent)] whitespace-nowrap font-semibold hover:underline"
-                  onClick={() => {
-                    if (readingSources && isLoading && latestDraft.current) setAnswer(latestDraft.current);
-                    logAction(readingSources ? 'return' : isLoading ? 'waiting' : 'sources');
-                    setReadingSources(v => !v);
-                    requestAnimationFrame(() => readingBar.current?.scrollIntoView({ block: 'start', behavior: 'instant' }));
-                  }}>
-                  {readingSources ? ready ? 'Read answer ↑' : 'Back to answer ↑' : 'Read passages ↓'}
-                </button>
-              </div>
-              {!readingSources && (
-              <section aria-label="Answer" id="full-answer" className="mb-8 scroll-mt-20">
-                {/* Loading bar: the 2px track is always there; only the moving
-                    segment comes and goes. */}
-                <div
-                  className="h-0.5 mb-3 overflow-hidden bg-gray-200 dark:bg-gray-800"
-                  role={isLoading ? 'progressbar' : undefined}
-                  aria-label={isLoading ? 'Writing the answer' : undefined}
-                >
-                  {isLoading && <div className="ask-loading-bar h-full w-1/4 bg-gray-900 dark:bg-gray-100" />}
-                </div>
-
-                {showFull && hasSubstance(answer?.content) && answer && !error ? (
-                  <div>
-                    <div className="[overflow-wrap:anywhere]">
-                      {splitAnswer(answer.content).prose.split(/\n{2,}/).map((block, i) => (
-                        <AnswerBlock key={i} text={block} size={fontSize} onTerm={handleTermClick} />
-                      ))}
-                    </div>
-                    {regenFailed && !isLoading && (
-                      <p className="mt-4 text-xs text-amber-700 dark:text-amber-400">
-                        {'Couldn’t regenerate ('}{regenFailed}{') — showing the previous answer. Try again in a moment.'}
-                      </p>
-                    )}
-                    {answer.truncated && !isLoading && (
-                      <p className="mt-4 text-xs text-amber-700 dark:text-amber-400">
-                        This answer hit the length limit and ends early —{' '}
-                        <button
-                          onClick={() => submit(currentQuestion, conceptSeed ?? undefined, { fresh: true })}
-                          className="underline underline-offset-2 hover:text-amber-900 dark:hover:text-amber-300"
-                        >
-                          regenerate
-                        </button>{' '}
-                        for a complete one.
-                      </p>
-                    )}
-                  </div>
-                ) : (
-                  <div className={signInWall ? 'pb-2' : 'h-[10.5rem] sm:h-[7rem] overflow-hidden'}>
-                    {signInWall ? (
-                      <p className="text-sm text-gray-700 dark:text-gray-200 leading-relaxed">
-                        {signInWall} The passages below are unaffected.
-                      </p>
-                    ) : error ? (
-                      <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                        The answer couldn&rsquo;t be written: {error} The passages below are unaffected.
-                      </p>
-                    ) : answer?.content && firstSentences(briefOf(answer.content), !isLoading && !stopped) ? (
-                      <p className="font-serif text-[1.125rem] leading-[1.55] text-gray-900 dark:text-gray-100 line-clamp-6 sm:line-clamp-4">
-                        {firstSentences(briefOf(answer.content), !isLoading && !stopped)}
-                      </p>
-                    ) : stopped ? (
-                      <p className="text-sm text-gray-600 dark:text-gray-300">
-                        {hasSubstance(answer?.content)
-                          ? 'Stopped before the answer was finished. Read what was written, or retry.'
-                          : 'Stopped before an answer was written. The passages below are unaffected.'}
-                      </p>
-                    ) : (
-                      <div className="space-y-2.5 pt-1.5 animate-pulse" aria-hidden>
-                        <div className="h-3.5 bg-gray-200 dark:bg-gray-800 rounded w-full" />
-                        <div className="h-3.5 bg-gray-200 dark:bg-gray-800 rounded w-11/12" />
-                        <div className="h-3.5 bg-gray-200 dark:bg-gray-800 rounded w-4/5" />
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Only completed answers can be shared. */}
-                <div className="mt-2 flex flex-wrap items-center gap-2 min-h-11">
-                  {signInWall && (
-                    <a
-                      href={signInUrl(askHref)}
-                      className="inline-flex items-center min-h-11 px-4 text-sm font-semibold bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:bg-gray-700 dark:hover:bg-gray-200 rounded-sm transition-colors"
-                    >
-                      Sign in with Google
-                    </a>
-                  )}
-                  {ready && answer && !answer.truncated && (
-                    <ShareAnswer key={currentQuestion} question={currentQuestion} content={answer.content} />
-                  )}
-                  {hasSubstance(answer?.content) && !error && !signInWall && (
-                    <button
-                      type="button"
-                      aria-expanded={showFull}
-                      onClick={() => setShowFull((v) => !v)}
-                      className="min-h-11 px-2 text-sm font-medium text-[var(--ink-2)] underline underline-offset-4"
-                    >
-                      {showFull ? 'Short answer' : 'Full answer'}
-                    </button>
-                  )}
-                  {isLoading ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        abortRef.current?.abort();
-                        logAction('stopped');
-                        setStopped(true);
-                        setIsLoading(false);
-                      }}
-                      className="min-h-11 px-4 text-sm font-medium border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-200 hover:border-gray-900 dark:hover:border-gray-200 rounded-sm transition-colors"
-                    >
-                      Stop generating
-                    </button>
-                  ) : (stopped || error) ? (
-                    <button
-                      type="button"
-                      disabled={coolingDown}
-                      onClick={() => submit(
-                        currentQuestion,
-                        conceptSeed ?? undefined,
-                        { manualRetry: true, fresh: error ? failedFreshRef.current : !!answer?.content },
-                      )}
-                      className="min-h-11 px-4 text-sm font-medium border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-200 hover:border-gray-900 dark:hover:border-gray-200 rounded-sm transition-colors disabled:opacity-40"
-                    >
-                      {coolingDown ? 'Waiting a moment…' : 'Retry'}
-                    </button>
-                  ) : null}
-                </div>
-              </section>
-
-
-              )}
-              {(readingSources || !isLoading) && (
-              <div className="mb-8">
-                {excerpts === null ? (
-                  /* Skeleton cards reserve space so later arrival shifts layout less */
-                  <div className="space-y-3 animate-pulse" aria-hidden>
-                    {[1, 2].map((k) => (
-                      <div key={k} className="rounded-xl border border-gray-200 dark:border-gray-700 p-4">
-                        <div className="h-3 bg-gray-100 dark:bg-gray-800 rounded w-full mb-2" />
-                        <div className="h-3 bg-gray-100 dark:bg-gray-800 rounded w-11/12 mb-2" />
-                        <div className="h-3 bg-gray-100 dark:bg-gray-800 rounded w-2/3 mb-4" />
-                        <div className="h-9 bg-gray-100 dark:bg-gray-800 rounded w-full sm:w-44" />
-                      </div>
-                    ))}
-                  </div>
-                ) : excerpts.length === 0 ? (
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
-                    No close passages found.{' '}
-                    <Link href={searchHref(term ?? currentQuestion, 'exact')} className="text-blue-600 dark:text-blue-400 hover:underline">
-                      Try exact words
-                    </Link>
-                  </p>
-                ) : (
-                  <div>
-                    <p className="text-xs font-mono text-gray-900 dark:text-gray-100 uppercase tracking-widest mb-3">
-                      {excerpts.length} {excerpts.length === 1 ? 'passage' : 'passages'} from the archive{' '}
-                      <span className="font-normal normal-case tracking-normal text-gray-500 dark:text-gray-400">· verbatim excerpts</span>
-                    </p>
-                    <div className={RESULT_LIST}>
-                    {excerpts.map((x, i) => {
-                      // One door (owner direction, 2026-11-15): open the post at
-                      // its TOP with this quotation lightly highlighted further
-                      // down — not a jump into the middle of the text.
-                      const postHref = passageHref(x.slug, x.anchor ?? null, x.text);
-                      // Straight to the quotation, not the top of the post.
-                      const quoteHref = x.anchor ? `${postHref}#${x.anchor}` : postHref;
-                      return (
-                        <div
-                          key={`${x.slug}-${x.anchor ?? i}`}
-                          // A window into the post (owner direction, 2026-11-15):
-                          // a hairline card headed by the post it comes from, the
-                          // quote in situ between its real neighboring text, dimmed.
-                          // Same row as keyword search (owner direction, 2026-11-29):
-                          // ruled, source tag, the title large in the serif.
-                          className="min-w-0 py-5 border-b border-gray-200 dark:border-gray-700"
-                        >
-                          <div className={RESULT_META}>
-                            <span className={RESULT_TAG}>
-                              {SOURCE_LABELS[x.source] || x.source || sourceFromSlug(x.slug)}
-                            </span>
-                          </div>
-                          <Link href={postHref} onClick={() => rememberPassage(x.slug, x.text)} className={`group block ${RESULT_TITLE}`}>
-                            {x.title}
-                          </Link>
-                          <div className="py-1">
-                            {x.before && (
-                              <p
-                                aria-hidden
-                                className="font-serif text-[0.9375rem] leading-[1.45] text-gray-400 dark:text-gray-500 line-clamp-2 select-none [mask-image:linear-gradient(to_top,rgba(0,0,0,0.75),transparent)]"
-                              >
-                                {x.before}
-                              </p>
-                            )}
-                            {/* Plain text, deliberately selectable — the quote is
-                                NOT a link so copy/paste works on every device.
-                                Query words are marked so the reader sees at a
-                                glance why this passage surfaced. */}
-                            <blockquote
-                              className="font-serif text-[1.1875rem] leading-[1.5] text-gray-900 dark:text-gray-100 my-3 first:mt-0 last:mb-0 break-words select-text cursor-text"
-                            >
-                              {highlightQuery(x.text, term ?? currentQuestion)}
-                            </blockquote>
-                            {x.after && (
-                              <p
-                                aria-hidden
-                                className="font-serif text-[0.9375rem] leading-[1.45] text-gray-400 dark:text-gray-500 line-clamp-2 select-none [mask-image:linear-gradient(to_bottom,rgba(0,0,0,0.75),transparent)]"
-                              >
-                                {x.after}
-                              </p>
-                            )}
-                          </div>
-                          <div className="flex items-center gap-2 flex-wrap pt-2">
-                            <button className="min-h-11 text-sm font-medium underline underline-offset-4 px-2"
-                              onClick={() => preview({ ...x, query: term ?? currentQuestion })}>Read in context</button>
-                            <Link
-                              href={quoteHref}
-                              onClick={() => rememberPassage(x.slug, x.text)}
-                              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-sm font-medium hover:bg-gray-700 dark:hover:bg-gray-200 transition-colors flex-shrink-0"
-                            >
-                              Go to quote in post <span aria-hidden>→</span>
-                            </Link>
-                            <button
-                              onClick={() => {
-                                const url = `https://center.study/post/${x.slug}${x.anchor ? `#${x.anchor}` : ''}`;
-                                saveIdiom({ text: x.text, slug: x.slug, title: x.title, source: x.source, anchor: x.anchor ?? null });
-                                navigator.clipboard
-                                  .writeText(`“${x.text}” — ${x.title}\n${url}`)
-                                  .then(() => {
-                                    setCopiedExcerpt(i);
-                                    setTimeout(() => setCopiedExcerpt((c) => (c === i ? null : c)), 2500);
-                                  })
-                                  .catch(() => {});
-                              }}
-                              className="text-sm px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:border-gray-500 dark:hover:border-gray-400 transition-colors flex-shrink-0"
-                              title="Copy the quotation with its citation; it is also saved to your Idiom Archive"
-                            >
-                              {copiedExcerpt === i ? 'Copied · saved to your idioms' : 'Copy'}
-                            </button>
-                          </div>
-                        </div>
-                      );
-                    })}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              )}
-
-              {!isLoading && <>
-              {/* Passages from the archive — the verbatim quotes, below the synthesis */}
-              {answer?.passages && answer.passages.length > 0 && (
-                <div className="mb-8">
-                  <p className="text-xs font-mono text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">
-                    Passages from the archive
-                  </p>
-                  <div className={RESULT_LIST}>
-                    {answer.passages.map((p, i) => (
-                      <div
-                        key={i}
-                        className="py-5 border-b border-gray-200 dark:border-gray-700"
-                      >
-                        <blockquote className={RESULT_TEXT}>
-                          &ldquo;{highlightQuery(p.quote, currentQuestion)}&rdquo;
-                        </blockquote>
-                        <div className="flex items-center justify-between gap-3 flex-wrap">
-                          <Link href={p.href} className="group inline-flex items-center gap-2 min-w-0">
-                            <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium flex-shrink-0 ${SOURCE_COLORS[p.slug.split('-')[0]] || 'bg-gray-100 text-gray-600'}`}>
-                              {p.source}
-                            </span>
-                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">
-                              {p.title}
-                            </span>
-                            <span className="text-xs text-gray-400 dark:text-gray-500 group-hover:text-blue-500 flex-shrink-0">Read in context →</span>
-                          </Link>
-                          {p.verified === true && (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-700 dark:text-emerald-400 flex-shrink-0" title="Confirmed word-for-word against the archive">
-                              <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M20 6L9 17l-5-5" /></svg>
-                              verbatim
-                            </span>
-                          )}
-                          {p.verified === false && (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-medium text-gray-500 dark:text-gray-400 flex-shrink-0" title="Couldn’t be matched word-for-word against the archive — open the source to verify">
-                              <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" /></svg>
-                              unconfirmed
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Top posts — source cards, excluding any already shown as passages.
-                  Hidden entirely on error (the skeleton must not pulse forever). */}
-              {!error && topPosts.length > 0 && (
-              <div className="mb-8">
-                <p className="text-xs font-mono text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">
-                  {answer?.passages && answer.passages.length > 0 ? 'More sources' : 'Top posts'}
-                </p>
-                {answer?.sources && answer.sources.length > 0 ? (
-                  <div className="flex flex-col gap-2">
-                    {topPosts.map((src, j) => (
-                      <Link
-                        key={j}
-                        href={`/post/${src.slug}`}
-                        className="group block rounded-xl border border-gray-100 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-600 bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-all px-4 py-3"
-                      >
-                        <div className="flex items-start justify-between gap-3">
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2 mb-1">
-                              <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium flex-shrink-0 ${SOURCE_COLORS[src.source] || 'bg-gray-100 text-gray-600'}`}>
-                                {SOURCE_LABELS[src.source] || src.source}
-                              </span>
-                            </div>
-                            <p className="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug mb-1">
-                              {src.title}
-                            </p>
-                            {src.snippet && (
-                              <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed line-clamp-2">
-                                {src.snippet}
-                              </p>
-                            )}
-                          </div>
-                          <svg className="w-4 h-4 text-gray-300 dark:text-gray-600 group-hover:text-blue-400 transition-colors flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                          </svg>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                ) : (
-                  /* Skeleton while sources load */
-                  <div className="flex flex-col gap-2 animate-pulse">
-                    {[1, 2, 3].map(k => (
-                      <div key={k} className="rounded-xl border border-gray-100 dark:border-gray-800 px-4 py-3">
-                        <div className="h-2.5 bg-gray-100 dark:bg-gray-800 rounded w-16 mb-2"/>
-                        <div className="h-3.5 bg-gray-100 dark:bg-gray-800 rounded w-3/4 mb-1.5"/>
-                        <div className="h-2.5 bg-gray-100 dark:bg-gray-800 rounded w-full"/>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-              )}
-
-              {/* Keep reading — the texts the answer itself cited, as deep
-                  links that open AT the quoted passage. Readers were satisfied
-                  by answers in place and rarely clicked onward; this makes the
-                  bridge from answer to archive explicit. */}
-              {answer?.content && !isLoading && extractCitations(answer.content).length > 0 && (
-                <div className="pt-4 border-t border-gray-100 dark:border-gray-800 mb-6">
-                  <p className="text-xs font-mono text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-2.5">Keep reading — the texts behind this answer</p>
-                  <div className="flex flex-col gap-1.5">
-                    {extractCitations(answer.content).map((c) => (
-                      <Link
-                        key={c.href}
-                        href={c.href}
-                        className="text-left text-sm px-3 py-2.5 rounded-lg border border-gray-100 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-600 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-50 dark:hover:bg-gray-900 transition-all flex items-start gap-2 group"
-                      >
-                        <svg className="w-3 h-3 mt-1 text-gray-300 dark:text-gray-600 group-hover:text-blue-400 transition-colors flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                        </svg>
-                        <span>{c.title}<span className="text-xs text-gray-400 dark:text-gray-500 ml-1.5">opens at the quoted passage →</span></span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Follow-up questions */}
-              {answer?.followUps && answer.followUps.length > 0 && !isLoading && (
-                <div className="pt-4 border-t border-gray-100 dark:border-gray-800 mb-6">
-                  <p className="text-xs font-mono text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-2.5">Go deeper</p>
-                  <div className="flex flex-col gap-1.5">
-                    {answer.followUps.map((q, j) => (
-                      <button
-                        key={j}
-                        onClick={() => submit(q)}
-                        className="text-left text-sm px-3 py-2.5 rounded-lg border border-gray-100 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-600 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-900 transition-all flex items-start gap-2 group"
-                      >
-                        <svg className="w-3 h-3 mt-1 text-gray-300 dark:text-gray-600 group-hover:text-blue-400 transition-colors flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                        </svg>
-                        {q}
-                      </button>
-                    ))}
-                  </div>
-                  {/* The same question, at full length and as a conversation. */}
-                  <Link
-                    href={`/oracle?ask=${encodeURIComponent(currentQuestion.slice(0, 600))}`}
-                    className="mt-3 flex items-center gap-2 text-sm text-blue-600 dark:text-blue-400 hover:underline font-medium"
-                  >
-                    Continue with the tutor: the full answer, and your follow-up questions →
-                  </Link>
-                  {/* Hand off to the reading-path generator with this question
-                      prefilled (the old /guide/reading-paths?q= target ignored
-                      the query entirely). */}
-                  <Link
-                    href={`/begin?text=${encodeURIComponent(currentQuestion.slice(0, 300))}#generate`}
-                    className="mt-3 inline-flex items-center gap-2 text-sm text-blue-600 dark:text-blue-400 hover:underline font-medium"
-                  >
-                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-                    </svg>
-                    Generate a reading path from this question →
-                  </Link>
-                </div>
-              )}
-
-              </>}
-
-              {/* Mobile follow-up composer — inline at the end of the scroll.
-                  The pinned bottom bar is hidden on phones while an answer is
-                  shown (swipes starting on it couldn't scroll the page); the
-                  thread continues from here instead. */}
-              {!isLoading && <div className="sm:hidden pt-5 mt-2 mb-20 border-t border-gray-100 dark:border-gray-800">
-                <p className="text-xs font-mono text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-2.5">
-                  Ask a follow-up
-                </p>
-                <div className="flex gap-2 items-end">
-                  <textarea
-                    value={input}
-                    onChange={e => setInput(e.target.value)}
-                    onKeyDown={handleKeyDown}
-                    placeholder="Ask anything…"
-                    rows={2}
-                    className="flex-1 resize-none rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-base text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600"
-                  />
-                  <button
-                    onClick={() => submit(input)}
-                    disabled={!input.trim()}
-                    aria-label="Send"
-                    className="flex-shrink-0 px-4 py-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-xl text-sm font-medium disabled:opacity-40"
-                  >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
-                    </svg>
-                  </button>
-                </div>
-              </div>}
-
-              {/* Book of names hint */}
-              {showNamesHint && !isLoading && (
-                <div className="py-4 text-center">
-                  <Link
-                    href="/names"
-                    className="text-xs text-gray-300 dark:text-gray-600 hover:text-gray-400 dark:hover:text-gray-500 transition-colors"
-                  >
-                    there is a book of names
-                  </Link>
-                </div>
-              )}
-            </div>
+            </details>
           )}
         </div>
-      </main>
-
-      {/* Input footer — pinned composer. Desktop always; on phones only on
-          the landing view (no answer yet), since while reading an answer it
-          swallowed upward swipes and broke scrolling. pb-20 on mobile clears
-          the fixed bottom tab bar. */}
-      <footer className={`border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 px-4 pt-4 pb-20 sm:pb-4 sm:sticky sm:bottom-0 sm:z-10 flex-shrink-0 ${currentQuestion ? 'hidden sm:block' : ''}`}>
-        <div className="max-w-3xl mx-auto flex gap-3 items-end">
-          <textarea
-            ref={textareaRef}
-            value={input}
-            onChange={e => setInput(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder={isTouch ? 'Ask anything…' : 'Ask anything… (Enter to send, Shift+Enter for newline)'}
-            rows={1}
-            className="flex-1 resize-none rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-base text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600 overflow-hidden"
-          />
-          <button
-            onClick={() => submit(input)}
-            disabled={!input.trim()}
-            className="flex-shrink-0 px-4 py-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-xl text-sm font-medium disabled:opacity-40 hover:opacity-80 transition-opacity"
-          >
-            {isLoading && !input.trim() ? (
-              <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"/>
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
-              </svg>
-            ) : (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
-              </svg>
-            )}
-          </button>
+        <PinnedButton />
+      </header>
+      <div role="status" aria-live="polite" className="sr-only">{currentQuestion ? status : ''}</div>
+      {!currentQuestion ? (
+        <div className="py-8 sm:py-12">
+          <h1 className="font-serif text-4xl mb-3">Ask AI</h1>
+          <p className="text-[var(--ink-2)] leading-relaxed mb-6">
+            Explore a question through the original texts. Each answer links back to the archive.
+          </p>
+          {composer}
+          <AnswerStarters />
+          {showNamesHint && <Link className="block text-sm text-[var(--ink-2)] mt-6" href="/names">Book of Names →</Link>}
         </div>
-      </footer>
-    </div>
+      ) : (
+        <div className="py-6 sm:py-9">
+          {visibleThread.length > 1 && (
+            <details className="mb-4 text-sm">
+              <summary className="text-[var(--accent)] cursor-pointer py-2">This conversation · {visibleThread.length} questions</summary>
+              <ol>
+                {visibleThread.map((q, i) => (
+                  <li key={i} className="border-b border-[var(--hairline)]">
+                    <button disabled={q === currentQuestion} onClick={() => submit(q)}
+                      className="w-full text-left py-2 min-h-11 break-words hover:underline disabled:text-[var(--ink-2)]">
+                      {i + 1}. {q}
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
+          {conceptSeed && <Link href={'/concepts/' + encodeURIComponent(conceptSeed)} className="text-sm text-[var(--accent)] hover:underline mb-3 inline-block">
+            ← {CONCEPT_TITLES[conceptSeed] ?? conceptSeed.replace(/-/g, ' ')}
+          </Link>}
+          <h1 className="font-serif text-[1.75rem] sm:text-[2.3rem] font-medium leading-[1.13] tracking-tight [overflow-wrap:anywhere] mb-3">{currentQuestion}</h1>
+          <SearchViews q={term ?? currentQuestion} active="answer" answerHref={askHref} onPick={view => view === 'answer'} />
+
+          <section aria-label="Answer" id="full-answer" className="mb-6 scroll-mt-20">
+            <div className="mb-3 min-h-11 flex items-center justify-between gap-3 text-[13px] text-[var(--ink-2)]">
+              <span className="inline-flex items-center gap-2">
+                {isLoading ? <TutorWaiting writing={!!answer?.content} found={found} /> : ready ? provenance : status}
+              </span>
+              {isLoading && (
+                <button
+                  type="button"
+                  aria-label="Stop generating"
+                  className="min-h-11 px-2 text-sm hover:underline underline-offset-4"
+                  onClick={() => {
+                    abortRef.current?.abort();
+                    logAction('stopped');
+                    setStopped(true);
+                    setIsLoading(false);
+                  }}
+                >
+                  Stop
+                </button>
+              )}
+            </div>
+            {showFull && answer?.content && !error && !signInWall ? (
+              <div>
+                {answer.origin === 'shared' && (
+                  <p className="text-sm leading-relaxed text-[var(--ink-2)] mb-5 border-l-2 border-[var(--hairline)] pl-3">This is a reader’s copy. Check its claims against the original texts.</p>
+                )}
+                <div className="font-serif [overflow-wrap:anywhere]">
+                  {(isSnapshot ? answer.content : splitAnswer(answer.content).prose).split(/\n{2,}/).map((block, i) => (
+                    <AnswerBlock key={i} text={block} size={fontSize} onTerm={handleTermClick} />
+                  ))}
+                </div>
+                {!!answer.inlineUnverified?.failed && !isLoading && (
+                  <p className="mt-4 text-sm text-[var(--ink-2)]">Some quoted words could not be matched exactly. Please check the source before citing.</p>
+                )}
+                {regenFailed && !isLoading && (
+                  <p className="mt-4 text-xs text-amber-700 dark:text-amber-400">
+                    {'Couldn’t regenerate ('}{regenFailed}{') — showing the previous answer. Try again in a moment.'}
+                  </p>
+                )}
+                {answer.truncated && !isLoading && (
+                  <p className="mt-4 text-xs text-amber-700 dark:text-amber-400">
+                    This answer hit the length limit and ends early —{' '}
+                    <button
+                      onClick={() => submit(currentQuestion, conceptSeed ?? undefined, { fresh: true })}
+                      className="underline underline-offset-2 hover:text-amber-900 dark:hover:text-amber-300"
+                    >
+                      regenerate
+                    </button>{' '}
+                    for a complete one.
+                  </p>
+                )}
+              </div>
+            ) : (
+              <div className="pb-2">
+                {signInWall ? (
+                  <p className="text-sm text-gray-700 dark:text-gray-200 leading-relaxed">
+                    {signInWall}
+                  </p>
+                ) : error ? (
+                  <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                    {offline ? 'Live AI is unavailable in this preview. You can still search the archive or open a prepared answer.' : <>Couldn&rsquo;t finish this answer. {error}</>}
+                  </p>
+                ) : answer?.content && firstSentences(briefOf(answer.content), !isLoading && !stopped) ? (
+                  <p className="font-serif text-[1.125rem] leading-[1.55] text-gray-900 dark:text-gray-100 line-clamp-6 sm:line-clamp-4">
+                    {firstSentences(briefOf(answer.content), !isLoading && !stopped)}
+                  </p>
+                ) : stopped ? (
+                  <p className="text-sm text-gray-600 dark:text-gray-300">
+                    {hasSubstance(answer?.content)
+                      ? 'Stopped before the answer was finished. Read what was written, or retry.'
+                      : 'Stopped before an answer was written.'}
+                  </p>
+                ) : (
+                  <div className="space-y-2.5 pt-1.5 motion-safe:animate-pulse" aria-hidden>
+                    <div className="h-3.5 bg-gray-200 dark:bg-gray-800 rounded w-full" />
+                    <div className="h-3.5 bg-gray-200 dark:bg-gray-800 rounded w-11/12" />
+                    <div className="h-3.5 bg-gray-200 dark:bg-gray-800 rounded w-4/5" />
+                  </div>
+                )}
+              </div>
+            )}
+
+            {!isLoading && <div className="mt-4 flex flex-wrap items-center gap-2 min-h-11">
+              {signInWall && (
+                <a
+                  href={signInUrl(askHref)}
+                  className="inline-flex items-center min-h-11 px-4 text-sm font-semibold bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:bg-gray-700 dark:hover:bg-gray-200 rounded-sm transition-colors"
+                >
+                  Sign in with Google
+                </a>
+              )}
+              {ready && answer && !answer.truncated && (
+                <>
+                  <ShareAnswer key={'share' + currentQuestion + answer.content} question={currentQuestion} content={answer.content} studyNote={answer.studyNote} />
+                  <BookmarkAnswer key={'save' + currentQuestion + answer.content} question={currentQuestion} content={answer.content} studyNote={answer.studyNote} />
+                </>
+              )}
+              {ready && hasSubstance(answer?.content) && (
+                <button
+                  type="button"
+                  aria-expanded={showFull}
+                  onClick={() => setShowFull((v) => !v)}
+                  className="min-h-11 px-2 text-sm font-medium text-[var(--ink-2)] underline underline-offset-4"
+                >
+                  {showFull ? 'Short answer' : 'Full answer'}
+                </button>
+              )}
+              {offline && error && <Link href="/ask" onClick={e => { e.preventDefault(); newConversation(); }} className="text-sm text-[var(--accent)] underline min-h-11 inline-flex items-center">Browse prepared answers →</Link>}
+              {(stopped || error || signInWall) && sessionQs.length > 0 && (
+                <button type="button" className="text-sm text-[var(--accent)] underline min-h-11"
+                  onClick={() => submit(sessionQs[sessionQs.length - 1])}>← Previous answer</button>
+              )}
+              {(stopped || (error && !offline)) ? (
+                <button
+                  type="button"
+                  disabled={coolingDown}
+                  onClick={() => submit(
+                    currentQuestion,
+                    conceptSeed ?? undefined,
+                    { manualRetry: true, fresh: error ? failedFreshRef.current : !!answer?.content },
+                  )}
+                  className="min-h-11 px-4 text-sm font-medium border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-200 hover:border-gray-900 dark:hover:border-gray-200 rounded-sm transition-colors disabled:opacity-40"
+                >
+                  {coolingDown ? 'Waiting a moment…' : 'Retry'}
+                </button>
+              ) : null}
+            </div>}
+          </section>
+
+          {ready && answer?.tutor && !answer.truncated && <TutorControls key={currentQuestion + answer.content} question={currentQuestion} content={answer.content} details={answer.tutor} />}
+          {!isLoading && !signInWall && composer}
+          {ready && !!citedTexts.length && (
+            <section aria-label="Cited texts" className="mb-7">
+              <h2 className="uppercase text-[13px] tracking-widest text-[var(--ink-2)] mb-2">Read the originals</h2>
+              <ul className="border-t border-[var(--hairline)]">
+                {citedTexts.slice(0,2).map(c => <li key={c.href} className="border-b border-[var(--hairline)]">
+                  <Link href={c.href} data-search-action="ux:citation" prefetch={false}
+                    className="flex justify-between items-center min-h-12 py-2 gap-4 text-[var(--accent)] font-serif text-lg leading-snug hover:underline [overflow-wrap:anywhere]">
+                    {c.title}<span aria-hidden>→</span>
+                  </Link>
+                </li>)}
+              </ul>
+              {citedTexts.length > 2 && (
+                <details className="text-sm text-[var(--accent)]">
+                  <summary className="cursor-pointer py-3">All {citedTexts.length} cited texts</summary>
+                  {citedTexts.slice(2).map(c => <Link key={c.href} href={c.href} prefetch={false} data-search-action="ux:citation" className="block min-h-11 py-2 hover:underline">{c.title}</Link>)}
+                </details>
+              )}
+            </section>
+          )}
+          {ready && !!concepts.length && (
+            <section className="mb-7" aria-label="Related concepts">
+              <h2 className="uppercase tracking-widest text-[13px] text-[var(--ink-2)]">Related concepts</h2>
+              <div className="flex flex-wrap gap-x-5">
+                {concepts.map(c => <Link key={c.slug} prefetch={false} href={'/concepts/' + c.slug}
+                  className="inline-flex items-center min-h-11 font-serif text-lg text-[var(--accent)] hover:underline">{c.title} →</Link>)}
+              </div>
+            </section>
+          )}
+
+          {!isLoading && <>
+          {answer?.passages && answer.passages.length > 0 && (
+            <div className="mb-8">
+              <h3 className="font-serif text-2xl mb-3">AI-selected excerpts</h3>
+              <div className={RESULT_LIST}>
+                {answer.passages.map((p, i) => (
+                  <div
+                    key={i}
+                    className="py-5 border-b border-gray-200 dark:border-gray-700"
+                  >
+                    <blockquote className={RESULT_TEXT}>
+                      &ldquo;{highlightQuery(p.quote, currentQuestion)}&rdquo;
+                    </blockquote>
+                    <div className="flex items-center justify-between gap-3 flex-wrap">
+                      <Link href={p.href} className="group inline-flex items-center gap-2 min-w-0 max-w-full">
+                        <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium flex-shrink-0 ${SOURCE_COLORS[p.slug.split('-')[0]] || 'bg-gray-100 text-gray-600'}`}>
+                          {p.source}
+                        </span>
+                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">
+                          {p.title}
+                        </span>
+                        <span className="text-xs text-gray-400 dark:text-gray-500 group-hover:text-blue-500 flex-shrink-0">Read in context →</span>
+                      </Link>
+                      {p.verified === true && (
+                        <span className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-700 dark:text-emerald-400 flex-shrink-0" title="Confirmed word-for-word against the archive">
+                          <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M20 6L9 17l-5-5" /></svg>
+                          verbatim
+                        </span>
+                      )}
+                      {p.verified === false && (
+                        <span className="inline-flex items-center gap-1 text-[10px] font-medium text-gray-500 dark:text-gray-400 flex-shrink-0" title="Couldn’t be matched word-for-word against the archive — open the source to verify">
+                          <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" /></svg>
+                          unconfirmed
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {pair && !isSnapshot && (
+            <div className="grid grid-cols-2 gap-4 mb-4 border-b border-[var(--hairline)]">
+              {pair.map((term, i) => <Mentions key={i} compact term={term} />)}
+            </div>
+          )}
+
+          {!!excerpts?.length && (
+            <section aria-label="Related excerpts" className="mb-8">
+              <h3 className="font-serif text-2xl mb-3">Related excerpts</h3>
+              <div className={RESULT_LIST}>
+                {visibleExcerpts?.map(x => {
+                  const quoteHref = passageHref(x.slug, x.anchor, x.text) + '#' + x.anchor;
+                  const cited = answer?.content.includes('](/post/' + x.slug + '#' + x.anchor + ')');
+                  return (
+                    <div
+                      key={x.slug + '#' + x.anchor + x.text}
+                      className="min-w-0 py-5 border-b border-gray-200 dark:border-gray-700"
+                    >
+                      <div className={RESULT_META}>
+                        <span className={RESULT_TAG}>
+                          {SOURCE_LABELS[x.source] || x.source || sourceFromSlug(x.slug)}
+                        </span>
+                        {cited && <span className="text-[13px] text-[var(--accent)]">Cited in this answer</span>}
+                        {x.curated && !cited && <span className="text-[13px] text-[var(--accent)]">Glossary source</span>}
+                      </div>
+                      <Link href={quoteHref} onClick={() => rememberPassage(x.slug, x.text)} className={`group block ${RESULT_TITLE}`}>
+                        {x.title}
+                      </Link>
+                      <div className="py-1">
+                        {/* Plain text, deliberately selectable — the quote is
+                            NOT a link so copy/paste works on every device.
+                            Query words are marked so the reader sees at a
+                            glance why this passage surfaced. */}
+                        <blockquote
+                          className="font-serif text-[1.1875rem] leading-[1.5] text-gray-900 dark:text-gray-100 my-3 first:mt-0 last:mb-0 break-words select-text cursor-text"
+                        >
+                          {highlightQuery(x.text, term ?? currentQuestion)}
+                        </blockquote>
+                      </div>
+                      <ExcerptControls passage={x} query={term ?? currentQuestion} href={quoteHref} />
+                    </div>
+                  );
+                })}
+              </div>
+              {!expandedExcerpts && excerpts.length > 2 && (
+                <button
+                  type="button"
+                  className="min-h-11 mt-2 text-sm font-medium text-[var(--accent)] hover:underline"
+                  onClick={() => {
+                    setExpandedExcerpts(true);
+                    logAction('more-excerpts');
+                  }}
+                >
+                  Show {excerpts.length - 2} more {excerpts.length === 3 ? 'excerpt' : 'excerpts'}
+                </button>
+              )}
+            </section>
+          )}
+
+          {!!answer?.tutor && !!(answer.tutor.sources.length + answer.tutor.whole.length) && (
+            <details className="mb-6">
+              <summary className="cursor-pointer text-sm text-[var(--ink-2)] py-3">View supporting material</summary>
+              {answer.tutor.sources.filter(x => safeArchiveHref(x.url)).map((source,i) => (
+                <Link key={i} href={source.url} className="block border-t border-[var(--hairline)] py-3">
+                  <span className="font-serif text-lg text-[var(--accent)]">{source.title}</span>
+                  <span className="block text-sm text-[var(--ink-2)]">{source.snippet}…</span>
+                </Link>
+              ))}
+              {answer.tutor.whole.filter(x => safeArchiveHref(x.url)).map((source,i) => (
+                <Link key={i} href={source.url} className="block py-2 text-sm text-[var(--accent)]">Read in full · {source.title} →</Link>
+              ))}
+            </details>
+          )}
+          {!error && topPosts.length > 0 && (
+            <details className="mb-6">
+              <summary className="cursor-pointer text-sm text-[var(--ink-2)] py-3">More from the archive</summary>
+              {topPosts.map((src,j) => (
+                <Link key={j} href={'/post/' + src.slug} className="block border-t border-[var(--hairline)] py-3">
+                  <span className="font-serif text-lg text-[var(--accent)]">{src.title}</span>
+                  <span className="block text-sm text-[var(--ink-2)]">{src.snippet}</span>
+                </Link>
+              ))}
+            </details>
+          )}
+          {ready && !!answer?.followUps?.length && (
+            <section className="mb-6">
+              <h2 className="uppercase text-[13px] tracking-widest text-[var(--ink-2)] mb-2">Continue the conversation</h2>
+              {answer.followUps.map(q => (
+                <button key={q} onClick={() => submit(q)} className="block min-h-11 w-full py-3 text-left border-t border-[var(--hairline)] text-[var(--accent)] font-serif text-lg hover:underline">{q}</button>
+              ))}
+            </section>
+          )}
+          {ready && (
+            <Link prefetch={false} href={`/begin?text=${encodeURIComponent(currentQuestion.slice(0, 300))}#generate`}
+              className="inline-flex items-center min-h-11 text-sm text-[var(--accent)] hover:underline">Build a reading path from this question →</Link>
+          )}
+          </>}
+          {showNamesHint && !isLoading && <Link className="block text-sm text-[var(--ink-2)] mt-6" href="/names">Book of Names →</Link>}
+        </div>
+      )}
+    </main>
   );
 }

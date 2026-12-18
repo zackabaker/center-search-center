@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Geist_Mono, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
+import "./edition.css";
 import Link from "next/link";
 import MobileNav from "@/components/MobileNav";
 import CommandPalette from "@/components/CommandPalette";
@@ -117,7 +118,7 @@ export default function RootLayout({
       </head>
       {/* Ground colors come from the theme vars so all THREE modes (normal /
           sepia / night) color the whole page, not just post prose. */}
-      <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)] pb-16 sm:pb-0">
+      <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)] pb-[calc(62px+env(safe-area-inset-bottom))] md:pb-0">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-gray-900 focus:text-white dark:focus:bg-white dark:focus:text-gray-900 focus:text-sm focus:font-medium"
@@ -128,22 +129,18 @@ export default function RootLayout({
         <div id="main-content" tabIndex={-1} className="contents">
           {children}
         </div>
-        <footer className="block border-t-2 border-gray-900 dark:border-gray-200 mt-auto print:hidden">
+        <footer data-site-chrome className="block border-t border-[var(--hairline)] mt-auto print:hidden">
           <div className="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
-            <a
-              href="https://center.study"
+            <Link
+              href="/"
               className="font-serif text-base font-semibold text-gray-900 dark:text-white hover:opacity-70 transition-opacity flex-shrink-0"
             >
               Center Study Center
-            </a>
-            {/* The masthead carries the reading doors and the reader's idiom
-                archive; Search, Archive and Download live here (owner
-                direction, 2026-11-15), with About, the follow links and
-                Feedback. */}
+            </Link>
             <div className="flex items-center gap-x-5 gap-y-1 flex-wrap">
               <Link href="/search"   className="text-sm py-1.5 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">Search</Link>
               <Link href="/topics"   className="text-sm py-1.5 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">Topics</Link>
-              <Link href="/browse"   className="text-sm py-1.5 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">Archive</Link>
+              <Link href="/browse"   className="text-sm py-1.5 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">Library</Link>
               <Link href="/download" className="text-sm py-1.5 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">Download</Link>
               <Link href="/about"    className="text-sm py-1.5 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">About</Link>
               <a

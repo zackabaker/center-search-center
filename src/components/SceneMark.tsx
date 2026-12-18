@@ -21,7 +21,7 @@ const FIGURES: Array<[number, number]> = [
 export default function SceneMark({
   size = 16,
   className = '',
-  center = '#d97706',
+  center = 'var(--center, #b86b22)',
   spin = false,
   speed = 1,
 }: {

@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useReadingList, SavedPost } from '@/hooks/useReadingList';
 import { useReadingHistory } from '@/hooks/useReadingHistory';
@@ -26,17 +27,10 @@ function formatDate(iso: string) {
 
 export default function ReadingListClient() {
   const { list, toggle, clear } = useReadingList();
-  const { history, clear: clearHistory } = useReadingHistory();
-  const [tab, setTab] = useState<'saved' | 'history'>('saved');
+  const { history, readSlugs, clear: clearHistory } = useReadingHistory();
+  const params = useSearchParams();
+  const [tab, setTab] = useState<'saved' | 'history'>(params.get('tab') === 'history' ? 'history' : 'saved');
   const [confirmClear, setConfirmClear] = useState(false);
-  const [readSlugs, setReadSlugs] = useState<Set<string>>(new Set());
-
-  useEffect(() => {
-    try {
-      const stored: string[] = JSON.parse(localStorage.getItem('csc-read-posts') || '[]');
-      setReadSlugs(new Set(stored));
-    } catch {}
-  }, []);
 
   const handleClear = () => {
     if (!confirmClear) { setConfirmClear(true); return; }
@@ -50,13 +44,13 @@ export default function ReadingListClient() {
   return (
     <main className="max-w-3xl w-full mx-auto px-4 pt-8 pb-24 sm:py-12">
       <div className="mb-8">
-        <Link href="/browse" className="text-sm text-gray-400 hover:text-gray-600 transition-colors">← Archive</Link>
+        <Link href="/my-study?tab=reading" className="text-sm text-gray-400 hover:text-gray-600 transition-colors">← My Study</Link>
         <h1 className="text-2xl sm:text-3xl font-bold mt-3 mb-1 text-gray-900 dark:text-white">Reading List</h1>
         <p className="text-sm text-gray-500 dark:text-gray-400">Saved posts and reading history, stored in your browser.</p>
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex items-center justify-between flex-wrap gap-2 mb-6">
         <div className="flex gap-1 bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
           {(['saved', 'history'] as const).map((t) => (
             <button
@@ -92,7 +86,7 @@ export default function ReadingListClient() {
                   : 'border-gray-200 text-gray-400 hover:text-gray-600 hover:border-gray-300'
               }`}
             >
-              {confirmClear ? 'Confirm clear?' : 'Clear'}
+              {confirmClear ? (tab === 'history' ? 'Clear history and reading progress?' : 'Clear saved essays?') : 'Clear'}
             </button>
           )}
         </div>
@@ -103,7 +97,7 @@ export default function ReadingListClient() {
           {tab === 'saved' ? (
             <>
               <p className="text-base mb-2">No saved posts yet</p>
-              <p className="text-sm">Click the bookmark icon on any post to save it here.</p>
+              <p className="text-sm">Choose Save in an essay to keep it here.</p>
             </>
           ) : (
             <>
@@ -112,29 +106,29 @@ export default function ReadingListClient() {
             </>
           )}
           <Link
-            href="/"
+            href="/browse"
             className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-sm hover:opacity-80 transition-opacity"
           >
-            Browse the archive →
+            Browse the library →
           </Link>
         </div>
       ) : (
-        <div className="space-y-2">
+        <div className="divide-y divide-[var(--hairline)]">
           {(tab === 'saved' ? list : history).map((item) => {
             const post = item as SavedPost & { viewedAt?: string };
             return (
               <div
                 key={post.slug}
-                className="group flex items-start gap-3 p-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-sm transition-all"
+                className="group flex items-start gap-3 py-5"
               >
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1 flex-wrap">
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${SOURCE_COLORS[post.source] || 'bg-gray-100 text-gray-600'}`}>
+                    <span className={`text-[13px] px-1.5 py-0.5 rounded font-medium ${SOURCE_COLORS[post.source] || 'bg-gray-100 text-gray-600'}`}>
                       {SOURCE_LABELS[post.source] || post.source}
                     </span>
                     {readSlugs.has(post.slug) && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded font-medium bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300">
-                        Read
+                      <span className="text-[13px] px-1.5 py-0.5 rounded font-medium bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300">
+                        Opened
                       </span>
                     )}
                     {post.date && <span className="text-xs text-gray-400">{post.date}</span>}

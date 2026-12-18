@@ -1,15 +1,13 @@
-import type { Metadata } from 'next';
-import OracleClient from './OracleClient';
+import { redirect } from 'next/navigation';
+import { searchHref } from '@/lib/query-shape';
 
-// /oracle — the Center Study tutor. Unlisted while it is being tested: no nav
-// entry, no sitemap entry, noindex. Signed-in readers only (the API enforces it).
-
-export const metadata: Metadata = {
-  title: 'The Tutor',
-  description: 'An AI tutor for Center Study, working from the archive.',
-  robots: { index: false, follow: false },
-};
-
-export default function OraclePage() {
-  return <OracleClient />;
+// Keep the tutor's old bookmarks. In-depth answers now use the same reader,
+// citation controls and conversation history as an ordinary search.
+export default async function OraclePage({ searchParams }: {
+  searchParams: Promise<{ from?: string; ask?: string }>;
+}) {
+  const { from, ask } = await searchParams;
+  if (typeof from === 'string' && /^[a-z0-9-]{2,60}$/.test(from)) redirect('/oracle/a/' + from);
+  if (typeof ask === 'string' && ask.trim()) redirect(searchHref(ask.slice(0, 4000), 'answer') + '&depth=full');
+  redirect('/ask?depth=full');
 }

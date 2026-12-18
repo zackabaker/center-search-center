@@ -1,3 +1,4 @@
+import { preparedAnswer, preparedResponse } from '@/lib/prepared-answer';
 import { getUser, isOwnerUser } from '@/lib/auth';
 import { getKV } from '@/lib/kv';
 import { rateLimit, clientIp, isSameOrigin } from '@/lib/rate-limit';
@@ -36,14 +37,19 @@ export async function POST(request: Request) {
   const user = getUser(request);
   const owner = isOwnerUser(user);
 
-  let body: { message?: unknown; history?: unknown; fresh?: unknown };
+  let body: { message?: unknown; history?: unknown; fresh?: unknown; passage?: unknown };
   try { body = await request.json(); } catch { return Response.json({ error: 'Invalid request.' }, { status: 400 }); }
   const message = typeof body.message === 'string' ? body.message.trim().slice(0, 4000) : '';
   if (message.length < 2) return Response.json({ error: 'Ask a question.' }, { status: 400 });
-  if (!process.env.ANTHROPIC_API_KEY) return Response.json({ error: 'The tutor is not configured.' }, { status: 500 });
+  // The meaning of a selected passage depends on its exact source. Never
+  // reuse a generic answer or publish marginal questions to the shared cache.
+  const passage = body.passage === true;
+  const prepared = passage ? undefined : await preparedAnswer(message, { history: body.history, fresh: body.fresh, full: true, offline: !process.env.ANTHROPIC_API_KEY });
+  if (prepared) return preparedResponse(prepared);
+  if (!process.env.ANTHROPIC_API_KEY) return Response.json({ error: 'New answers are unavailable here.', code: 'offline' }, { status: 503 });
 
   const kv = getKV();
-  const firstTurn = !Array.isArray(body.history) || body.history.length === 0;
+  const firstTurn = !passage && (!Array.isArray(body.history) || body.history.length === 0);
   const origin = new URL(request.url).origin;
   // One meaning vector serves both the archive lookup and retrieval.
   const firstVec = firstTurn ? await embedQuestion(message, origin, 12_000) : null;
@@ -128,7 +134,7 @@ export async function POST(request: Request) {
                 q: message, a: answer, sources, whole: whole.map((w) => ({ title: w.title, url: `/post/${w.slug}` })), t: Date.now(),
               }, firstVec);
             }
-            await kv.lpush('tutor:log', JSON.stringify({
+            if (!passage) await kv.lpush('tutor:log', JSON.stringify({
               q: message.slice(0, 600),
               a: answer.slice(0, 8000),
               turn: history.filter((m) => m.role === 'user').length + 1,
@@ -143,7 +149,7 @@ export async function POST(request: Request) {
               cost: Math.round(cost * 1000) / 1000,
               t: Date.now(),
             }));
-            await kv.ltrim('tutor:log', 0, 1999);
+            if (!passage) await kv.ltrim('tutor:log', 0, 1999);
           } catch { /* logging must never break the answer */ }
         }
       } catch (err) {

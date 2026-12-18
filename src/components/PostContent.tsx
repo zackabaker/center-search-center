@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import TermLink from '@/components/TermLink';
 import { CONCEPT_TITLES, CS_TERMS_SORTED, TERM_TO_CONCEPT_SLUG } from '@/lib/cs-terms';
 import { GLOSSARY_LINK_TERMS } from '@/data/guide/glossary-link-terms';
@@ -223,6 +223,17 @@ export function PostContent({ content, postTitle = '', postUrl = '', linksEnable
 
   const ownLinksEnabled = useTermLinksEnabled();
   const linksEnabled = linksProp ?? ownLinksEnabled;
+  const bodyRef = useRef<HTMLDivElement>(null);
+
+  // A sibling outside Suspense can mount while this subtree still contains
+  // fallback HTML. Let overlays wait until these paragraphs belong to React.
+  useEffect(() => {
+    const article = bodyRef.current?.closest('article[data-reader]');
+    if (!article) return;
+    article.setAttribute('data-reader-hydrated', 'true');
+    window.dispatchEvent(new Event('csc-post-hydrated'));
+    return () => article.removeAttribute('data-reader-hydrated');
+  }, [content, linksEnabled]);
 
   const paragraphs = splitPostParagraphs(content);
 
@@ -280,6 +291,7 @@ export function PostContent({ content, postTitle = '', postUrl = '', linksEnable
 
   return (
     <div
+      ref={bodyRef}
       // max-w-[65ch]: the serious-reading measure. ch computes against this
       // div's own font (Lora at the reader's prose size), so line length stays
       // ~65 characters at every font-size setting instead of the old ~85.

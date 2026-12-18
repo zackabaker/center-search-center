@@ -6,8 +6,10 @@ import { ContentSource } from '@/lib/types';
 import type { Metadata } from 'next';
 import { PostContent } from '@/components/PostContent';
 import ReadingProgress from '@/components/ReadingProgress';
-import ReadingControls from '@/components/ReadingControls';
-import RelatedPosts from '@/components/RelatedPosts';
+import ReadingMemory from '@/components/reader/ReadingMemory';
+import CommunityReader from '@/components/community/CommunityReader';
+import '@/components/reader/reader.css';
+import ReadingControls, { SaveEssay } from '@/components/ReadingControls';
 import Annotations from '@/components/Annotations';
 import TrackView from '@/components/TrackView';
 import ShareButton from '@/components/ShareButton';
@@ -23,7 +25,6 @@ import { splitPostParagraphs } from '@/lib/post-paragraphs';
 import { MarkPostRead } from '@/components/MarkPostRead';
 import NextInPath from '@/components/NextInPath';
 import PostSearchContext, { BackButton } from '@/components/PostSearchContext';
-import SceneMark from '@/components/SceneMark';
 import QuoteShare from '@/components/QuoteShare';
 import FirstVisitBanner from '@/components/FirstVisitBanner';
 
@@ -225,7 +226,6 @@ export default async function PostPage({
   // by index as #p-N, so a divergent filter here misnumbers every ToC link.
   const paragraphs = splitPostParagraphs(post.content);
 
-  const externalUrl = post.url || `https://center.study/post/${slug}`;
   const originalHref = HOSTED_ORIGINAL[slug] ?? post.url;
   const academic = ACADEMIC_ARTICLES[slug];
   const reader = READER_SOURCES.has(post.source);
@@ -383,12 +383,9 @@ export default async function PostPage({
       />
       <ReadingProgress />
       <TrackView slug={slug} title={post.title} source={post.source} date={post.date} />
-      {/* Reader mode: warm, full-viewport reading background behind everything */}
-      {reader && <div className="reader-bg fixed inset-0 -z-10 bg-[#f8f8f5] dark:bg-[#111110] print:hidden" />}
-      <main className={`${reader ? 'max-w-3xl' : 'max-w-3xl lg:max-w-5xl'} w-full mx-auto px-4 pt-6 pb-24 sm:py-12 overflow-x-hidden lg:overflow-x-visible`}>
-        <FirstVisitBanner />
-        {/* Top nav — full width */}
-        <div className="flex items-center justify-between mb-4 sm:mb-8 print:hidden">
+      <main className={`reader-page ${reader ? 'max-w-3xl' : 'max-w-3xl lg:max-w-5xl'} w-full mx-auto px-4 pt-2 sm:pt-4 pb-24`}>
+        <ReadingMemory slug={slug} title={post.title} />
+        <div className="reader-toolbar print:hidden">
           <Suspense fallback={
             <Link href="/" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 font-medium transition-colors text-sm">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -399,90 +396,37 @@ export default async function PostPage({
           }>
             <BackButton />
           </Suspense>
-          <ReadingControls />
+          <div className="reader-toolbar-actions">
+            <SaveEssay post={{ slug, title: post.title, source: post.source, date: post.date }} />
+            <ShareButton title={post.title} url={`https://center.study/post/${slug}`} />
+            <ReadingControls />
+          </div>
         </div>
 
         {/* Two-column grid on desktop — single centered column in reader mode */}
-        <div className={reader ? '' : 'lg:grid lg:grid-cols-[1fr_260px] lg:gap-12 lg:items-start'}>
+        <div className={reader ? '' : 'reader-columns lg:grid lg:grid-cols-[1fr_260px] lg:gap-12 lg:items-start'}>
 
           {/* ── Main content column ── */}
           <div className="min-w-0">
             <QuoteShare title={post.title} author={authorName} date={post.date} url={`https://center.study/post/${slug}`} slug={slug} source={post.source} />
-            <article>
-              <header className={`mb-6 sm:mb-12${reader ? ' text-center' : ''}`}>
-                {reader ? (
-                  <>
-                    <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.12em] text-gray-400 dark:text-gray-500 mb-3 sm:mb-5">
-                      {academic?.issue ?? `${SOURCE_LABELS[post.source]}${chronicleNo ? ` · No. ${chronicleNo}` : ''}${post.date ? ` · ${post.date}` : ''}`}
-                    </p>
-                    <h1
-                      className="text-[1.75rem] leading-[1.18] sm:text-4xl sm:leading-tight lg:text-[2.85rem] font-bold mb-3 sm:mb-5"
-                      style={{ fontFamily: 'var(--prose-font-family)' }}
-                    >
-                      {post.title}
-                    </h1>
-                    <p
-                      className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 italic mb-2 sm:mb-4"
-                      style={{ fontFamily: 'var(--prose-font-family)' }}
-                    >
-                      {bylineInner}
-                    </p>
-                    <p className="text-xs text-gray-400 dark:text-gray-500 mb-4 sm:mb-6">
-                      {readingTime} min read · {wordCount.toLocaleString()} words
-                    </p>
-                    <div className="hidden sm:flex justify-center mb-7">
-                      <SceneMark size={14} className="text-gray-300 dark:text-gray-600" />
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-4">
-                      <span className={`text-xs px-2.5 py-1 rounded-full font-medium ${SOURCE_COLORS[post.source]}`}>
-                        {SOURCE_LABELS[post.source]}
-                      </span>
-                      {chronicleNo && <span className="text-sm text-gray-400">No. {chronicleNo}</span>}
-                      {post.date && <span className="text-sm text-gray-400">{post.date}</span>}
-                      <span className="text-sm text-gray-400">{readingTime} min read</span>
-                      <span className="text-sm text-gray-400 hidden sm:inline">{wordCount.toLocaleString()} words</span>
-                    </div>
-
-                    <h1
-                      className="font-serif text-[1.75rem] leading-[1.18] sm:text-4xl sm:leading-tight lg:text-[2.75rem] font-bold mb-3 sm:mb-4"
-                    >
-                      {post.title}
-                    </h1>
-                    <p className="text-base text-gray-500 dark:text-gray-400 mb-5">
-                      By {bylineInner}
-                    </p>
-                  </>
-                )}
-
-                {/* Action buttons */}
-                <div className={`flex flex-wrap items-center gap-2 print:hidden${reader ? ' justify-center' : ''}`}>
-                  <ShareButton title={post.title} url={`https://center.study/post/${slug}`} />
-                  {originalHref && (
-                    <a
-                      href={originalHref}
-                      target="_blank"
-                      rel="noopener noreferrer nofollow"
-                      className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-gray-400 dark:hover:border-gray-500 hover:text-gray-800 dark:hover:text-gray-200 transition-colors"
-                      title={HOSTED_ORIGINAL[slug] ? 'Read the original article (faithful reading copy)' : 'View the original publication'}
-                    >
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                      </svg>
-                      Original
+            <article data-reader>
+              <header className="reader-heading">
+                <div className="reader-source">
+                  {originalHref ? (
+                    <a href={originalHref} target="_blank" rel="noopener noreferrer nofollow"
+                      title="Read the original publication">
+                      {academic?.issue ?? SOURCE_LABELS[post.source]}{' '}<span aria-hidden>↗</span>
                     </a>
-                  )}
+                  ) : (academic?.issue ?? SOURCE_LABELS[post.source])}
+                  {chronicleNo && ` · No. ${chronicleNo}`}
+                  {post.date && !academic?.issue && ` · ${post.date}`}
                 </div>
-
-                {/* Site mark closes the title block in the standard layout */}
-                {!reader && (
-                  <div className="flex items-center gap-3 mt-5 sm:mt-7">
-                    <SceneMark size={13} className="text-gray-300 dark:text-gray-600 flex-shrink-0" />
-                    <div className="flex-1 border-t border-gray-100 dark:border-gray-800" />
-                  </div>
-                )}
+                <h1>{post.title}</h1>
+                <div className="reader-byline">
+                  {bylineInner}{' · '}{readingTime} min read
+                  <span className="hidden sm:inline">{' · '}{wordCount.toLocaleString()} words</span>
+                </div>
+                <FirstVisitBanner />
               </header>
 
               {/* Table of contents — hidden on desktop (shown in sidebar instead) */}
@@ -514,121 +458,51 @@ export default async function PostPage({
               </Suspense>
             </article>
 
-            {/* Everything below the article is screen-only — on paper the
-                text ends where the text ends. */}
-            <div className="print:hidden">
-
-            {/* End-of-read follow — X first (the live funnel), Substack quiet.
-                ConvertTracker logs these clicks as follow:x / follow:substack
-                with placement post-end; no wiring needed here. */}
-            <div className="mt-10 pt-5 border-t border-gray-200 dark:border-gray-800 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-              <a
-                href="https://x.com/centerstudy_"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 font-medium hover:opacity-85 transition-opacity"
-              >
-                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-                Follow @centerstudy_
-              </a>
-              <span className="text-gray-500 dark:text-gray-400">
-                new texts and threads as they land · or{' '}
-                <a
-                  href="https://dennisbouvard.substack.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline decoration-1 underline-offset-2 hover:text-gray-700 dark:hover:text-gray-300"
-                >
-                  the Substack
-                </a>
-              </span>
-            </div>
-
-            {/* Reader mode drops the Key Terms / Related panels entirely; Notes
-                stay (a personal feature), placed below the article. */}
-            {reader ? (
-              <>
+            <div className="reader-extras print:hidden">
+              <CommunityReader slug={slug} />
+              <NextInPath slug={slug} />
+              <div className={reader ? '' : 'lg:hidden'}>
+                {!reader && <Concordance terms={termFreq} />}
                 <Annotations slug={slug} />
-                {/* End-of-read discovery — semantic neighbours, not a sidebar */}
-                {relatedForGrid.length > 0 && (
-                  <div className="mt-12 pt-6 border-t border-gray-200 dark:border-gray-800">
-                    <p className="text-xs font-mono uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3 text-center">Related reading</p>
-                    <div className="grid sm:grid-cols-2 gap-2">
-                      {relatedForGrid.slice(0, 4).map((r) => (
-                        <Link
-                          key={r.slug}
-                          href={`/post/${r.slug}`}
-                          className="group block p-3 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-gray-400 dark:hover:border-gray-500 transition-colors"
-                        >
-                          <span className="text-sm text-gray-700 dark:text-gray-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug line-clamp-2">{r.title}</span>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </>
-            ) : (
-              <>
-                {/* Below-article sections — hidden on desktop (shown in sidebar instead) */}
-                <div className="lg:hidden">
-                  <Concordance terms={termFreq} />
-                  <Annotations slug={slug} />
+              </div>
+
+              {relatedForGrid.length > 0 && (
+                <div className="mt-9 border-t border-[var(--foreground)] pt-4">
+                  <h2 className="text-sm font-medium mb-2">Related reading</h2>
+                  {relatedForGrid.slice(0, 3).map(r => (
+                    <Link key={r.slug} href={`/post/${r.slug}`}
+                      className="flex items-center justify-between gap-3 border-b border-[var(--hairline)] py-3 font-serif text-xl leading-tight hover:text-[var(--accent)]">
+                      {r.title} <span aria-hidden className="text-[var(--accent)]">→</span>
+                    </Link>
+                  ))}
                 </div>
-
-                {/* RelatedPosts — slim server-computed list (top 6) */}
-                <RelatedPosts related={relatedForGrid} />
-              </>
-            )}
-
-            {/* Next in AI-generated reading path (client, localStorage) */}
-
-            {/* Next in curated reading path */}
-            <NextInPath slug={slug} />
-
-            {/* Prev / Next in source — always below article */}
-            <PostNavigation
-              prev={prevPost ? { slug: prevPost.slug, title: prevPost.title, date: prevPost.date } : null}
-              next={nextPost ? { slug: nextPost.slug, title: nextPost.title, date: nextPost.date } : null}
-              source={post.source}
-            />
-            </div>
-
-            {/* End-of-read CTA — source-aware, at the point of highest intent */}
-            <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800 print:hidden">
-              {post.source === 'book' ? (
-                <p className="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed">
-                  From <em>Anthropomorphics: An Originary Grammar of the Center</em>{' '}by Dennis Bouvard.{' '}
-                  <a href="https://www.amazon.com/Anthropomorphics-Originary-Grammar-Dennis-Bouvard/dp/0648690571" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline font-medium">Get the book&nbsp;↗</a>
-                </p>
-              ) : post.source === 'substack' || post.source === 'reddit' || post.source === 'twitter' ? (
-                <p className="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed">
-                  Dennis Bouvard publishes a new essay on Substack every two weeks.{' '}
-                  <a href="https://dennisbouvard.substack.com" target="_blank" rel="noopener noreferrer" data-where="post-end" className="text-blue-600 dark:text-blue-400 hover:underline font-medium">Subscribe&nbsp;↗</a>
-                </p>
-              ) : (
-                <p className="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed">
-                  Adam Katz publishes a new essay every two weeks, writing as Dennis Bouvard on{' '}
-                  <a href="https://dennisbouvard.substack.com" target="_blank" rel="noopener noreferrer" data-where="post-end" className="text-blue-600 dark:text-blue-400 hover:underline font-medium">Substack&nbsp;↗</a>.
-                  {' '}Keep reading here:{' '}
-                  <Link href="/begin" className="text-blue-600 dark:text-blue-400 hover:underline font-medium">start</Link>{' '}or{' '}
-                  <Link href="/search" className="text-blue-600 dark:text-blue-400 hover:underline font-medium">search the corpus</Link>.
-                </p>
               )}
-              <p className="text-sm text-gray-400 dark:text-gray-500 mt-2">
-                <a href="https://x.com/centerstudy_" target="_blank" rel="noopener noreferrer" data-where="post-end" className="hover:text-gray-700 dark:hover:text-gray-300">@centerstudy_ on X&nbsp;↗</a>
-                {' · '}
-                <a href="/feed.xml" data-where="post-end" className="hover:text-gray-700 dark:hover:text-gray-300">RSS</a>
-                {' · '}
-                <Link href="/lectures" className="hover:text-gray-700 dark:hover:text-gray-300">Lectures</Link>
-              </p>
+              {(prevPost || nextPost) && (
+                <details className="border-b border-[var(--hairline)] text-sm text-[var(--ink-2)]">
+                  <summary className="cursor-pointer py-4">More from {SOURCE_LABELS[post.source]}</summary>
+                  <PostNavigation
+                    prev={prevPost ? { slug: prevPost.slug, title: prevPost.title, date: prevPost.date } : null}
+                    next={nextPost ? { slug: nextPost.slug, title: nextPost.title, date: nextPost.date } : null}
+                    source={post.source}
+                  />
+                </details>
+              )}
+              <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm text-[var(--accent)]">
+                <Link href="/begin" className="hover:underline">New to Center Study?</Link>
+                {post.source === 'book' && (
+                  <a href="https://www.amazon.com/Anthropomorphics-Originary-Grammar-Dennis-Bouvard/dp/0648690571" target="_blank" rel="noopener noreferrer" className="hover:underline">Get the book ↗</a>
+                )}
+                <a href="https://x.com/centerstudy_" target="_blank" rel="noopener noreferrer" data-where="post-end" className="hover:underline">@centerstudy_ ↗</a>
+                <a href="https://dennisbouvard.substack.com" target="_blank" rel="noopener noreferrer" data-where="post-end" className="hover:underline">Substack ↗</a>
+                <a href="/feed.xml" data-where="post-end" className="hover:underline">RSS</a>
+                <Link href="/lectures" className="hover:underline">Lectures</Link>
+              </div>
             </div>
           </div>
 
           {/* ── Sticky sidebar — desktop only; omitted entirely in reader mode ── */}
           {!reader && (
-          <aside className="hidden lg:block sticky top-6 self-start space-y-0 print:hidden">
+          <aside className="reader-sidebar hidden lg:block sticky top-6 self-start space-y-0 print:hidden">
 
             {/* Contents — headings when present, paragraph landmarks for long
                 heading-less essays */}

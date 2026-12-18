@@ -24,6 +24,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Avoid covering Start on a mobile preview with the Next.js badge.
+  devIndicators: false,
   // Per-deploy cache-buster for the search-index fetches. The index is
   // build-baked, so clients can cache it as immutable for a year — this token
   // in the URL is what rolls it over on deploy. VERCEL_GIT_COMMIT_SHA exists

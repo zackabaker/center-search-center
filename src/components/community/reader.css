@@ -1,0 +1,15 @@
+/* Preserve the priority of personal highlights, text selection and search. */
+@media screen {
+  html:not([data-reader-focus]) ::highlight(study-popular) {
+    text-decoration: underline dotted var(--accent) 1px;
+    background-color: color-mix(in srgb, var(--accent) 7%, transparent);
+  }
+
+  html:not([data-reader-focus]) article [data-popular]::after {
+    content: attr(data-popular);
+    color: var(--accent);
+    font: 500 0.8125rem/1.5 var(--font-archivo), sans-serif;
+    white-space: nowrap;
+    margin-inline-start: .55rem;
+  }
+}

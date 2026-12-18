@@ -10,6 +10,7 @@ interface ShareButtonProps {
 
 export default function ShareButton({ title, url }: ShareButtonProps) {
   const [copied, setCopied] = useState(false);
+  const [manual, setManual] = useState(false);
 
   async function handleShare() {
     const slug = /\/post\/([^/?#]+)/.exec(url)?.[1];
@@ -17,18 +18,19 @@ export default function ShareButton({ title, url }: ShareButtonProps) {
     if (navigator.share) {
       try {
         await navigator.share({ title, url });
-      } catch {
-        // user cancelled — do nothing
+        return;
+      } catch (failure) {
+        if (failure instanceof Error && failure.name === 'AbortError') return;
       }
-    } else {
-      // Desktop fallback: copy link
+    }
+    try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    }
+    } catch { setManual(true); }
   }
 
-  return (
+  return (<>
     <button
       onClick={handleShare}
       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-500 dark:text-gray-400 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
@@ -50,5 +52,11 @@ export default function ShareButton({ title, url }: ShareButtonProps) {
         </>
       )}
     </button>
-  );
+    {manual && <div className="reader-notice" role="status">
+      <label>Copy this link
+        <input readOnly className="block w-full mt-2" value={url} onFocus={e => e.target.select()} />
+      </label>
+      <button onClick={() => setManual(false)} className="underline">Close</button>
+    </div>}
+  </>);
 }

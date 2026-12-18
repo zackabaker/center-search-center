@@ -1,0 +1,157 @@
+{
+  "outside-option": {
+    "intro": "An outside option is someone who could replace a ruler against that ruler’s wishes. Katz borrows the term from Colin Drumm.",
+    "example": "A king’s nobles could put his cousin on the throne. The cousin is an outside option. The king’s chosen heir, succeeding as planned, would be an inside option.",
+    "stakes": "The cousin may never reign. The possibility that he could already shapes what the king dares to demand."
+  },
+  "rights": {
+    "intro": "Katz reads a modern right as a demand on the state to protect people from one another and to restrain its own power.",
+    "example": "A group asking to hold a public meeting may need the police to keep a hostile crowd outside. The same group expects the police to leave its speakers alone.",
+    "stakes": "A claim to a right contains a practical question. Who can enforce it, and what limits will that enforcement require?"
+  },
+  "ritual": {
+    "intro": "In ritual, people repeat a shared act through which they both obey the center and ask something of it.",
+    "example": "At harvest, a village sets aside the first sheaf as an offering. The villagers give what custom requires and ask for another good year.",
+    "stakes": "The repeated exchange renews a common focus when rivalry over the distribution of goods could pull the group apart."
+  },
+  "the-sacred": {
+    "intro": "Something becomes sacred when it holds a group’s attention so powerfully that everyone recognizes a shared obligation to hold back.",
+    "example": "At a memorial, a conversation trails off. People lower their voices and watch others do the same. A stone that anyone could touch now seems to command silence.",
+    "stakes": "The originary hypothesis locates the beginnings of language and the experience of a binding prohibition in the same event."
+  },
+  "satire": {
+    "intro": "Satire exposes the imitation and resentment behind our efforts to occupy the center of attention. In its most searching form it catches the satirist too.",
+    "example": "A columnist mocks the competition for literary prizes. Her last line thanks the jury for considering this column.",
+    "stakes": "The joke changes when the audience recognizes its own desire to stand above the competitors."
+  },
+  "scapegoating": {
+    "intro": "A group can settle its quarrels by concentrating blame on one person whose conduct cannot account for the whole crisis.",
+    "example": "Every department approved a bad shipment. After a week of accusations, the directors agree to fire the clerk who entered the order. The quarrel ends and the approval process stays intact.",
+    "stakes": "The relief that follows a punishment can make the verdict look convincing even when the evidence remains thin."
+  },
+  "scene": {
+    "intro": "A scene forms when people recognize one another’s attention to the same thing. A sign can hold that attention long enough to suspend a potential clash.",
+    "example": "At an auction two hands go up at once. The auctioneer holds up one finger. Both bidders pause, watching to see whose offer the auctioneer will take first.",
+    "stakes": "A few seconds earlier the same people were waiting in a room. The gesture turns a possible quarrel into a moment everyone can follow."
+  },
+  "scene-of-representation": {
+    "intro": "The scene of representation is the shared space in which people can hold an object before one another by means of a sign. They can later recreate that space in memory.",
+    "example": "Two builders sketch a disputed doorway on a wall. Later, each can picture the marks and hear the other’s objections before cutting the opening.",
+    "stakes": "This account traces even a solitary act of imagination back to an encounter with others."
+  },
+  "scenic-design": {
+    "intro": "Scenic design is the practice of arranging what people can notice and do together so that a new kind of encounter becomes possible.",
+    "example": "At a design review, the team replaces a row of presentations with one working prototype on the table. Now two people can point to the same fault and try a repair together.",
+    "stakes": "A small change in what everyone can see may change the course of a dispute more than another round of argument."
+  },
+  "scientism": {
+    "intro": "Scientism is the conviction that one scientific vocabulary can describe everything worth knowing, leaving other ways of speaking with no legitimate work to do.",
+    "example": "A school records how often pupils speak. When a teacher asks whether a quiet pupil changed the direction of the discussion, the evaluator replies that only the count matters.",
+    "stakes": "The choice of what can count as evidence can decide a question before inquiry begins."
+  },
+  "semantic-primes": {
+    "intro": "Anna Wierzbicka proposes a small set of basic meanings, such as “someone,” “want,” and “know,” that can be expressed in every language and resist definition in simpler terms.",
+    "example": "Try explaining a promise to someone who lacks the word. You might begin with “I said to you that I will do something. Because I said it, you can think I will do it.”",
+    "stakes": "Paraphrase forces the writer to notice which assumptions a familiar word carries across languages or periods."
+  },
+  "shared-attention": {
+    "intro": "Two people share attention when each knows that the other is attending to the same thing and can respond to that recognition.",
+    "example": "In the middle of a duet, the pianist glances at a repeat mark in the score. The violinist follows her gaze and nods. They turn back together.",
+    "stakes": "Katz finds a basic equality here. Even people far apart in rank can direct each other’s attention and check whether they have succeeded."
+  },
+  "the-sign": {
+    "intro": "In the originary hypothesis, the first sign is a reach for a desired object that stops short. Everyone recognizes the gesture and can repeat it without taking the object.",
+    "example": "Imagine several hands reaching for the same piece of food. A suspended reach draws every eye to the food, and the others repeat it.",
+    "stakes": "One gesture does two jobs at once. It makes the object present to everyone and delays a fight over who gets it."
+  },
+  "significance": {
+    "intro": "Significance is the power of a sign to hold shared attention. Katz distinguishes that power from the sacred character people may attribute to the object itself.",
+    "example": "A line scratched into the bank of a river becomes significant when neighbors agree that water reaching it means everyone must leave.",
+    "stakes": "A mark can seem trivial until we ask what a group can do together by noticing it."
+  },
+  "signification": {
+    "intro": "Signification is how a sign comes to mean something for people who can recognize it as the same sign across different occasions.",
+    "example": "A bell rings on the first day of school and again on the last. The pupils, the room and the sound have changed a little, yet the class recognizes the same call.",
+    "stakes": "Each use tests how much a scene can change while a sign still works."
+  },
+  "signing": {
+    "intro": "Signing is the act of producing a sign that someone else can recognize and repeat. Katz traces it to a moment when a reach becomes a way to show something.",
+    "example": "A cook starts to take a hot pan, stops, and holds her hand above it. Her apprentice notices the gesture and warns the next person the same way.",
+    "stakes": "The shift can be as small as a pause in a movement. That pause gives another person time to read the act."
+  },
+  "sociality": {
+    "intro": "Sociality is the order people sustain by sharing signs and keeping a common center in place as its occupants change.",
+    "example": "When a conductor steps down, the musicians still gather around a score. The new conductor learns which gestures the orchestra understands and introduces a few of her own.",
+    "stakes": "A group has to solve two problems together. Who takes over, and how will the others understand what the successor asks?"
+  },
+  "sovereign-imaginary": {
+    "intro": "The sovereign imaginary is the picture of authority implicit in a statement like “someone should do something.” It includes whoever could give the order and the people who could carry it out.",
+    "example": "“We should ban cars from this street” quietly imagines someone who can close the road, redirect deliveries, grant exceptions and settle objections.",
+    "stakes": "Spelling out the chain of command turns a political wish into a proposal whose consequences we can examine."
+  },
+  "sovereignty": {
+    "intro": "Sovereignty is the power to settle disputes between other authorities and make the settlement hold. Katz asks where that final power of judgment actually resides.",
+    "example": "A governor orders a port closed. A court orders it reopened. The harbor master must decide whose order will stand when the next ship arrives.",
+    "stakes": "Cases of conflicting commands reveal arrangements that a formal chart of offices may leave obscure."
+  },
+  "sparagmos": {
+    "intro": "Gans uses this Greek term for the imagined moment when the group tears apart and consumes the object it had held sacred on the originary scene.",
+    "example": "Imagine hunters standing still around a carcass. Once the restraint lifts, all rush forward and tear it into shares. The object that united their gaze disappears.",
+    "stakes": "The object is gone, but the sign can be repeated. The contrast helps explain how a single event could leave a lasting cultural memory."
+  },
+  "succession": {
+    "intro": "Succession is the transfer of a central position from one occupant to the next. Its terms shape how people act long before the handover.",
+    "example": "A founder names a successor and gives her control of hiring. People begin taking proposals to the successor while the founder is still at work.",
+    "stakes": "Watch who can prepare a replacement, who can resist it, and which promises survive. That tells you how an institution holds together."
+  },
+  "teaching": {
+    "intro": "Katz describes teaching as a gift offered to someone whose response the teacher cannot yet know. Both enter a new scene of attention.",
+    "example": "A carpenter shows a novice how to hear when a plane is cutting cleanly. Asked to name the sound, she realizes she has never put the difference into words.",
+    "stakes": "Passing on a practice can change the teacher’s understanding of what was worth passing on."
+  },
+  "technology": {
+    "intro": "Katz treats technology as a way of governing action. A tool carries earlier instructions into a new situation and gives its user a particular range of commands to issue.",
+    "example": "A ticket machine lets you choose a destination and pay. The designer has already decided which journeys you can ask for and when you must speak to an attendant.",
+    "stakes": "To study a tool is also to ask who arranged the available choices and who can alter them."
+  },
+  "thinking": {
+    "intro": "Thinking begins, in Katz’s account, when we suspend the demand to act and let several possible instructions come before us.",
+    "example": "A message arrives marked urgent. Before replying, you hear several competing demands in your head. Call her. Check the figures. Wait until morning.",
+    "stakes": "Even the pause for thought follows a command, the instruction to hold off long enough to examine the others."
+  },
+  "thirdness": {
+    "intro": "Thirdness is the position of a witness who can take in an initiative and its response together, then help turn the exchange into a recognizable practice.",
+    "example": "One player offers a handshake after a loss. A rival accepts. A spectator remembers the exchange and asks both teams to do it after the next game.",
+    "stakes": "The witness can see a pattern that neither participant set out to create. Retelling it makes it available to others."
+  },
+  "threshold-of-significance": {
+    "intro": "The threshold of significance is the point at which a difference becomes worth bringing to someone else’s attention. A practice can teach people to notice ever smaller differences.",
+    "example": "A novice hears an engine running. A mechanic picks out a faint knock and asks the novice to listen again. Soon both can hear it.",
+    "stakes": "Lowering the threshold gives people something new to point to when it seems there is nothing left to say."
+  },
+  "truth": {
+    "intro": "In one of Katz’s ethical uses of the word, truth comes into focus at the point where blaming a convenient victim is most tempting and most open to challenge.",
+    "example": "A committee is ready to blame one employee. Another member reads aloud the minutes showing that everyone approved the decision, including the speaker.",
+    "stakes": "The record changes what the group can honestly say about itself at precisely the moment when agreement seemed easiest."
+  },
+  "tyranny": {
+    "intro": "Katz treats tyranny as a recurring problem of rule in societies where the pursuit of wealth and domination has broken loose from older sacred limits.",
+    "example": "Merchants ask a ruler to curb the private armies of a few families. He disarms the families, then uses the same force to take control of the merchants’ warehouses.",
+    "stakes": "The power capable of restraining a bid for domination can itself become the means of domination."
+  },
+  "universalism": {
+    "intro": "For Katz, a claim that the same rule should bind everyone carries an implicit picture of a world in which some authority can enforce it everywhere.",
+    "example": "Two communities claim the same right to use a river. A mediator invokes one rule for every river, and each side immediately asks who will interpret and enforce it.",
+    "stakes": "A principle addressed to everyone can conceal a very particular dispute over who gets to speak for everyone."
+  },
+  "the-west": {
+    "intro": "Katz proposes an unusual way to identify the West. Look for societies in which the danger of tyranny keeps returning as a central political question.",
+    "example": "In a debate over emergency powers, one speaker asks how to stop a crisis. Another asks who will make the executive surrender those powers afterward.",
+    "stakes": "This working definition draws attention to a recurring political anxiety that can travel across geographic boundaries."
+  },
+  "wisdom": {
+    "intro": "Wisdom, in Katz’s formulation, means recognizing the contradictions in what people ask of one another and using that recognition to delay the sacrifice of a victim.",
+    "example": "Two partners each demand that the other apologize first. A third asks each to write the apology he hopes to receive. Both find they have written almost the same thing.",
+    "stakes": "Someone who can show the rivals how much they share may spare the group a hunt for the one person to blame."
+  }
+}

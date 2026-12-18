@@ -1,31 +1,38 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useSyncExternalStore } from 'react';
+import { NOTE_EVENT } from '@/lib/commonplace';
 
 const KEY = 'csc-annotations';
 
-function load(): Record<string, string> {
+export function loadAnnotations(): Record<string, string> {
   if (typeof window === 'undefined') return {};
   try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; }
 }
 
-export function useAnnotations(slug: string) {
-  const [note, setNote] = useState('');
-
-  useEffect(() => {
-    const all = load();
-    setNote(all[slug] || '');
-  }, [slug]);
-
-  const save = (text: string) => {
-    setNote(text);
-    const all = load();
-    if (text.trim()) {
-      all[slug] = text;
-    } else {
-      delete all[slug];
-    }
-    localStorage.setItem(KEY, JSON.stringify(all));
+function subscribe(listener: () => void) {
+  window.addEventListener(NOTE_EVENT, listener);
+  window.addEventListener('storage', listener);
+  return () => {
+    window.removeEventListener(NOTE_EVENT, listener);
+    window.removeEventListener('storage', listener);
   };
+}
 
-  return { note, save };
+export function useAnnotations(slug: string) {
+  const note = useSyncExternalStore(subscribe, () => {
+    const value = loadAnnotations()?.[slug];
+    return typeof value === 'string' ? value : '';
+  }, () => '');
+  return { note, save: (text: string) => storeAnnotation(slug, text) };
+}
+
+export function storeAnnotation(slug: string, text: string) {
+  try {
+    const all = loadAnnotations();
+    if (text.trim()) all[slug] = text;
+    else delete all[slug];
+    localStorage.setItem(KEY, JSON.stringify(all));
+    window.dispatchEvent(new Event(NOTE_EVENT));
+    return true;
+  } catch { return false; }
 }

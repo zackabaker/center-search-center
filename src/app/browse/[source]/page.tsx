@@ -1,305 +1,119 @@
-import { getAllPosts } from '@/lib/parser';
-import { notFound } from 'next/navigation';
-import Link from 'next/link';
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
-import { ContentSource } from '@/lib/types';
 import BrowseSourceClient from '@/components/BrowseSourceClient';
 import YearNav from '@/components/YearNav';
+import { getPublicPosts } from '@/lib/parser';
+import { collections, dateSpan, inCollection, mainCollections, publicationOrder, publishedYear, referenceCollections, type Collection } from '../catalog';
+import styles from '../library.module.css';
 
 export const revalidate = 3600;
 
-const REAL_SOURCES = ['substack', 'gablog', 'book', 'pdf', 'reddit', 'twitter'] as const;
-type RealSource = typeof REAL_SOURCES[number];
-
-// Archival sources rendered on demand (excluded from generateStaticParams to avoid ISR size limits)
-const ARCHIVAL_SOURCES = ['chronicle', 'ap'] as const;
-
-const VALID_SOURCES = [...REAL_SOURCES, 'threads', 'all', ...ARCHIVAL_SOURCES] as const;
-type ValidSource = typeof VALID_SOURCES[number];
-
-interface SourceMeta {
-  label: string;
-  description: string;
-  color: string; // badge color
-  dot: string;   // accent color for breadcrumb
+const tabs = ['all', ...mainCollections, ...referenceCollections] as const;
+function valid(source: string): source is Collection {
+  return Object.hasOwn(collections, source);
 }
-
-// ── Source tab strip data ─────────────────────────────────────────────────────
-
-const CORE_TABS = [
-  { slug: 'gablog',   label: 'GABlog',          dot: 'bg-blue-400'   },
-  { slug: 'substack', label: 'Substack',         dot: 'bg-orange-400' },
-  { slug: 'threads',  label: 'Threads & Q&A',    dot: 'bg-violet-400' },
-  { slug: 'pdf',      label: 'Essays',           dot: 'bg-green-400'  },
-  { slug: 'book',     label: 'Anthropomorphics', dot: 'bg-purple-400' },
-  { slug: 'all',      label: 'All',              dot: 'bg-gray-400'   },
-] as const;
-
-const ARCHIVE_TABS = [
-  { slug: 'chronicle', label: 'Chronicles', dot: 'bg-amber-400' },
-  { slug: 'ap',        label: 'AP Journal', dot: 'bg-teal-400'  },
-] as const;
-
-const SOURCE_TABS = [...CORE_TABS, ...ARCHIVE_TABS];
-
-const SOURCE_META: Record<ValidSource, SourceMeta> = {
-  substack: {
-    label: 'Bouvard Substack',
-    description: 'Essays published on Substack under the pen name Dennis Bouvard',
-    color: 'bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300',
-    dot: 'text-orange-600 dark:text-orange-400',
-  },
-  gablog: {
-    label: 'GABlog',
-    description: "Blog posts by Adam Katz",
-    color: 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300',
-    dot: 'text-blue-600 dark:text-blue-400',
-  },
-  book: {
-    label: 'Anthropomorphics',
-    description: "Chapters of Anthropomorphics: An Originary Grammar of the Center (Imperium Press, 2020)",
-    color: 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300',
-    dot: 'text-purple-600 dark:text-purple-400',
-  },
-  pdf: {
-    label: 'Essays & Articles',
-    description: 'Academic papers, journal articles, and lectures by Adam Katz',
-    color: 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300',
-    dot: 'text-green-600 dark:text-green-400',
-  },
-  reddit: {
-    label: 'Reddit Threads',
-    description: 'Reddit threads written under the pen name Dennis Bouvard',
-    color: 'bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-300',
-    dot: 'text-violet-600 dark:text-violet-400',
-  },
-  twitter: {
-    label: 'X Threads',
-    description: 'X threads written under the pen name Dennis Bouvard',
-    color: 'bg-slate-100 text-slate-800 dark:bg-slate-800/40 dark:text-slate-300',
-    dot: 'text-slate-600 dark:text-slate-400',
-  },
-  threads: {
-    label: 'Threads & Q&A',
-    description: 'Reddit and X threads written under the pen name Dennis Bouvard',
-    color: 'bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-300',
-    dot: 'text-violet-600 dark:text-violet-400',
-  },
-  all: {
-    label: 'All Sources',
-    description: 'Every text in the archive, sorted chronologically',
-    color: 'bg-gray-100 text-gray-800 dark:bg-gray-800/60 dark:text-gray-300',
-    dot: 'text-gray-500 dark:text-gray-400',
-  },
-  chronicle: {
-    label: 'Chronicles of Love and Resentment',
-    description: "Eric Gans's weekly column, published 1996–2019",
-    color: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300',
-    dot: 'text-amber-600 dark:text-amber-400',
-  },
-  ap: {
-    label: 'Anthropoetics Journal',
-    description: "The journal of Generative Anthropology, founded by Eric Gans at UCLA — published 1995–2024 (Vols 1–30)",
-    color: 'bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300',
-    dot: 'text-teal-600 dark:text-teal-400',
-  },
-};
 
 export function generateStaticParams() {
-  // Exclude 'all', 'threads', and archival sources — aggregated/large pages
-  // would exceed Vercel's 19 MB ISR fallback limit. They render on demand.
-  return REAL_SOURCES.map((source) => ({ source }));
+  // The larger aggregated and reference lists must render on demand to
+  // stay below the ISR fallback limit.
+  return ['substack', 'gablog', 'book', 'pdf', 'reddit', 'twitter'].map(source => ({ source }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ source: string }>;
-}): Promise<Metadata> {
+type SourceProps = { params: Promise<{ source: string }> };
+
+export async function generateMetadata({ params }: SourceProps): Promise<Metadata> {
   const { source } = await params;
-  if (!VALID_SOURCES.includes(source as ValidSource)) return {};
-  const meta = SOURCE_META[source as ValidSource];
-  const FEED_SOURCES = new Set(['substack', 'gablog', 'book', 'pdf', 'chronicle', 'ap']);
+  if (!valid(source)) return {};
+  const meta = collections[source];
+  const hasFeed = ['substack', 'gablog', 'book', 'pdf', 'chronicle', 'ap'].includes(source);
   return {
-    title: meta.label,
+    title: meta.title,
     description: meta.description,
     alternates: {
       canonical: `https://center.study/browse/${source}`,
-      ...(FEED_SOURCES.has(source)
-        ? { types: { 'application/rss+xml': [{ url: `https://center.study/feed/${source}`, title: `${meta.label} — RSS` }] } }
-        : {}),
+      ...(hasFeed ? {
+        types: { 'application/rss+xml': [{ url: `https://center.study/feed/${source}`, title: `${meta.title} — RSS` }] },
+      } : {}),
     },
   };
 }
 
-// NOTE: no searchParams prop — awaiting it is a request-time API that opts
-// the route into per-request lambda rendering, silently voiding revalidate
-// (2.4 MB of /browse/chronicle HTML per hit). Year filtering (?from=&to=) is
-// read client-side by YearNav + BrowseSourceClient via useSearchParams.
-export default async function BrowseSourcePage({
-  params,
-}: {
-  params: Promise<{ source: string }>;
-}) {
+// The client reads ?from=&to=. Awaiting searchParams here would void ISR.
+export default async function BrowseSourcePage({ params }: SourceProps) {
   const { source } = await params;
+  if (!valid(source)) notFound();
+  const meta = collections[source];
+  const posts = inCollection(getPublicPosts(), source);
+  const threadSource = source === 'reddit' || source === 'twitter' || source === 'threads';
+  const years = source === 'chronicle' || source === 'ap'
+    ? [...new Set(posts.map(p => publishedYear(p.date)).filter((y): y is number => y !== null))].sort((a,b) => a-b)
+    : [];
 
-  if (!VALID_SOURCES.includes(source as ValidSource)) notFound();
-
-  const src = source as ValidSource;
-  const meta = SOURCE_META[src];
-
-  const allPosts = getAllPosts();
-
-  // Virtual sources
-  const sourcePosts =
-    src === 'threads' ? allPosts.filter((p) => p.source === 'reddit' || p.source === 'twitter') :
-    src === 'all'     ? allPosts :
-    allPosts.filter((p) => p.source === (src as ContentSource));
-
-  // Sort: dated posts newest-first, then undated alphabetically
-  const sorted = [...sourcePosts].sort((a, b) => {
-    if (a.date && b.date) return new Date(b.date).getTime() - new Date(a.date).getTime();
-    if (a.date && !b.date) return -1;
-    if (!a.date && b.date) return 1;
-    return a.title.localeCompare(b.title);
-  });
-
-  const totalCount = sorted.length;
-
-  // Sub-counts for virtual sources
-  const redditCount  = (src === 'threads' || src === 'all') ? allPosts.filter(p => p.source === 'reddit').length : 0;
-  const twitterCount = (src === 'threads' || src === 'all') ? allPosts.filter(p => p.source === 'twitter').length : 0;
-
-  // Year navigation for the large dated archives (Chronicles: ~850 weekly
-  // columns 1996-2019; AP Journal 1995-2024). A flat list is unusable at
-  // that size — year chips jump straight to one year via ?from=&to=.
-  let yearNav: number[] = [];
-  if (src === 'chronicle' || src === 'ap') {
-    const years = new Set<number>();
-    for (const p of sourcePosts) {
-      const m = p.date?.match(/\b(19|20)\d{2}\b/);
-      if (m) years.add(parseInt(m[0], 10));
-    }
-    yearNav = [...years].sort((a, b) => a - b);
-  }
-
-  const breadcrumbJsonLd = {
+  const breadcrumb = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://center.study' },
-      { '@type': 'ListItem', position: 2, name: 'Archive', item: 'https://center.study/browse' },
-      { '@type': 'ListItem', position: 3, name: meta.label, item: `https://center.study/browse/${source}` },
+      { '@type': 'ListItem', position: 2, name: 'Library', item: 'https://center.study/browse' },
+      { '@type': 'ListItem', position: 3, name: meta.title, item: `https://center.study/browse/${source}` },
     ],
   };
 
   return (
-    <main className="max-w-4xl w-full mx-auto px-4 pt-4 pb-24 sm:pt-8 sm:py-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }} />
-
-      {/* ── Source tab strip — scrollable on mobile ─────────────────────────── */}
-      <div className="overflow-x-auto scrollbar-hide -mx-4 px-4 mb-6">
-        <div className="flex items-center gap-2 min-w-max">
-          {/* Core sources */}
-          {CORE_TABS.map((tab) => {
-            const isActive = src === tab.slug;
-            return (
-              <Link
-                key={tab.slug}
-                href={`/browse/${tab.slug}`}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
-                  isActive
-                    ? 'bg-gray-900 dark:bg-white text-white dark:text-gray-900'
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
-                }`}
-              >
-                <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${tab.dot}`} />
-                {tab.label}
-              </Link>
-            );
-          })}
-
-          {/* Divider + Archives label */}
-          <div className="w-px h-5 bg-gray-200 dark:bg-gray-700 flex-shrink-0 mx-1" />
-          <span className="text-[10px] uppercase tracking-wider text-gray-400 dark:text-gray-600 font-medium flex-shrink-0 pr-0.5">
-            Archives
-          </span>
-
-          {/* Archive sources */}
-          {ARCHIVE_TABS.map((tab) => {
-            const isActive = src === tab.slug;
-            return (
-              <Link
-                key={tab.slug}
-                href={`/browse/${tab.slug}`}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
-                  isActive
-                    ? 'bg-gray-900 dark:bg-white text-white dark:text-gray-900'
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700 hover:text-gray-600 dark:hover:text-gray-400'
-                }`}
-              >
-                <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${tab.dot}`} />
-                {tab.label}
-              </Link>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Header */}
-      <div className="mb-7">
-        <div className="flex items-baseline gap-3 mb-2">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
-            {meta.label}
-          </h1>
-          <span className="text-sm text-gray-400 dark:text-gray-500 tabular-nums">
-            {totalCount.toLocaleString()} {totalCount === 1 ? 'post' : 'posts'}
-            {src === 'threads' && (
-              <span className="ml-1 text-[11px] text-gray-300 dark:text-gray-700">
-                ({redditCount} Reddit · {twitterCount} X)
-              </span>
-            )}
-            {src === 'all' && (
-              <span className="ml-1 text-[11px] text-gray-300 dark:text-gray-700">
-                across all sources
-              </span>
-            )}
+    <main className="edition-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb).replace(/</g, '\\u003c') }} />
+      <header>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <Link className="edition-link text-sm py-2" href="/browse">← Library</Link>
+          <span className="edition-label">
+            {[posts.length.toLocaleString('en-US') + (posts.length === 1 ? ' text' : ' texts'), dateSpan(posts)].filter(Boolean).join(' · ')}
           </span>
         </div>
-        <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed max-w-2xl">
-          {meta.description}
-        </p>
-      </div>
+        <h1 className="edition-title">{meta.title}</h1>
+        <p className="edition-deck">{meta.description}</p>
+        {source === 'book' && <Link href="/anthropomorphics" className="edition-link inline-flex py-3">Read in chapter order →</Link>}
+        {threadSource && (
+          <div className="flex gap-5 text-sm">
+            {(['reddit', 'twitter'] as const).map(s => (
+              <Link key={s} href={`/browse/${s}`} aria-current={source === s ? 'page' : undefined} className="edition-link py-3">
+                {collections[s].name}{source === 'threads' && ` · ${posts.filter(p => p.source === s).length}`}
+              </Link>
+            ))}
+          </div>
+        )}
+      </header>
+      <nav className={styles.sources} aria-label="Library collections">
+        {tabs.map(tab => (
+          <Link key={tab} href={`/browse/${tab}`} prefetch={false} aria-current={source === tab ? 'page' : undefined}>
+            {collections[tab].name}
+          </Link>
+        ))}
+      </nav>
 
-      {/* Year navigation for Chronicles / AP Journal — Suspense is mandatory:
-          useSearchParams on a prerendered route CSR-bails to the nearest
-          boundary, and the build errors without one. */}
-      {yearNav.length > 1 && (
+      {years.length > 1 && (
         <Suspense fallback={<div className="mb-6 h-7" />}>
-          <YearNav years={yearNav} src={src} />
+          <YearNav years={years} src={source} />
         </Suspense>
       )}
-
-      {/* Searchable post list (client component) — slim payload: full
-          content stays on the server; the client gets word counts plus a
-          capped lowercase prefix for keyword filtering. */}
-      <Suspense fallback={null}>
+      <Suspense fallback={<p role="status" className="edition-muted">Loading the index…</p>}>
         <BrowseSourceClient
-          posts={sorted.map((p) => ({
+          key={source}
+          posts={posts.map(p => ({
             slug: p.slug,
             title: p.title,
             date: p.date,
+            order: publicationOrder(p.date),
             source: p.source,
             excerpt: p.excerpt,
             wordCount: p.content.split(/\s+/).length,
             searchText: (p.title + ' ' + p.content.slice(0, 2000)).toLowerCase(),
           }))}
-          source={src}
-          totalCount={totalCount}
+          source={source}
+          totalCount={posts.length}
         />
       </Suspense>
-
     </main>
   );
 }

@@ -1,3 +1,6 @@
+import OriginaryScene from '@/components/OriginaryScene';
+import ContinueStudy from '@/components/ContinueStudy';
+import CommunityFeed from '@/components/community/CommunityFeed';
 import { PassageProvider } from '@/components/PassageReader';
 import HomeSearch from '@/components/HomeSearch';
 import RotatingEpigraph from '@/components/RotatingEpigraph';
@@ -89,65 +92,35 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
-    <main className="min-h-screen relative">
-
-      {/* Hero */}
-      <header className="max-w-2xl mx-auto px-4 pt-16 pb-10 text-center">
-        <h1 className="font-serif text-[2.75rem] sm:text-6xl font-medium text-gray-900 dark:text-white mb-7 leading-[1.04] tracking-tight">
-          Center Study Center
-        </h1>
-
-        <RotatingEpigraph />
-
-        {/* Search — directly under the epigraph so it's visible on mobile too */}
-        <PassageProvider><HomeSearch /></PassageProvider>
-
-        {/* Start here — the three ways in for a newcomer, as a ruled list.
-            Replaces the single "Getting started" button (its first row). */}
-        <nav aria-label="Start here" className="text-left mt-12">
-          <h2 className="text-xs font-mono uppercase tracking-widest text-gray-900 dark:text-gray-100 mb-2">
-            Start here
-          </h2>
-          <Link
-            href="/begin"
-            className="group flex flex-col gap-0.5 py-3.5 border-t border-gray-900 dark:border-gray-200"
-          >
-            <span className="font-serif text-[1.375rem] leading-[1.2] font-medium text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-              Getting started
-            </span>
-          </Link>
-          <Link
-            href="/intro-center-study-zack-baker"
-            className="group flex flex-col gap-0.5 py-3.5 border-t border-gray-200 dark:border-gray-700"
-          >
-            <span className="font-serif text-[1.375rem] leading-[1.2] font-medium text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-              Introduction to Center Study
-            </span>
-          </Link>
-          <Link
-            href="/concepts"
-            className="group flex flex-col gap-0.5 py-3.5 border-y border-gray-200 dark:border-gray-700"
-          >
-            <span className="font-serif text-[1.375rem] leading-[1.2] font-medium text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-              Concepts
-            </span>
-          </Link>
-        </nav>
-
-        {/* Discover — mobile only, just below search (favorite mobile feature) */}
-        <div className="sm:hidden text-left mt-10">
-          <RandomPostButton />
+      <main className="edition-home">
+        <header className="edition-lead">
+          <h1>Center Study Center</h1>
+          <RotatingEpigraph />
+        </header>
+        <div className="edition-search">
+          <PassageProvider><HomeSearch /></PassageProvider>
         </div>
-      </header>
-
-
-
-      {/* Discover — desktop position */}
-      <div className="hidden sm:block max-w-xl mx-auto px-4 pb-10">
-        <RandomPostButton />
-      </div>
-
-    </main>
+        <div className="edition-figure">
+          <OriginaryScene compact />
+        </div>
+        <section className="edition-doors">
+          <div className="hidden md:block"><ContinueStudy /></div>
+          <h2 className="edition-section">Start here</h2>
+          <Link href="/begin" className="edition-row">
+            <div><h3>How language begins</h3><p>The originary hypothesis in five gestures.</p></div>
+          </Link>
+          <Link href="/intro-center-study-zack-baker" className="edition-row">
+            <div><h3>Introduction to Center Study</h3><p>Zack Baker’s Avalon talk, with slides.</p></div>
+          </Link>
+          <Link href="/concepts" className="edition-row">
+            <div><h3>Concepts</h3><p>Terms, examples and original passages.</p></div>
+          </Link>
+        </section>
+        <div className="edition-lower edition-columns">
+          <RandomPostButton />
+          <CommunityFeed compact />
+        </div>
+      </main>
     </>
   );
 }

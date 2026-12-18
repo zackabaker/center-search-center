@@ -1,7 +1,6 @@
-import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import type { Metadata } from 'next';
-import Markdown from '../../Markdown';
+import AnswerSnapshot from '@/app/ask/AnswerSnapshot';
 import { getKept } from '@/lib/tutor/kept';
 
 // A kept tutor answer on a page of its own: the question, the answer with its
@@ -26,37 +25,10 @@ export default async function KeptAnswerPage({ params }: Props) {
   const { id } = await params;
   const kept = await getKept(id);
   // Nothing kept under this id (yet): the tutor's own page has the questions.
-  if (!kept) redirect('/oracle');
+  if (!kept) redirect('/ask');
 
-  return (
-    <main className="mx-auto w-full max-w-3xl px-4 pt-8 pb-24 sm:pt-12">
-      <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
-        <Link href="/oracle" className="hover:underline">The Center Study tutor</Link>{' '}· AI
-      </p>
-      <h1 className="mt-2 text-2xl font-semibold tracking-tight text-gray-900 dark:text-gray-100">{kept.q}</h1>
-      <div className="mt-6">
-        <Markdown text={kept.a} />
-      </div>
-      <p className="mt-8">
-        <Link href={`/oracle?from=${kept.id}`} className="inline-block rounded bg-gray-900 px-3 py-2 text-sm text-white dark:bg-gray-100 dark:text-gray-900">
-          Ask a follow-up
-        </Link>
-      </p>
-      {kept.sources.length > 0 && (
-        <details className="mt-8">
-          <summary className="cursor-pointer text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
-            Sources · {kept.sources.length} passages retrieved
-          </summary>
-          <ol className="mt-2 space-y-2 text-sm">
-            {kept.sources.map((s) => (
-              <li key={s.url}>
-                <Link href={s.url} className="font-medium text-gray-900 hover:underline dark:text-gray-100">{s.title}</Link>
-                <span className="block text-xs text-gray-500 dark:text-gray-400">{s.snippet}…</span>
-              </li>
-            ))}
-          </ol>
-        </details>
-      )}
-    </main>
-  );
+  return <AnswerSnapshot key={kept.id} initial={{
+    question: kept.q, content: kept.a, origin: 'prepared',
+    tutor: { kept: kept.id, sources: kept.sources ?? [], whole: kept.whole ?? [] },
+  }} />;
 }

@@ -1,6 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk';
-import termAnswers from '../../../../tutor/term-answers.json';
-import conceptAnswers from '../../../../tutor/concept-answers.json';
+import { explanationTerm } from '@/lib/query-shape';
+import { preparedAnswer, preparedResponse } from '@/lib/prepared-answer';
 import { admitAsk, settleAsk } from '@/lib/ask-budget';
 import { getUser, isOwnerUser } from '@/lib/auth';
 import { rateLimit, clientIp, isSameOrigin } from '@/lib/rate-limit';
@@ -8,7 +8,6 @@ import { getKV } from '@/lib/kv';
 import { partnerCors, preflight } from '@/lib/cors';
 import { getAllPosts, getPublicPosts } from '@/lib/parser';
 import { Post, ARCHIVAL_SOURCES } from '@/lib/types';
-import { conceptSlugForTitle, explanationTerm } from '@/lib/query-shape';
 import { getConceptBySlug } from '@/data/guide/concepts';
 import { relatedSlugs } from '@/lib/related';
 import { aliasesFor } from '@/lib/vocab';
@@ -576,32 +575,14 @@ export async function POST(request: Request) {
       return Response.json({ error: 'Message is required' }, { status: 400 });
     }
 
-    // Saved explanations cover the curated concepts and a few common terms.
-    // Only reuse it for that exact first question. Related terms, follow-ups
-    // and explicit regenerations must still go through live retrieval.
-    const definition = explanationTerm(message)
-      ?? /^what is (?:an? )?([^?]+)\??$/i.exec(message.trim())?.[1];
+    const prepared = await preparedAnswer(message, { history, fresh, concept, offline: !process.env.ANTHROPIC_API_KEY });
+    if (prepared) return preparedResponse(prepared, cors ?? {});
     const seed = typeof concept === 'string' && concept ? getConceptBySlug(concept) : undefined;
-    if (definition && !history?.length && fresh !== true) {
-      const key = definition.toLowerCase().trim();
-      const saved = seed && conceptSlugForTitle(definition) === seed.slug
-        ? conceptAnswers[seed.slug as keyof typeof conceptAnswers]?.a
-        : !seed && Object.hasOwn(termAnswers, key) && termAnswers[key as keyof typeof termAnswers];
-      if (saved) {
-        const body = [
-          { model: 'the Center Study tutor', saved: true, sources: [] },
-          { text: saved },
-        ].map(line => JSON.stringify(line) + '\n').join('');
-        return new Response(body, {
-          headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', ...cors },
-        });
-      }
-    }
 
     if (!process.env.ANTHROPIC_API_KEY) {
       return Response.json(
-        { error: 'ANTHROPIC_API_KEY not configured' },
-        { status: 500 }
+        { error: 'New answers are unavailable here.', code: 'offline' },
+        { status: 503, headers: cors ?? {} }
       );
     }
 
@@ -654,6 +635,8 @@ export async function POST(request: Request) {
     }
 
     // Retrieve relevant chunks (synchronous, in-memory)
+    const definition = explanationTerm(message)
+      ?? /^what is (?:an? )?([^?]+)\??$/i.exec(message.trim())?.[1];
     const chunks = await retrieveChunks(definition ?? message, 30, new URL(request.url).origin);
 
     // Build source metadata NOW (before starting the Claude API call)

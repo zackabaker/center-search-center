@@ -37,6 +37,7 @@ export const GLOSSARY_LINK_TERMS: GlossaryLinkTerm[] = [
   { term: "Originary Event", anchor: "originary-event" },
   { term: "Semantic Primes", anchor: "semantic-primes" },
   { term: "Disciplinarity", anchor: "disciplinarity" },
+  { term: "Outside Option", anchor: "outside-option" },
   { term: "Imperative Gap", anchor: "imperative-gap" },
   { term: "Intentionality", anchor: "intentionality" },
   { term: "Mimetic Desire", anchor: "mimetic-desire" },
