@@ -106,7 +106,7 @@ export default async function Dashboard() {
       {month.concepts.map((c) => (
         <details key={c.name} className="border-t border-current/15 py-2 text-sm">
           <summary className="cursor-pointer">
-            <b>{c.name.replaceAll('-', ' ')}</b> · {c.searches} searches · {c.opens} opens · {c.reads} reads ·{' '}
+            <b>{c.name.replaceAll('-', ' ')}</b>{' '}· {c.searches} searches · {c.opens} opens · {c.reads} reads ·{' '}
             {c.saves} saves · {c.shares} shares
           </summary>
           <p>

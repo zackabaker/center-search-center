@@ -87,7 +87,7 @@ export default async function AiPage() {
       {systems.map(system=>{
         const latest=[...new Map(manual.filter(m=>m.system===system).reverse().map(m=>[m.id,m])).values()];
         return <details className="text-sm py-1" key={system}><summary className="cursor-pointer">{system} · {latest.length ? `${latest.filter(m=>m.grade==='Faithful').length}/${latest.length} faithful · ${latest.filter(m=>m.cited).length} cite the archive`:'unreviewed'}</summary>
-          {latest.map(r=><div key={r.id} className="my-3"><strong>{QUESTIONS.find(q=>q.id===r.id)?.q}</strong> · {r.grade} · {dayLabel(new Date(r.at).toISOString().slice(0,10))}<p>{r.answer}</p><a className="underline" href={r.source}>Check source</a></div>)}
+          {latest.map(r=><div key={r.id} className="my-3"><strong>{QUESTIONS.find(q=>q.id===r.id)?.q}</strong>{' '}· {r.grade} · {dayLabel(new Date(r.at).toISOString().slice(0,10))}<p>{r.answer}</p><a className="underline" href={r.source}>Check source</a></div>)}
         </details>;
       })}
       <Grade systems={systems} grades={grades} questions={QUESTIONS.map(q=>{

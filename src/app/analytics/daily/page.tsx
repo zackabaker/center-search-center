@@ -127,7 +127,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           )}
           {best && (
             <p className={style.note}>
-              <strong>{best.title}</strong> led with {best.reads} sustained {best.reads === 1 ? 'read' : 'reads'}
+              <strong>{best.title}</strong>{' '}led with {best.reads} sustained {best.reads === 1 ? 'read' : 'reads'}
               {compare && best.reads > best.lastReads ? `, up from ${best.lastReads}` : ''}.
             </p>
           )}

@@ -98,7 +98,7 @@ export default function TalkEditor({ blocks, saved, published, talkPath }: { blo
       <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
         Each box is one paragraph or heading of the talk. Save keeps a private draft; nothing public changes until you publish. A blank line inside a box starts a new paragraph; an empty box removes it.
         Links look like <code>[words](#1)</code>: change the words freely and keep the brackets to keep the link, or delete the brackets to drop it.
-        For a new link write <code>[words](/concepts/the-center)</code> or a full web address. <code>*italic*</code> and <code>**bold**</code> work.
+        For a new link write <code>[words](/concepts/the-center)</code>{' '}or a full web address. <code>*italic*</code>{' '}and <code>**bold**</code>{' '}work.
         Slides, figures, quoted passages and the list are fixed here.
       </p>
 
