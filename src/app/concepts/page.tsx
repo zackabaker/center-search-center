@@ -1,96 +1,27 @@
-import { CONCEPTS } from '@/data/guide/concepts';
-import CONCEPT_GLOSSARY from '@/data/guide/concept-glossary.json';
-import ConceptsHeader from './ConceptsHeader';
-import Link from 'next/link';
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { directory } from '@/data/guide/concept-directory';
+import ConceptDirectory from '@/components/ConceptDirectory';
+import BackToReading from '@/components/BackToReading';
+import ConceptsHeader from './ConceptsHeader';
 
 export const metadata: Metadata = {
-  title: 'Concepts & Glossary',
-  description: 'Core Center Study concepts and a glossary of working terms, each defined with verbatim passages from the corpus.',
+  title: 'Concepts',
+  description: 'Explore the vocabulary of Center Study through definitions, AI explanations and passages from the archive.',
   alternates: { canonical: 'https://center.study/concepts' },
 };
 
-// ── Core Concepts tier structure ─────────────────────────────
-const TIERS = [
-  {
-    label: 'The Scene and Its Elements',
-    slugs: ['originary-scene', 'event', 'the-center', 'deferral', 'the-sacred', 'mimesis', 'desire', 'charisma', 'ritual', 'sparagmos'],
-  },
-  {
-    label: 'Language and Grammar',
-    slugs: ['ostensive-imperative-declarative', 'originary-grammar', 'the-sign', 'narrative', 'idiom', 'idiomclining'],
-  },
-  {
-    label: 'Order and Distribution',
-    slugs: ['nomos', 'succession', 'firstness', 'sovereignty', 'power', 'the-juridical', 'debt-and-credit', 'money', 'capital', 'big-man', 'omnicentrism'],
-  },
-  {
-    label: 'Practice and Institution',
-    slugs: ['center-study', 'anthropomorphics', 'scenic-design', 'technology', 'media', 'market', 'disciplinarity', 'justice', 'pointman-uninsurable', 'attentionality'],
-  },
-  {
-    label: 'Pathology and Critique',
-    slugs: ['resentment-victimary', 'scapegoating', 'liberalism', 'katechon'],
-  },
-];
-
-// Static route — the glossary lives at /concepts/glossary (the old
-// ?view=glossary read searchParams on the server, which forced per-request
-// rendering of BOTH tabs and shipped the ~1 MB glossary payload to everyone).
 export default function ConceptsPage() {
   return (
-    <main className="max-w-5xl w-full mx-auto px-4 py-8 sm:py-12">
-      <ConceptsHeader active="core" />
-
-      <div className="space-y-10">
-        {TIERS.map(({ label, slugs }) => {
-          const tierConcepts = slugs.map((s) => CONCEPTS.find((c) => c.slug === s)).filter(Boolean);
-          return (
-            <section key={label}>
-              <h2 className="text-xs font-mono text-gray-900 dark:text-gray-100 uppercase tracking-widest pb-2 border-b border-gray-900 dark:border-gray-200">
-                {label}
-              </h2>
-              <div>
-                {tierConcepts.map((concept) => (
-                  <Link
-                    key={concept!.slug}
-                    href={`/concepts/${concept!.slug}`}
-                    className="group flex items-start gap-4 py-4 border-b border-gray-200 dark:border-gray-700"
-                  >
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-baseline gap-3 mb-1">
-                        <h3 className="font-serif text-[1.375rem] leading-tight font-medium text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                          {concept!.title}
-                        </h3>
-                      </div>
-                      {(() => {
-                        // Preview is the curated verbatim defining quote (fallback: first
-                        // verbatim passage) — never AI-written text.
-                        const g = (CONCEPT_GLOSSARY as Record<string, { definitionQuote?: string }>)[concept!.slug];
-                        const text = g?.definitionQuote || concept!.passages[0]?.text;
-                        return text ? (
-                          <p className="font-serif text-base text-gray-600 dark:text-gray-300 leading-snug line-clamp-2">
-                            &ldquo;{text.slice(0, 120)}{text.length > 120 ? '…' : ''}&rdquo;
-                          </p>
-                        ) : null;
-                      })()}
-                    </div>
-                    <div className="flex items-center gap-2 flex-shrink-0">
-                      {/* Count matches the hub page's Key Texts list (glossary posts win there). */}
-                      <span className="text-xs text-gray-400 dark:text-gray-500">
-                        {((CONCEPT_GLOSSARY as Record<string, { posts?: unknown[] }>)[concept!.slug]?.posts?.length || concept!.posts.length)} posts
-                      </span>
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-gray-300 dark:text-gray-600 group-hover:text-blue-400 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          );
-        })}
-      </div>
+    <main className="max-w-3xl w-full mx-auto px-4 py-8 sm:py-12">
+      <Link href="/" className="text-sm text-[var(--ink-2)] hover:underline">← Home</Link>
+      <h1 className="font-serif text-3xl sm:text-4xl font-bold mt-4 mb-2">Concepts</h1>
+      <p className="text-sm text-[var(--ink-2)] mb-5">
+        Explore {directory.length} concepts through AI explanations and passages from the archive.
+      </p>
+      <BackToReading />
+      <ConceptsHeader active="concepts" />
+      <ConceptDirectory entries={directory} />
     </main>
   );
 }

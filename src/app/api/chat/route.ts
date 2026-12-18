@@ -1,4 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk';
+import termAnswers from '../../../../tutor/term-answers.json';
+import conceptAnswers from '../../../../tutor/concept-answers.json';
 import { admitAsk, settleAsk } from '@/lib/ask-budget';
 import { getUser, isOwnerUser } from '@/lib/auth';
 import { rateLimit, clientIp, isSameOrigin } from '@/lib/rate-limit';
@@ -6,6 +8,7 @@ import { getKV } from '@/lib/kv';
 import { partnerCors, preflight } from '@/lib/cors';
 import { getAllPosts, getPublicPosts } from '@/lib/parser';
 import { Post, ARCHIVAL_SOURCES } from '@/lib/types';
+import { conceptSlugForTitle, explanationTerm } from '@/lib/query-shape';
 import { getConceptBySlug } from '@/data/guide/concepts';
 import { relatedSlugs } from '@/lib/related';
 import { aliasesFor } from '@/lib/vocab';
@@ -573,6 +576,28 @@ export async function POST(request: Request) {
       return Response.json({ error: 'Message is required' }, { status: 400 });
     }
 
+    // Saved explanations cover the curated concepts and a few common terms.
+    // Only reuse it for that exact first question. Related terms, follow-ups
+    // and explicit regenerations must still go through live retrieval.
+    const definition = explanationTerm(message)
+      ?? /^what is (?:an? )?([^?]+)\??$/i.exec(message.trim())?.[1];
+    const seed = typeof concept === 'string' && concept ? getConceptBySlug(concept) : undefined;
+    if (definition && !history?.length && fresh !== true) {
+      const key = definition.toLowerCase().trim();
+      const saved = seed && conceptSlugForTitle(definition) === seed.slug
+        ? conceptAnswers[seed.slug as keyof typeof conceptAnswers]?.a
+        : !seed && Object.hasOwn(termAnswers, key) && termAnswers[key as keyof typeof termAnswers];
+      if (saved) {
+        const body = [
+          { model: 'the Center Study tutor', saved: true, sources: [] },
+          { text: saved },
+        ].map(line => JSON.stringify(line) + '\n').join('');
+        return new Response(body, {
+          headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', ...cors },
+        });
+      }
+    }
+
     if (!process.env.ANTHROPIC_API_KEY) {
       return Response.json(
         { error: 'ANTHROPIC_API_KEY not configured' },
@@ -617,22 +642,19 @@ export async function POST(request: Request) {
 
     // Build concept seed context if a concept slug was passed
     let conceptContextBlock = '';
-    if (concept && typeof concept === 'string') {
-      const conceptData = getConceptBySlug(concept);
-      if (conceptData && conceptData.passages.length > 0) {
-        const passageText = conceptData.passages
-          .map((p, i) => {
-            const slug = (p as { sourceSlug?: string }).sourceSlug ?? '';
-            const gans = /^(clr-|ap\d)/.test(slug) && !/katz/.test(slug);
-            return `[Concept passage ${i + 1}] From "${p.source}"${gans ? ' (Eric Gans — reference material; attribute to Gans if quoted)' : ''}:\n"${p.text}"`;
-          })
-          .join('\n\n');
-        conceptContextBlock = `CONCEPT CONTEXT: The user is reading the concept page for "${conceptData.title}" and has asked a related question. These are the defining passages for this concept — treat them as high-priority anchors when synthesizing your answer:\n\n${passageText}\n\n---\n\n`;
-      }
+    if (seed && seed.passages.length > 0) {
+      const passageText = seed.passages
+        .map((p, i) => {
+          const slug = (p as { sourceSlug?: string }).sourceSlug ?? '';
+          const gans = /^(clr-|ap\d)/.test(slug) && !/katz/.test(slug);
+          return `[Concept passage ${i + 1}] From "${p.source}"${gans ? ' (Eric Gans — reference material; attribute to Gans if quoted)' : ''}:\n"${p.text}"`;
+        })
+        .join('\n\n');
+      conceptContextBlock = `CONCEPT CONTEXT: The user is reading the concept page for "${seed.title}" and has asked a related question. For a definition question, begin with a plain-language explanation and one concrete example grounded in these passages. These are the defining passages for this concept — treat them as high-priority anchors when synthesizing your answer:\n\n${passageText}\n\n---\n\n`;
     }
 
     // Retrieve relevant chunks (synchronous, in-memory)
-    const chunks = await retrieveChunks(message, 30, new URL(request.url).origin);
+    const chunks = await retrieveChunks(definition ?? message, 30, new URL(request.url).origin);
 
     // Build source metadata NOW (before starting the Claude API call)
     // so we can send it to the client immediately as the first stream event.

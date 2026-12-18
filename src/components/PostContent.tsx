@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import TermLink from '@/components/TermLink';
-import { CS_TERMS_SORTED, TERM_TO_CONCEPT_SLUG } from '@/lib/cs-terms';
+import { CONCEPT_TITLES, CS_TERMS_SORTED, TERM_TO_CONCEPT_SLUG } from '@/lib/cs-terms';
 import { GLOSSARY_LINK_TERMS } from '@/data/guide/glossary-link-terms';
 import { splitPostParagraphs } from '@/lib/post-paragraphs';
 import { modernizeAnthropoeticsUrl } from '@/lib/anthropoetics';
@@ -99,7 +99,7 @@ function linkifyText(
         <TermLink
           key={`${paraIdx}-${start}`}
           href={`/concepts/${conceptSlug}`}
-          defKey={`c:${conceptSlug}`}
+          defKey={CONCEPT_TITLES[conceptSlug] ? `c:${conceptSlug}` : `g:${conceptSlug}`}
           className={linkClass}
           title={`Concept: ${term}`}
         >
@@ -110,10 +110,10 @@ function linkifyText(
       nodes.push(
         <TermLink
           key={`${paraIdx}-${start}`}
-          href={`/concepts/glossary#${glossaryAnchor}`}
+          href={`/concepts/${glossaryAnchor}`}
           defKey={`g:${glossaryAnchor}`}
           className={linkClass}
-          title={`Glossary: ${term}`}
+          title={`Concept: ${term}`}
         >
           {original}
         </TermLink>

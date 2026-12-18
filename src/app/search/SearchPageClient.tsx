@@ -2,9 +2,9 @@
 
 import { logAccountEvent } from '@/lib/account-client';
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { highlight, ResultOpen, RESULT_LIST, RESULT_ROW, RESULT_TAG, RESULT_TITLE, RESULT_TEXT } from '@/components/SearchResultRow';
+import { RESULT_LIST, RESULT_TAG } from '@/components/SearchResultRow';
 import { ContentSource } from '@/lib/types';
 import { logSearch } from '@/lib/log-search';
 import { logStay } from '@/lib/log-stay';
@@ -35,8 +35,9 @@ const SUGGESTION_POOL: string[] = (() => {
 import SceneMark from '@/components/SceneMark';
 import SemanticResults from './SemanticResults';
 import SearchViews from '@/components/SearchViews';
-import ConceptCard from '@/components/ConceptCard';
-import SearchAnswer from '@/components/SearchAnswer';
+import ConceptCard, { Mentions } from '@/components/ConceptCard';
+import SearchBox from '@/components/SearchBox';
+import { PinnedButton, SearchHit } from '@/components/PassageReader';
 import TopicResults from '@/components/TopicResults';
 import { queryShape, searchHref } from '@/lib/query-shape';
 import { activeExpansions } from '@/lib/vocab';
@@ -171,42 +172,30 @@ function findClosestTerm(term: string, vocab: string[]): string | null {
 export default function SearchPageClient({
   entries,
   totalPosts,
+  resume,
+  initialQ,
+  initialView,
 }: {
+  initialQ: string;
+  initialView: 'exact' | 'similar' | null;
+  resume: boolean;
   entries: SearchEntry[];
   totalPosts: number;
 }) {
-  const searchParams = useSearchParams();
-  const inputRef = useRef<HTMLInputElement>(null);
   const liveDebounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
-  // ONE search, no modes: keyword results render instantly from the client
-  // index and a "Passages by meaning" section streams in below once the query
-  // settles (operators suppress it). The old Keyword/Meaning fork is gone;
-  // /search?mode=meaning deep links land here and get both.
-  // Read the URL directly as a fallback: the loading shell writes ?q=
-  // via history.replaceState, which Next's useSearchParams doesn't observe.
-  const urlParam = (k: string) => {
-    const fromRouter = searchParams.get(k);
-    if (fromRouter !== null) return fromRouter;
-    if (typeof window !== 'undefined') {
-      try { return new URLSearchParams(window.location.search).get(k); } catch {}
-    }
-    return null;
-  };
-
   const router = useRouter();
-  const initialQ = urlParam('q') || '';
   const [query, setQuery] = useState(initialQ);
   // Which reading of the query leads the page. Unset = decided by the query's
   // shape (a sentence leads with similar passages, anything shorter with
   // exact words); the reader's tab choice, or ?view=, overrides it.
-  const [viewPick, setViewPick] = useState<'exact' | 'similar' | null>(() => {
-    const v = urlParam('view') ?? (urlParam('mode') === 'meaning' ? 'similar' : null);
-    return v === 'similar' || v === 'exact' ? v : null;
-  });
+  const [viewPick, setViewPick] = useState(initialView);
   const view: 'exact' | 'similar' = viewPick ?? (queryShape(query) === 'sentence' ? 'similar' : 'exact');
+  const askSuggested = !viewPick && queryShape(query) === 'question';
   const [committed, setCommitted] = useState(initialQ ? commitQuery(initialQ) : '');
   const [page, setPage] = useState(0);
-  const [isSearching, setIsSearching] = useState(false);
+  // Never show a spelling correction or empty state for a query still loading.
+  const [resolvedQuery, setResolvedQuery] = useState('');
+  const isSearching = resolvedQuery !== committed || committed !== commitQuery(query);
   const [results, setResults] = useState<SearchResult[]>([]);
   const [corpusCount, setCorpusCount] = useState<number | null>(null);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
@@ -285,7 +274,7 @@ export default function SearchPageClient({
   const archiveWordIndex = useMemo<WordIndex>(() => buildWordIndex(archiveEntries), [archiveEntries]);
 
   useEffect(() => { setRecentSearches(getRecent()); }, []);
-  useEffect(() => { inputRef.current?.focus(); }, []);
+  useEffect(() => () => clearTimeout(liveDebounceRef.current), []);
 
   // Run search when the query or the active source set changes. Archives are
   // ADDITIVE — core results are computed independently and never displaced by
@@ -294,7 +283,7 @@ export default function SearchPageClient({
     if (!committed.trim()) {
       setResults([]);
       setCorpusCount(null);
-      setIsSearching(false);
+      setResolvedQuery('');
       return;
     }
     let found = searchEntries(entries, committed, coreWordIndex).filter((r) => {
@@ -309,8 +298,8 @@ export default function SearchPageClient({
     const firstTerm = cleanQ.split(/\s+/)[0];
     setResults(found);
     setPage(0);
-    setCorpusCount(firstTerm ? countPostsWithTerm(entries, firstTerm) : null);
-    setIsSearching(false);
+    setCorpusCount(firstTerm && firstTerm === cleanQ ? countPostsWithTerm(entries, firstTerm) : null);
+    setResolvedQuery(committed);
   }, [committed, entries, coreWordIndex, archiveEntries, archiveWordIndex, includeThreads, includeArchives]);
 
   // Sync URL
@@ -321,8 +310,11 @@ export default function SearchPageClient({
     } else {
       url.searchParams.delete('q');
     }
-    window.history.replaceState({}, '', url.toString());
-  }, [committed]);
+    url.searchParams.delete('mode');
+    if (viewPick) url.searchParams.set('view', viewPick);
+    else url.searchParams.delete('view');
+    if (url.href !== window.location.href) window.history.replaceState(null, '', url);
+  }, [committed, viewPick]);
 
   // Log the settled search query (1.5s after it stops changing) so we can later
   // surface what readers look for. Debounced so live-typing logs the finished
@@ -383,14 +375,14 @@ export default function SearchPageClient({
 
   // Immediate commit (Enter, Search button, hint clicks, recent searches)
   const handleSubmit = useCallback((q: string) => {
-    if (queryShape(q) === 'question') {
+    clearTimeout(liveDebounceRef.current);
+    const picked = q === query ? viewPick : null;
+    if (!picked && queryShape(q) === 'question') {
       router.push(searchHref(q, 'answer'));
       return;
     }
-    setViewPick(null);
+    setViewPick(picked);
     const normalized = commitQuery(q.trim());
-    if (liveDebounceRef.current) clearTimeout(liveDebounceRef.current);
-    setIsSearching(false);
     setCommitted(normalized);
     const raw = q.trim();
     if (raw) { saveRecent(raw); setRecentSearches(getRecent()); logAccountEvent({ type: 'query', q: raw, kind: 'search' }); }
@@ -399,27 +391,21 @@ export default function SearchPageClient({
     if (typeof document !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) {
       (document.activeElement as HTMLElement | null)?.blur?.();
     }
-  }, [router]);
+  }, [router, viewPick, query]);
 
-  // Live search: auto-phrase-wrap and commit after 100 ms of inactivity
+  // Live search: normalize and commit after 100 ms of inactivity
   const handleInputChange = useCallback((value: string) => {
+    setViewPick(null);
     setQuery(value);
     if (liveDebounceRef.current) clearTimeout(liveDebounceRef.current);
     if (!value.trim()) {
       setCommitted('');
-      setIsSearching(false);
       return;
     }
-    setIsSearching(true);
     liveDebounceRef.current = setTimeout(() => {
       setCommitted(commitQuery(value.trim()));
     }, 100);
   }, []);
-
-  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') { e.preventDefault(); handleSubmit(query); }
-    if (e.key === 'Escape') { setQuery(''); setCommitted(''); inputRef.current?.blur(); }
-  };
 
   // (The per-source tabs were removed with the rest of the results-header
   // controls, owner direction 2026-11-17: the list is always every source.)
@@ -455,7 +441,7 @@ export default function SearchPageClient({
   const hasResults = visibleResults.length > 0;
 
   // Whether the current query is an explicit exact-phrase search (quoted)
-  const isImplicitPhrase = hasQuery && committed.startsWith('"') && committed.endsWith('"') &&
+  const quotedPhrase = hasQuery && committed.startsWith('"') && committed.endsWith('"') &&
     committed.length > 2;
 
   // User-typed operators (mid-query quotes or AND/OR/NOT) suppress the
@@ -463,11 +449,11 @@ export default function SearchPageClient({
   // suppressed path — gating the rescue on this (not on the semanticQ settle
   // timer) prevents mounting SemanticResults twice for the same query.
   const userOperators =
-    (!isImplicitPhrase && /["“”]/.test(committed)) || /\b(AND|OR|NOT)\b/.test(committed);
+    (!quotedPhrase && /["“”]/.test(committed)) || /\b(AND|OR|NOT)\b/.test(committed);
 
   // "Did you mean" — only computed when results are empty
   const didYouMean = useMemo(() => {
-    if (!committed || visibleResults.length > 0) return null;
+    if (!committed || /[\s"]/.test(committed) || visibleResults.length > 0) return null;
     const clean = committed.replace(/"/g, '').replace(/\b(AND|OR|NOT)\b/gi, '').trim();
     const firstTerm = clean.split(/\s+/)[0];
     if (!firstTerm || firstTerm.length < 4) return null;
@@ -492,7 +478,7 @@ export default function SearchPageClient({
     setGrep(null);
     setGrepStatus('idle');
     if (!committed) return;
-    if (!(isImplicitPhrase || committed.includes('"'))) return;
+    if (!(quotedPhrase || committed.includes('"'))) return;
     if (grepPhrase.replace(/[^a-z0-9]/gi, '').length < 4) return;
     const ctl = new AbortController();
     setGrepStatus('loading');
@@ -501,8 +487,7 @@ export default function SearchPageClient({
       .then((d) => { setGrep(d); setGrepStatus('done'); })
       .catch(() => { if (!ctl.signal.aborted) setGrepStatus('error'); });
     return () => ctl.abort();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [committed, isImplicitPhrase, grepPhrase, includeArchives]);
+  }, [committed, quotedPhrase, grepPhrase, includeArchives]);
 
   // Single words skip the scan above (the word index already finds them), but
   // the reader still wants the headline number — how many times, in how many
@@ -512,7 +497,7 @@ export default function SearchPageClient({
   useEffect(() => {
     setTermTotals(null);
     const term = committed.trim();
-    if (!term || isImplicitPhrase || /["“”\s]/.test(term) || /\b(AND|OR|NOT)\b/.test(term)) return;
+    if (!term || quotedPhrase || /["“”\s]/.test(term) || /\b(AND|OR|NOT)\b/.test(term)) return;
     if (term.replace(/[^a-z0-9]/gi, '').length < 4) return;
     const ctl = new AbortController();
     const t = setTimeout(() => {
@@ -528,17 +513,16 @@ export default function SearchPageClient({
         .catch(() => {});
     }, 500);
     return () => { clearTimeout(t); ctl.abort(); };
-  }, [committed, isImplicitPhrase]);
+  }, [committed, quotedPhrase]);
 
-  // Settle the meaning-section query. User-typed operators (quotes that are
-  // not the implicit whole-query wrap, or AND/OR/NOT) suppress it entirely.
+  // Explicitly choosing similar passages overrides the operator default.
   useEffect(() => {
     setSemanticQ('');
     if (!committed) return;
-    if (userOperators) return;
-    const t = setTimeout(() => setSemanticQ(grepPhrase || committed), 1000);
+    if (askSuggested || (userOperators && view !== 'similar')) return;
+    const t = setTimeout(() => setSemanticQ(grepPhrase || committed), view === 'similar' ? 300 : 1000);
     return () => clearTimeout(t);
-  }, [committed, userOperators, grepPhrase]);
+  }, [committed, userOperators, grepPhrase, view, askSuggested]);
 
   // Corpus-true occurrence counts by slug (overrides the opening-only N×)
   const grepCounts = useMemo(
@@ -560,9 +544,6 @@ export default function SearchPageClient({
   // Vocabulary expansions in play (shared alias layer) — surfaced for trust.
   const expansions = useMemo(() => activeExpansions(committed), [committed]);
 
-
-  // Speed: idle=1 (slow, like home), typing=2 (medium), searching=7 (fast)
-  const iconSpeed = isSearching ? 7 : query ? 2 : 1;
 
   // Screen-reader announcement — results were previously silent to AT.
   // Settled states only, debounced so as-you-type re-renders don't spam.
@@ -597,80 +578,53 @@ export default function SearchPageClient({
           on an ancestor disables position:sticky entirely).
           Solid background: backdrop-filter lags on mobile momentum scroll. */}
       <div className="sm:sticky sm:top-12 z-20 -mx-4 px-4 pt-3 pb-3 bg-[var(--background)] border-b border-gray-200 dark:border-gray-800">
-        <div className="relative flex items-center border-[1.5px] border-gray-900 rounded-xl bg-white dark:bg-gray-900 dark:border-gray-300 transition-colors">
-          {/* Center study icon — reacts to search state; shared view-transition with home icon */}
-          <div
-            className="ml-3 flex-shrink-0"
-            style={{ viewTransitionName: 'center-icon' } as React.CSSProperties}
-          >
-            <SceneMark size={24} spin speed={iconSpeed} className="text-gray-400 dark:text-gray-500" />
-          </div>
-          <input
-            ref={inputRef}
-            type="text"
-            value={query}
-            onChange={(e) => handleInputChange(e.target.value)}
-            onKeyDown={handleInputKeyDown}
-            placeholder="Search the archive…"
-            className="flex-1 min-w-0 px-3 py-3.5 text-base sm:text-lg outline-none bg-transparent dark:text-white dark:placeholder-gray-500"
-          />
-          {query && (
-            <button
-              onClick={() => { setQuery(''); setCommitted(''); inputRef.current?.focus(); }}
-              className="mr-3 p-1 rounded hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-colors"
-              aria-label="Clear"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          )}
-          <button
-            onClick={() => handleSubmit(query)}
-            className="mr-2 px-3 py-1.5 bg-gray-900 text-white text-sm rounded-lg hover:bg-gray-700 transition-colors flex-shrink-0"
-          >
-            Search
-          </button>
-        </div>
+        <SearchBox resume={resume} query={query} change={handleInputChange} submit={handleSubmit} picked={viewPick}
+          beforeNavigate={() => clearTimeout(liveDebounceRef.current)} />
         {/* The three readings of one query — the shape picked the first. */}
         {(query.trim() || committed) && (
           <div className="mt-2">
             <SearchViews
-              q={(query.trim() || committed).replace(/["“”]/g, '').replace(/\b(AND|OR|NOT)\b/g, '').replace(/\s+/g, ' ').trim()}
-              active={view}
+              q={query.trim() || committed}
+              active={askSuggested ? 'answer' : view}
               onPick={(v) => {
-                if (v === 'answer') return false;
+                if (v === 'answer') {
+                  clearTimeout(liveDebounceRef.current);
+                  return false;
+                }
                 setViewPick(v);
                 return true;
               }}
             />
           </div>
         )}
+        <PinnedButton />
       </div>{/* end sticky search header */}
 
-      {/* Below-header extras (scroll away under the sticky unit) */}
-      <div className="mb-6">
-        {/* Concept card — first, whenever the query names a curated concept */}
-        <ConceptCard query={query.trim() || committed} className="mt-4" />
-        {/* The same search as an AI answer: shown in full for a concept, linked otherwise. */}
-        <SearchAnswer query={committed} className="mt-4" />
-        {/* Curated texts for a topic whose name the texts themselves don't use */}
-        <TopicResults query={committed} className="mt-6" />
-
-      </div>
+      {askSuggested && (
+        <p className="my-5 text-sm">
+          Choose <strong>Ask AI</strong>{' '}for a sourced answer. Keyword matches are shown below as you type.
+        </p>
+      )}
+      {view === 'exact' && !askSuggested && hasQuery && !userOperators && !quotedPhrase && (
+        <div className="mb-5">
+          <Mentions term={committed} />
+          <ConceptCard query={committed} className="mt-4" />
+          <TopicResults query={committed} className="mt-6" />
+        </div>
+      )}
 
       {/* Similar passages lead when the query is a sentence (or the reader
           chose that view); exact-word results follow below. */}
       {hasQuery && view === 'similar' && (
-        <section className="mb-10">
+        <section className="mt-5 mb-10">
           <h2 className="text-xs font-mono uppercase tracking-widest text-gray-900 dark:text-gray-100 mb-1">Meaning search</h2>
           <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
-            Passages that say something close to what you typed. The wording need not match.
+            Close wording first, then related passages.
           </p>
-          {semanticQ ? (
+          {committed.replace(/\s/g, '').length < 2 ? (
+            <p className="text-sm">Type at least two characters to find similar passages.</p>
+          ) : semanticQ ? (
             <SemanticResults query={semanticQ} sources={allowedSources} noClientFallback />
-          ) : userOperators ? (
-            <p className="text-sm text-gray-500 dark:text-gray-400">Quotes and AND / OR / NOT ask for exact matching, so similar passages are off for this search.</p>
           ) : (
             <p className="text-sm text-gray-500 dark:text-gray-400">Finding similar passages…</p>
           )}
@@ -708,7 +662,7 @@ export default function SearchPageClient({
                     )}
                     {/* Word-level doc counts only make sense for term queries —
                         for phrases the full-text scan line below is the truth */}
-                    {corpusCount !== null && grepStatus !== 'done' && !termTotals && !(isImplicitPhrase || committed.includes('"')) && (
+                    {corpusCount !== null && grepStatus !== 'done' && !termTotals && !(quotedPhrase || committed.includes('"')) && (
                       <span className="hidden sm:inline text-gray-400 dark:text-gray-500">
                         · in <span className="text-gray-600 dark:text-gray-300">{corpusCount}</span>{' '}of {totalPosts} Katz texts
                       </span>
@@ -751,7 +705,7 @@ export default function SearchPageClient({
                       </span>
                     )}
                     {/* Mode indicator: shows when query was auto-wrapped as phrase */}
-                    {isImplicitPhrase && (
+                    {quotedPhrase && (
                       <span className="text-[11px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-600 border border-amber-200 font-mono">
                         exact phrase
                       </span>
@@ -788,17 +742,11 @@ export default function SearchPageClient({
             </div>
           </div>
 
-          {/* Result list — the whole card is the tap target (mobile-friendly),
-              with a pending state so a tap never looks like a frozen page. */}
           {hasResults && (
             <div className={RESULT_LIST}>
               {pageItems.map(({ entry, contextSnippet, occurrences }: SearchResult) => (
-                <Link
-                  key={entry.slug}
-                  href={postUrl(entry.slug)}
-                  prefetch={false}
-                  className="group block py-5 border-b border-gray-200 dark:border-gray-700 active:bg-gray-50 dark:active:bg-gray-800/60 transition-colors"
-                >
+                <SearchHit key={entry.slug} slug={entry.slug} href={postUrl(entry.slug)}
+                  title={entry.title} text={contextSnippet} query={committed}>
                   <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                     <span className={`text-[11px] px-2 py-0.5 rounded-full whitespace-nowrap ${SOURCE_COLORS[entry.source]}`}>
                       {SOURCE_LABELS[entry.source]}
@@ -811,18 +759,7 @@ export default function SearchPageClient({
                       </span>
                     )}
                   </div>
-                  <p className="font-serif text-[1.375rem] leading-[1.2] font-medium text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mb-2 break-words">
-                    {highlight(entry.title, committed)}
-                  </p>
-                  <p
-                    className="font-serif text-[1.0625rem] text-gray-700 dark:text-gray-300 leading-[1.5] break-words mb-2.5"
-                  >
-                    {highlight(contextSnippet, committed)}
-                  </p>
-                  <div className="flex justify-end">
-                    <ResultOpen />
-                  </div>
-                </Link>
+                </SearchHit>
               ))}
             </div>
           )}
@@ -877,12 +814,8 @@ export default function SearchPageClient({
                   </p>
                   <div className={RESULT_LIST}>
                     {deepKatz.map((p) => (
-                      <Link
-                        key={p.slug}
-                        href={`/post/${p.slug}?q=${encodeURIComponent(grepPhrase)}`}
-                        prefetch={false}
-                        className={RESULT_ROW}
-                      >
+                      <SearchHit key={p.slug} slug={p.slug} href={postUrl(p.slug)}
+                        title={p.title} text={p.snippet} query={committed}>
                         <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                           <span className={`text-[11px] px-2 py-0.5 rounded-full whitespace-nowrap ${SOURCE_COLORS[p.source as ContentSource] ?? 'bg-gray-100 text-gray-600'}`}>
                             {SOURCE_LABELS[p.source as ContentSource] ?? p.source}
@@ -890,16 +823,7 @@ export default function SearchPageClient({
                           {p.date && <span className="text-xs text-gray-400">{p.date}</span>}
                           <span className="text-xs text-gray-400">{p.count} mention{p.count === 1 ? '' : 's'}</span>
                         </div>
-                        <p className={RESULT_TITLE}>
-                          {highlight(p.title, committed)}
-                        </p>
-                        <p className={RESULT_TEXT}>
-                          {highlight(p.snippet, committed)}
-                        </p>
-                        <div className="flex justify-end">
-                          <ResultOpen />
-                        </div>
-                      </Link>
+                      </SearchHit>
                     ))}
                   </div>
                 </>
@@ -913,12 +837,8 @@ export default function SearchPageClient({
                   </p>
                   <div className={RESULT_LIST}>
                     {deepRef.map((p) => (
-                      <Link
-                        key={p.slug}
-                        href={`/post/${p.slug}?q=${encodeURIComponent(grepPhrase)}`}
-                        prefetch={false}
-                        className={RESULT_ROW}
-                      >
+                      <SearchHit key={p.slug} slug={p.slug} href={postUrl(p.slug)}
+                        title={p.title} text={p.snippet} query={committed}>
                         <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                           <span className={RESULT_TAG}>
                             {p.source === 'chronicle' ? 'Chronicle · Gans' : 'Anthropoetics · ref'}
@@ -926,16 +846,7 @@ export default function SearchPageClient({
                           {p.date && <span className="text-xs text-gray-400">{p.date}</span>}
                           <span className="text-xs text-gray-400">{p.count} mention{p.count === 1 ? '' : 's'}</span>
                         </div>
-                        <p className={RESULT_TITLE}>
-                          {highlight(p.title, committed)}
-                        </p>
-                        <p className={RESULT_TEXT}>
-                          {highlight(p.snippet, committed)}
-                        </p>
-                        <div className="flex justify-end">
-                          <ResultOpen />
-                        </div>
-                      </Link>
+                      </SearchHit>
                     ))}
                   </div>
                 </div>
@@ -951,7 +862,7 @@ export default function SearchPageClient({
           {!hasResults && !isSearching && visibleResults.length === 0 &&
            grepStatus !== 'loading' && deepMatches.length === 0 && (
             <div className="text-center py-12 text-gray-400">
-              <p className="text-base mb-2">No results for &ldquo;{committed}&rdquo;</p>
+              <p className="text-base mb-2">{quotedPhrase ? 'No exact match' : 'No keyword matches'} for {committed}</p>
               {didYouMean && (
                 <p className="text-sm mb-3">
                   Did you mean{' '}
@@ -965,13 +876,13 @@ export default function SearchPageClient({
                 </p>
               )}
               <p className="text-sm">
-                {isImplicitPhrase
+                {quotedPhrase
                   ? 'These words were searched as one exact phrase. Try fewer words.'
                   : 'Try fewer words.'}
               </p>
 
               {/* Nearby vocabulary terms */}
-              {suggestTerms(committed).length > 0 && (
+              {!askSuggested && !quotedPhrase && suggestTerms(committed).length > 0 && (
                 <div className="mt-6">
                   <p className="text-xs mb-2">Close vocabulary terms:</p>
                   <div className="flex flex-wrap justify-center gap-2">
@@ -988,26 +899,13 @@ export default function SearchPageClient({
                 </div>
               )}
 
-              {/* Escape hatch: this vocabulary rewards questions over keywords */}
-              <div className="mt-6">
-                <Link
-                  href={`/ask?q=${encodeURIComponent(committed.replace(/["\u201c\u201d]/g, ''))}`}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-sm font-medium hover:bg-gray-700 dark:hover:bg-gray-200 transition-colors"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                  </svg>
-                  Ask AI about &ldquo;{(() => { const c = committed.replace(/["\u201c\u201d]/g, ''); return c.length > 40 ? c.slice(0, 40) + '…' : c; })()}&rdquo;
-                </Link>
-              </div>
-
               {/* Meaning rescue — only when the universal meaning section is
                   suppressed by operators: an exact search that found nothing
                   still deserves the closest real passages. Gating on
                   userOperators (not the semanticQ settle timer) means exactly
                   ONE SemanticResults ever mounts per query — no double fetch,
                   no heading flip mid-load. */}
-              {userOperators && (
+              {userOperators && view !== 'similar' && (
                 <div className="mt-10 text-left">
                   <p className="text-[11px] font-mono uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3 text-center">
                     Closest similar passages
@@ -1015,7 +913,7 @@ export default function SearchPageClient({
                   <SemanticResults query={grepPhrase || committed} sources={allowedSources} noClientFallback />
                 </div>
               )}
-              {recentSearches.length > 0 && (
+              {!askSuggested && !quotedPhrase && recentSearches.length > 0 && (
                 <div className="mt-6">
                   <p className="text-xs mb-2">Recent searches:</p>
                   <div className="flex flex-wrap justify-center gap-2">

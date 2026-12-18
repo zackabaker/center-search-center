@@ -116,7 +116,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
               name: termsBySlug.get(t)?.term ?? t,
               url: termsBySlug.get(t)?.concept
                 ? `https://center.study/concepts/${termsBySlug.get(t)!.concept}`
-                : `https://center.study/concepts/glossary/${t}`,
+                : `https://center.study/concepts/${t}`,
             })),
           ],
         }
@@ -193,7 +193,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
                   href={
                     termsBySlug.get(t)?.concept
                       ? `/concepts/${termsBySlug.get(t)!.concept}`
-                      : `/concepts/glossary/${t}`
+                      : `/concepts/${t}`
                   }
                   className="px-3 py-1.5 rounded-full border border-gray-200 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-300 hover:border-gray-400 dark:hover:border-gray-500 transition-colors"
                 >

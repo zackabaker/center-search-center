@@ -125,21 +125,12 @@ const nextConfig: NextConfig = {
       // "awe" removed from the glossary July 2026 (no Katz definition exists;
       // policy: no reference-defined terms). Briefly indexed, so redirect.
       { source: '/guide/glossary/awe', destination: '/concepts', permanent: true },
-      // Glossary moved to its own static route July 2026 (?view=glossary made
-      // /concepts dynamic per-request). Browsers keep the #fragment across
-      // the redirect, so term deep-links keep landing.
-      {
-        source: '/concepts',
-        has: [{ type: 'query', key: 'view', value: 'glossary' }],
-        destination: '/concepts/glossary',
-        permanent: true,
-      },
       // Concept & glossary detail pages moved out of /guide (2026-11) into one
       // /concepts tree. ~135 of the old URLs were sitemapped and indexed, so
       // the wildcards are permanent 308s. The specific redirects above
       // (the-event, the-market, awe) stay ahead of these — first match wins.
       { source: '/guide/concepts', destination: '/concepts', permanent: false },
-      { source: '/guide/glossary', destination: '/concepts/glossary', permanent: false },
+      { source: '/guide/glossary', destination: '/concepts', permanent: false },
       { source: '/guide/concepts/:slug', destination: '/concepts/:slug', permanent: true },
       { source: '/guide/glossary/:slug', destination: '/concepts/glossary/:slug', permanent: true },
     ];

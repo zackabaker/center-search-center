@@ -1,9 +1,10 @@
 'use client';
 
+import { SearchHit } from './PassageReader';
 import Link from 'next/link';
 import { findTopics, topicHref, topicName, topicScope } from '@/lib/search-topics';
 import { useDroppedTopics } from '@/components/TopicVerdict';
-import { ResultOpen, RESULT_LIST, RESULT_META, RESULT_ROW, RESULT_TAG, RESULT_TEXT, RESULT_TITLE } from '@/components/SearchResultRow';
+import { RESULT_LIST, RESULT_META, RESULT_TAG } from '@/components/SearchResultRow';
 
 const SOURCE_LABELS: Record<string, string> = {
   substack: 'Substack essay', gablog: 'GABlog post', book: 'Anthropomorphics', pdf: 'Essay',
@@ -35,22 +36,15 @@ export default function TopicResults({ query, className = '' }: { query: string;
           {topicScope(topic) && <p className="mb-3 text-sm text-gray-500 dark:text-gray-400">{topicScope(topic)}</p>}
           <div className={RESULT_LIST}>
             {topic.texts.slice(0, PREVIEW).map((t) => (
-              <Link
+              <SearchHit {...t} query={query}
                 key={t.slug}
                 href={`/post/${t.slug}?q=${encodeURIComponent(t.text.replace(/^…/, '').split(/\s+/).slice(0, 8).join(' '))}`}
-                prefetch={false}
-                className={RESULT_ROW}
               >
                 <div className={RESULT_META}>
                   <span className={RESULT_TAG}>{SOURCE_LABELS[t.source] ?? t.source}</span>
                   {t.date && <span className="text-xs text-gray-400">{t.date}</span>}
                 </div>
-                <p className={RESULT_TITLE}>{t.title}</p>
-                <p className={RESULT_TEXT}>{t.text}</p>
-                <div className="flex justify-end">
-                  <ResultOpen label="Read it from this passage" />
-                </div>
-              </Link>
+              </SearchHit>
             ))}
           </div>
           {topic.texts.length > PREVIEW && (

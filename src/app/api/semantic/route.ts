@@ -1,3 +1,4 @@
+import { queryShape } from '@/lib/query-shape';
 import { openCors, preflight } from '@/lib/cors';
 import { rateLimit, clientIp } from '@/lib/rate-limit';
 import { semanticChunks, semanticAvailable } from '@/lib/semantic';
@@ -117,9 +118,15 @@ export async function POST(request: Request) {
   // half-remembered sentence ("tears in the social fabric") in favour of
   // passages that are merely about the same subject. Wording matches need no
   // model or index, so they also keep excerpts alive when either is down.
+  // Optional content-source allow-list (the browser excludes the Chronicles &c.
+  // by default). Absent/empty → search all sources.
+  const allow = Array.isArray(sources) && sources.length > 0
+    ? new Set((sources as unknown[]).filter((s): s is string => typeof s === 'string'))
+    : undefined;
+
   const wording =
     expand === true && typeof q === 'string' && q.trim().length >= 2
-      ? lexicalPassages(q.trim().slice(0, 500), 3)
+      ? lexicalPassages(q.trim().slice(0, 500), 3, queryShape(q) === 'sentence').filter(w => !allow || allow.has(w.source))
       : [];
   const wordingOnly = () => {
     const out = wording.map((w) => {
@@ -160,12 +167,6 @@ export async function POST(request: Request) {
   if (!Array.isArray(vector) || vector.length !== EMBED_DIM || !vector.every((x) => typeof x === 'number')) {
     return Response.json({ error: `vector must be ${EMBED_DIM} numbers` }, { status: 400 });
   }
-
-  // Optional content-source allow-list (the browser excludes the Chronicles &c.
-  // by default). Absent/empty → search all sources.
-  const allow = Array.isArray(sources) && sources.length > 0
-    ? new Set((sources as unknown[]).filter((s): s is string => typeof s === 'string'))
-    : undefined;
 
   const ranked = semanticChunks(Float32Array.from(vector as number[]), expand === true ? 64 : 40, true, allow);
 

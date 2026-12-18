@@ -1,11 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
-import { highlight, ResultOpen, RESULT_LIST, RESULT_ROW, RESULT_META, RESULT_TAG, RESULT_TITLE, RESULT_TEXT } from '@/components/SearchResultRow';
+import { SearchHit } from '@/components/PassageReader';
+import { passageHref } from '@/lib/idioms';
+import { RESULT_LIST, RESULT_META, RESULT_TAG } from '@/components/SearchResultRow';
 import { embedQueryClient, modelLoaded } from '@/lib/embed-client';
 
-interface Res { slug: string; title: string; source: string; text: string; score: number; }
+interface Res { anchor: string | null; slug: string; title: string; source: string; text: string; score: number; }
 
 const SOURCE_LABELS: Record<string, string> = {
   substack: 'Substack', gablog: 'GABlog', book: 'Anthropomorphics', pdf: 'Essay',
@@ -29,38 +30,34 @@ export default function SemanticResults({
   const [results, setResults] = useState<Res[] | null>(null);
   const [status, setStatus] = useState<Status>('idle');
   const [progress, setProgress] = useState(0);
-  const reqId = useRef(0);
   // Cache the last query's embedding so flipping a source toggle re-runs the
   // (cheap) cosine search without re-embedding the query in the browser.
   const vecCache = useRef<{ q: string; vec: number[] } | null>(null);
 
-  const sourcesKey = sources.join(',');
-
+  const q = query.trim();
+  const enabled = q.replace(/\s/g, '').length >= 2;
   useEffect(() => {
-    const q = query.trim();
-    if (!q) { setResults(null); setStatus('idle'); return; }
-    // Sub-2-char queries are rejected by the server — stay idle instead of
-    // rendering a false "meaning search isn't available" outage message.
-    if (q.replace(/\s/g, '').length < 2) { setResults(null); setStatus('idle'); return; }
-    const id = ++reqId.current;
-    (async () => {
+    if (!enabled) return;
+    const ctl = new AbortController();
+    async function search() {
       try {
         // Server-first: /api/semantic embeds raw text server-side — no 30 MB
         // model download. The client-side model is kept only as a fallback
         // (e.g. embed function cold-failure), or reused if already loaded.
         setStatus('searching');
         let r = await fetch('/api/semantic', {
+          signal: ctl.signal,
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(
             vecCache.current && vecCache.current.q === q
-              ? { vector: vecCache.current.vec, sources }
+              ? { q, expand: true, vector: vecCache.current.vec, sources }
               : modelLoaded()
-              ? { vector: (vecCache.current = { q, vec: await embedQueryClient(q, () => {}) }).vec, sources }
-              : { q, sources }
+              ? { q, expand: true, vector: (vecCache.current = { q, vec: await embedQueryClient(q, () => {}) }).vec, sources }
+              : { q, expand: true, sources }
           ),
         });
-        if (id !== reqId.current) return;
+        if (ctl.signal.aborted) return;
 
         if (r.status === 503 && noClientFallback) {
           setStatus('error');
@@ -69,31 +66,34 @@ export default function SemanticResults({
         if (r.status === 503) {
           // Server embedding unavailable — fall back to embedding in-browser.
           setStatus(modelLoaded() ? 'searching' : 'loading-model');
-          const vec = await embedQueryClient(q, (p) => { if (id === reqId.current) setProgress(p); });
-          if (id !== reqId.current) return;
+          const vec = await embedQueryClient(q, (p) => { if (!ctl.signal.aborted) setProgress(p); });
+          if (ctl.signal.aborted) return;
           vecCache.current = { q, vec };
           setStatus('searching');
           r = await fetch('/api/semantic', {
+            signal: ctl.signal,
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ vector: vec, sources }),
+            body: JSON.stringify({ q, expand: true, vector: vec, sources }),
           });
-          if (id !== reqId.current) return;
+          if (ctl.signal.aborted) return;
         }
 
         if (!r.ok) throw new Error('unavailable');
         const data = await r.json();
-        if (id !== reqId.current) return;
+        if (ctl.signal.aborted) return;
         setResults(data.results || []);
         setStatus('done');
       } catch {
-        if (id === reqId.current) setStatus('error');
+        if (!ctl.signal.aborted) setStatus('error');
       }
-    })();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query, sourcesKey]);
+    }
+    // Skip an abandoned render before starting a potentially expensive embed.
+    const timer = setTimeout(search, 0);
+    return () => { clearTimeout(timer); ctl.abort(); };
+  }, [q, enabled, sources, noClientFallback]);
 
-  if (status === 'idle') return null;
+  if (!enabled || status === 'idle') return null;
 
   if (status === 'loading-model') {
     return (
@@ -128,23 +128,11 @@ export default function SemanticResults({
       </p>
       <div className={RESULT_LIST}>
         {results.map((r, i) => (
-          <Link
-            key={`${r.slug}-${i}`}
-            // Carry the passage's opening words so the in-post highlighter
-            // lands the reader ON the found passage, not at the top.
-            href={`/post/${r.slug}?q=${encodeURIComponent(r.text.split(/\s+/).slice(0, 6).join(' '))}`}
-            prefetch={false}
-            className={RESULT_ROW}
-          >
+          <SearchHit key={r.slug + '-' + i} {...r} query={query} href={passageHref(r.slug, r.anchor, r.text)}>
             <div className={RESULT_META}>
               <span className={RESULT_TAG}>{SOURCE_LABELS[r.source] || r.source}</span>
             </div>
-            <p className={RESULT_TITLE}>{r.title}</p>
-            <p className={RESULT_TEXT}>{highlight(r.text, query, { prefix: true })}</p>
-            <div className="flex justify-end">
-              <ResultOpen />
-            </div>
-          </Link>
+          </SearchHit>
         ))}
       </div>
     </div>

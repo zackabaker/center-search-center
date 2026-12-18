@@ -63,14 +63,14 @@ ${Object.entries(counts)
 - [Succession](https://center.study/concepts/succession)
 - [Anthropomorphics](https://center.study/anthropomorphics)
 
-- [Concepts](https://center.study/concepts): concept pages and a glossary of working terms, each defined by a verbatim corpus quote
+- [Concepts](https://center.study/concepts): concepts and working terms, each defined by a verbatim corpus quote
 - [Guide](https://center.study/guide): how the site is organized
 
 ## Key vocabulary
 
 Defining quote, verbatim (Adam Katz): "The originary scene is a transition from the animal order governed by the Alpha to a human order governed by the center."
 Canonical quote URL: https://center.study/q/01b62567c7ee
-Definitions with sources: https://center.study/concepts/glossary
+Definitions with sources: https://center.study/concepts
 
 ## Attribution
 

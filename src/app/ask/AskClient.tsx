@@ -4,9 +4,11 @@ import { useState, useRef, useEffect } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { RESULT_LIST, RESULT_META, RESULT_TAG, RESULT_TITLE, RESULT_TEXT, MARK } from '@/components/SearchResultRow';
-import { CS_TERMS_SORTED, extractFollowUps, TERM_TO_CONCEPT_SLUG } from '@/lib/cs-terms';
+import { CONCEPT_TITLES, CS_TERMS_SORTED, extractFollowUps, TERM_TO_CONCEPT_SLUG } from '@/lib/cs-terms';
+import { PinnedButton, usePreview } from '@/components/PassageReader';
 import SearchViews from '@/components/SearchViews';
-import ConceptCard from '@/components/ConceptCard';
+import { Mentions } from '@/components/ConceptCard';
+import { comparison, explanationTerm, searchHref } from '@/lib/query-shape';
 import { ASK_MODEL_LABEL } from '@/lib/ask-model';
 import { GLOSSARY_LINK_TERMS } from '@/data/guide/glossary-link-terms';
 import { logSearch } from '@/lib/log-search';
@@ -37,6 +39,7 @@ interface Excerpt { slug: string; title: string; source: string; text: string; s
 
 interface Answer {
   content: string;
+  saved?: boolean;
   sources?: Source[];
   followUps?: string[];
   passages?: Passage[];
@@ -192,32 +195,13 @@ function linkTerms(
     const lower = part.toLowerCase();
     const match = CS_TERMS_SORTED.find(t => t.term.toLowerCase() === lower);
     if (match) {
-      // Route to the curated treatment when one exists — a term tap should
-      // open the concept hub (instant, owner-curated), not silently burn a
-      // fresh 15s generation and replace the answer being read.
-      const conceptSlug = TERM_TO_CONCEPT_SLUG[lower];
+      const conceptSlug = TERM_TO_CONCEPT_SLUG[lower] ?? TERM_TO_GLOSSARY_SLUG[lower];
       if (conceptSlug) {
         return (
           <Link
             key={`${key}-${i}`}
             href={`/concepts/${conceptSlug}`}
             title={`Concept: ${part}`}
-            className="text-blue-700 dark:text-blue-400 underline decoration-dotted underline-offset-2 hover:decoration-solid hover:text-blue-800 dark:hover:text-blue-300 rounded px-0.5 -mx-0.5 py-0.5 -my-0.5 transition-colors"
-          >
-            {part}
-          </Link>
-        );
-      }
-      // No concept hub — link the glossary term page (instant, verbatim
-      // defining quote) rather than a tap that silently burns a fresh
-      // generation and replaces the answer being read.
-      const glossarySlug = TERM_TO_GLOSSARY_SLUG[lower];
-      if (glossarySlug) {
-        return (
-          <Link
-            key={`${key}-${i}`}
-            href={`/concepts/glossary/${glossarySlug}`}
-            title={`Glossary: ${part}`}
             className="text-blue-700 dark:text-blue-400 underline decoration-dotted underline-offset-2 hover:decoration-solid hover:text-blue-800 dark:hover:text-blue-300 rounded px-0.5 -mx-0.5 py-0.5 -my-0.5 transition-colors"
           >
             {part}
@@ -554,7 +538,9 @@ async function verifyPassages(passages: Passage[], signal?: AbortSignal): Promis
 }
 
 export default function AskClient() {
+  const preview = usePreview();
   const [currentQuestion, setCurrentQuestion] = useState('');
+  const pair = comparison(currentQuestion);
   const [answer, setAnswer] = useState<Answer | null>(null);
   // The primary result (owner direction, 2026-10): the closest verbatim
   // excerpts from the whole corpus, retrieved by meaning — null = loading.
@@ -597,6 +583,9 @@ export default function AskClient() {
   const [linkCopied, setLinkCopied] = useState(false);
   // Concept seed: set when arriving from a concept page
   const [conceptSeed, setConceptSeed] = useState<string | null>(null);
+  const term = explanationTerm(currentQuestion);
+  const askHref = searchHref(currentQuestion, 'answer') +
+    (conceptSeed ? '&concept=' + encodeURIComponent(conceptSeed) : '');
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const mainRef = useRef<HTMLDivElement>(null);
   const searchParams = useSearchParams();
@@ -674,7 +663,7 @@ export default function AskClient() {
   useEffect(() => {
     const q = searchParams.get('q');
     const concept = searchParams.get('concept');
-    if (concept) setConceptSeed(concept);
+    if (q) setConceptSeed(concept);
     if (q && q !== lastAutoQ.current) {
       lastAutoQ.current = q;
       // A question arriving by URL that is NOT already in the restored thread
@@ -701,7 +690,11 @@ export default function AskClient() {
         setInput(q);
         return;
       }
-      submit(q, concept ?? undefined);
+      // Defer the external request through React's development mount/cleanup
+      // cycle. Otherwise cleanup aborts it and lastAutoQ suppresses the retry.
+      queueMicrotask(() => {
+        if (mountedRef.current && lastAutoQ.current === q) submit(q, concept ?? undefined);
+      });
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
@@ -730,7 +723,7 @@ export default function AskClient() {
     fetch('/api/semantic', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ q: question, expand: true }),
+      body: JSON.stringify({ q: explanationTerm(question) ?? question, expand: true }),
     })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
@@ -868,7 +861,7 @@ export default function AskClient() {
         let code: string | undefined;
         try {
           const body = await res.json();
-          msg = body.error || msg;
+          msg = body.error === 'ANTHROPIC_API_KEY not configured' ? 'AI answers are unavailable here.' : body.error || msg;
           code = body.code;
         } catch { /* non-JSON error body */ }
         // Out of free answers: not an error — ask the reader to sign in, and
@@ -891,6 +884,7 @@ export default function AskClient() {
       let sources: Source[] | undefined;
       let truncated = false;
       let model: string | undefined;
+      let saved = false;
       let buffer = '';
 
       // Throttle streaming renders to ~12fps. Re-parsing and re-rendering the
@@ -900,7 +894,7 @@ export default function AskClient() {
       let lastFlush = 0;
       const flush = () => {
         const hasExcerpts = /##\s+Excerpts/i.test(content);
-        setAnswer({ content, sources, model, passages: hasExcerpts ? parsePassages(content) : undefined });
+        setAnswer({ content, sources, model, saved, passages: hasExcerpts ? parsePassages(content) : undefined });
       };
 
       while (true) {
@@ -924,6 +918,7 @@ export default function AskClient() {
               sources = data.sources;
               dirty = true;
             }
+            if (data.saved === true) saved = true;
             if (data.truncated) truncated = true;
             if (typeof data.model === 'string') model = data.model;
           } catch { /* skip malformed lines */ }
@@ -936,9 +931,10 @@ export default function AskClient() {
       if (abortRef.current === ac) flush();
 
       if (!mountedRef.current || abortRef.current !== ac) return;
+      if (!content.trim()) throw new Error('No answer was returned.');
       const followUps = extractFollowUps(content, question);
       const passages = parsePassages(content);
-      const finalAnswer: Answer = { content, sources, followUps, passages, ...(model ? { model } : {}), ...(truncated ? { truncated: true } : {}) };
+      const finalAnswer: Answer = { content, sources, followUps, passages, saved, ...(model ? { model } : {}), ...(truncated ? { truncated: true } : {}) };
       setAnswer(finalAnswer);
       // Record the turn: cache standalone answers, remember every answer for the
       // session thread, and append to the model-visible history (prose only, to
@@ -1121,7 +1117,7 @@ export default function AskClient() {
           {currentQuestion && (
             <button
               onClick={async () => {
-                const url = `${window.location.origin}/ask?q=${encodeURIComponent(currentQuestion)}`;
+                const url = window.location.origin + askHref;
                 await navigator.clipboard.writeText(url);
                 setLinkCopied(true);
                 setTimeout(() => setLinkCopied(false), 2000);
@@ -1137,6 +1133,7 @@ export default function AskClient() {
               <span className={linkCopied ? '' : 'hidden sm:inline'}>{linkCopied ? 'Copied!' : 'Share'}</span>
             </button>
           )}
+          <PinnedButton />
           {/* New question — clears the conversation thread */}
           {currentQuestion && (
             <button
@@ -1146,6 +1143,7 @@ export default function AskClient() {
                 sessionAnswersRef.current.clear();
                 sessionQsRef.current = [];
                 setSessionQs([]);
+                setConceptSeed(null);
                 setCurrentQuestion('');
                 setAnswer(null);
                 setRegenFailed(null);
@@ -1223,7 +1221,7 @@ export default function AskClient() {
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                     </svg>
-                    Concept context: {conceptSeed.replace(/-/g, ' ')}
+                    {CONCEPT_TITLES[conceptSeed] ?? conceptSeed.replace(/-/g, ' ')}
                   </Link>
                 </div>
               )}
@@ -1234,10 +1232,14 @@ export default function AskClient() {
               {/* The same three readings offered on the search page; a
                   question lands here, on Answer. */}
               <div className="mb-6">
-                <SearchViews q={currentQuestion} active="answer" />
+                <SearchViews q={term ?? currentQuestion} active="answer" answerHref={askHref} />
               </div>
 
-              <ConceptCard query={currentQuestion} className="mb-6" />
+              {pair && (
+                <div className="grid grid-cols-2 gap-4 mb-4 border-b border-[var(--hairline)]">
+                  {pair.map((term, i) => <Mentions key={i} compact term={term} />)}
+                </div>
+              )}
 
               {/* The answer — one section, on top for question searches (owner
                   direction, 2026-11-16/17). Collapsed, it shows the first
@@ -1261,7 +1263,9 @@ export default function AskClient() {
                         ? `Stopped · ${answer?.model ?? ASK_MODEL_LABEL}`
                         : error
                           ? ASK_MODEL_LABEL
-                          : `Written by ${answer?.model ?? ASK_MODEL_LABEL} from the passages below`}
+                          : answer?.saved
+                            ? 'Saved AI explanation · Center Study'
+                            : `Written by ${answer?.model ?? ASK_MODEL_LABEL} from the passages below`}
                 </p>
 
                 {/* Loading bar: the 2px track is always there; only the moving
@@ -1329,7 +1333,7 @@ export default function AskClient() {
                 <div className="mt-2 flex flex-wrap items-center gap-2 min-h-11">
                   {signInWall && (
                     <a
-                      href={signInUrl(`/ask?q=${encodeURIComponent(currentQuestion)}`)}
+                      href={signInUrl(askHref)}
                       className="inline-flex items-center min-h-11 px-4 text-sm font-semibold bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:bg-gray-700 dark:hover:bg-gray-200 rounded-sm transition-colors"
                     >
                       Sign in with Google
@@ -1398,7 +1402,7 @@ export default function AskClient() {
                 ) : excerpts.length === 0 ? (
                   <p className="text-sm text-gray-500 dark:text-gray-400">
                     No close passages found.{' '}
-                    <Link href={`/search?q=${encodeURIComponent(currentQuestion)}`} className="text-blue-600 dark:text-blue-400 hover:underline">
+                    <Link href={searchHref(term ?? currentQuestion, 'exact')} className="text-blue-600 dark:text-blue-400 hover:underline">
                       Try exact words
                     </Link>
                   </p>
@@ -1450,7 +1454,7 @@ export default function AskClient() {
                             <blockquote
                               className="font-serif text-[1.1875rem] leading-[1.5] text-gray-900 dark:text-gray-100 my-3 first:mt-0 last:mb-0 break-words select-text cursor-text"
                             >
-                              {highlightQuery(x.text, currentQuestion)}
+                              {highlightQuery(x.text, term ?? currentQuestion)}
                             </blockquote>
                             {x.after && (
                               <p
@@ -1462,10 +1466,8 @@ export default function AskClient() {
                             )}
                           </div>
                           <div className="flex items-center gap-2 flex-wrap pt-2">
-                            {/* Two buttons (owner direction, 2026-11-29): go
-                                straight to the quotation in its post, and copy
-                                it with its citation — copying also files it in
-                                the reader's Idiom Archive. */}
+                            <button className="min-h-11 text-sm font-medium underline underline-offset-4 px-2"
+                              onClick={() => preview({ ...x, query: term ?? currentQuestion })}>Read in context</button>
                             <Link
                               href={quoteHref}
                               onClick={() => rememberPassage(x.slug, x.text)}

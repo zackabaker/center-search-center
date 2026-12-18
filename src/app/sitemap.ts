@@ -32,7 +32,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/guide`,               changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/guide/reading-paths`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/concepts`,            changeFrequency: 'weekly',  priority: 0.8 },
-    { url: `${BASE_URL}/concepts/glossary`,   changeFrequency: 'weekly',  priority: 0.8 },
     { url: `${BASE_URL}/browse`,              changeFrequency: 'weekly',  priority: 0.7 },
     { url: `${BASE_URL}/browse/gablog`,       changeFrequency: 'weekly',  priority: 0.7 },
     { url: `${BASE_URL}/browse/substack`,     changeFrequency: 'weekly',  priority: 0.7 },
@@ -68,7 +67,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Canonical glossary-term pages (concept-linked terms 308 to their hub, so
   // only standalone terms are listed).
   const termRoutes: MetadataRoute.Sitemap = GLOSSARY.filter((e) => !e.concept).map((e) => ({
-    url: `${BASE_URL}/concepts/glossary/${e.slug}`,
+    url: `${BASE_URL}/concepts/${e.slug}`,
     changeFrequency: 'monthly',
     priority: 0.6,
   }));

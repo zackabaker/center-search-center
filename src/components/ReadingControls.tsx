@@ -93,12 +93,12 @@ export default function ReadingControls() {
         <span className="text-[10px] font-medium">{MODE_LABELS[readingMode]}</span>
       </button>
 
-      {/* Term links toggle — dotted-underline concept/glossary links in the text */}
+      {/* Term links toggle — dotted-underline concept links in the text */}
       <button
         onClick={toggleTermLinks}
-        title={termLinks ? 'Term links on — click to hide concept/glossary links in the text' : 'Term links off — click to show them'}
+        title={termLinks ? 'Term links on — click to hide concept links in the text' : 'Term links off — click to show them'}
         aria-pressed={termLinks}
-        aria-label="Toggle concept and glossary links in the text"
+        aria-label="Toggle concept links in the text"
         className={`flex items-center gap-1 px-2 min-h-11 sm:min-h-0 sm:py-1 rounded text-xs transition-colors ${
           termLinks
             ? 'hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-600 dark:hover:text-gray-300'

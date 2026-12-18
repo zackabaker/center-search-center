@@ -1,6 +1,5 @@
-import { redirect } from 'next/navigation';
+import { permanentRedirect } from 'next/navigation';
 
-// The glossary is merged into /concepts (Glossary tab).
 export default function GlossaryRedirect() {
-  redirect('/concepts/glossary');
+  permanentRedirect('/concepts');
 }

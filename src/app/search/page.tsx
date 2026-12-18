@@ -1,3 +1,4 @@
+import { PassageProvider } from '@/components/PassageReader';
 import { Suspense } from 'react';
 import SearchIndexLoader from './SearchIndexLoader';
 import RollingLoader from '@/components/RollingLoader';
@@ -21,7 +22,7 @@ export default function SearchPage() {
         <RollingLoader label={<>Loading the archive&hellip;</>} />
       </main>
     }>
-      <SearchIndexLoader />
+      <PassageProvider><SearchIndexLoader /></PassageProvider>
     </Suspense>
   );
 }

@@ -1,3 +1,5 @@
+import { GLOSSARY } from '@/data/guide/glossary';
+import glossary from '@/data/guide/concept-glossary.json';
 import { getPublicPosts } from '@/lib/parser';
 import { ARCHIVAL_SOURCES } from '@/lib/types';
 import { buildSearchEntries, toWireEntries } from '@/lib/search-index';
@@ -31,6 +33,22 @@ export async function GET(request: Request) {
       if (!a.date && b.date) return 1;
       return a.title.localeCompare(b.title);
     });
+
+  if (scope === 'guide') {
+    const titles = posts.filter(p => p.source !== 'reddit' && p.source !== 'twitter')
+      .map(({ title, slug }) => ({ title, slug }));
+    const concepts = Object.entries(glossary).map(([slug, g]) => ({
+      slug, quote: g.definitionQuote, author: g.definitionAuthor, title: g.definitionSource,
+      source: g.definitionSlug, passage: g.passages[0],
+    }));
+    const terms = GLOSSARY.map(({ term, slug, concept, definitionQuote, definitionSlug, definitionSource }) => ({
+      term, slug, concept,
+      ...(!concept && { quote: definitionQuote, source: definitionSlug, title: definitionSource }),
+    }));
+    return Response.json({ titles, concepts, terms }, {
+      headers: { 'Cache-Control': 'public, max-age=3600, s-maxage=86400' },
+    });
+  }
 
   let entries = buildSearchEntries(posts);
   // scope=lite: title-searchable skeleton (~2% of the full payload) so the

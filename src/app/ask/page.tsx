@@ -1,3 +1,4 @@
+import { PassageProvider } from '@/components/PassageReader';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import AskClient from './AskClient';
@@ -38,7 +39,7 @@ export default async function AskPage({
         </div>
       }
     >
-      <AskClient />
+      <PassageProvider><AskClient /></PassageProvider>
     </Suspense>
   );
 }

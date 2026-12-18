@@ -13,7 +13,7 @@ type Item = { label: string; sub?: string; href: string; group: 'Pages' | 'Conce
 const PAGES: Item[] = [
   { label: 'Getting Started', href: '/begin', group: 'Pages' },
   { label: 'Guide', href: '/guide', group: 'Pages' },
-  { label: 'Concepts & Glossary', href: '/concepts', group: 'Pages' },
+  { label: 'Concepts', href: '/concepts', group: 'Pages' },
   { label: 'Topics', href: '/topics', group: 'Pages' },
   { label: 'Search', href: '/search', group: 'Pages' },
   { label: 'Ask AI', href: '/ask', group: 'Pages' },

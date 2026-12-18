@@ -1,8 +1,10 @@
-import { notFound } from 'next/navigation';
+import { conceptParams } from '@/data/guide/concept-directory';
+import TermPage, { RelatedTerms, termMetadata } from '../TermPage';
 import Link from 'next/link';
 import { CONCEPTS, getConceptBySlug } from '@/data/guide/concepts';
 import { atlasPassages } from '@/lib/concept-atlas';
 import GLOSSARY from '@/data/guide/concept-glossary.json';
+import ConceptExplanation from '@/components/ConceptExplanation';
 import GoBack from '@/components/GoBack';
 import { parsePostDate, postTime } from '@/lib/dates';
 import type { Metadata } from 'next';
@@ -19,13 +21,13 @@ function clipDescription(text: string, max = 160): string {
 }
 
 export function generateStaticParams() {
-  return CONCEPTS.map((c) => ({ slug: c.slug }));
+  return conceptParams();
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const concept = getConceptBySlug(slug);
-  if (!concept) return {};
+  if (!concept) return termMetadata({ params });
   // Description is the verbatim defining quote only — never AI-written text.
   const dq = (GLOSSARY as Record<string, { definitionQuote?: string }>)[slug]?.definitionQuote;
   return {
@@ -40,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ConceptPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const concept = getConceptBySlug(slug);
-  if (!concept) notFound();
+  if (!concept) return <TermPage params={params} />;
 
   // Verbatim glossary data — defining quote + passages + key texts, all from the archive.
   type GlossaryEntry = {
@@ -77,7 +79,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ slug: 
     name: concept.title,
     ...(definitionText ? { description: definitionText } : {}),
     url: `https://center.study/concepts/${slug}`,
-    inDefinedTermSet: 'https://center.study/concepts#glossary',
+    inDefinedTermSet: 'https://center.study/concepts',
     ...(g?.definitionSlug
       ? { subjectOf: { '@type': 'CreativeWork', name: g.definitionSource, url: `https://center.study/post/${g.definitionSlug}` } }
       : {}),
@@ -87,7 +89,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ slug: 
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://center.study' },
-      { '@type': 'ListItem', position: 2, name: 'Concepts & Glossary', item: 'https://center.study/concepts' },
+      { '@type': 'ListItem', position: 2, name: 'Concepts', item: 'https://center.study/concepts' },
       { '@type': 'ListItem', position: 3, name: concept.title, item: `https://center.study/concepts/${slug}` },
     ],
   };
@@ -98,26 +100,15 @@ export default async function ConceptPage({ params }: { params: Promise<{ slug: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }} />
       {/* Header */}
       <div className="mb-8">
-        <GoBack label="← Back" />
+        <GoBack fallback="/concepts" label="← Back" />
         <p className="text-xs font-mono text-gray-400 dark:text-gray-500 uppercase tracking-widest mt-4 mb-1">
           Concept
         </p>
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold leading-tight mb-2 text-gray-900 dark:text-white">
+        <h1 className="font-serif text-3xl sm:text-4xl font-bold leading-tight text-gray-900 dark:text-white">
           {concept.title}
         </h1>
 
-        {/* Every-mention escape hatch */}
-        <div className="flex items-center gap-2 flex-wrap">
-          <Link
-            href={`/search?q=${encodeURIComponent(concept.title.toLowerCase())}`}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-gray-400 dark:hover:border-gray-500 hover:text-gray-800 dark:hover:text-gray-200 transition-all"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-            Every mention in the archive
-          </Link>
-        </div>
+        <ConceptExplanation term={concept.title} slug={slug} />
       </div>
 
       {/* Definition — a verbatim defining quote from the archive (never an AI summary) */}
@@ -217,6 +208,8 @@ export default async function ConceptPage({ params }: { params: Promise<{ slug: 
         </section>
       )}
 
+      <RelatedTerms slug={slug} quote={g?.definitionQuote} />
+
       {/* Related concepts */}
       {relatedConcepts.length > 0 && (
         <section className="mb-10">
@@ -237,7 +230,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ slug: 
 
       {/* Bottom nav */}
       <div className="border-t border-gray-200 dark:border-gray-800 pt-6 flex items-center justify-between text-sm">
-        <GoBack label="← Back" />
+        <GoBack fallback="/concepts" label="← Back" />
         <Link href="/concepts" className="text-gray-500 dark:text-gray-400 hover:text-blue-500 transition-colors">All concepts →</Link>
       </div>
     </main>

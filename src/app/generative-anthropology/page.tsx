@@ -59,7 +59,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Where can I read more?',
-    a: `This site is the searchable archive of Adam Katz and Dennis Bouvard's Center Study writings, with Eric Gans's Chronicles and the Anthropoetics journal included as reference — over ${CORPUS.toLocaleString()} texts and more than five million words in all. Start with the introduction, the concept glossary, the lecture series, or search the corpus directly.`,
+    a: `This site is the searchable archive of Adam Katz and Dennis Bouvard's Center Study writings, with Eric Gans's Chronicles and the Anthropoetics journal included as reference — over ${CORPUS.toLocaleString()} texts and more than five million words in all. Start with the introduction, the Concepts directory, the lecture series, or search the corpus directly.`,
   },
 ];
 
@@ -211,7 +211,7 @@ export default function GenerativeAnthropologyPage() {
         <div className="grid sm:grid-cols-2 gap-3">
           {[
             { href: '/begin', label: 'Getting Started', desc: 'The discipline, its lineage, and what it can do.' },
-            { href: '/concepts', label: 'Concepts & Glossary', desc: 'Every key term, defined in the texts’ own words.' },
+            { href: '/concepts', label: 'Concepts', desc: 'Every key term, defined in the texts’ own words.' },
             { href: '/search', label: 'Search the corpus', desc: `Keyword and meaning search across ${CORPUS.toLocaleString()}+ texts.` },
             { href: '/download', label: 'Download the full corpus', desc: 'The complete archive as JSON and plain text.' },
           ].map((c) => (

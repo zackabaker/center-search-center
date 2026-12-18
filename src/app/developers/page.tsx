@@ -82,10 +82,9 @@ curl -X POST https://center.study/api/verify \\
 
       <h2 className={H}>Structured vocabulary</h2>
       <p className={P}>
-        Concept and glossary pages carry DefinedTerm JSON-LD; every definition is a verbatim corpus quote.
+        Concept pages carry DefinedTerm JSON-LD and quote definitions directly from the archive.
       </p>
-      <pre className={CODE}>{`https://center.study/concepts           # concept hubs (DefinedTerm JSON-LD on each)
-https://center.study/concepts/glossary  # term glossary with sources`}</pre>
+      <pre className={CODE}>{`https://center.study/concepts  # concepts with sources`}</pre>
 
       <h2 className={H}>Feeds &amp; discovery</h2>
       <pre className={CODE}>{`https://center.study/feed.xml          # everything

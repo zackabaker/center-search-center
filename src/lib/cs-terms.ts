@@ -143,6 +143,14 @@ export const CS_TERM_MAP = new Map<string, CSTerm>(
  * (The two files used to hold divergent copies; keep all edits here.)
  */
 export const TERM_TO_CONCEPT_SLUG: Record<string, string> = {
+  'aborted gesture of appropriation': 'originary-scene',
+  'mimetic desire': 'mimesis',
+  'occupied center': 'the-center',
+  'originary event': 'originary-scene',
+  'originary sign': 'the-sign',
+  'signifying center': 'the-center',
+  'victimary thinking': 'resentment-victimary',
+
   // the-center
   'center': 'the-center',
   'centers': 'the-center',
@@ -218,8 +226,9 @@ export const TERM_TO_CONCEPT_SLUG: Record<string, string> = {
   // scenic-design
   'scenic design': 'scenic-design',
   'scenic': 'scenic-design',
-  'scene': 'scenic-design',
-  'big scene': 'scenic-design',
+  'scene': 'scene',
+  'big scene': 'the-big-scene',
+  'the big scene': 'the-big-scene',
   'expectant scene': 'scenic-design',
   'scene stacking': 'scenic-design',
 
@@ -319,7 +328,6 @@ export const TERM_TO_CONCEPT_SLUG: Record<string, string> = {
   'event': 'event',
   'events': 'event',
   'eventfulness': 'event',
-  'originary event': 'event',
 
   // charisma
   'charisma': 'charisma',

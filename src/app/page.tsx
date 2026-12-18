@@ -1,3 +1,4 @@
+import { PassageProvider } from '@/components/PassageReader';
 import HomeSearch from '@/components/HomeSearch';
 import RotatingEpigraph from '@/components/RotatingEpigraph';
 import RandomPostButton from '@/components/RandomPostButton';
@@ -99,7 +100,7 @@ export default function Home() {
         <RotatingEpigraph />
 
         {/* Search — directly under the epigraph so it's visible on mobile too */}
-        <HomeSearch />
+        <PassageProvider><HomeSearch /></PassageProvider>
 
         {/* Start here — the three ways in for a newcomer, as a ruled list.
             Replaces the single "Getting started" button (its first row). */}

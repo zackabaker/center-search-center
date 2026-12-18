@@ -131,7 +131,7 @@ function singleTermPassages(base: string, k: number): LexicalPassage[] {
   return scored.slice(0, k).map(({ rank: _rank, ...p }) => p);
 }
 
-export function lexicalPassages(query: string, k = 3): LexicalPassage[] {
+export function lexicalPassages(query: string, k = 3, rememberedLine = false): LexicalPassage[] {
   const bases = queryBases(query);
   if (bases.length === 1) return singleTermPassages(bases[0], k);
   if (bases.length < 2) return [];
@@ -152,8 +152,10 @@ export function lexicalPassages(query: string, k = 3): LexicalPassage[] {
 
   const total = terms.reduce((s, t) => s + t.weight, 0);
   const rare = terms.filter((t) => t.df / n < RARE_SHARE);
-  // Only speak up when the query carries at least two distinctive words.
-  if (rare.length < 2) return [];
+  // A remembered line may pair one rare word with common archive vocabulary.
+  // Require tight proximity in that case, keeping normal Ask retrieval strict.
+  const tight = rememberedLine && rare.length === 1;
+  if (!tight && rare.length < 2) return [];
 
   // Candidate texts: contain at least two of the distinctive words.
   const count = new Map<number, number>();
@@ -161,7 +163,7 @@ export function lexicalPassages(query: string, k = 3): LexicalPassage[] {
 
   const found: (LexicalPassage & { span: number })[] = [];
   for (const [i, c] of count) {
-    if (c < 2) continue;
+    if (c < (tight ? 1 : 2)) continue;
     const doc = all[i];
     let best: (LexicalPassage & { span: number }) | null = null;
 
@@ -184,7 +186,7 @@ export function lexicalPassages(query: string, k = 3): LexicalPassage[] {
         let weight = 0;
         let rareCount = 0;
         let end = marks[a].end;
-        for (let b = a; b < marks.length && marks[b].at - marks[a].at <= WINDOW; b++) {
+        for (let b = a; b < marks.length && marks[b].at - marks[a].at <= (tight ? 160 : WINDOW); b++) {
           if (!seen.has(marks[b].t)) {
             seen.add(marks[b].t);
             weight += terms[marks[b].t].weight;
@@ -192,7 +194,7 @@ export function lexicalPassages(query: string, k = 3): LexicalPassage[] {
           }
           end = marks[b].end;
         }
-        if (rareCount < 2) continue;
+        if (tight ? rareCount < 1 || seen.size < 2 || end - marks[a].at > 180 : rareCount < 2) continue;
         const coverage = weight / total;
         const span = end - marks[a].at;
         if (!best || coverage > best.coverage + 1e-9 || (Math.abs(coverage - best.coverage) < 1e-9 && span < best.span)) {

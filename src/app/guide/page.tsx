@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://center.study/guide' },
   title: 'Guide',
   description:
-    'The ways into the archive: reading paths, concepts and glossary, search, lectures, and the complete text collections.',
+    'The ways into the archive: reading paths, concepts, search, lectures, and the complete text collections.',
 };
 
 const RESOURCES = [
   { href: '/guide/reading-paths', title: 'Reading paths', cta: 'Browse the paths' },
-  { href: '/concepts', title: 'Concepts & Glossary', cta: 'Browse the vocabulary' },
+  { href: '/concepts', title: 'Concepts', cta: 'Browse the vocabulary' },
   { href: '/search', title: 'Search', cta: 'Search the archive' },
   { href: '/ask', title: 'Ask AI', cta: 'Ask a question' },
   { href: '/browse', title: 'Archive', cta: 'Browse the archive' },
@@ -90,8 +90,7 @@ export default function GuidePage() {
           <li className="flex gap-3">
             <span className="text-gray-300 dark:text-gray-600 flex-shrink-0">→</span>
             <span>
-              Inside any text, dotted-underlined terms link to the concept and
-              glossary pages. Turn these off with the &ldquo;terms&rdquo; toggle in the
+              Inside any text, dotted-underlined terms link to the concept pages. Turn these off with the &ldquo;terms&rdquo; toggle in the
               reading controls; following one always offers a one-click way back to
               where you were reading.
             </span>
