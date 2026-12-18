@@ -43,3 +43,24 @@ export async function sendDigestEmail(d: Digest): Promise<boolean> {
     return false;
   }
 }
+
+/** A short plain notice to the owner (the same address and provider as the digest). True when the provider accepted it. Never throws. */
+export async function sendOwnerEmail(subject: string, lines: string[], link?: string): Promise<boolean> {
+  const key = process.env.RESEND_API_KEY;
+  const to = process.env.DIGEST_EMAIL_TO;
+  if (!key || !to) return false;
+  const html =
+    `<div style="font-family:Georgia,serif;font-size:16px;line-height:1.5;color:#111;max-width:560px">` +
+    lines.map((l) => `<p style="margin:0 0 12px">${esc(l)}</p>`).join('') +
+    (link ? `<p style="font-size:13px"><a href="${link}">Open the tutor's numbers →</a></p>` : '') + `</div>`;
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: process.env.DIGEST_EMAIL_FROM || 'center.study <onboarding@resend.dev>', to: [to], subject, html }),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}

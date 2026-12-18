@@ -35,12 +35,21 @@ export interface TutorTurnContext {
   concepts: string[];
 }
 
-interface Dossier { slug: string; term: string; near: string[]; v: Float32Array; passages: string[] }
-const DOSSIERS: Dossier[] = (dossierList as { slug: string; term: string; near: string[]; vec: number[]; passages: string[] }[])
-  .map((d) => ({ slug: d.slug, term: d.term, near: d.near, v: Float32Array.from(d.vec), passages: d.passages }));
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+
+// `core` marks the site's own defined concepts (glossary terms, concept pages);
+// the rest come from the archive map and tutor/concepts-extra.json.
+interface Dossier { slug: string; term: string; names: string[]; core: boolean; texts: number; near: string[]; v: Float32Array; passages: string[] }
+type DossierRow = { slug: string; term: string; also?: string[]; core: boolean; texts: number; near: string[]; vec: number[]; passages: string[] };
+const DOSSIERS: Dossier[] = (dossierList as DossierRow[]).map((d) => ({
+  slug: d.slug, term: d.term, core: d.core, texts: d.texts, near: d.near, v: Float32Array.from(d.vec), passages: d.passages,
+  // The names a question may use for it: the term, each side of an "A / B" term, other spellings.
+  names: [...(d.core ? d.term.split('/') : [d.term]), ...(d.also ?? []), ...(d.also ?? []).map((x) => norm(x).replace(/ /g, ''))]
+    .map((part) => norm(part.replace(/^the /i, '')))
+    .filter((t) => t.length > 3 || (t.length > 2 && !!d.also?.length)),
+}));
 const BY_SLUG = new Map(DOSSIERS.map((d) => [d.slug, d]));
 
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 
 const _paras = new Map<string, string[]>();
 function parasOf(slug: string): string[] {
@@ -86,16 +95,22 @@ export function renderPassages(items: { slug: string; n: number }[], pad: number
   return out.join('\n\n');
 }
 
-/** The concepts a question is about, each with a weight: named 1, nearest by meaning 0.9 down, neighbours a third of their source. */
+/**
+ * The concepts a question is about, each with a weight: a core concept it
+ * names 1, as does any concept named by a phrase or a special spelling; a
+ * concept named by one ordinary word 0.7 (0.45 when few texts use it, so
+ * "city" or "binary" does not steer the answer),
+ * the nearest by meaning 0.9 down, and neighbours a third of their source.
+ */
 function conceptsInPlay(query: string, vec: Float32Array | null): Map<string, number> {
   const play = new Map<string, number>();
-  const q = ` ${norm(query)} `;
+  // "… in Center Study" names the field, not the concept of the center.
+  const q = ` ${norm(query).replace(/\bcenter study\b/g, ' ')} `;
   for (const d of DOSSIERS) {
-    const named = d.term.split('/').some((part) => {
-      const t = norm(part.replace(/^the /i, ''));
-      return t.length > 3 && q.includes(` ${t}`);
-    });
-    if (named) play.set(d.slug, 1);
+    const hit = d.names.find((t) => q.includes(d.core ? ` ${t}` : ` ${t} `));
+    if (!hit) continue;
+    const specific = hit.includes(' ') || hit !== norm(d.term); // a phrase, or one of its other spellings
+    play.set(d.slug, d.core || specific ? 1 : d.texts >= 5 ? 0.7 : 0.45);
   }
   if (vec) {
     DOSSIERS.map((d) => [d.slug, dot(vec, d.v)] as const)

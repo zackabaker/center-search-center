@@ -6,6 +6,7 @@ import { embedQuestion } from '@/lib/tutor/embed-query';
 import { streamTutor, tutorCost, TUTOR_MODEL } from '@/lib/tutor/model';
 import { buildTurn, lookAgainTools, sourcesOf } from '@/lib/tutor/turn';
 import { checkAnswer } from '@/lib/tutor/verify';
+import { repairLinks } from '@/lib/tutor/repair';
 import { archiveAnswer, findArchived } from '@/lib/tutor/archive';
 import { admitTutor, settleTutor } from '@/lib/tutor/limits';
 
@@ -105,11 +106,11 @@ export async function POST(request: Request) {
         let usage: unknown = null;
         let stop: string | null = null;
         let looked: string[] = [];
-        for await (const ev of streamTutor({
+        for await (const ev of repairLinks(streamTutor({
           stable: tutorStable(),
           messages: [...history, { role: 'user', content: turn }],
           tools: lookAgainTools((q) => embedQuestion(q, origin, 8_000)),
-        })) {
+        }))) {
           if (ev.type === 'text') { answer += ev.text; send({ text: ev.text }); }
           else { cost = tutorCost(ev.model, ev.usage); usage = ev.usage; stop = ev.stop; looked = ev.looked; }
         }

@@ -15,6 +15,7 @@ import { admitTutor, settleTutor } from './limits';
 import { streamTutor, tutorCost, TUTOR_MODEL } from './model';
 import { buildTurn } from './turn';
 import { checkAnswer } from './verify';
+import { repairLinks } from './repair';
 
 export const BRIEF =
   '\n\n(This question came from the site’s search box, where a short answer is wanted. Answer in three or four ' +
@@ -101,10 +102,10 @@ export async function tutorSearchAnswer(opts: {
         send({ sources, model: LABEL });
         let cost = 0;
         let stop: string | null = null;
-        for await (const ev of streamTutor(
+        for await (const ev of repairLinks(streamTutor(
           { stable: tutorStable(), messages: [...history, { role: 'user', content: content + BRIEF }] },
           { effort: 'low', maxTokens: 4000 },
-        )) {
+        ))) {
           if (ev.type === 'text') { answer += ev.text; send({ text: ev.text }); }
           else { cost = tutorCost(ev.model, ev.usage); stop = ev.stop; }
         }

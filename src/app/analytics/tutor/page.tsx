@@ -1,3 +1,5 @@
+import { digestEmailConfigured } from '@/lib/digest-email';
+import { TUTOR_DAILY_USD, TUTOR_MONTHLY_USD } from '@/lib/tutor/limits';
 import Link from 'next/link';
 import { RoomHead, fold, timeET } from '../ui';
 import TutorSearch from './TutorSearch';
@@ -38,8 +40,9 @@ export default async function TutorRoom() {
       archived = n;
     } catch { /* show what there is */ }
   }
-  const monthLimit = Number(process.env.TUTOR_MONTHLY_USD) || 1000;
-  const dayLimit = Number(process.env.TUTOR_DAILY_USD) || 150;
+  const monthLimit = TUTOR_MONTHLY_USD;
+  const dayLimit = TUTOR_DAILY_USD;
+  const alertsOn = digestEmailConfigured();
   const today = entries.filter((e) => new Date(e.t).toISOString().slice(0, 10) === day);
   const cold = entries.filter((e) => (e.cost ?? 0) > 3).length;
   const flagged = entries.filter((e) => (e.badQuotes ?? 0) > 0 || (e.badLinks?.length ?? 0) > 0).length;
@@ -53,6 +56,9 @@ export default async function TutorRoom() {
         The tutor at <Link href="/oracle" className="underline">/oracle</Link>: what it has cost, what people ask it, and what its search finds. Since Dec 18, 2026 each question is given the texts and passages chosen for it and costs about 70¢; before that the whole canon was loaded, at about $6.75 after a quiet hour. Answers served from the archive or kept by you cost nothing.
       </RoomHead>
       <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+        {alertsOn
+          ? 'You are emailed when spending reaches 80% of the day’s or the month’s ceiling, and again if the tutor pauses. '
+          : 'Email alerts for the spending ceilings are off: no mail provider is set up for this site. '}
         {'Questions asked from a concept page, or while the tutor is paused, still go to the older answer path: '}
         <Link href="/analytics/answers" className="underline">its answers and switch →</Link>
       </p>
