@@ -6,7 +6,7 @@ export default function ConceptExplanation({ term, slug }: { term: string; slug?
   return (
     <div className="pt-6">
       <Link
-        href={explanationHref(term, slug)}
+        data-search-action="ux:concept-ai" href={explanationHref(term, slug)}
         prefetch={false}
         className="group flex min-h-13 w-full items-center gap-3 rounded-lg bg-[var(--accent)] px-5 py-3 text-[15px] font-semibold text-[var(--background)] transition-colors hover:bg-[var(--foreground)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] sm:w-fit"
       >

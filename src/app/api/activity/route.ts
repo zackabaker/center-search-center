@@ -1,3 +1,4 @@
+import { actionFor, activityPath, timingFor } from '@/lib/search-events';
 import { readingSteps } from '@/lib/reading-steps';
 import { isSameOrigin, rateLimit, clientIp } from '@/lib/rate-limit';
 import { maskSid } from '@/lib/sid-mask';
@@ -46,7 +47,7 @@ export async function POST(request: Request) {
   }
 
   let body: {
-    campaign?: unknown; sid?: unknown; path?: unknown; mine?: unknown; ref?: unknown; ev?: unknown;
+    firstMs?: unknown; totalMs?: unknown; campaign?: unknown; sid?: unknown; path?: unknown; mine?: unknown; ref?: unknown; ev?: unknown;
     d?: unknown; l?: unknown; h?: unknown; hr?: unknown;
   };
   try {
@@ -62,7 +63,7 @@ export async function POST(request: Request) {
   // clickable off-site link.
   const path =
     typeof body.path === 'string' && /^\/(?![/\\])/.test(body.path) && body.path.length <= 200
-      ? body.path
+      ? activityPath(body.path)
       : null;
   if (!sid || !path) return Response.json({ ok: true, stored: false });
   // "pick:<rank>" = a result opened from /search (rank among the listed
@@ -81,10 +82,14 @@ export async function POST(request: Request) {
       return Response.json({ok:true,stored:true});
     }catch { return Response.json({ok:true,stored:false}); }
   }
-  const ev =
+  const action = actionFor(body.ev);
+  const timing = timingFor(action, body);
+  const ev = action ? 'ux:' + action :
     typeof body.ev === 'string' && /^(follow|read|new|return|pick|human|stay|time|share|listen|save)(:[a-z0-9-]{1,20}){0,2}$/.test(body.ev)
       ? body.ev
       : undefined;
+  // An unrecognised event must never be counted as a page view.
+  if (body.ev !== undefined && !ev) return Response.json({ ok: true, stored: false });
   // A page opened in a session already known to be human carries h:1; the
   // "human" event itself may name the source that sent the visit (hostname).
   const human = ev === 'human' || (!ev && body.h === 1);
@@ -114,7 +119,7 @@ export async function POST(request: Request) {
   const mine = body.mine === true || (await isOwnerRequest(kv, request)) ? true : undefined;
   const now = Date.now();
   const campaign = !ev && typeof body.campaign === 'string' && /^[a-z0-9-]{1,48}$/.test(body.campaign) ? body.campaign : undefined;
-  const entry = JSON.stringify({ campaign, sid, path, mine, ref, ev, d: dev, l: lang, h: human && !ev ? 1 : undefined, t: now });
+  const entry = JSON.stringify({ campaign, sid, path, mine, ref, ev, ...timing, d: dev, l: lang, h: human && !ev ? 1 : undefined, t: now });
   const day = new Date(now).toISOString().slice(0, 10);
   const dayKey = `activity:day:${day}`;
   const uniqKey = `activity:uniq:${day}`;
@@ -127,7 +132,18 @@ export async function POST(request: Request) {
     const pipe = kv.pipeline();
     pipe.lpush(LOG_KEY, entry);
     pipe.ltrim(LOG_KEY, 0, LOG_CAP - 1);
-    if (ev?.startsWith('stay') || ev?.startsWith('time')) {
+    if (action) {
+      // Use the same pipeline and retention as other reader engagement.
+      if (!mine) {
+        pipe.hincrby(dayKey, 'ev:ux:' + action, 1);
+        if (timing) {
+          const base = 'ev:ux:' + action;
+          pipe.hincrby(dayKey, base + ':timed', 1);
+          pipe.hincrby(dayKey, base + ':firstMs', timing.firstMs);
+          pipe.hincrby(dayKey, base + ':totalMs', timing.totalMs);
+        }
+      }
+    } else if (ev?.startsWith('stay') || ev?.startsWith('time')) {
       /* trail only: no daily counter */
     } else if (ev === 'share' || ev === 'listen' || ev === 'save') {
       // Readers only: the owner's own shares stay in the trail, out of the counts.

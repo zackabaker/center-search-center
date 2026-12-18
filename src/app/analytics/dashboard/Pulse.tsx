@@ -1,3 +1,4 @@
+import SearchActivity from '../SearchActivity';
 import Link from 'next/link';
 import type { StudyData } from '../data';
 import { QuietSearchList, type FreshSearch } from '../fresh';
@@ -106,7 +107,7 @@ export default function Pulse({ data, fresh }: { data: StudyData; fresh: FreshSe
             <ol className="mt-2 text-sm">
               {pages.map(([path, r]) => (
                 <li key={path} className="flex items-baseline justify-between gap-3 border-b border-gray-100 py-1.5 dark:border-gray-900">
-                  <Link prefetch={false} href={path} className="min-w-0 truncate text-gray-900 hover:underline dark:text-gray-100">{pageTitle(path)}</Link>
+                  {path === '/ask/shared' ? <span>{pageTitle(path)}</span> : <Link prefetch={false} href={path} className="min-w-0 truncate text-gray-900 hover:underline dark:text-gray-100">{pageTitle(path)}</Link>}
                   <span className="shrink-0 text-xs tabular-nums text-gray-500 dark:text-gray-400">
                     {mins(r.secs)}{' · '}{r.visits}{r.visits === 1 ? ' visit' : ' visits'}{' · '}
                     <Link prefetch={false} href={`/analytics/session/${r.longestId}`} className="underline">longest {mins(r.longest)}</Link>
@@ -120,6 +121,7 @@ export default function Pulse({ data, fresh }: { data: StudyData; fresh: FreshSe
           </p>
         </div>
       </div>
+      <SearchActivity days={data.activityDays} />
     </section>
   );
 }

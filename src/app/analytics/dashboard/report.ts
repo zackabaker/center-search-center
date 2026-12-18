@@ -55,6 +55,8 @@ export function series(days: DayRow[], count: number) {
   });
 }
 const nicknames: Record<string, string> = {
+  '/past-questions': 'Past questions',
+  '/ask/shared': 'Shared answers',
   '/': 'Home',
   '/begin': 'Getting started',
   '/search': 'Search',

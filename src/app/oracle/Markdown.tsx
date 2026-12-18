@@ -4,12 +4,16 @@ import Link from 'next/link';
 // quotations, emphasis and links. No hooks, so the live page and the saved
 // answer pages (server-rendered) share it.
 
-function inline(text: string, k: number): React.ReactNode {
+function renderInline(text: string, k: number, archiveOnly: boolean): React.ReactNode {
   return text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|\[[^\]]+\]\([^)\s]+\))/g).map((part, i) => {
     if (part.startsWith('**') && part.endsWith('**')) return <strong key={`${k}-${i}`}>{part.slice(2, -2)}</strong>;
     if (part.length > 2 && part.startsWith('*') && part.endsWith('*')) return <em key={`${k}-${i}`}>{part.slice(1, -1)}</em>;
     const m = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
     if (m) {
+      // Shared snapshots are reader-supplied. Only link into the archive.
+      if (archiveOnly && !/^\/(?:post|concepts)\/[a-z0-9-]+(?:[?#][^\s\\]*)?$/i.test(m[2])) {
+        return <span key={`${k}-${i}`}>{m[1]}</span>;
+      }
       const internal = m[2].startsWith('/');
       return internal ? (
         <Link key={`${k}-${i}`} href={m[2]} target="_blank" className="underline decoration-gray-400 underline-offset-2 hover:decoration-gray-900 dark:hover:decoration-gray-100">{m[1]}</Link>
@@ -21,7 +25,8 @@ function inline(text: string, k: number): React.ReactNode {
   });
 }
 
-export default function Markdown({ text }: { text: string }) {
+export default function Markdown({ text, archiveOnly = false }: { text: string; archiveOnly?: boolean }) {
+  const inline = (part: string, key: number) => renderInline(part, key, archiveOnly);
   const out: React.ReactNode[] = [];
   const lines = text.split('\n');
   let i = 0;

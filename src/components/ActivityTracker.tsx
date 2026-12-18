@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
+import { activityPath } from '@/lib/search-events';
 import { usePathname } from 'next/navigation';
 import { advance, DAY, monday } from '@/lib/reading-cohorts';
 import { getSid } from '@/lib/session-id';
@@ -75,7 +76,7 @@ export default function ActivityTracker() {
           };
         }
       } catch { /* ignore */ }
-      post({ sid, path: pathname, ...(ref ? { ref } : {}), ...first, ...(human ? { h: 1 } : {}) });
+      post({ sid, path: activityPath(pathname), ...(ref ? { ref } : {}), ...first, ...(human ? { h: 1 } : {}) });
     } catch {
       /* best-effort */
     }
@@ -120,7 +121,7 @@ export default function ActivityTracker() {
       stop();
       try {
         sessionStorage.setItem(HUMAN, '1');
-        const path = location.pathname;
+        const path = activityPath(location.pathname);
         if (isConsole(path)) return;
         const sid = getSid();
         if (!sid) return;

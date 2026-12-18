@@ -1,11 +1,15 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { logAction } from '@/lib/log-action';
+
+import { useState, useRef, useEffect, memo, useCallback } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { RESULT_LIST, RESULT_META, RESULT_TAG, RESULT_TITLE, RESULT_TEXT, MARK } from '@/components/SearchResultRow';
 import { CONCEPT_TITLES, CS_TERMS_SORTED, extractFollowUps, TERM_TO_CONCEPT_SLUG } from '@/lib/cs-terms';
 import { PinnedButton, usePreview } from '@/components/PassageReader';
+import ShareAnswer from '@/components/ShareAnswer';
+import { rememberAnswer } from '@/lib/answer-record';
 import SearchViews from '@/components/SearchViews';
 import { Mentions } from '@/components/ConceptCard';
 import { comparison, explanationTerm, searchHref } from '@/lib/query-shape';
@@ -537,6 +541,12 @@ async function verifyPassages(passages: Passage[], signal?: AbortSignal): Promis
   }
 }
 
+const AnswerBlock = memo(function AnswerBlock({ text, size, onTerm }: {
+  text: string; size: FontSize; onTerm: (q: string) => void;
+}) {
+  return <>{renderMarkdown(text, size, onTerm)}</>;
+});
+
 export default function AskClient() {
   const preview = usePreview();
   const [currentQuestion, setCurrentQuestion] = useState('');
@@ -572,22 +582,21 @@ export default function AskClient() {
   // Set when the server says this reader has used the day's free answers:
   // the message to show beside a "Sign in with Google" button.
   const [signInWall, setSignInWall] = useState<string | null>(null);
-  // Short answer by default; "Read the full answer" expands it in place. The
-  // collapsed box has a fixed height, so a streaming answer cannot move the
-  // passages under it — only the reader's own tap does.
-  // The whole answer shows by default (owner, 2026-11-19: a one-sentence
-  // answer read as a failed load). The tutor's answers here are short already;
-  // the reader can still collapse one to its first sentence.
+  const [readingSources, setReadingSources] = useState(false);
+  const inPassages = useRef(false);
+  const latestDraft = useRef<Answer | null>(null);
+  useEffect(() => {
+    inPassages.current = readingSources;
+  }, [readingSources]);
+  const readingBar = useRef<HTMLDivElement>(null);
   const [showFull, setShowFull] = useState(true);
   const [fontSize, setFontSize] = useState<FontSize>('md');
-  const [linkCopied, setLinkCopied] = useState(false);
   // Concept seed: set when arriving from a concept page
   const [conceptSeed, setConceptSeed] = useState<string | null>(null);
   const term = explanationTerm(currentQuestion);
   const askHref = searchHref(currentQuestion, 'answer') +
     (conceptSeed ? '&concept=' + encodeURIComponent(conceptSeed) : '');
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const mainRef = useRef<HTMLDivElement>(null);
   const searchParams = useSearchParams();
   const router = useRouter();
   // Tracks the last question auto-submitted from the URL ?q= param. We compare
@@ -706,10 +715,13 @@ export default function AskClient() {
     }
   }, [input]);
 
-  // When a CS term is clicked in a response, submit directly
-  function handleTermClick(query: string) {
-    submit(query, conceptSeed ?? undefined);
-  }
+  // Preserve the conversation and the concept seed when a reader selects a
+  // term, while keeping the callback stable across streamed paragraphs.
+  const termAction = useRef<(q: string) => void>(() => {});
+  useEffect(() => {
+    termAction.current = q => { void submit(q, conceptSeed ?? undefined); };
+  });
+  const handleTermClick = useCallback((q: string) => termAction.current(q), []);
 
   // Retrieval embeds the QUESTION ALONE (owner direction, 2026-10-27): the
   // earlier question+synthesis query diluted the search term — the embed cap
@@ -738,7 +750,7 @@ export default function AskClient() {
       });
   }
 
-  async function submit(q: string, concept?: string, opts?: { fresh?: boolean; isRetry?: boolean }) {
+  async function submit(q: string, concept?: string, opts?: { fresh?: boolean; isRetry?: boolean; manualRetry?: boolean; started?: number }) {
     if (!q.trim()) return;
     const question = q.trim();
     // A deliberate regenerate — the Regenerate button, or re-sending the exact
@@ -758,25 +770,23 @@ export default function AskClient() {
     setError(null);
     setRegenFailed(null);
 
-    // Snap to top for fresh session view (inner scroller on desktop, the
-    // document itself on mobile)
-    if (mainRef.current) mainRef.current.scrollTop = 0;
-    window.scrollTo(0, 0);
+    if (!opts?.isRetry) {
+      setReadingSources(false);
+      textareaRef.current?.blur();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
 
     // A new question always supersedes whatever is in flight — abort it first
     // so a still-streaming previous answer can't keep updating the screen.
     abortRef.current?.abort();
 
-    // Signed-in readers keep their queries (no-op when signed out).
-    logAccountEvent({ type: 'query', q: question, kind: 'ask' });
-
     // Excerpts are independent of the answer — fire immediately so they load
     // while the synthesis streams (and for cache hits too).
-    fetchExcerpts(question);
+    if (!opts?.isRetry) fetchExcerpts(question);
 
     // Keep the question in the URL: back from a post restores this answer
     // (cache/session makes it instant), refresh re-runs it, and the page is
-    // shareable. lastAutoQ stops the searchParams effect from re-submitting.
+    // addressable. lastAutoQ stops the searchParams effect from re-submitting.
     if (lastAutoQ.current !== question) {
       lastAutoQ.current = question;
       router.replace(`/ask?q=${encodeURIComponent(question)}`, { scroll: false });
@@ -800,6 +810,7 @@ export default function AskClient() {
       const sessionHit = sessionAnswersRef.current.get(question);
       if (sessionHit) {
         abortRef.current = null;
+        logAction('cached');
         setAnswer(sessionHit);
         setIsLoading(false);
         return;
@@ -810,6 +821,7 @@ export default function AskClient() {
         const cached = getCached(question);
         if (cached) {
           abortRef.current = null;
+          logAction('cached');
           setAnswer(cached);
           sessionAnswersRef.current.set(question, cached);
           historyRef.current.push({ role: 'user', content: question }, { role: 'assistant', content: splitAnswer(cached.content).prose });
@@ -823,10 +835,21 @@ export default function AskClient() {
     // Log only real generations. Cache restores and the silent auto-retry used
     // to be logged as fresh asks too — which made one reader's reloads read as
     // an 8x overnight retry storm in the search log.
-    if (!opts?.isRetry) logSearch(question, 'ask');
+    if (!opts?.isRetry) {
+      if (opts?.manualRetry) logAction('retry');
+      else if (fresh) logAction('regenerate');
+      else {
+        logSearch(question, 'ask');
+        logAccountEvent({ type: 'query', q: question, kind: 'ask' });
+        if (sentHistory.length) logAction('followup');
+      }
+    }
+    const started = opts?.started ?? performance.now();
+    let firstMs: number | undefined;
 
     setIsLoading(true);
     setError(null);
+    latestDraft.current = null;
     setAnswer({ content: '' });
 
     // Fresh controller for this request
@@ -870,6 +893,7 @@ export default function AskClient() {
           if (mountedRef.current && abortRef.current === ac) {
             setAnswer(sessionAnswersRef.current.get(question) ?? null);
             setShowFull(false);
+            logAction('blocked');
             setSignInWall(msg);
           }
           return;
@@ -887,14 +911,13 @@ export default function AskClient() {
       let saved = false;
       let buffer = '';
 
-      // Throttle streaming renders to ~12fps. Re-parsing and re-rendering the
-      // whole growing answer on every token batch was visible jank on phones
-      // (the render cost grows with the answer, so late-stream it stuttered).
-      // parsePassages only runs once the Excerpts block has actually started.
+      // Update in batches. The reference list is independent of the prose
+      // and the Excerpts block is parsed just once, when complete.
       let lastFlush = 0;
       const flush = () => {
-        const hasExcerpts = /##\s+Excerpts/i.test(content);
-        setAnswer({ content, sources, model, saved, passages: hasExcerpts ? parsePassages(content) : undefined });
+        const firstText = !latestDraft.current?.content && content;
+        latestDraft.current = { content, sources, model, saved };
+        if (!inPassages.current || firstText) setAnswer(latestDraft.current);
       };
 
       while (true) {
@@ -911,6 +934,7 @@ export default function AskClient() {
             // Ignore chunks from a request that's been superseded by a newer one
             if (abortRef.current !== ac) continue;
             if (data.text) {
+              if (data.text.trim()) firstMs ??= performance.now() - started;
               content += data.text;
               dirty = true;
             }
@@ -923,19 +947,23 @@ export default function AskClient() {
             if (typeof data.model === 'string') model = data.model;
           } catch { /* skip malformed lines */ }
         }
-        if (dirty && Date.now() - lastFlush > 80) {
+        if (dirty && Date.now() - lastFlush > 160) {
           lastFlush = Date.now();
           flush();
         }
       }
-      if (abortRef.current === ac) flush();
 
-      if (!mountedRef.current || abortRef.current !== ac) return;
+
+      if (!mountedRef.current || abortRef.current !== ac || ac.signal.aborted) return;
       if (!content.trim()) throw new Error('No answer was returned.');
       const followUps = extractFollowUps(content, question);
       const passages = parsePassages(content);
       const finalAnswer: Answer = { content, sources, followUps, passages, saved, ...(model ? { model } : {}), ...(truncated ? { truncated: true } : {}) };
+      const totalMs = performance.now() - started;
+      if (truncated) logAction('truncated');
+      else logAction(saved ? 'saved' : 'live', { firstMs: firstMs ?? totalMs, totalMs });
       setAnswer(finalAnswer);
+      if (!truncated && hasSubstance(content)) rememberAnswer({ question, content });
       // Record the turn: cache standalone answers, remember every answer for the
       // session thread, and append to the model-visible history (prose only, to
       // keep follow-up context lean).
@@ -988,11 +1016,12 @@ export default function AskClient() {
       const isNetworkDrop = err instanceof TypeError;
       if (isNetworkDrop && abortRef.current === ac && !retriedRef.current.has(question)) {
         retriedRef.current.add(question);
-        if (mountedRef.current) submit(question, concept, { isRetry: true, fresh });
+        if (mountedRef.current) submit(question, concept, { isRetry: true, fresh, started });
         return;
       }
       if (mountedRef.current && abortRef.current === ac) {
         const msg = err instanceof Error ? err.message : 'Something went wrong';
+        logAction('failed');
         failedFreshRef.current = fresh;
         // A failed regenerate must not blow away the good answer already on
         // screen — restore it and surface the failure as a small note.
@@ -1034,6 +1063,12 @@ export default function AskClient() {
     URL.revokeObjectURL(url);
   }
 
+  const visibleThread = currentQuestion && !sessionQs.includes(currentQuestion) ? [...sessionQs, currentQuestion] : sessionQs;
+  const ready = !isLoading && !error && !stopped && !signInWall && !!answer?.content;
+  const status = isLoading
+    ? answer?.content ? 'Writing the answer…' : excerpts?.length ? 'Reading the passages…' : 'Searching the archive…'
+    : stopped ? 'Generation stopped' : error || signInWall ? 'Answer unavailable' : 'Answer ready';
+
   const showNamesHint = askCount >= NAMES_THRESHOLD || NAMES_REGEX.test(currentQuestion);
 
   // "Top posts" excludes posts already shown as Passages above — no duplication.
@@ -1041,17 +1076,11 @@ export default function AskClient() {
   const topPosts = (answer?.sources ?? []).filter((s) => !passageSlugs.has(s.slug)).slice(0, 6);
 
   return (
-    // DESKTOP (sm+): app layout — viewport-height column, inner-scrolling
-    // main, composer pinned at the bottom. Height = viewport minus the 3rem
-    // sticky SiteNav (plain h-screen overflowed by the nav height); dvh
-    // tracks the iOS dynamic URL bar, vh is the no-dvh fallback.
-    // MOBILE: natural document flow and ordinary page scroll. The pinned
-    // composer swallowed upward swipes that started on it, so readers
-    // couldn't scroll; the follow-up composer renders inline at the end of
-    // the answer instead.
-    <div className="bg-white dark:bg-gray-950 sm:flex sm:flex-col sm:overflow-hidden sm:h-[calc(100vh-3rem)] sm:supports-[height:100dvh]:h-[calc(100dvh-3rem)]">
+    // Use the document as the only scroller, including on desktop. Readers
+    // can scroll from the margins and the status stays below the site nav.
+    <div className="bg-white dark:bg-gray-950 sm:flex sm:flex-col sm:min-h-[calc(100dvh-3rem)]">
       {/* Header */}
-      <header className="border-b border-gray-100 dark:border-gray-800 px-4 py-3 flex items-center justify-between max-w-4xl mx-auto w-full flex-shrink-0 gap-2">
+      <header className="border-b border-gray-100 dark:border-gray-800 px-4 py-1 sm:py-2 flex flex-wrap items-center justify-between max-w-4xl mx-auto w-full flex-shrink-0 gap-2">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             onClick={() => router.back()}
@@ -1063,6 +1092,7 @@ export default function AskClient() {
             Back
           </button>
           <h1 className="sr-only">Ask AI</h1>
+          <Link href="/past-questions" className="inline-flex min-h-11 items-center text-sm whitespace-nowrap text-[var(--accent)] hover:underline">Past questions</Link>
         </div>
         <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
           {/* Font size — desktop only; it crowded the mobile header into overlap */}
@@ -1113,32 +1143,17 @@ export default function AskClient() {
               <span className="hidden sm:inline">Save .md</span>
             </button>
           )}
-          {/* Share */}
-          {currentQuestion && (
-            <button
-              onClick={async () => {
-                const url = window.location.origin + askHref;
-                await navigator.clipboard.writeText(url);
-                setLinkCopied(true);
-                setTimeout(() => setLinkCopied(false), 2000);
-              }}
-              className="text-xs text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 flex items-center gap-1 px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-              title="Copy sharable link"
-            >
-              {linkCopied ? (
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 6L9 17l-5-5"/></svg>
-              ) : (
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-              )}
-              <span className={linkCopied ? '' : 'hidden sm:inline'}>{linkCopied ? 'Copied!' : 'Share'}</span>
-            </button>
-          )}
           <PinnedButton />
           {/* New question — clears the conversation thread */}
           {currentQuestion && (
             <button
               onClick={() => {
                 abortRef.current?.abort();
+                abortRef.current = null;
+                lastAutoQ.current = null;
+                setIsLoading(false);
+                setReadingSources(false);
+                router.replace('/ask', { scroll: false });
                 historyRef.current = [];
                 sessionAnswersRef.current.clear();
                 sessionQsRef.current = [];
@@ -1158,10 +1173,10 @@ export default function AskClient() {
       </header>
 
       {/* Main scroll area */}
-      <main ref={mainRef} className="sm:flex-1 sm:overflow-y-auto" style={{ overflowAnchor: 'none' }}>
+      <main className="sm:flex-1">
         {/* Screen-reader status for the async answer (WCAG 4.1.3) */}
         <div className="sr-only" aria-live="polite" role="status">
-          {isLoading ? 'Searching the archive…' : answer ? 'Answer ready.' : ''}
+          {currentQuestion ? status : ''}
         </div>
         <div className="max-w-3xl mx-auto px-4 py-8">
 
@@ -1192,13 +1207,14 @@ export default function AskClient() {
             <div>
               {/* Conversation thread — prior questions in this session. Click to
                   revisit an answer instantly; new questions build on this context. */}
-              {sessionQs.length > 1 && (
+              {visibleThread.length > 1 && (
                 <div className="mb-5 flex flex-wrap gap-1.5 items-center">
                   <span className="text-[11px] font-mono uppercase tracking-widest text-gray-400 dark:text-gray-500 mr-1">Thread</span>
-                  {sessionQs.map((q, qi) => (
+                  {visibleThread.map((q, qi) => (
                     <button
                       key={qi}
-                      onClick={() => { setCurrentQuestion(q); setError(null); setRegenFailed(null); const a = sessionAnswersRef.current.get(q); if (a) { setAnswer(a); if (excerptQRef.current !== q) fetchExcerpts(q); if (mainRef.current) mainRef.current.scrollTop = 0; window.scrollTo(0, 0); } else { submit(q); } }}
+                      disabled={q === currentQuestion}
+                      onClick={() => submit(q)}
                       title={q}
                       className={`max-w-[14rem] truncate text-[11px] px-2 py-1 rounded-full border transition-colors ${
                         q === currentQuestion
@@ -1241,33 +1257,26 @@ export default function AskClient() {
                 </div>
               )}
 
-              {/* The answer — one section, on top for question searches (owner
-                  direction, 2026-11-16/17). Collapsed, it shows the first
-                  sentence or two in a box of FIXED height with an action row
-                  that is always present, so neither the streaming text nor a
-                  button appearing late can move the passages below. The
-                  reader expands it in place; nothing else does. */}
+              {/* While the model writes, readers can open an independent
+                  passage list. Completing the answer never switches them back. */}
+              <div ref={readingBar} className={`flex justify-between items-center gap-2 bg-[var(--background)] min-h-12 scroll-mt-14 ${readingSources || isLoading ? 'sticky top-12 z-10 border-b border-[var(--hairline)]' : ''}`}>
+                <span className="text-[13px] text-[var(--ink-2)] truncate">
+                  {isLoading || readingSources || !ready ? status : answer?.saved
+                    ? 'Saved AI explanation · Center Study'
+                    : `Written by ${answer?.model ?? ASK_MODEL_LABEL}`}
+                </span>
+                <button type="button" className="min-h-11 text-sm text-[var(--accent)] whitespace-nowrap font-semibold hover:underline"
+                  onClick={() => {
+                    if (readingSources && isLoading && latestDraft.current) setAnswer(latestDraft.current);
+                    logAction(readingSources ? 'return' : isLoading ? 'waiting' : 'sources');
+                    setReadingSources(v => !v);
+                    requestAnimationFrame(() => readingBar.current?.scrollIntoView({ block: 'start', behavior: 'instant' }));
+                  }}>
+                  {readingSources ? ready ? 'Read answer ↑' : 'Back to answer ↑' : 'Read passages ↓'}
+                </button>
+              </div>
+              {!readingSources && (
               <section aria-label="Answer" id="full-answer" className="mb-8 scroll-mt-20">
-                {/* Label and status on separate single lines of fixed height:
-                    the status changes length as the answer progresses, and on
-                    a phone a shared row would wrap and move the page. */}
-                <p className="text-xs font-mono uppercase tracking-widest text-gray-900 dark:text-gray-100 h-5 truncate">
-                  {showFull ? 'Answer' : 'Short answer'}
-                </p>
-                <p className="text-xs text-gray-500 dark:text-gray-400 h-5 truncate mb-1.5" aria-live="polite">
-                  {signInWall
-                    ? 'Sign in to keep asking'
-                    : isLoading
-                      ? `Generating with ${answer?.model ?? ASK_MODEL_LABEL}…`
-                      : stopped
-                        ? `Stopped · ${answer?.model ?? ASK_MODEL_LABEL}`
-                        : error
-                          ? ASK_MODEL_LABEL
-                          : answer?.saved
-                            ? 'Saved AI explanation · Center Study'
-                            : `Written by ${answer?.model ?? ASK_MODEL_LABEL} from the passages below`}
-                </p>
-
                 {/* Loading bar: the 2px track is always there; only the moving
                     segment comes and goes. */}
                 <div
@@ -1280,7 +1289,11 @@ export default function AskClient() {
 
                 {showFull && hasSubstance(answer?.content) && answer && !error ? (
                   <div>
-                    {renderMarkdown(splitAnswer(answer.content).prose, fontSize, handleTermClick)}
+                    <div className="[overflow-wrap:anywhere]">
+                      {splitAnswer(answer.content).prose.split(/\n{2,}/).map((block, i) => (
+                        <AnswerBlock key={i} text={block} size={fontSize} onTerm={handleTermClick} />
+                      ))}
+                    </div>
                     {regenFailed && !isLoading && (
                       <p className="mt-4 text-xs text-amber-700 dark:text-amber-400">
                         {'Couldn’t regenerate ('}{regenFailed}{') — showing the previous answer. Try again in a moment.'}
@@ -1329,7 +1342,7 @@ export default function AskClient() {
                   </div>
                 )}
 
-                {/* Action row — always rendered at one height. */}
+                {/* Only completed answers can be shared. */}
                 <div className="mt-2 flex flex-wrap items-center gap-2 min-h-11">
                   {signInWall && (
                     <a
@@ -1339,14 +1352,17 @@ export default function AskClient() {
                       Sign in with Google
                     </a>
                   )}
+                  {ready && answer && !answer.truncated && (
+                    <ShareAnswer key={currentQuestion} question={currentQuestion} content={answer.content} />
+                  )}
                   {hasSubstance(answer?.content) && !error && !signInWall && (
                     <button
                       type="button"
                       aria-expanded={showFull}
                       onClick={() => setShowFull((v) => !v)}
-                      className="min-h-11 px-4 text-sm font-semibold bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:bg-gray-700 dark:hover:bg-gray-200 rounded-sm transition-colors"
+                      className="min-h-11 px-2 text-sm font-medium text-[var(--ink-2)] underline underline-offset-4"
                     >
-                      {showFull ? 'Show the short answer' : 'Read the full answer'}
+                      {showFull ? 'Short answer' : 'Full answer'}
                     </button>
                   )}
                   {isLoading ? (
@@ -1354,6 +1370,7 @@ export default function AskClient() {
                       type="button"
                       onClick={() => {
                         abortRef.current?.abort();
+                        logAction('stopped');
                         setStopped(true);
                         setIsLoading(false);
                       }}
@@ -1368,7 +1385,7 @@ export default function AskClient() {
                       onClick={() => submit(
                         currentQuestion,
                         conceptSeed ?? undefined,
-                        (error ? failedFreshRef.current : !!answer?.content) ? { fresh: true } : undefined,
+                        { manualRetry: true, fresh: error ? failedFreshRef.current : !!answer?.content },
                       )}
                       className="min-h-11 px-4 text-sm font-medium border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-200 hover:border-gray-900 dark:hover:border-gray-200 rounded-sm transition-colors disabled:opacity-40"
                     >
@@ -1379,13 +1396,8 @@ export default function AskClient() {
               </section>
 
 
-              {/* From the archive — FIRST, above the synthesis (owner
-                  direction, 2026-11-14): these verbatim passages arrive almost
-                  instantly, while the synthesis streams for many seconds. With
-                  the synthesis on top, every streamed chunk pushed the quotes
-                  down and readers on mobile could never hold their place.
-                  Quotes at the top render once and stay put; the synthesis
-                  streams BELOW them where appending text moves nothing. */}
+              )}
+              {(readingSources || !isLoading) && (
               <div className="mb-8">
                 {excerpts === null ? (
                   /* Skeleton cards reserve space so later arrival shifts layout less */
@@ -1501,6 +1513,9 @@ export default function AskClient() {
                 )}
               </div>
 
+              )}
+
+              {!isLoading && <>
               {/* Passages from the archive — the verbatim quotes, below the synthesis */}
               {answer?.passages && answer.passages.length > 0 && (
                 <div className="mb-8">
@@ -1547,7 +1562,7 @@ export default function AskClient() {
 
               {/* Top posts — source cards, excluding any already shown as passages.
                   Hidden entirely on error (the skeleton must not pulse forever). */}
-              {!error && (!answer?.sources || topPosts.length > 0) && (
+              {!error && topPosts.length > 0 && (
               <div className="mb-8">
                 <p className="text-xs font-mono text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">
                   {answer?.passages && answer.passages.length > 0 ? 'More sources' : 'Top posts'}
@@ -1662,11 +1677,13 @@ export default function AskClient() {
                 </div>
               )}
 
+              </>}
+
               {/* Mobile follow-up composer — inline at the end of the scroll.
                   The pinned bottom bar is hidden on phones while an answer is
                   shown (swipes starting on it couldn't scroll the page); the
                   thread continues from here instead. */}
-              <div className="sm:hidden pt-5 mt-2 mb-20 border-t border-gray-100 dark:border-gray-800">
+              {!isLoading && <div className="sm:hidden pt-5 mt-2 mb-20 border-t border-gray-100 dark:border-gray-800">
                 <p className="text-xs font-mono text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-2.5">
                   Ask a follow-up
                 </p>
@@ -1690,7 +1707,7 @@ export default function AskClient() {
                     </svg>
                   </button>
                 </div>
-              </div>
+              </div>}
 
               {/* Book of names hint */}
               {showNamesHint && !isLoading && (
@@ -1712,7 +1729,7 @@ export default function AskClient() {
           the landing view (no answer yet), since while reading an answer it
           swallowed upward swipes and broke scrolling. pb-20 on mobile clears
           the fixed bottom tab bar. */}
-      <footer className={`border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 px-4 pt-4 pb-20 sm:pb-4 flex-shrink-0 ${currentQuestion ? 'hidden sm:block' : ''}`}>
+      <footer className={`border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 px-4 pt-4 pb-20 sm:pb-4 sm:sticky sm:bottom-0 sm:z-10 flex-shrink-0 ${currentQuestion ? 'hidden sm:block' : ''}`}>
         <div className="max-w-3xl mx-auto flex gap-3 items-end">
           <textarea
             ref={textareaRef}

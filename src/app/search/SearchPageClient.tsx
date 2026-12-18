@@ -316,41 +316,11 @@ export default function SearchPageClient({
     if (url.href !== window.location.href) window.history.replaceState(null, '', url);
   }, [committed, viewPick]);
 
-  // Log the settled search query (1.5s after it stops changing) so we can later
-  // surface what readers look for. Debounced so live-typing logs the finished
-  // query, not every keystroke; once per distinct query+mode. Best-effort.
-  // The result count rides along (read via ref so it never re-arms the timer):
-  // zero-result queries are the searches that failed readers, and without n
-  // they're invisible in /study.
-  const lastLoggedRef = useRef('');
-  const pendingLogRef = useRef<{ q: string; key: string } | null>(null);
-  const resultsLenRef = useRef(0);
-  useEffect(() => { resultsLenRef.current = results.length; }, [results]);
-  useEffect(() => {
-    const q = committed.trim().replace(/^["']+|["']+$/g, '').trim();
-    if (q.length < 2) return;
-    const key = `keyword:${q}`;
-    if (key === lastLoggedRef.current) return;
-    pendingLogRef.current = { q, key };
-    const id = setTimeout(() => {
-      lastLoggedRef.current = key;
-      pendingLogRef.current = null;
-      logSearch(q, 'keyword', resultsLenRef.current);
-    }, 1500);
-    return () => clearTimeout(id);
-  }, [committed]);
-  // A reader who opens a result inside those 1.5 seconds used to leave no
-  // record of the search at all. Log it as they go.
-  useEffect(() => () => {
-    const p = pendingLogRef.current;
-    if (p && p.key !== lastLoggedRef.current) logSearch(p.q, 'keyword', resultsLenRef.current);
-  }, []);
-
   // Time with this search's results in view (only while the tab is visible).
   // Sent when the visitor moves on, and also each time the tab is hidden,
   // since a phone often never tells the page it is being closed.
   useEffect(() => {
-    if (committed.trim().length < 2) return;
+    if (askSuggested || committed.trim().length < 2) return;
     let ms = 0;
     let since = document.visibilityState === 'visible' ? Date.now() : 0;
     let sent = 0;
@@ -371,7 +341,7 @@ export default function SearchPageClient({
       window.removeEventListener('pagehide', send);
       send();
     };
-  }, [committed]);
+  }, [committed, view, askSuggested]);
 
   // Immediate commit (Enter, Search button, hint clicks, recent searches)
   const handleSubmit = useCallback((q: string) => {
@@ -538,6 +508,50 @@ export default function SearchPageClient({
     const seen = new Set(visibleResults.map((r) => r.entry.slug));
     return grep.posts.filter((p) => !seen.has(p.slug));
   }, [grep, visibleResults]);
+  // Only the leading results count as a search. Background semantic
+  // suggestions and a draft question waiting for Enter are not searches.
+  const pending = useRef<{ key: string; q: string; mode: 'keyword' | 'meaning'; n?: number } | null>(null);
+  const logged = useRef('');
+  const flushSearch = useCallback(() => {
+    const entry = pending.current;
+    if (!entry || entry.key === logged.current) return;
+    logged.current = entry.key;
+    pending.current = null;
+    logSearch(entry.q, entry.mode, entry.n);
+  }, []);
+  useEffect(() => {
+    pending.current = null;
+    const q = committed.trim().replace(/^["'“”]+|["'“”]+$/g, '').trim();
+    if (!q) logged.current = '';
+    if (askSuggested || isSearching || q.length < 2) return;
+    const mode = view === 'similar' ? 'meaning' : 'keyword';
+    const key = mode + ':' + q;
+    if (logged.current === key) return;
+    pending.current = { key, mode, q };
+    const id = setTimeout(flushSearch, 1500);
+    return () => clearTimeout(id);
+  }, [committed, askSuggested, view, isSearching, flushSearch]);
+  useEffect(() => {
+    const entry = pending.current;
+    if (entry?.mode === 'keyword') {
+      entry.n = grepStatus === 'loading' && !visibleResults.length ? undefined : visibleResults.length + deepMatches.length;
+    }
+  });
+  const meaningCount = useCallback((q: string, n: number) => {
+    const entry = pending.current;
+    if (entry?.mode === 'meaning' && (grepPhrase || committed).trim() === q) entry.n = n;
+  }, [committed, grepPhrase]);
+  useEffect(() => {
+    window.addEventListener('pagehide', flushSearch);
+    return () => {
+      window.removeEventListener('pagehide', flushSearch);
+      // An early result click is still a search. React's dev remount starts
+      // a new pending entry before this microtask and must not log twice.
+      const prior = pending.current;
+      queueMicrotask(() => { if (prior === pending.current) flushSearch(); });
+    };
+  }, [flushSearch]);
+
   const deepKatz = useMemo(() => deepMatches.filter((p) => p.source !== 'chronicle' && p.source !== 'ap'), [deepMatches]);
   const deepRef = useMemo(() => deepMatches.filter((p) => p.source === 'chronicle' || p.source === 'ap'), [deepMatches]);
 
@@ -565,7 +579,11 @@ export default function SearchPageClient({
   }, [committed, isSearching, grepStatus, hasResults, visibleResults.length, deepMatches.length]);
 
   return (
-    <main className="max-w-4xl w-full mx-auto px-4 pt-6 pb-24 sm:py-10">
+    <main className="max-w-4xl w-full mx-auto px-4 pt-6 pb-24 sm:py-10"
+      onClickCapture={event => {
+        // An immediate preview can happen before the search debounce expires.
+        if (event.target instanceof Element && event.target.closest('[data-search-result]')) flushSearch();
+      }}>
       {/* Always-mounted polite status region for screen readers */}
       <div className="sr-only" role="status" aria-live="polite">{announcement}</div>
       {/* Loading bar while the Chronicles/AP index streams in */}
@@ -579,7 +597,10 @@ export default function SearchPageClient({
           Solid background: backdrop-filter lags on mobile momentum scroll. */}
       <div className="sm:sticky sm:top-12 z-20 -mx-4 px-4 pt-3 pb-3 bg-[var(--background)] border-b border-gray-200 dark:border-gray-800">
         <SearchBox resume={resume} query={query} change={handleInputChange} submit={handleSubmit} picked={viewPick}
-          beforeNavigate={() => clearTimeout(liveDebounceRef.current)} />
+          beforeNavigate={() => {
+            clearTimeout(liveDebounceRef.current);
+            pending.current = null;
+          }} />
         {/* The three readings of one query — the shape picked the first. */}
         {(query.trim() || committed) && (
           <div className="mt-2">
@@ -589,6 +610,7 @@ export default function SearchPageClient({
               onPick={(v) => {
                 if (v === 'answer') {
                   clearTimeout(liveDebounceRef.current);
+                  pending.current = null;
                   return false;
                 }
                 setViewPick(v);
@@ -624,7 +646,7 @@ export default function SearchPageClient({
           {committed.replace(/\s/g, '').length < 2 ? (
             <p className="text-sm">Type at least two characters to find similar passages.</p>
           ) : semanticQ ? (
-            <SemanticResults query={semanticQ} sources={allowedSources} noClientFallback />
+            <SemanticResults query={semanticQ} sources={allowedSources} noClientFallback onCount={meaningCount} />
           ) : (
             <p className="text-sm text-gray-500 dark:text-gray-400">Finding similar passages…</p>
           )}
@@ -960,6 +982,7 @@ export default function SearchPageClient({
               verify a quote
             </Link>
           </p>
+          <Link href="/past-questions" className="inline-flex min-h-11 items-center text-sm text-[var(--accent)] mb-4 hover:underline">Past AI questions →</Link>
           {recentSearches.length > 0 && (
             <div>
               <p className="text-xs mb-3 text-gray-400">Recent searches</p>

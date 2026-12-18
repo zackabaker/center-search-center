@@ -1,3 +1,4 @@
+import { answerBrief } from '@/lib/search-events';
 import { readingBrief } from '@/app/analytics/dashboard/metrics';
 import { isOwner, mayRunJob } from '@/lib/analytics-auth';
 import { sendDigestEmail } from '@/lib/digest-email';
@@ -61,7 +62,7 @@ export async function GET(request: Request) {
         stat('Texts read', (r) => Math.max(0, r.reads - r.readsMine)),
         stat('Follows', (r) => r.follows),
       ],
-      lines: [...readingBrief(data.allSessions, data.generatedAt), ...buildInsights({
+      lines: [...readingBrief(data.allSessions, data.generatedAt), ...answerBrief(data.activityDays.slice(1, 8)), ...buildInsights({
         movers: data.movers,
         aiRef: data.aiRef,
         crawlers: data.crawlers,

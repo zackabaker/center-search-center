@@ -8,7 +8,7 @@
 // question (not configured, or paused by a spending ceiling), and the caller
 // falls back to the older excerpt-based answer so the view is never empty.
 import type { Redis } from '@upstash/redis';
-import { archiveAnswer, findArchived } from './archive';
+import { archiveAnswer, findSearchAnswer } from './archive';
 import { canonText, estTokens, indexText, promptText } from './context';
 import { embedQuestion } from './embed-query';
 import { admitTutor, settleTutor } from './limits';
@@ -64,13 +64,14 @@ export async function tutorSearchAnswer(opts: {
   const firstTurn = history.length === 0;
   const lastAsked = [...history].reverse().find((m) => m.role === 'user')?.content ?? '';
   const query = message.length < 80 && lastAsked ? `${lastAsked.slice(0, 300)} ${message}` : message;
-  const vec = await embedQuestion(query, origin, 10_000);
+  let embedding: ReturnType<typeof embedQuestion> | undefined;
+  const vector = () => embedding ??= embedQuestion(query, origin, 10_000);
 
   // A saved answer: a full one from the tutor's page (the owner's kept answers
   // among them) first, then a short one written here earlier.
   if (kv && firstTurn && !(owner && opts.fresh)) {
     try {
-      const saved = (await findArchived(kv, message, vec)) ?? (await findArchived(kv, message, vec, 'brief'));
+      const saved = await findSearchAnswer(kv, message, vector);
       if (saved) {
         const sources = (saved.sources as { title: string; url: string; source: string; snippet: string }[])
           .map((s) => ({ slug: (/^\/post\/([^#?]+)/.exec(s.url ?? '') ?? [])[1] ?? '', title: s.title, source: s.source, snippet: s.snippet }))
@@ -88,6 +89,7 @@ export async function tutorSearchAnswer(opts: {
     return Response.json({ error: admission.error, code: admission.code }, { status: admission.status, headers: cors });
   }
 
+  const vec = await vector();
   const { content, hits, whole, strength } = buildTurn(message, query, vec);
   const sources = askSources(hits);
   const encoder = new TextEncoder();

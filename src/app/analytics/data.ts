@@ -1,3 +1,4 @@
+import { type SearchAction, actionFor, actionLabel, activityPath, timingFor } from '@/lib/search-events';
 import { after } from 'next/server';
 import { getKV } from '@/lib/kv';
 import { getPostBySlug, getPublicPosts } from '@/lib/parser';
@@ -62,7 +63,8 @@ export type AskHit = {
 
 export type SessionEvent = {
   t: number;
-  type: 'page' | 'search' | 'read' | 'follow' | 'begin' | 'pick' | 'stay' | 'listen' | 'share' | 'save';
+  action?: SearchAction;
+  type: 'action' | 'page' | 'search' | 'read' | 'follow' | 'begin' | 'pick' | 'stay' | 'listen' | 'share' | 'save';
   label: string;
   href?: string;
   mode?: string;
@@ -262,7 +264,7 @@ const CLEAN_PATH = /^\/(?![/\\])/;
 export const HUMAN_DAY = '2026-11-18';
 export const HUMAN_EPOCH = Date.parse(`${HUMAN_DAY}T00:00:00Z`);
 
-type RawActivity = { campaign?: string; sid: string; path: string; mine?: boolean; ref?: string; ev?: string; d?: string; l?: string; h?: boolean; t: number };
+type RawActivity = { firstMs?: number; totalMs?: number; campaign?: string; sid: string; path: string; mine?: boolean; ref?: string; ev?: string; d?: string; l?: string; h?: boolean; t: number };
 type RawSearch = { q: string; mode: string; mine: boolean; n?: number; sid?: string; t: number };
 
 function buildSessions(activity: RawActivity[], searches: RawSearch[], begins: BeginHit[]): SessionView[] {
@@ -341,7 +343,10 @@ function buildSessions(activity: RawActivity[], searches: RawSearch[], begins: B
           if (e.d === 'm' || e.d === 'd') device = e.d;
           if (e.h || e.ev === 'human') sidHuman = true;
           if (e.ev) {
-            if (e.ev === 'read') {
+            const action = actionFor(e.ev);
+            if (action) {
+              events.push({ t: e.t, type: 'action', action, label: actionLabel(action, timingFor(action, e)) });
+            } else if (e.ev === 'read') {
               readPaths.add(e.path);
               const p = postTitle(e.path);
               events.push({ t: e.t, type: 'read', label: p?.label ?? e.path, href: CLEAN_PATH.test(e.path) ? p?.href ?? e.path : undefined });
@@ -385,8 +390,8 @@ function buildSessions(activity: RawActivity[], searches: RawSearch[], begins: B
           const p = postTitle(e.path);
           events.push({
             t: e.t, type: 'page',
-            label: p?.label ?? e.path,
-            href: CLEAN_PATH.test(e.path) ? (p?.href ?? e.path) : undefined,
+            label: e.path === '/ask/shared' ? 'Shared answer' : p?.label ?? e.path,
+            href: e.path !== '/ask/shared' && CLEAN_PATH.test(e.path) ? (p?.href ?? e.path) : undefined,
           });
         } else if (r.s) {
           if (r.s.mine) mine = true;
@@ -510,7 +515,8 @@ function parseActivityLog(raw: unknown): RawActivity[] {
     .filter((e) => typeof e.sid === 'string' && typeof e.path === 'string' && typeof e.t === 'number')
     .map((e) => ({
       sid: e.sid as string,
-      path: e.path as string,
+      path: activityPath(e.path as string),
+      ...timingFor(actionFor(e.ev), e),
       campaign: typeof e.campaign === "string" ? e.campaign : undefined,
       mine: e.mine === true,
       ref: typeof e.ref === 'string' ? e.ref : undefined,
@@ -1028,7 +1034,7 @@ async function loadStudyData(): Promise<StudyData | null> {
     if (a.mine) continue;
     const read = a.ev === 'read';
     const opened = !a.ev && /^\/(post|concepts|glossary|begin\/p)\//.test(a.path);
-    const picked = !!a.ev && a.ev.startsWith('pick');
+    const picked = a.ev === 'ux:preview' || a.ev?.startsWith('pick');
     if (!read && !opened && !picked) continue;
     (trailBySid.get(a.sid) ?? trailBySid.set(a.sid, []).get(a.sid)!).push({ t: a.t, read });
   }
@@ -1545,7 +1551,7 @@ async function loadStudyData(): Promise<StudyData | null> {
       for (const [field, value] of Object.entries(raw)) {
         if (field.startsWith('r:/post/')) {
           fields[field] = Math.max(0, num(value) - num(raw['rm:' + field.slice(2)]));
-        } else if (field.startsWith('h:/') || field.startsWith('step:')) {
+        } else if (field.startsWith('ev:ux:') || field.startsWith('h:/') || field.startsWith('step:')) {
           fields[field] = num(value);
         }
       }

@@ -39,11 +39,26 @@ const parse = (v: unknown): Archived | null => {
  * the tutor's full ones (the default).
  */
 export async function findArchived(kv: Redis, question: string, vec: Float32Array | null, ns = ''): Promise<Archived | null> {
+  return (await exactAnswer(kv, question, ns)) ?? similarAnswer(kv, vec, ns);
+}
+
+function exactAnswer(kv: Redis, question: string, ns: string) {
+  return kv.hget(ns ? `${A}:${ns}` : A, keptIdFor(question)).then(parse);
+}
+
+// An exact brief answer also beats a nearby full answer. Defer embedding
+// until both exact lookups miss, even if the embedding service is slow.
+export async function findSearchAnswer(kv: Redis, question: string, vector: () => Promise<Float32Array | null>) {
+  const [full, brief] = await Promise.all([exactAnswer(kv, question, ''), exactAnswer(kv, question, 'brief')]);
+  if (full || brief) return full ?? brief;
+  const vec = await vector();
+  return (await similarAnswer(kv, vec, '')) ?? similarAnswer(kv, vec, 'brief');
+}
+
+async function similarAnswer(kv: Redis, vec: Float32Array | null, ns: string): Promise<Archived | null> {
+  if (!vec) return null;
   const ANSWERS = ns ? `${A}:${ns}` : A;
   const VECTORS = ns ? `${A}:${ns}:vec` : `${A}:vec`;
-  const exact = parse(await kv.hget(ANSWERS, keptIdFor(question)));
-  if (exact) return exact;
-  if (!vec) return null;
   const vectors = ((await kv.hgetall(VECTORS)) ?? {}) as Record<string, string>;
   let best = '';
   let bestScore = SAME_QUESTION;

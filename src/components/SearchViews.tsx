@@ -27,6 +27,7 @@ export default function SearchViews({
       {VIEWS.map((v) => (
         <Link
           key={v.id}
+          data-search-action={active === v.id ? undefined : 'ux:switch-' + v.id}
           prefetch={false}
           href={v.id === 'answer' ? answerHref ?? answerForSearch(q) : searchHref(q, v.id)}
           title={v.hint}

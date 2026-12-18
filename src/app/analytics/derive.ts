@@ -172,9 +172,11 @@ export function deriveSearchOutcomes(sessions: SessionView[], since: number, cap
     for (let i = 0; i < ev.length; i++) {
       const e = ev[i];
       if (e.type !== 'search' || e.mode === 'ask' || e.t < since) continue;
-      const next = ev.slice(i + 1).find((x) => x.type === 'search');
+      const nextIndex = ev.findIndex((x, j) => j > i && x.type === 'search');
+      const next = ev[nextIndex];
       if (
-        next && next.t - e.t < 90_000 &&
+        next && next.mode === e.mode && next.t - e.t < 90_000 &&
+        ev.slice(i + 1, nextIndex).every(x => x.type === 'stay') &&
         next.label.toLowerCase().startsWith(e.label.toLowerCase())
       ) continue;
       searches += 1;
@@ -189,7 +191,7 @@ export function deriveSearchOutcomes(sessions: SessionView[], since: number, cap
           break;
         }
         if (x.type === 'stay') { secs = Math.max(secs ?? 0, x.n ?? 0); continue; }
-        if (x.type === 'pick' || x.type === 'read' || (x.type === 'page' && WENT_SOMEWHERE.test(x.href ?? ''))) {
+        if (x.action === 'preview' || x.type === 'pick' || x.type === 'read' || (x.type === 'page' && WENT_SOMEWHERE.test(x.href ?? ''))) {
           hit = true;
           break;
         }

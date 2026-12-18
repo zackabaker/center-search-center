@@ -1,3 +1,4 @@
+import SearchActivity from '../SearchActivity';
 import Link from 'next/link';
 import { loadConsole } from '../load';
 import { SearchList, loadFreshSearches } from '../fresh';
@@ -24,6 +25,7 @@ export default async function SearchesPage() {
         {'Every search on the site, newest first: keyword, meaning and AI questions, yours included (tagged “you”). Read live from the log each time this page loads. Times are Eastern. Showing the latest '}
         {fresh.length.toLocaleString('en-US')}{'.'}
       </RoomHead>
+      <SearchActivity days={data.activityDays} detail />
       <SearchList rows={fresh} data={data} outcomes={outcomes} />
 
       <h2 id="no-click" className={sub}>Searched and left</h2>

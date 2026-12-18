@@ -2,7 +2,8 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { readingStep } from '@/lib/reading-steps';
-import { getSid } from '@/lib/session-id';
+import { logAction, sendTrailEvent } from '@/lib/log-action';
+import { actionFor, activityPath } from '@/lib/search-events';
 
 // Anonymous conversion events (counted by /api/convert): the landing page is
 // remembered per session; "open" fires once when the session moves past that
@@ -33,25 +34,7 @@ function send(payload: Record<string, unknown>) {
   }
 }
 
-// Mirror an engagement event into the session trail (/api/activity), so a
-// visit's timeline on /study shows texts actually read and follows clicked,
-// not just pages opened. Aggregate counting stays /api/convert's job.
-export function sendTrailEvent(ev: string, path?: string) {
-  try {
-    const sid = getSid();
-    if (!sid) return;
-    let mine = false;
-    try { mine = !!localStorage.getItem('csc-mine'); } catch { /* ignore */ }
-    fetch('/api/activity', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ sid, path: path ?? location.pathname, ev, ...(mine ? { mine: true } : {}) }),
-      keepalive: true,
-    }).catch(() => {});
-  } catch {
-    /* best-effort */
-  }
-}
+export { sendTrailEvent } from '@/lib/log-action';
 
 export default function ConvertTracker() {
   const pathname = usePathname();
@@ -60,7 +43,7 @@ export default function ConvertTracker() {
   useEffect(() => {
     try {
       if (!sessionStorage.getItem('csc-landed')) {
-        sessionStorage.setItem('csc-landed', location.pathname);
+        sessionStorage.setItem('csc-landed', activityPath(location.pathname));
       }
       const today = new Date().toISOString().slice(0, 10);
       const seen = localStorage.getItem('csc-seen');
@@ -279,6 +262,13 @@ export default function ConvertTracker() {
         const target = e.target as Element | null;
         const a = target?.closest?.('a[href]');
         if (!(a instanceof HTMLAnchorElement)) return;
+        if (e.isTrusted && a.origin === location.origin) {
+          const action = actionFor(a.dataset.searchAction);
+          if (action) logAction(action);
+          if (a.pathname.startsWith('/post/') && (location.pathname === '/past-questions' || location.pathname.startsWith('/ask/shared/'))) {
+            logAction('citation');
+          }
+        }
         // Count in-page reading links without recording the URL, selection or query.
         if (e.isTrusted && a.origin === location.origin && a.pathname !== location.pathname && a.closest('main')) {
           const step = readingStep(location.pathname, a.pathname);

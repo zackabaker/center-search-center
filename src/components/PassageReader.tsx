@@ -1,5 +1,7 @@
 'use client';
 
+import { logAction } from '@/lib/log-action';
+
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { createPortal } from 'react-dom';
@@ -82,6 +84,9 @@ export function PassageProvider({ children }: { children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const open = panel !== null;
   useEffect(() => {
+    if (panel) logAction(panel === 'compare' ? 'compare' : 'preview');
+  }, [panel]);
+  useEffect(() => {
     const frame = requestAnimationFrame(() => {
       const url = new URL(window.location.href);
       const shared = decodePins(url.searchParams.get('passages'));
@@ -116,6 +121,7 @@ export function PassageProvider({ children }: { children: ReactNode }) {
     const p = { slug, paragraph, offset };
     const left = pins.filter(x => keyOf(x) !== keyOf(p));
     const next = left.length === pins.length ? [...left, p].slice(0, 3) : left;
+    if (next.length > pins.length) logAction('pin');
     setPins(next);
     setSelected(Math.max(0, next.length - 1));
     setShare('');
@@ -125,7 +131,7 @@ export function PassageProvider({ children }: { children: ReactNode }) {
   async function copy() {
     const url = new URL('/search', window.location.origin);
     url.searchParams.set('passages', pins.map(keyOf).join(','));
-    try { await navigator.clipboard.writeText(url.href); setShare('Copied'); }
+    try { await navigator.clipboard.writeText(url.href); setShare('Copied'); logAction('copy-pins'); }
     catch { setShare(url.href); }
   }
   const compare = panel === 'compare';
@@ -163,7 +169,7 @@ export function PassageProvider({ children }: { children: ReactNode }) {
 
 export function SearchHit({ href, children, ...passage }: Passage & { href: string; children: ReactNode }) {
   const preview = usePreview();
-  return <article className={RESULT_ROW}>
+  return <article data-search-result="" className={RESULT_ROW}>
     {children}
     <Link href={href} prefetch={false} className={'block ' + RESULT_TITLE}>{highlight(passage.title, passage.query || '')}</Link>
     <div className="relative">

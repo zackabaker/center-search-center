@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { readHistory } from '@/lib/answer-record';
 import { useRouter } from 'next/navigation';
 import { PinnedButton } from './PassageReader';
 import SearchBox from './SearchBox';
@@ -17,6 +18,17 @@ const QUESTIONS = starters as { id: string; q: string }[];
 
 export default function HomeSearch() {
   const [query, setQuery] = useState('');
+  const [hasHistory, setHasHistory] = useState(false);
+  useEffect(() => {
+    const refresh = () => setHasHistory(readHistory().length > 0);
+    refresh();
+    window.addEventListener('pageshow', refresh);
+    window.addEventListener('storage', refresh);
+    return () => {
+      window.removeEventListener('pageshow', refresh);
+      window.removeEventListener('storage', refresh);
+    };
+  }, []);
   // One box, no mode toggle (owner direction, 2026-11-16): the query's shape
   // picks the first view — a word or phrase gets exact matches, a sentence
   // gets similar passages, a question gets an answer. See lib/query-shape.
@@ -76,7 +88,10 @@ export default function HomeSearch() {
             buttons visible) so nothing below jumps. */}
         <div className="mt-4 relative">
           <div className={isNavigating ? 'opacity-0 pointer-events-none' : undefined} aria-hidden={isNavigating || undefined}>
-            <p className="text-xs text-gray-400 dark:text-gray-500 text-center mb-2">Or start with a question</p>
+            <div className="flex flex-wrap justify-center gap-x-4 items-center text-xs text-[var(--ink-2)] mb-2">
+              <span>Or start with a question</span>
+              {hasHistory && <Link tabIndex={isNavigating ? -1 : undefined} href="/past-questions" className="inline-flex min-h-11 -my-2 items-center font-medium text-[var(--accent)] hover:underline">Past questions →</Link>}
+            </div>
             <ul className="grid gap-2 sm:grid-cols-2">
               {QUESTIONS.map((s) => (
                 <li key={s.id}>

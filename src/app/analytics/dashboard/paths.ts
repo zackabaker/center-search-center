@@ -34,7 +34,7 @@ function question(e: SessionEvent, following: SessionEvent[], truncated: boolean
   const next = following.at(-1);
   const opened = following.some(
     (x) =>
-      x.type === 'pick' ||
+      x.action === 'preview' || x.type === 'pick' ||
       x.type === 'read' ||
       (x.type === 'page' && x.href && !['/search', '/ask'].includes(x.href)),
   );
@@ -105,6 +105,8 @@ function stepsOf(s: SessionView, answers: Map<SessionEvent, AskHit>) {
         }
       }
       steps.push(step);
+    } else if (e.type === 'action') {
+      steps.push({ action: 'Search activity', label: e.label });
     } else if (e.type === 'page' && path) {
       if (steps.length && ['/ask', '/search'].includes(path)) continue;
       if (steps.at(-1)?.url === path) continue;

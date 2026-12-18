@@ -1,5 +1,7 @@
 'use client';
 
+import { logAction } from '@/lib/log-action';
+
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { loadGuide, suggestions, type Guide, type Suggestion } from '@/lib/search-guide';
@@ -66,6 +68,10 @@ export default function SearchBox({ query, change, submit, picked, home, busy, r
   }, [shown]);
   function dismiss() { setEditing(false); setIndex(-1); }
   function choose(item: Suggestion) {
+    const choices = { AI: 'suggest-ai', Essay: 'suggest-essay', Concept: 'suggest-concept',
+      Passage: 'suggest-passage', Question: 'suggest-question' } as const;
+    const action = choices[item.kind as keyof typeof choices];
+    if (action) logAction(action);
     dismiss();
     input.current?.blur();
     if (item.passage) preview(item.passage);

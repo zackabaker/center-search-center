@@ -83,7 +83,7 @@ export default function ConceptDirectory({ entries }: { entries: typeof director
           {letters.map(l => <a key={l} href={'#letter-' + l} className="grid place-items-center min-h-10 w-[10%] sm:w-[5%] text-sm font-medium hover:underline text-[var(--accent)]">{l}</a>)}
         </nav>
       ) : (
-        <Link href={action.href} prefetch={false} className="flex items-center justify-between gap-3 py-3 px-4 border-b border-[var(--hairline)] text-[var(--accent)] hover:underline">
+        <Link data-search-action="ux:directory-ai" href={action.href} prefetch={false} className="flex items-center justify-between gap-3 py-3 px-4 border-b border-[var(--hairline)] text-[var(--accent)] hover:underline">
           <span className="truncate font-medium">{action.label}</span><span className="shrink-0 text-sm">Ask AI →</span>
         </Link>
       )}

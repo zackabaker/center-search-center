@@ -19,6 +19,7 @@ export default function SemanticResults({
   query,
   sources,
   noClientFallback = false,
+  onCount,
 }: {
   query: string;
   sources: string[];
@@ -26,6 +27,7 @@ export default function SemanticResults({
       the ~30 MB in-browser model download — used by auto-run contexts (the
       zero-result rescue) where the reader never asked for semantic search. */
   noClientFallback?: boolean;
+  onCount?: (query: string, count: number) => void;
 }) {
   const [results, setResults] = useState<Res[] | null>(null);
   const [status, setStatus] = useState<Status>('idle');
@@ -83,6 +85,7 @@ export default function SemanticResults({
         const data = await r.json();
         if (ctl.signal.aborted) return;
         setResults(data.results || []);
+        onCount?.(q, data.results?.length ?? 0);
         setStatus('done');
       } catch {
         if (!ctl.signal.aborted) setStatus('error');
@@ -91,7 +94,7 @@ export default function SemanticResults({
     // Skip an abandoned render before starting a potentially expensive embed.
     const timer = setTimeout(search, 0);
     return () => { clearTimeout(timer); ctl.abort(); };
-  }, [q, enabled, sources, noClientFallback]);
+  }, [q, enabled, sources, noClientFallback, onCount]);
 
   if (!enabled || status === 'idle') return null;
 
