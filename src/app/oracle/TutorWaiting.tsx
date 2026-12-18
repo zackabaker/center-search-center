@@ -5,7 +5,7 @@ import SceneMark from '@/components/SceneMark';
 
 const STEPS = [
   'Finding the passages that bear on your question',
-  'Reading them against 150 of Katz’s texts, held in full',
+  'Reading the texts that treat it most fully',
   'Writing an answer, with each quotation linked to its paragraph',
 ];
 

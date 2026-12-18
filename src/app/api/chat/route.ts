@@ -16,7 +16,7 @@ import { lexicalPassages } from '@/lib/lexical-passages';
 import { RETRIEVAL_STOPWORDS } from '@/lib/stopwords';
 import { tutorSearchAnswer } from '@/lib/tutor/search-answer';
 
-// The tutor reads the whole canon before it answers; a cold start can take a minute.
+// The tutor's answer can take the better part of a minute.
 export const maxDuration = 300;
 
 const anthropic = new Anthropic();

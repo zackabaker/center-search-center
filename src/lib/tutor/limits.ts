@@ -56,12 +56,11 @@ export async function admitTutor(kv: Redis | null, request: Request, userSub: st
   }
 }
 
-/** Record what an answer cost, and that the canon is loaded for the next hour. */
+/** Record what an answer cost. */
 export async function settleTutor(kv: Redis, cost: number): Promise<void> {
   const day = dayOf();
   await kv.incrbyfloat(`tutor:spend:${day.slice(0, 7)}`, cost);
   await kv.expire(`tutor:spend:${day.slice(0, 7)}`, 60 * 60 * 24 * 70);
   await kv.incrbyfloat(`tutor:spend:day:${day}`, cost);
   await kv.expire(`tutor:spend:day:${day}`, 60 * 60 * 24 * 40);
-  await kv.set('tutor:warm', 1, { ex: 50 * 60 });
 }

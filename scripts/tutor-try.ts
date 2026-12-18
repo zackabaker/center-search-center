@@ -6,7 +6,7 @@
  *   npx tsx --env-file=.env.local scripts/tutor-try.ts --count   (size of the fixed context)
  */
 import Anthropic from '@anthropic-ai/sdk';
-import { canonSlugs, canonText, indexText, promptText } from '../src/lib/tutor/context';
+import { canonSlugs, tutorStable } from '../src/lib/tutor/context';
 import { streamTutor, tutorCost } from '../src/lib/tutor/model';
 import { buildTurn } from '../src/lib/tutor/turn';
 import { checkAnswer } from '../src/lib/tutor/verify';
@@ -14,7 +14,7 @@ import { embedQuery } from '../src/lib/embed';
 
 async function main() {
   const questions = process.argv.slice(2).filter((a) => a !== '--count');
-  const stable = [canonText(), `${indexText()}\n\n---\n\n${promptText()}`];
+  const stable = tutorStable();
   if (process.argv.includes('--count')) {
     const r = await new Anthropic().messages.countTokens({
       model: 'claude-opus-5-5',

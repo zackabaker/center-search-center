@@ -91,6 +91,16 @@ function vectors(lex: Lexical) {
   return _vec;
 }
 
+/** The stored meaning vector of one paragraph (`slug#n`), or null when it has none. */
+export function paragraphVector(key: string): Float32Array | null {
+  const lex = lexical();
+  const vec = vectors(lex);
+  const d = lex.byKey.get(key);
+  if (!vec || d === undefined) return null;
+  const r = vec.row[d];
+  return r < 0 ? null : vec.vectors.subarray(r * EMBED_DIM, (r + 1) * EMBED_DIM);
+}
+
 export function tutorIndexStatus(): { paragraphs: number; texts: number; embedded: number } {
   const lex = lexical();
   const vec = vectors(lex);

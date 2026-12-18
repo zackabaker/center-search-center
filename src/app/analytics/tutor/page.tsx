@@ -50,7 +50,7 @@ export default async function TutorRoom() {
   return (
     <>
       <RoomHead title="Tutor">
-        The tutor at <Link href="/oracle" className="underline">/oracle</Link>: what it has cost, what people ask it, and what its search finds. A question after a quiet hour costs about $6.75 because the whole canon is loaded again; within the hour each costs about 30¢. Answers served from the archive or kept by you cost nothing.
+        The tutor at <Link href="/oracle" className="underline">/oracle</Link>: what it has cost, what people ask it, and what its search finds. Since Dec 18, 2026 each question is given the texts and passages chosen for it and costs about 70¢; before that the whole canon was loaded, at about $6.75 after a quiet hour. Answers served from the archive or kept by you cost nothing.
       </RoomHead>
       <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
         {'Questions asked from a concept page, or while the tutor is paused, still go to the older answer path: '}
@@ -80,7 +80,7 @@ export default async function TutorRoom() {
         </div>
       </div>
       <p className="mt-2 text-xs text-gray-400">
-        Of the last {entries.length} live answers: {cold} paid the full loading cost, and {flagged} had a quotation or link that failed the check.
+        Of the last {entries.length} live answers: {cold} paid the old full loading cost, and {flagged} had a quotation or link that failed the check.
         Limits: {Number(process.env.TUTOR_USER_PER_DAY) || 40} questions a day with an account, {Number(process.env.TUTOR_ANON_PER_DAY) || 2} without.
       </p>
 

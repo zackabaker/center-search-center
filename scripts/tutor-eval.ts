@@ -14,9 +14,9 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { canonText, indexText, promptText } from '../src/lib/tutor/context';
+import { tutorStable } from '../src/lib/tutor/context';
 import { streamTutor, tutorCost, TUTOR_MODEL } from '../src/lib/tutor/model';
-import { buildTurn } from '../src/lib/tutor/turn';
+import { buildTurn, lookAgainTools } from '../src/lib/tutor/turn';
 import { checkAnswer } from '../src/lib/tutor/verify';
 import { BRIEF } from '../src/lib/tutor/search-answer';
 import { embedQuery } from '../src/lib/embed';
@@ -41,7 +41,7 @@ async function main() {
   const setArg = process.argv.indexOf('--set'); // another question file under tutor/, e.g. --set judge.json
   const all: Q[] = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'tutor', setArg > 0 ? process.argv[setArg + 1] : 'eval.json'), 'utf-8'));
   const questions = only ? all.filter((q) => only.includes(q.id)) : all;
-  const stable = [canonText(), `${indexText()}\n\n---\n\n${promptText()}`];
+  const stable = tutorStable();
   const dir = path.join(process.cwd(), 'tutor', 'eval-runs');
   fs.mkdirSync(dir, { recursive: true });
   const file = path.join(dir, `${name}.json`);
@@ -49,10 +49,10 @@ async function main() {
   const setup = { model: TUTOR_MODEL, effort: process.env.TUTOR_EFFORT || 'high' };
 
   const run = async (q: Q): Promise<void> => {
-    const turn = buildTurn(q.q, q.q, await embedQuery(q.q));
-    const strength = turn.strength;
-    // --brief: the short form the search box asks for.
+    // --brief: the short form the search box asks for (one pass, no looking again).
     const brief = process.argv.includes('--brief');
+    const turn = buildTurn(q.q, q.q, await embedQuery(q.q), { lookAgain: !brief });
+    const strength = turn.strength;
     const content = brief ? turn.content + BRIEF : turn.content;
     const t0 = Date.now();
     let first = 0;
@@ -60,9 +60,9 @@ async function main() {
     let cost = 0;
     let stop: string | null = null;
     try {
-      for await (const ev of streamTutor({ stable, messages: [{ role: 'user', content }] }, brief ? { maxTokens: 4000 } : {})) {
+      for await (const ev of streamTutor({ stable, messages: [{ role: 'user', content }], ...(brief ? {} : { tools: lookAgainTools(embedQuery) }) }, brief ? { maxTokens: 4000 } : {})) {
         if (ev.type === 'text') { if (!first) first = Date.now() - t0; a += ev.text; }
-        else { cost = tutorCost(ev.model, ev.usage); stop = ev.stop; }
+        else { cost = tutorCost(ev.model, ev.usage); stop = ev.stop; if (ev.looked.length) console.log(`   looked: ${ev.looked.join(' | ')}`); }
       }
     } catch (e) {
       stop = `error: ${(e as Error).message.slice(0, 120)}`;

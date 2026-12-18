@@ -73,6 +73,9 @@ export function indexText(): string {
   return _index;
 }
 
+/** The blocks every tutor request starts with: the index of key terms, the Introduction and the prompt. */
+export const tutorStable = (): string[] => [`${indexText()}\n\n---\n\n${promptText()}`];
+
 let _prompt: string | null = null;
 export function promptText(): string {
   if (!_prompt) {

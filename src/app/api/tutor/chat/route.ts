@@ -1,18 +1,18 @@
 import { getUser, isOwnerUser } from '@/lib/auth';
 import { getKV } from '@/lib/kv';
 import { rateLimit, clientIp, isSameOrigin } from '@/lib/rate-limit';
-import { canonText, estTokens, indexText, promptText } from '@/lib/tutor/context';
+import { estTokens, tutorStable } from '@/lib/tutor/context';
 import { embedQuestion } from '@/lib/tutor/embed-query';
 import { streamTutor, tutorCost, TUTOR_MODEL } from '@/lib/tutor/model';
-import { buildTurn, sourcesOf } from '@/lib/tutor/turn';
+import { buildTurn, lookAgainTools, sourcesOf } from '@/lib/tutor/turn';
 import { checkAnswer } from '@/lib/tutor/verify';
 import { archiveAnswer, findArchived } from '@/lib/tutor/archive';
 import { admitTutor, settleTutor } from '@/lib/tutor/limits';
 
 // The tutor. A visitor's question, with the thread so far, goes to
-// the model together with the canon and index (cached), the paragraphs of the
-// archive that best match it, and in full any further texts those paragraphs
-// point to. The answer streams back as newline-delimited JSON:
+// the model together with the index of key terms and the material chosen for
+// it (src/lib/tutor/turn.ts): the texts that treat its concepts most fully and
+// passages from across the archive. The tutor may fetch more before it answers. The answer streams back as newline-delimited JSON:
 //   { sources, whole }   what was retrieved, before any text
 //   { text }             the answer, as it is written
 //   { check }            links and quotations checked against the archive
@@ -93,7 +93,7 @@ export async function POST(request: Request) {
   const lastAsked = [...history].reverse().find((m) => m.role === 'user')?.content ?? '';
   const query = message.length < 80 && lastAsked ? `${lastAsked.slice(0, 300)} ${message}` : message;
   const vec = firstTurn ? firstVec : await embedQuestion(query, origin, 12_000);
-  const { content: turn, hits, whole, strength } = buildTurn(message, query, vec);
+  const { content: turn, hits, whole, strength } = buildTurn(message, query, vec, { lookAgain: true });
   const sources = sourcesOf(hits);
   const stream = new ReadableStream({
     async start(controller) {
@@ -104,12 +104,14 @@ export async function POST(request: Request) {
         let cost = 0;
         let usage: unknown = null;
         let stop: string | null = null;
+        let looked: string[] = [];
         for await (const ev of streamTutor({
-          stable: [canonText(), `${indexText()}\n\n---\n\n${promptText()}`],
+          stable: tutorStable(),
           messages: [...history, { role: 'user', content: turn }],
+          tools: lookAgainTools((q) => embedQuestion(q, origin, 8_000)),
         })) {
           if (ev.type === 'text') { answer += ev.text; send({ text: ev.text }); }
-          else { cost = tutorCost(ev.model, ev.usage); usage = ev.usage; stop = ev.stop; }
+          else { cost = tutorCost(ev.model, ev.usage); usage = ev.usage; stop = ev.stop; looked = ev.looked; }
         }
         if (stop === 'refusal' && !answer) send({ text: 'The tutor could not answer that one. Try asking it another way.' });
         if (stop === 'max_tokens') send({ truncated: true });
@@ -132,6 +134,7 @@ export async function POST(request: Request) {
               passages: hits.map((h) => h.key),
               whole: whole.map((w) => w.slug),
               strength,
+              looked,
               badLinks: check.badLinks,
               badQuotes: check.badQuotes.length,
               who: user ? 'account' : 'visitor',

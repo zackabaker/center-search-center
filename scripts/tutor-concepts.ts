@@ -8,7 +8,7 @@
 import fs from 'fs';
 import path from 'path';
 import { CONCEPTS } from '../src/data/guide/concepts';
-import { canonText, indexText, promptText } from '../src/lib/tutor/context';
+import { tutorStable } from '../src/lib/tutor/context';
 import { streamTutor, tutorCost } from '../src/lib/tutor/model';
 import { BRIEF } from '../src/lib/tutor/search-answer';
 import { buildTurn } from '../src/lib/tutor/turn';
@@ -21,7 +21,7 @@ async function main() {
   const out: Record<string, { q: string; a: string }> = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf-8')) : {};
   const all = process.argv.includes('--all');
   const todo = CONCEPTS.filter((c) => all || !out[c.slug]);
-  const stable = [canonText(), `${indexText()}\n\n---\n\n${promptText()}`];
+  const stable = tutorStable();
   let spent = 0;
   const run = async (c: (typeof CONCEPTS)[number]) => {
     const q = `What does Center Study mean by ${/^the /i.test(c.title) ? c.title.replace(/^The /, 'the ') : c.title.toLowerCase()}?`;

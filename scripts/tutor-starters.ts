@@ -7,7 +7,7 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { canonText, indexText, promptText } from '../src/lib/tutor/context';
+import { tutorStable } from '../src/lib/tutor/context';
 import { streamTutor, tutorCost } from '../src/lib/tutor/model';
 import { buildTurn, sourcesOf } from '../src/lib/tutor/turn';
 import { checkAnswer } from '../src/lib/tutor/verify';
@@ -20,7 +20,7 @@ async function main() {
   const starters: { id: string; q: string }[] = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'tutor', 'starters.json'), 'utf-8'));
   const kept: Kept[] = JSON.parse(fs.readFileSync(FILE, 'utf-8'));
   const all = process.argv.includes('--all');
-  const stable = [canonText(), `${indexText()}\n\n---\n\n${promptText()}`];
+  const stable = tutorStable();
   let spent = 0;
   for (const s of starters) {
     const have = kept.find((k) => k.id === s.id);

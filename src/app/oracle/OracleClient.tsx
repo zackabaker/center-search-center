@@ -38,18 +38,6 @@ export default function OracleClient() {
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { fetchAccount().then(setAccount); }, []);
-  // On the visitor's first real input, ask the server to load the texts, so
-  // the wait happens while they read and type instead of after they ask.
-  useEffect(() => {
-    const warm = () => {
-      off();
-      fetch('/api/tutor/warm', { method: 'POST' }).catch(() => {});
-    };
-    const events = ['pointerdown', 'keydown', 'touchstart'] as const;
-    const off = () => events.forEach((e) => window.removeEventListener(e, warm));
-    events.forEach((e) => window.addEventListener(e, warm, { passive: true }));
-    return off;
-  }, []);
   // Arriving from a saved answer's page ("ask a follow-up"): start the thread with it.
   useEffect(() => {
     const from = new URLSearchParams(window.location.search).get('from');

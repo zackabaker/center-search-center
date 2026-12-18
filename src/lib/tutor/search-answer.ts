@@ -1,5 +1,5 @@
-// The tutor behind the search box's Answer view. Same canon, index, prompt and
-// retrieval as the tutor's own page, asked for a short answer, and streamed in
+// The tutor behind the search box's Answer view. Same index, prompt and
+// chosen material as the tutor's own page, asked for a short answer, and streamed in
 // the shape the Answer view already reads:
 //   { sources: [{ slug, title, source, snippet }], model }   then   { text } …
 //
@@ -9,7 +9,7 @@
 // falls back to the older excerpt-based answer so the view is never empty.
 import type { Redis } from '@upstash/redis';
 import { archiveAnswer, findSearchAnswer } from './archive';
-import { canonText, estTokens, indexText, promptText } from './context';
+import { estTokens, tutorStable } from './context';
 import { embedQuestion } from './embed-query';
 import { admitTutor, settleTutor } from './limits';
 import { streamTutor, tutorCost, TUTOR_MODEL } from './model';
@@ -102,7 +102,7 @@ export async function tutorSearchAnswer(opts: {
         let cost = 0;
         let stop: string | null = null;
         for await (const ev of streamTutor(
-          { stable: [canonText(), `${indexText()}\n\n---\n\n${promptText()}`], messages: [...history, { role: 'user', content: content + BRIEF }] },
+          { stable: tutorStable(), messages: [...history, { role: 'user', content: content + BRIEF }] },
           { effort: 'low', maxTokens: 4000 },
         )) {
           if (ev.type === 'text') { answer += ev.text; send({ text: ev.text }); }
