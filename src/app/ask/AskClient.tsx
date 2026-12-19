@@ -1,5 +1,6 @@
 'use client';
 
+import { progress } from '@/lib/study-progress';
 import { logAction } from '@/lib/log-action';
 
 import { useState, useRef, useEffect, memo, useCallback, useMemo } from 'react';
@@ -7,7 +8,8 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { RESULT_LIST, RESULT_META, RESULT_TAG, RESULT_TITLE, RESULT_TEXT, MARK } from '@/components/SearchResultRow';
 import { CONCEPT_TITLES, CS_TERMS_SORTED, extractFollowUps } from '@/lib/cs-terms';
-import { PinnedButton } from '@/components/PassageReader';
+import { citationTarget } from '@/lib/source-link';
+import { PinnedButton, usePreview } from '@/components/PassageReader';
 import ShareAnswer from '@/components/ShareAnswer';
 import { rememberAnswer, type AnswerRecord } from '@/lib/answer-record';
 import { answerConcepts, conceptForTerm, citations, safeArchiveHref, throughQuestion } from '@/lib/answer-reading';
@@ -192,7 +194,7 @@ function inlineMarkdown(
       if (m && !safeArchiveHref(m[2])) return <span key={i}>{m[1]}</span>;
       if (m) return (
         <Link key={i} href={m[2]} prefetch={false} data-search-action="ux:citation"
-          className="text-[var(--accent)] underline underline-offset-4 decoration-[var(--hairline)] hover:decoration-current">
+          className="archive-citation text-[var(--accent)] underline underline-offset-4 decoration-[var(--hairline)] hover:decoration-current">
           {m[1]}
         </Link>
       );
@@ -240,7 +242,7 @@ function renderMarkdown(
         i++;
       }
       elements.push(
-        <blockquote key={key++} className={`border-l-2 border-[var(--accent)] pl-4 my-5 text-gray-700 dark:text-gray-300 italic ${sz.quote}`}>
+        <blockquote key={key++} className={`original-quote my-5 ${sz.quote}`}>
           {quoteLines.map((ql, qi) => (
             <span key={qi}>{inlineMarkdown(ql, onTerm, key * 100 + qi)}{qi < quoteLines.length - 1 && <br />}</span>
           ))}
@@ -506,6 +508,32 @@ const AnswerBlock = memo(function AnswerBlock({ text, size, onTerm }: {
 });
 
 export default function AskClient({ initial }: { initial?: InitialAnswer }) {
+  return initial ? <AnswerReader initial={initial} searchParams={emptyParams}/> : <LiveSearch/>;
+}
+
+// A prepared page is independent of the URL query and can be rendered at build time.
+const emptyParams = new URLSearchParams();
+function LiveSearch(){
+  const params=useSearchParams();
+  return <AnswerReader searchParams={params}/>;
+}
+function AnswerReader({initial,searchParams}:{initial?: InitialAnswer;searchParams:Pick<URLSearchParams,'get'>}){
+  const preview=usePreview();
+  function openSource(e:React.MouseEvent<HTMLElement>) {
+    if (e.button || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.defaultPrevented) return;
+    const a=(e.target as Element).closest('a[href]');
+    const target=a && citationTarget(a.getAttribute('href')!);
+    if (!a || !target) return;
+    e.preventDefault();
+    progress('source',target.slug);
+    const block=a.closest('p,blockquote,li');
+    const range=document.createRange();
+    if (block) {range.selectNodeContents(block);range.setEndBefore(a);}
+    const before=block ? range.toString().trim() : '';
+    const quoted=Array.from(before.matchAll(/["“]([^"”]{12,})["”]/g)).at(-1)?.[1];
+    const quote=block?.tagName==='BLOCKQUOTE' ? before : quoted;
+    preview({...target,title:a.textContent||'',text:quote || target.text});
+  }
   // Kept answers, history and reader shares all use this same reader. A
   // snapshot never picks up another conversation, even on back navigation.
   const seed = useMemo<Answer | null>(() => initial ? {
@@ -548,7 +576,6 @@ export default function AskClient({ initial }: { initial?: InitialAnswer }) {
   const term = explanationTerm(currentQuestion);
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const searchParams = useSearchParams();
   const router = useRouter();
   const [full, setFull] = useState(initial?.origin === 'prepared' || (!initial && searchParams.get('depth') === 'full'));
   const askHref = searchHref(currentQuestion, 'answer') +
@@ -716,6 +743,7 @@ export default function AskClient({ initial }: { initial?: InitialAnswer }) {
 
   async function submit(q: string, concept?: string, opts?: { fromUrl?: boolean; fresh?: boolean; isRetry?: boolean; manualRetry?: boolean; started?: number }) {
     if (q.trim().length < 2) return;
+    if(!opts?.isRetry)progress('start');
     const question = q.trim().slice(0, 4000);
     // A deliberate regenerate — the Regenerate button, or re-sending the exact
     // question already on screen. Bypasses the caches (which made every "redo"
@@ -778,7 +806,7 @@ export default function AskClient({ initial }: { initial?: InitialAnswer }) {
       const sessionHit = sessionAnswersRef.current.get(question);
       if (sessionHit) {
         abortRef.current = null;
-        logAction('cached');
+        logAction('cached'); progress('answer');
         setAnswer(sessionHit);
         setIsLoading(false);
         return;
@@ -789,7 +817,7 @@ export default function AskClient({ initial }: { initial?: InitialAnswer }) {
         const cached = getCached(question);
         if (cached) {
           abortRef.current = null;
-          logAction('cached');
+          logAction('cached'); progress('answer');
           setAnswer(cached);
           sessionAnswersRef.current.set(question, cached);
           historyRef.current.push({ role: 'user', content: question }, { role: 'assistant', content: splitAnswer(cached.content).prose });
@@ -938,7 +966,7 @@ export default function AskClient({ initial }: { initial?: InitialAnswer }) {
       const finalAnswer: Answer = { content, sources, followUps, passages, saved, studyNote, tutor, full, ...(model ? { model } : {}), ...(truncated ? { truncated: true } : {}) };
       const totalMs = performance.now() - started;
       if (truncated) logAction('truncated');
-      else logAction(saved ? 'saved' : 'live', { firstMs: firstMs ?? totalMs, totalMs });
+      else { logAction(saved ? 'saved' : 'live', { firstMs: firstMs ?? totalMs, totalMs }); progress('answer'); }
       setAnswer(finalAnswer);
       if (!truncated && hasSubstance(content)) rememberAnswer({ question, content, studyNote });
       // Record the turn: cache standalone answers, remember every answer for the
@@ -1048,6 +1076,20 @@ export default function AskClient({ initial }: { initial?: InitialAnswer }) {
   const citedTexts = useMemo(() => !isLoading && answer?.content
     ? citations(answer.content, answer.tutor?.sources) : [], [isLoading, answer?.content, answer?.tutor?.sources]);
   const visibleThread = currentQuestion && !sessionQs.includes(currentQuestion) ? [...sessionQs, currentQuestion] : sessionQs;
+  const measured=useRef('');
+  useEffect(()=>{
+    if (!initial || initial.origin!=='prepared')return;
+    const begin=()=>{
+      if(measured.current===initial.question || !sessionStorage.getItem('csc-human'))return;
+      measured.current=initial.question;
+      progress('start','','prepared');
+      progress('answer');
+    };
+    const start=()=>queueMicrotask(()=>{try{begin()}catch{}});
+    try{begin()}catch{return}
+    window.addEventListener('study-input',start);
+    return ()=>window.removeEventListener('study-input',start);
+  },[initial]);
   const ready = !isLoading && !error && !stopped && !signInWall && !!answer?.content;
   const found = answer?.tutor
     ? new Set([...answer.tutor.sources, ...answer.tutor.whole].map(s => s.url.split(/[?#]/)[0])).size
@@ -1124,7 +1166,7 @@ export default function AskClient({ initial }: { initial?: InitialAnswer }) {
   }
 
   return (
-    <main className="w-full max-w-3xl mx-auto px-4 sm:px-6 pb-28">
+    <main onClickCapture={openSource} className="w-full max-w-3xl mx-auto px-4 sm:px-6 pb-28">
       <header className="border-b border-[var(--hairline)] flex flex-wrap items-center justify-between min-h-12 gap-2 text-sm text-[var(--accent)]">
         <div className="flex gap-4 items-center">
           <button onClick={() => router.back()} className="hidden sm:inline-flex items-center min-h-11 hover:underline">← Back</button>

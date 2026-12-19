@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Archivo, Geist_Mono, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import "./edition.css";
+import "@/components/reader/reader.css";
 import Link from "next/link";
 import MobileNav from "@/components/MobileNav";
 import CommandPalette from "@/components/CommandPalette";
@@ -9,6 +10,7 @@ import PrintLightMode from "@/components/PrintLightMode";
 import ConvertTracker from "@/components/ConvertTracker";
 import ActivityTracker from "@/components/ActivityTracker";
 import SiteNav from "@/components/SiteNav";
+import StudySync from '@/components/StudySync';
 import AccountSync from "@/components/AccountSync";
 import FeedbackButton from "@/components/FeedbackButton";
 import { Analytics } from "@vercel/analytics/next";
@@ -169,6 +171,7 @@ export default function RootLayout({
         <ConvertTracker />
         <ActivityTracker />
         <AccountSync />
+        <StudySync />
         <Analytics />
       </body>
     </html>

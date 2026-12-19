@@ -1,3 +1,4 @@
+import { progress } from '@/lib/study-progress';
 import { sendTrailEvent } from './log-action';
 import { signedInHint } from './account-client';
 // The reader's idiom archive — passages they chose to keep.
@@ -164,7 +165,10 @@ export function saveIdiom(input: Omit<Idiom, 'id' | 'savedAt'>): Idiom {
   if (existing) return existing;
   const idiom: Idiom = { ...input, text, id, savedAt: new Date().toISOString() };
   storeIdioms([idiom, ...list]);
-  if (loadIdioms().some(x => x.id === id)) sendTrailEvent('save', `/post/${input.slug}`);
+  if (loadIdioms().some(x => x.id === id)) {
+    progress('save',input.slug);
+    sendTrailEvent('save','/post/'+input.slug);
+  }
   return idiom;
 }
 

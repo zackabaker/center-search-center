@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getKV } from '@/lib/kv';
+import ActivePathTracker from '@/components/ActivePathTracker';
 import PathOrientation from '@/components/PathOrientation';
 
 // A saved /begin reading path. Server-rendered from KV; the URL is the
@@ -85,6 +86,7 @@ export default async function SavedPathPage(
 
   return (
     <main className="max-w-3xl w-full mx-auto px-4 py-10 pb-24">
+      <ActivePathTracker personal={{id,posts:saved.items.map(({slug,title,anchor})=>({slug,title,anchor}))}} />
       <header className="mb-10">
         <p className="text-xs font-mono uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3">
           A reading path into Center Study
@@ -127,7 +129,7 @@ export default async function SavedPathPage(
       <ol className="space-y-10 mb-12">
         {saved.items.map((item, i) => {
           const q = highlightPhrase(item.excerpt);
-          const href = `/post/${item.slug}?q=${encodeURIComponent(q)}${item.anchor ? `#${item.anchor}` : ''}`;
+          const href = `/post/${item.slug}?back=%2Fbegin%2Fp%2F${id}&q=${encodeURIComponent(q)}${item.anchor ? `#${item.anchor}` : ''}`;
           return (
             <li key={`${item.slug}-${i}`}>
               <div className="flex items-baseline gap-3 mb-2">

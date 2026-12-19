@@ -1,12 +1,15 @@
 'use client';
 
+import SharePassage from './reader/SharePassage';
+import QuoteShare from './QuoteShare';
 import { logAction } from '@/lib/log-action';
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { createPortal } from 'react-dom';
-import { passageHref, rememberPassage } from '@/lib/idioms';
-import { decodePins, keyOf, locate, type Location, type Reading } from '@/lib/passage-context';
+import { rememberOrigin } from '@/lib/source-link';
+import { passageHref, rememberPassage, saveIdiom, isSaved } from '@/lib/idioms';
+import { decodePins, keyOf, locate, exactMatch, type Location, type Reading } from '@/lib/passage-context';
 import type { Passage } from '@/lib/search-guide';
 import { highlight, RESULT_ROW, RESULT_TEXT, RESULT_TITLE, ResultOpen } from './SearchResultRow';
 
@@ -28,14 +31,22 @@ const primary = 'min-h-11 px-4 bg-[var(--foreground)] text-[var(--background)] r
 function Context({ target, pins, toggle, compare }: {
   target: Passage | Location; pins: Location[]; toggle: (p: Location) => void; compare: boolean;
 }) {
+  const root=useRef<HTMLElement>(null);
+  const [original,setOriginal]=useState<string>();
   const [reading, setReading] = useState<Reading | null | undefined>();
   const [expanded, setExpanded] = useState(!compare);
+  const [shareQuote,setShareQuote]=useState<import('@/lib/shared-passage').Citation>();
+  const [saved,setSaved]=useState(false);
+  const [error,setError]=useState(false);
   const focus = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     const ctl = new AbortController();
     fetch('/api/corpus/' + encodeURIComponent(target.slug), { signal: ctl.signal })
       .then(r => { if (!r.ok) throw Error(); return r.json(); })
-      .then(post => { if (!ctl.signal.aborted) setReading(locate(post, target)); })
+      .then(post => { if (!ctl.signal.aborted) { const result=locate(post,target);
+        setOriginal(post.content);
+        setReading(result);
+        setSaved(!!result && isSaved(result.slug,exactMatch(result.text,target)||result.text)); } })
       .catch(() => { if (!ctl.signal.aborted) setReading(null); });
     return () => ctl.abort();
   }, [target]);
@@ -45,7 +56,7 @@ function Context({ target, pins, toggle, compare }: {
       const scroller = p.closest('[data-reader-scroll]');
       if (scroller) scroller.scrollTop = p.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 108;
     }
-  }, [reading, compare]);
+  }, [reading, compare,target]);
   if (reading === undefined) return <p role="status" className="p-5">Loading passage…</p>;
   if (!reading) return <div className="p-5">
     <p>We couldn’t locate this passage.</p>
@@ -54,24 +65,37 @@ function Context({ target, pins, toggle, compare }: {
   </div>;
   const { title, author, slug, paragraph, before, text, after } = reading;
   const pinned = pins.some(p => keyOf(p) === keyOf(reading));
+  const match=exactMatch(text,target);
+  const quote = match || text;
+  const at = match ? text.indexOf(match) : -1;
+  function save() {
+    saveIdiom({slug, title, source:reading?.source||author, text:quote, anchor:'p-'+paragraph});
+    const ok=isSaved(slug,quote);
+    setSaved(ok); setError(!ok);
+  }
   const full = !pinned && pins.length >= 3;
-  return <article className="min-w-0 px-5 py-5 sm:px-7 [overflow-wrap:anywhere]">
+  return <article ref={root} className="min-w-0 px-5 py-5 sm:px-7 [overflow-wrap:anywhere]">
+    {shareQuote && <SharePassage content={original} citation={shareQuote} close={()=>setShareQuote(undefined)}/>}
+    <QuoteShare original={original} root={root} title={title} author={author} date={reading.date??null} slug={slug} source={reading.source||author} url={'https://center.study/post/'+slug}/>
     <div className="text-xs mb-2 opacity-75">{author} · ¶ {paragraph}</div>
     <h3 className="font-serif text-2xl leading-tight mb-3">{title}</h3>
-    {compare && <button className={action} aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+    {(before || after) && <button className={action} aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
       {expanded ? 'Hide context' : 'Show context'}
     </button>}
     <div className="font-serif text-[17px] leading-relaxed space-y-4">
-      {expanded && before && <p className="opacity-65">{before}</p>}
-      <p ref={focus} className="border-l-2 border-current pl-4">{highlight(text, 'query' in target ? target.query || '' : '', { prefix: true })}</p>
-      {expanded && after && <p className="opacity-65">{after}</p>}
+      {expanded && before && <p data-anchor={'p-'+reading.beforeIndex} className="opacity-65">{before}</p>}
+      <p data-anchor={'p-'+paragraph} ref={focus} className="original-quote">{at>=0 ? <>{text.slice(0,at)}<mark>{quote}</mark>{text.slice(at+quote.length)}</> : highlight(text, 'query' in target ? target.query || '' : '', { prefix: true })}</p>
+      {expanded && after && <p data-anchor={'p-'+reading.afterIndex} className="opacity-65">{after}</p>}
     </div>
-    <div className="sticky bottom-0 flex flex-wrap gap-x-4 items-center justify-between py-3 mt-3 bg-[var(--background)] border-t border-[var(--hairline)]">
-      <button className={primary} disabled={full} onClick={() => toggle(reading)}>
-        {pinned ? 'Unpin' : full ? '3 pinned · limit' : 'Pin passage'}
+    <div className="sticky bottom-0 flex flex-wrap gap-x-2 items-center justify-between py-2 mt-3 bg-[var(--background)] border-t border-[var(--hairline)]">
+      <button type="button" className={primary} disabled={saved} onClick={save}>{saved?'Saved ✓':<>Save<span className="hidden sm:inline"> passage</span></>}</button>
+      <button className={action} onClick={()=>setShareQuote({slug,title,author,text:quote,source:reading.source||author,date:reading.date??null,anchor:'p-'+paragraph})}>{match?'Share quote':'Share'}</button>
+      {error && <span role="status">Couldn’t save the passage.</span>}
+      <button className={action} disabled={full} onClick={() => toggle(reading)}>
+        {pinned ? 'Unpin' : full ? '3 pinned' : 'Pin'}
       </button>
-      <Link href={'/post/' + slug + '#p-' + paragraph} prefetch={false} className={action}
-        onClick={() => rememberPassage(slug, text)}>Continue here →</Link>
+      <Link href={'/post/' + slug + '?from=source#p-' + paragraph} prefetch={false} className={action}
+        onClick={() => { rememberOrigin(slug); rememberPassage(slug, quote); }}><span className="hidden sm:inline">Full&nbsp;</span>Essay →</Link>
     </div>
   </article>;
 }
@@ -82,6 +106,7 @@ export function PassageProvider({ children }: { children: ReactNode }) {
   const [selected, setSelected] = useState(0);
   const [share, setShare] = useState('');
   const dialog = useRef<HTMLDialogElement>(null);
+  const touch=useRef<number|null>(null);
   const open = panel !== null;
   useEffect(() => {
     if (panel) logAction(panel === 'compare' ? 'compare' : 'preview');
@@ -140,11 +165,14 @@ export function PassageProvider({ children }: { children: ReactNode }) {
     {pins.length > 0 && !open && <button className={primary + ' hidden sm:block fixed bottom-5 right-4 z-30 shadow-md'}
       onClick={() => setPanel('compare')}>Pinned ({pins.length})</button>}
     {panel && createPortal(
-      <dialog ref={dialog} aria-labelledby="reading-title" onCancel={e => { e.preventDefault(); close(); }}
+      <dialog data-source={compare?undefined:""} ref={dialog} aria-labelledby="reading-title" onCancel={e => { if(e.target===e.currentTarget){ e.preventDefault(); close(); } }}
         onClick={e => { if (e.target === e.currentTarget) close(); }}
         className={'fixed inset-0 m-0 mt-auto sm:ml-auto w-full max-w-none h-[86dvh] sm:h-dvh max-h-none rounded-t-2xl sm:rounded-none bg-[var(--background)] text-[var(--foreground)] backdrop:bg-black/40 overflow-hidden ' + (compare ? 'sm:max-w-6xl' : 'sm:max-w-xl')}>
         <div className="flex h-full flex-col">
-          <header className="flex items-center justify-between gap-2 px-4 py-2 border-b border-[var(--hairline)]">
+          <header onTouchStart={e=>{touch.current=e.touches[0].clientY;}}
+            onTouchEnd={e=>{if(touch.current!==null && e.changedTouches[0].clientY-touch.current>60) close(); touch.current=null;}}
+            className="relative touch-none flex items-center justify-between gap-2 px-4 py-2 border-b border-[var(--hairline)]">
+            <span aria-hidden className="sm:hidden absolute top-1 left-1/2 -translate-x-1/2 h-1 w-10 rounded-full bg-[var(--hairline)]" />
             <h2 id="reading-title" className="font-semibold">{compare ? 'Pinned passages' : 'In context'}</h2>
             {compare ? <button className={action} onClick={copy}>{share === 'Copied' ? 'Copied' : 'Copy link'}</button>
               : pins.length > 0 && <button className={action} onClick={() => setPanel('compare')}>Compare ({pins.length})</button>}

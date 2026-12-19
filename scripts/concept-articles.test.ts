@@ -59,7 +59,7 @@ test('every source and related term resolves, down to the text of each linked pa
       }
     }
     const href = explanationHref(term, conceptSlugForTitle(term));
-    assert.match(href, /^\/ask\?q=/, slug);
+    assert.equal(href, '/concepts/'+slug+'/explanation', slug);
   }
 });
 

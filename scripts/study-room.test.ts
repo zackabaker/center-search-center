@@ -9,10 +9,10 @@ import epigraphs from '../src/data/epigraphs.json';
 import { storeAnnotation, loadAnnotations } from '../src/hooks/useAnnotations';
 
 test('the same five navigation choices cover nested desktop and phone routes', () => {
-  assert.deepEqual(sections.map(s=>s.label),['Start','Explore','Search','Library','My Study']);
+  assert.deepEqual(sections.map(s=>s.label),['Home','Explore','Search','Library','My Study']);
   for (const [url,expected] of Object.entries({
-    '/':undefined, '/study':undefined, '/analytics':undefined,
-    '/concepts/outside-option':'/guide','/topics':'/guide','/begin/p/abc':'/begin',
+    '/':'/', '/study':undefined, '/analytics':undefined,
+    '/concepts/outside-option':'/guide','/topics':'/guide','/begin/p/abc':'/guide',
     '/post/on-deferral':'/browse','/oracle/a/money-and-debt':'/search',
     '/ask/shared/answer':'/search','/past-questions':'/my-study','/my-study':'/my-study',
   })) assert.equal(activeSection(url),expected);

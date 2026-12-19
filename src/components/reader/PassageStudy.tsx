@@ -104,10 +104,11 @@ export default function PassageStudy({ source, start, close }: {
         sheet.style.removeProperty('max-height');
       }
     };
+    const nested=!!sheet.parentElement?.closest('dialog');
     const position = () => {
       if (sheet.open) sheet.close();
       root.style.overflowY = small.matches ? 'hidden' : prior;
-      if (small.matches) sheet.showModal();
+      if (small.matches || nested) sheet.showModal();
       else sheet.show();
       fit();
     };
@@ -116,7 +117,7 @@ export default function PassageStudy({ source, start, close }: {
     viewport?.addEventListener('scroll', fit);
     small.addEventListener('change', position);
     function escape(e: KeyboardEvent) {
-      if (e.key === 'Escape' && !small.matches) close();
+      if (e.key === 'Escape' && !small.matches && !nested) close();
     }
     document.addEventListener('keydown', escape);
     if (start === 'ask') input.current?.focus({ preventScroll: true });
@@ -138,7 +139,7 @@ export default function PassageStudy({ source, start, close }: {
   }, []);
 
   return <dialog ref={panel} data-reader-panel aria-label="Study this passage"
-    onCancel={e => { e.preventDefault(); close(); }}
+    onCancel={e => { e.stopPropagation(); e.preventDefault(); close(); }}
     onClick={e => { if (e.target === e.currentTarget && e.clientY < e.currentTarget.getBoundingClientRect().top) close(); }}>
     <div className="reader-panel-top">
       <span>Study this passage</span>

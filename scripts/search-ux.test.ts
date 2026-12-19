@@ -85,9 +85,8 @@ test('pin parsing rejects malformed paths, bounds and duplicates', () => {
 test('each concept opens an answer with its own seed and searchable term', () => {
   for (const c of CONCEPTS) {
     const url = new URL(explanationHref(c.title, c.slug), 'https://center.study');
-    assert.equal(url.pathname, '/ask');
-    assert.equal(url.searchParams.get('concept'), c.slug);
-    assert.equal(explanationTerm(url.searchParams.get('q')!), c.title);
+    assert.equal(url.pathname, '/concepts/'+c.slug+'/explanation');
+    assert.equal(url.search,'');
     assert.ok(c.passages.length);
   }
   assert.equal(explanationTerm('Where does language come from?'), undefined);

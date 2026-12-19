@@ -1,4 +1,5 @@
 'use client';
+import { progress } from '@/lib/study-progress';
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { readingStep } from '@/lib/reading-steps';
@@ -186,6 +187,7 @@ export default function ConvertTracker() {
       fired = true;
       try { sessionStorage.setItem(`csc-read-${slug}`, '1'); } catch { /* unavailable */ }
       send({ event: 'read' });
+      progress('read',slug);
       sendTrailEvent('read', `/post/${slug}`);
     };
     const tick = () => {
@@ -265,7 +267,9 @@ export default function ConvertTracker() {
         if (e.isTrusted && a.origin === location.origin) {
           const action = actionFor(a.dataset.searchAction);
           if (action) logAction(action);
-          if (a.pathname.startsWith('/post/') && (location.pathname === '/past-questions' || location.pathname.startsWith('/ask/shared/'))) {
+          if (e.defaultPrevented) return;
+          if(action==='citation' && a.pathname.startsWith('/post/'))progress('source',a.pathname.slice(6));
+          if (!action && a.pathname.startsWith('/post/') && (location.pathname === '/past-questions' || location.pathname.startsWith('/ask/shared/'))) {
             logAction('citation');
           }
         }

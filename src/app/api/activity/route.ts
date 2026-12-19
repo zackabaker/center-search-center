@@ -1,3 +1,4 @@
+import { parseStage } from '@/lib/study-progress';
 import { automationFamily } from '@/lib/ai-agents';
 import { actionFor, activityPath, timingFor } from '@/lib/search-events';
 import { readingSteps } from '@/lib/reading-steps';
@@ -65,6 +66,16 @@ export async function POST(request: Request) {
   // texts) or a cited text opened from an /ask answer.
   // "human" = the session's first real input (pointer, touch, wheel, key).
   // "stay:<seconds>" = time a search's results were in view (trail only).
+  if(typeof body.ev==='string' && body.ev.startsWith('study:')){
+    const stage=parseStage(body.ev,Math.floor(Date.now()/86400000));
+    const store=getKV();
+    if(!stage||!store||body.mine===true||await isOwnerRequest(store,request))return Response.json({ok:true,stored:false});
+    const key='activity:day:'+stage.day;
+    try {
+      await store.pipeline().hincrby(key,stage.key,1).expire(key,400*86400).exec();
+      return Response.json({ok:true,stored:true});
+    } catch {return Response.json({ok:true,stored:false})}
+  }
   if (typeof body.ev==='string' && body.ev.startsWith('step:')){
     const step = body.ev.slice(5);
     if (!Object.hasOwn(readingSteps,step) || body.mine === true) return Response.json({ok:true,stored:false});
@@ -131,6 +142,10 @@ export async function POST(request: Request) {
       // Use the same pipeline and retention as other reader engagement.
       if (!mine) {
         pipe.hincrby(dayKey, 'ev:ux:' + action, 1);
+        if (['quote-open','quote-save','quote-forward'].includes(action) &&
+          /^\/passage\/[a-z0-9-]{1,180}\/[1-9]\d{0,5}-[a-z0-9]{1,6}-[a-z0-9]{1,3}-[a-z0-9]{1,7}$/.test(path)) {
+          pipe.hincrby(dayKey, 'quote:' + action.slice(6) + ':' + path, 1);
+        }
         if (timing) {
           const base = 'ev:ux:' + action;
           pipe.hincrby(dayKey, base + ':timed', 1);

@@ -8,7 +8,7 @@ import { PostContent } from '@/components/PostContent';
 import ReadingProgress from '@/components/ReadingProgress';
 import ReadingMemory from '@/components/reader/ReadingMemory';
 import CommunityReader from '@/components/community/CommunityReader';
-import '@/components/reader/reader.css';
+
 import ReadingControls, { SaveEssay } from '@/components/ReadingControls';
 import Annotations from '@/components/Annotations';
 import TrackView from '@/components/TrackView';

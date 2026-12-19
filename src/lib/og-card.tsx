@@ -1,3 +1,4 @@
+import { passagePalette } from './passage-palette';
 import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -14,7 +15,6 @@ export const OG_SIZE = { width: 1200, height: 630 };
 const PAPER = '#fbfaf7';
 const INK = '#1c1917';
 const INK_SOFT = '#57534e';
-const INK_FAINT = '#a8a29e';
 const AMBER = '#d97706';
 const FIG = '#44403c';
 
@@ -64,22 +64,25 @@ interface OgCardOptions {
   quote?: string;
   /** Attribution / meta line, mono. */
   meta?: string;
+  passage?: boolean;
 }
 
 export async function renderOgCard(opts: OgCardOptions) {
   const { eyebrow, title, quote, meta } = opts;
   const fonts = await loadFonts();
+  const palette = opts.passage ? passagePalette : {paper:PAPER, ink:INK, muted:INK_SOFT, accent:INK_SOFT, center:AMBER};
 
   // Scale the title down as it grows so long ones still fit on two lines.
   const titleSize = !title ? 0 : title.length > 64 ? 52 : title.length > 40 ? 62 : 76;
   const quoteText = quote ? `“${quote}”` : '';
-  const quoteSize = quote && quote.length > 160 ? 30 : 36;
+  const quoteSize = opts.passage && quote && quote.length <= 180
+    ? (quote.length <= 90 ? 56 : 42) : quote && quote.length > 160 ? 30 : 36;
 
   return new ImageResponse(
     (
       <div
         style={{
-          background: PAPER,
+          background: palette.paper,
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -99,7 +102,7 @@ export async function renderOgCard(opts: OgCardOptions) {
               fontSize: '20px',
               fontWeight: 500,
               letterSpacing: '0.16em',
-              color: INK_SOFT,
+              color: palette.accent,
               textTransform: 'uppercase',
             }}
           >
@@ -116,7 +119,7 @@ export async function renderOgCard(opts: OgCardOptions) {
                 fontWeight: 600,
                 fontSize: `${titleSize}px`,
                 lineHeight: 1.12,
-                color: INK,
+                color: palette.ink,
                 letterSpacing: '-0.01em',
                 maxWidth: '1000px',
                 marginBottom: quoteText ? '30px' : '0px',
@@ -127,14 +130,14 @@ export async function renderOgCard(opts: OgCardOptions) {
           ) : null}
 
           {quoteText ? (
-            <div style={{ display: 'flex', borderLeft: `5px solid ${AMBER}`, paddingLeft: '30px' }}>
+            <div style={{ display: 'flex', borderLeft: `5px solid ${palette.center}`, paddingLeft: '30px' }}>
               <div
                 style={{
                   fontFamily: 'Lora',
-                  fontStyle: 'italic',
+                  fontStyle: opts.passage ? 'normal' : 'italic',
                   fontSize: `${quoteSize}px`,
-                  lineHeight: 1.42,
-                  color: INK,
+                  lineHeight: opts.passage ? 1.24 : 1.42,
+                  color: palette.ink,
                   maxWidth: '980px',
                 }}
               >
@@ -146,13 +149,13 @@ export async function renderOgCard(opts: OgCardOptions) {
 
         {/* Bottom: amber rule + meta */}
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', width: '64px', height: '3px', background: AMBER, marginBottom: '18px' }} />
+          <div style={{ display: 'flex', width: '64px', height: '3px', background: palette.center, marginBottom: '18px' }} />
           <span
             style={{
               fontFamily: 'Geist Mono',
               fontSize: '19px',
               fontWeight: 500,
-              color: INK_SOFT,
+              color: palette.muted,
               letterSpacing: '0.02em',
             }}
           >

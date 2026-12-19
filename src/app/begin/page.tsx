@@ -73,14 +73,14 @@ const WHAT_IT_CAN_DO: Passage[] = [
 
 function PassageBlock({ p }: { p: Passage }) {
   return (
-    <figure className="border-l-2 border-gray-300 dark:border-gray-600 pl-5 sm:pl-6">
+    <figure className="original-quote">
       <blockquote className="font-serif text-[17px] leading-[1.8] text-gray-800 dark:text-gray-200">
         {p.text}
       </blockquote>
       <figcaption className="mt-3 text-sm text-gray-500 dark:text-gray-400">
         {'— '}
         <Link
-          href={`/post/${p.slug}?q=${encodeURIComponent(p.q)}`}
+          href={`/post/${p.slug}?back=%2Fbegin&q=${encodeURIComponent(p.q)}`}
           className="text-blue-600 dark:text-blue-400 underline decoration-1 underline-offset-2 hover:decoration-2"
         >
           {p.title}
@@ -95,9 +95,14 @@ export default function BeginPage() {
   return (
     <main className="max-w-3xl w-full mx-auto px-4 py-10 pb-24">
       <header className="mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold mb-6 text-gray-900 dark:text-white text-center">
+        <h1 className="edition-title">
           Quick start
         </h1>
+        <nav aria-label="Ways to start" className="mb-8 flex flex-wrap gap-x-6 text-sm">
+          <a className="edition-link py-3" href="#example">See an example ↓</a>
+          <a className="edition-link py-3" href="#generate">Build a reading path ↓</a>
+          <Link className="edition-link py-3" href="/intro-center-study-zack-baker">Introduction to Center Study →</Link>
+        </nav>
         {/* Owner-authored intro (2026-11-11, final), woven with verbatim archive
             sentences — the quoted, linked clauses are exact corpus substrings
             (verified against posts-cache.json). Edit only on his direction. */}
@@ -165,6 +170,10 @@ export default function BeginPage() {
         </div>
       </header>
 
+      <section id="example" className="scroll-mt-20 mb-10">
+        <h2 className="edition-section">What happens in a handshake?</h2>
+        <PassageBlock p={WHAT_IT_IS[0]} />
+      </section>
       <section id="generate" className="mb-12 scroll-mt-20">
         <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white text-center mb-4">
           Generate a Reading Path
@@ -190,7 +199,7 @@ export default function BeginPage() {
           What the originary hypothesis is
         </h2>
         <div className="space-y-8">
-          {WHAT_IT_IS.map((p) => <PassageBlock key={p.slug} p={p} />)}
+          {WHAT_IT_IS.slice(1).map((p) => <PassageBlock key={p.slug} p={p} />)}
         </div>
       </section>
 

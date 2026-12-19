@@ -34,7 +34,7 @@ export default function NextInPath({ slug }: Props) {
     });
   }
 
-  if (candidates.length === 0) return null;
 
-  return <NextInPathPicker candidates={candidates} />;
+
+  return <NextInPathPicker slug={slug} candidates={candidates} />;
 }

@@ -5,6 +5,7 @@ import { loadConsole } from '../load';
 import { Unavailable } from '../ui';
 import { growth, paths } from './paths';
 import { dayLabel, pageReport } from './report';
+import StudyProgress from './StudyProgress';
 import Pulse from './Pulse';
 import ReaderDesk from './ReaderDesk';
 import css from './desk.module.css';
@@ -20,6 +21,7 @@ export default async function Dashboard() {
   return (
     <>
     <Pulse data={data} fresh={fresh} />
+    <StudyProgress days={data.activityDays} />
     <div className={css.desk}>
       <ReaderDesk
         rows={recent}

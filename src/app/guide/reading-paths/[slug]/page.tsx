@@ -41,7 +41,7 @@ export default async function ReadingPathPage({ params }: { params: Promise<{ sl
         {path.posts.map((post) => (
           <li key={post.slug} className="py-5 border-t border-[var(--hairline)] pl-2">
             <Link
-              href={`/post/${post.slug}`}
+              href={'/post/'+post.slug+'?back=%2Fguide%2Freading-paths%2F'+slug}
               className="font-serif font-medium text-[22px] leading-tight hover:text-[var(--accent)] transition-colors"
             >
               {post.title}

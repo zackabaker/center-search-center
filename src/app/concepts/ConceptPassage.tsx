@@ -25,7 +25,7 @@ export default function ConceptPassage({ passage }: { passage: Excerpt }) {
   }
 
   return (
-    <figure className="my-5 border-l-2 border-[var(--accent)] pl-4 sm:pl-6">
+    <figure className="original-quote my-5">
       <blockquote cite={url} className="font-serif text-lg leading-[1.53] sm:text-xl break-words">
         {text}
       </blockquote>

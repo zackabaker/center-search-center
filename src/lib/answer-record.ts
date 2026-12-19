@@ -1,3 +1,4 @@
+import { studyKey } from '@/lib/study-sync';
 import { logAction } from './log-action';
 
 // A snapshot contains one question and its answer, including the inline
@@ -61,7 +62,7 @@ function notifyReaders() {
 
 export function readSavedAnswers(): HistoryItem[] {
   try {
-    const stored: HistoryItem[] = JSON.parse(localStorage.getItem(savedKey) || '[]');
+    const stored: HistoryItem[] = JSON.parse(localStorage.getItem(studyKey(savedKey)) || '[]');
     return stored.filter(v => answerRecord(v) && Number.isFinite(v.ts));
   } catch { return []; }
 }
@@ -81,7 +82,7 @@ export function toggleSavedAnswer(record: AnswerRecord) {
       const ts = Math.max(Date.now(), (saved[0]?.ts ?? 0) + 1);
       remaining.unshift({ ...item, ts });
     }
-    localStorage.setItem(savedKey, JSON.stringify(remaining));
+    localStorage.setItem(studyKey(savedKey), JSON.stringify(remaining));
     logAction(adding ? 'bookmark-answer' : 'remove-answer-bookmark');
     notifyReaders();
     return true;

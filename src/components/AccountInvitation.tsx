@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { fetchAccount, signInUrl, type AccountState } from '@/lib/account-client';
 
 const dismissed = 'csc-hide-account-invitation';
-const benefit = 'Ask more AI questions each day and sync saved passages across devices.';
+const benefit = 'Pick up where you left off on another device. Sign in to sync saved passages, notes, saved answers and reading positions.';
 
 export function AccountInvitation({ account, home = false, next }: {
   account: AccountState;

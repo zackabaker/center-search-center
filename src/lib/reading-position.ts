@@ -1,3 +1,4 @@
+import { studyKey } from '@/lib/study-sync';
 // Device-local bookmarks. Following a shared URL never silently restores a
 // different place. Only a reader's explicit Continue link asks for restoration.
 export interface ReadingPosition {
@@ -26,7 +27,7 @@ function validPosition(value: unknown): value is ReadingPosition {
 
 export function loadPositions(): ReadingPosition[] {
   try {
-    const rows = JSON.parse(localStorage.getItem(POSITIONS_KEY) || '[]');
+    const rows = JSON.parse(localStorage.getItem(studyKey(POSITIONS_KEY)) || '[]');
     return Array.isArray(rows) ? rows.filter(validPosition).sort((a, b) => b.updatedAt - a.updatedAt) : [];
   } catch { return []; }
 }
@@ -35,7 +36,7 @@ export function savePosition(p: ReadingPosition) {
   if (!validPosition(p)) return;
   try {
     const rows = loadPositions().filter(row => row.slug !== p.slug);
-    localStorage.setItem(POSITIONS_KEY, JSON.stringify([p, ...rows].slice(0, 80)));
+    localStorage.setItem(studyKey(POSITIONS_KEY), JSON.stringify([p, ...rows].slice(0, 80)));
     window.dispatchEvent(new Event(POSITIONS_EVENT));
   } catch { /* restricted storage must not interrupt reading */ }
 }

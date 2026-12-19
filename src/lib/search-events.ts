@@ -1,6 +1,13 @@
 // One fixed vocabulary for ingestion, the visit timeline and daily reports.
 // Never put a question, answer, history ID or private share token in an event.
 export const searchActions = {
+  'quote-copy': 'Copied a quotation with its source',
+  'quote-link': 'Copied a passage link',
+  'quote-image': 'Downloaded or shared a quote image',
+  'quote-native': 'Completed device sharing of a passage',
+  'quote-open': 'Interacted with a shared passage',
+  'quote-save': 'Saved a shared passage to My Study',
+  'quote-forward': 'Shared a passage again',
   'suggest-ai': 'Chose Explain in search',
   'suggest-essay': 'Chose an essay in search',
   'suggest-concept': 'Chose a concept in search',

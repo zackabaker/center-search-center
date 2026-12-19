@@ -107,5 +107,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: SOURCE_PRIORITY[p.source] ?? 0.6,
     }));
 
-  return [...staticRoutes, ...conceptRoutes, ...topicRoutes, ...termRoutes, ...pathRoutes, ...postRoutes];
+  const explanations = [...conceptRoutes, ...termRoutes].map(r => ({...r,url:r.url+'/explanation'}));
+  return [...staticRoutes, ...explanations, ...conceptRoutes, ...topicRoutes, ...termRoutes, ...pathRoutes, ...postRoutes];
 }

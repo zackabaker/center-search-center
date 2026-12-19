@@ -1,3 +1,4 @@
+import { studyKey } from '@/lib/study-sync';
 import { answerText, type HistoryItem } from './answer-record';
 import type { Idiom } from './idioms';
 import type { SavedPost } from '@/hooks/useReadingList';
@@ -10,7 +11,7 @@ export const NOTE_EVENT = 'csc-notes-changed';
 
 export function notesOnDevice(): NotebookNote[] {
   try {
-    const notes: unknown = JSON.parse(localStorage.getItem(notesKey) ?? '[]');
+    const notes: unknown = JSON.parse(localStorage.getItem(studyKey(notesKey)) ?? '[]');
     return Array.isArray(notes) ? notes.filter(n=>n && typeof n.id==='string' && typeof n.title==='string' && typeof n.text==='string') : [];
   } catch { return []; }
 }
@@ -19,7 +20,7 @@ export function storeNote(note: NotebookNote, remove=false) {
   try {
     const others = notesOnDevice().filter(n=>n.id!==note.id);
     if (!remove && !note.text.trim()) return false;
-    localStorage.setItem(notesKey,JSON.stringify(remove ? others : [note,...others]));
+    localStorage.setItem(studyKey(notesKey),JSON.stringify(remove ? others : [note,...others]));
     window.dispatchEvent(new Event(NOTE_EVENT));
     return true;
   } catch { return false; }

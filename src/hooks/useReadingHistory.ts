@@ -1,4 +1,6 @@
 'use client';
+import { studyKey } from '@/lib/study-sync';
+
 import { POSITIONS_KEY, POSITIONS_EVENT } from '@/lib/reading-position';
 import { useMemo, useSyncExternalStore } from 'react';
 
@@ -36,7 +38,7 @@ export function trackView(entry: Omit<HistoryEntry, 'viewedAt'>) {
 }
 
 export function clearReadingHistory() {
-  for (const key of [KEY, POSITIONS_KEY, 'csc-reading-path', READ_KEY]) localStorage.removeItem(key);
+  for (const key of [KEY, studyKey(POSITIONS_KEY), 'csc-reading-path', 'csc-personal-path', READ_KEY]) localStorage.removeItem(key);
   window.dispatchEvent(new Event(POSITIONS_EVENT));
 }
 

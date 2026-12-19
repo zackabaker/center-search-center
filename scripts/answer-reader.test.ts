@@ -79,7 +79,8 @@ test('real links alone, changed quotes and wrong paragraph anchors cannot pass a
 test('every concept has a grounded preview and links to its own page, with the correct provenance', async () => {
   assert.deepEqual(titles, Object.fromEntries(directory.map(c => [c.slug, c.term])), 'Run scripts/build-answer-index.ts');
   for (const c of directory) {
-    const q = new URL(explanationHref(c.term, c.slug), 'https://center.study').searchParams.get('q')!;
+    assert.equal(explanationHref(c.term,c.slug), '/concepts/'+c.slug+'/explanation');
+    const q = 'What does “'+c.term+'” mean in Center Study?';
     const preview = await preparedAnswer(q, { offline:true, concept:c.slug });
     assert.ok(preview?.text.trim(), c.slug);
     assert.ok(preview);

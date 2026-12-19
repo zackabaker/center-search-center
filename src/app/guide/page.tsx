@@ -23,15 +23,38 @@ const shelves = [
 ] as const;
 
 const themes = [
-  ['Language and the sign','the originary scene'],['AI and data','artificial intelligence data'],
-  ['Money and value','money debt to the center'],['Sovereignty and succession','sovereignty succession'],
-  ['Religion and the sacred','the sacred'],['Resentment','resentment victimary'],
-];
+  ['What does money record?', 'money'],
+  ['Why is deferral generative?', 'deferral'],
+  ['Why do we want what others want?', 'mimesis'],
+  ['What does liberalism obscure about power?', 'liberalism'],
+  ['How does a gesture become a sign?', 'the-sign'],
+  ['Why does succession matter?', 'succession'],
+] as const;
+import { getConceptArticle } from '@/lib/concept-article';
+import { PassageProvider } from '@/components/PassageReader';
+import ConceptPassage from '../concepts/ConceptPassage';
 
 export default function Explore() {
   return <main className="edition-page">
     <h1 className="edition-title">Explore</h1>
     <p className="edition-deck">New here? <Link className="edition-link underline" href="/begin">Quick start →</Link></p>
+    <PassageProvider>
+      <section className="mt-10">
+        <h2 className="edition-label mb-3">Follow a question</h2>
+        {themes.map(([label,slug]) => {
+          const article = getConceptArticle(slug)!;
+          return <details key={slug} className="border-t border-[var(--hairline)] py-1">
+            <summary className="cursor-pointer py-3 font-serif text-xl sm:text-2xl">{label}</summary>
+            <div className="max-w-2xl pb-4">
+              <ConceptPassage passage={article.definition} />
+              <p className="edition-muted">{article.essential[0].cue}</p>
+              <Link className="edition-link inline-block py-3 mr-6" href={'/concepts/'+slug+'/explanation'}>Explore {article.term} →</Link>
+              <Link className="edition-link inline-block py-3" href={article.definition.url}>Read the essay →</Link>
+            </div>
+          </details>;
+        })}
+      </section>
+    </PassageProvider>
     <div className="edition-columns my-12">
       {shelves.map(([heading,rows])=><section key={heading}>
         <h2 className="edition-label mb-3">{heading}</h2>
@@ -40,10 +63,6 @@ export default function Explore() {
         </Link>)}
       </section>)}
     </div>
-    <section className="my-12"><h2 className="edition-section">Search by interest</h2>
-      <div className="flex flex-wrap gap-x-6">{themes.map(([label,q])=>
-        <Link className="edition-link py-3" key={q} href={'/search?q='+encodeURIComponent(q)}>{label} ↗</Link>)}</div>
-    </section>
     <details className="border-y border-[var(--hairline)] py-4">
       <summary className="font-serif text-xl cursor-pointer">Reading tools and resources</summary>
       <p className="edition-muted mt-4">Use Aa on an essay to change type size, switch the reading theme or hide controls. Select a passage to ask a question or save it to My Study. On a keyboard, press ⌘K or Ctrl K to jump to another page.</p>

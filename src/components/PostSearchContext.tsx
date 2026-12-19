@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
+import { readOrigin } from '@/lib/source-link';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import HighlightedContent from './HighlightedContent';
@@ -135,12 +136,20 @@ export function BackButton() {
   // Sanitise: only allow same-origin relative paths starting with /
   const safeBack = back.startsWith('/') && !back.startsWith('//') && !back.includes('\\') ? back : '';
 
+  const [origin,setOrigin]=useState<ReturnType<typeof readOrigin>>();
+  useEffect(()=>{
+    const frame=requestAnimationFrame(()=>setOrigin(searchParams.get('from')==='source' ? readOrigin() : undefined));
+    return ()=>cancelAnimationFrame(frame);
+  },[searchParams]);
   let href = '/';
   let label = 'Back';
 
-  if (safeBack) {
+  if (origin) {
+    href=origin.url;
+    label=/^\/(ask|oracle|past-questions)|\/explanation/.test(href)?'Back to answer':'Back to study';
+  } else if (safeBack) {
     href = safeBack;
-    label = safeBack.startsWith('/browse') ? 'Back to Archive' : 'Back';
+    label = safeBack.includes('/reading-paths/') || safeBack.startsWith('/begin/p/') ? 'Back to reading path' : safeBack.startsWith('/browse') ? 'Back to Archive' : 'Back';
   } else if (q) {
     href = `/search?q=${encodeURIComponent(q)}`;
     label = 'Back to results';
@@ -149,6 +158,11 @@ export function BackButton() {
   return (
     <Link
       href={href}
+      onClick={e=>{
+        if (!origin || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || history.length<2) return;
+        e.preventDefault();
+        history.back();
+      }}
       className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 font-medium transition-colors text-sm"
     >
       <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

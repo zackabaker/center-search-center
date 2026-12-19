@@ -38,7 +38,7 @@ function postBySlug(slug: string) {
 // Resolve against the reader's own paragraphs. Some old extracts normalize
 // punctuation or cross paragraph boundaries. Match the whole quote first,
 // then return the actual words on a single, directly addressable paragraph.
-function excerpt(slug: string, quote: string): Excerpt | undefined {
+export function excerpt(slug: string, quote: string): Excerpt | undefined {
   const post = postBySlug(slug);
   if (!post) return;
   const paras = splitPostParagraphs(post.content);

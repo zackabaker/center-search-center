@@ -5,18 +5,18 @@
 
 /* ── Identity (2026-11 redesign: "a reading room, not a dashboard") ──
    One identity with the Avalon talk deck: paper, ink, hairlines, a single
-   Prussian accent. Two families — Source Serif 4 for every title and all
+   indigo accent. Two families — Source Serif 4 for every title and all
    reading text, Archivo for interface. No cards-with-shadows, no pastel badge hues,
    nothing under 13px. Most of the site inherits this from the token remaps
    below rather than from per-component classes. */
 :root {
-  --background: #f7f6f1;   /* paper */
-  --foreground: #191918;   /* ink */
-  --ink-2: #4f4f4b;        /* second ink — 8:1 on paper */
+  --background: #faf9f6;   /* paper */
+  --foreground: #242420;   /* ink */
+  --ink-2: #66645f;        /* second ink — 8:1 on paper */
   --hairline: #dcd9cd;
-  --accent: #193f57;       /* Prussian */
+  --accent: #4236cf;       /* indigo */
   --center: #b86b22;
-  --mark: #f3e6a0;         /* search / passage highlight */
+  --mark: #f5e7a7;         /* search / passage highlight */
 
   /* Legacy font variable names, still referenced inline across components. */
   --font-lora: var(--font-source-serif);
@@ -36,15 +36,15 @@
   --color-gray-200: #dcd9cd;
   --color-gray-300: #bdbdb7;
   --color-gray-400: #6e6e69;
-  --color-gray-500: #4f4f4b;
+  --color-gray-500: #66645f;
   --color-gray-600: #3f3f3b;
   --color-gray-700: #2b2b28;
   --color-gray-800: #1f1f1d;
-  --color-gray-900: #191918;
+  --color-gray-900: #242420;
   --color-gray-950: #0c0c0b;
 
   /* The one accent. Blue utilities (links, focus, active states) resolve to
-     Prussian; the decorative hues that used to sit beside it collapse onto
+     indigo; the decorative hues that used to sit beside it collapse onto
      the same ramp so nothing on a page competes with it. */
   --color-blue-50: #eef3f6;
   --color-blue-100: #dde8ee;
@@ -52,7 +52,7 @@
   --color-blue-300: #8fb3c6;
   --color-blue-400: #4d829d;
   --color-blue-500: #2a6585;
-  --color-blue-600: #193f57;
+  --color-blue-600: #4236cf;
   --color-blue-700: #153f58;
   --color-blue-800: #113347;
   --color-blue-900: #0d2838;
@@ -60,7 +60,7 @@
 
   /* Search-match highlight */
   --color-yellow-100: #f8efc4;
-  --color-yellow-200: #f3e6a0;
+  --color-yellow-200: #f5e7a7;
   --color-yellow-300: #ecd97a;
 }
 

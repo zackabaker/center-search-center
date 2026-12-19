@@ -1556,7 +1556,7 @@ async function loadStudyData(): Promise<StudyData | null> {
       for (const [field, value] of Object.entries(raw)) {
         if (field.startsWith('r:/post/')) {
           fields[field] = Math.max(0, num(value) - num(raw['rm:' + field.slice(2)]));
-        } else if (field.startsWith('ev:ux:') || field.startsWith('h:/') || field.startsWith('step:')) {
+        } else if (field.startsWith('ev:ux:') || field.startsWith('h:/') || field.startsWith('step:') || field.startsWith('study:') || field.startsWith('quote:')) {
           fields[field] = num(value);
         }
       }

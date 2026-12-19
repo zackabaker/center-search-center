@@ -1,4 +1,5 @@
 'use client';
+import { progress } from '@/lib/study-progress';
 import { useEffect, useRef } from 'react';
 import { activityPath } from '@/lib/search-events';
 import { usePathname } from 'next/navigation';
@@ -87,6 +88,7 @@ export default function ActivityTracker() {
       const day = Math.floor(Date.now() / DAY);
       if (!e.isTrusted || checked === day || document.hidden || isConsole(location.pathname)) return;
       checked = day;
+      queueMicrotask(()=>progress('again'));
       try {
         const key = 'csc-cohort-v1';
         const old = JSON.parse(localStorage.getItem(key) || 'null');
@@ -120,6 +122,7 @@ export default function ActivityTracker() {
       stop();
       try {
         sessionStorage.setItem(HUMAN, '1');
+        window.dispatchEvent(new Event('study-input'));
         const path = activityPath(location.pathname);
         if (isConsole(path)) return;
         const sid = getSid();

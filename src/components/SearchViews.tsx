@@ -21,7 +21,7 @@ export default function SearchViews({
   onPick?: (view: SearchView) => boolean;
 }) {
   return (
-    <nav aria-label="Search modes" className="flex justify-between sm:justify-start gap-2 sm:gap-7 border-b border-[var(--hairline)]">
+    <><nav aria-label="Search modes" className="flex justify-between sm:justify-start gap-2 sm:gap-7 border-b border-[var(--hairline)]">
       {VIEWS.map((v) => (
         <Link
           key={v.id}
@@ -41,5 +41,6 @@ export default function SearchViews({
         </Link>
       ))}
     </nav>
+    <p className="mt-2 text-[13px] text-[var(--ink-2)]" aria-live="polite">{VIEWS.find(v => v.id === active)?.hint}</p></>
   );
 }

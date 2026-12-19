@@ -1,5 +1,7 @@
 import { PassageProvider } from '@/components/PassageReader';
 import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
+import { explanationTerm, permanentConcept } from '@/lib/query-shape';
 import { Suspense } from 'react';
 import AskClient from './AskClient';
 
@@ -26,7 +28,10 @@ export default async function AskPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  await searchParams;
+  const {q,depth} = await searchParams;
+  const term = typeof q==='string' && explanationTerm(q);
+  const slug = term && permanentConcept(term);
+  if (slug && !depth) redirect('/concepts/'+slug+'/explanation');
   return (
     // The fallback renders during hydration — on a phone connection a blank
     // div here showed as a long white flash before the UI popped in.

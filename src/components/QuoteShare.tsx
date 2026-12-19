@@ -2,12 +2,16 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import SharePassage from './reader/SharePassage';
+import type { Citation } from '@/lib/shared-passage';
 import { parsePostDate } from '@/lib/dates';
 import { isSaved, saveIdiom } from '@/lib/idioms';
 import { shareHighlight } from '@/lib/community-client';
 import PassageStudy from './reader/PassageStudy';
 
 interface Props {
+  original?:string;
+  root?:React.RefObject<HTMLElement|null>;
   title: string;
   author: string;
   date: string | null;
@@ -24,27 +28,28 @@ interface Selection {
   range: Range;
 }
 
-function selectedPassage(): Selection | null {
+function selectedPassage(article:Element|null): Selection | null {
   const selection = window.getSelection();
   if (!selection || selection.isCollapsed || !selection.rangeCount) return null;
   const range = selection.getRangeAt(0);
-  const article = document.querySelector('article[data-reader]');
   if (!article?.contains(range.commonAncestorContainer)) return null;
   const start = range.startContainer;
   const el = start instanceof Element ? start : start.parentElement;
-  const anchor = el?.closest('[id^="p-"]')?.id;
+  const anchor=el?.closest<HTMLElement>('[data-anchor]')?.dataset.anchor || el?.closest('[id^="p-"]')?.id;
   if (!anchor || !/^p-\d+$/.test(anchor)) return null;
   const text = selection.toString().replace(/¶/g, ' ').replace(/\s+/g, ' ').trim();
   if (text.length < 2) return null;
   const rect = range.getBoundingClientRect();
   if (rect.width === 0 || rect.height === 0 || rect.bottom <= 0 || rect.top >= window.innerHeight) return null;
   const half = Math.min(168, window.innerWidth / 2 - 6);
-  const x = Math.max(half + 6, Math.min(rect.left + rect.width / 2, window.innerWidth - half - 6));
+  const host=article.closest('dialog')?.getBoundingClientRect();
+  const x = Math.max(half + 6+(host?.left||0), Math.min(rect.left + rect.width / 2,(host?.right||window.innerWidth)-half-6));
   const y = rect.top > 112 ? rect.top - 56 : Math.min(rect.bottom + 8, window.innerHeight - 60);
   return { text, x, y, anchor, range: range.cloneRange() };
 }
 
-export default function QuoteShare({ title, author, date, url, slug, source }: Props) {
+export default function QuoteShare({ title, author, date, url, slug, source, root, original }: Props) {
+  const [sharing,setSharing]=useState<Citation>();
   const [selection, setSelection] = useState<Selection | null>(null);
   const [study, setStudy] = useState<{ start: 'ask' | 'explain'; selected: Selection } | null>(null);
   const [notice, setNotice] = useState<{ message: string; saved?: boolean; manual?: string } | null>(null);
@@ -52,16 +57,17 @@ export default function QuoteShare({ title, author, date, url, slug, source }: P
   const tapping = useRef(false);
 
   useEffect(() => {
-    const article = document.querySelector('article[data-reader]');
+    const article = root?.current ?? document.querySelector('article[data-reader]');
+    const scroller=article?.closest('[data-reader-scroll]');
     let pending: ReturnType<typeof setTimeout>;
     function update() {
       clearTimeout(pending);
-      if (study || tapping.current) return;
+      if (study || sharing || tapping.current) return;
       if (window.getSelection()?.isCollapsed) {
         setSelection(null);
         return;
       }
-      pending = setTimeout(() => setSelection(selectedPassage()), 190);
+      pending = setTimeout(() => setSelection(selectedPassage(article)), 190);
     }
     function scroll() {
       clearTimeout(pending);
@@ -79,6 +85,7 @@ export default function QuoteShare({ title, author, date, url, slug, source }: P
     document.addEventListener('keydown', escape);
     document.addEventListener('pointerup', release);
     document.addEventListener('pointercancel', release);
+    scroller?.addEventListener('scroll',scroll,{passive:true});
     window.addEventListener('scroll', scroll, { passive: true });
     window.addEventListener('resize', scroll);
     if (study && article && window.CSS?.highlights && typeof Highlight !== 'undefined') {
@@ -92,11 +99,12 @@ export default function QuoteShare({ title, author, date, url, slug, source }: P
       document.removeEventListener('keydown', escape);
       document.removeEventListener('pointerup', release);
       document.removeEventListener('pointercancel', release);
+      scroller?.removeEventListener('scroll',scroll);
       window.removeEventListener('scroll', scroll);
       window.removeEventListener('resize', scroll);
       window.CSS?.highlights?.delete('reader-active');
     };
-  }, [study]);
+  }, [study,root,sharing]);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -140,19 +148,12 @@ export default function QuoteShare({ title, author, date, url, slug, source }: P
         hint('Copy this citation', false, payload);
       }
     }
-    if (kind === 'share' && !navigator.share) {
-      if (!navigator.clipboard) hint('Share this link', false, link);
-      else void navigator.clipboard.writeText(link)
-        .then(() => hint('Passage link copied'))
-        .catch(() => hint('Share this link', false, link));
-    } else if (kind === 'share') {
-      void navigator.share({ title, text: citation, url: link }).catch(error => {
-        if (error?.name !== 'AbortError') hint('Share this link', false, link);
-      });
-    } else void copy();
+    if(kind==='share')setSharing({title,author,date,slug,source,text,anchor});
+    else void copy();
   }
 
   return <>
+    {sharing && <SharePassage content={original} citation={sharing} close={()=>setSharing(undefined)} />}
     {selection && !study && <div role="group" aria-label="Selected passage" className="reader-selection-menu print:hidden"
       style={{ left: selection.x, top: selection.y }}
       onPointerDown={e => { tapping.current = true; e.preventDefault(); }}
@@ -164,7 +165,7 @@ export default function QuoteShare({ title, author, date, url, slug, source }: P
             e.preventDefault();
             tapping.current = false;
             action(kind);
-          }}>{kind[0].toUpperCase() + kind.slice(1)}</button>
+          }}>{kind==='copy'?'Cite':kind[0].toUpperCase() + kind.slice(1)}</button>
       )}
     </div>}
     {notice && <div className="reader-notice print:hidden" role="status">

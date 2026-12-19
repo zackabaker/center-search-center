@@ -123,7 +123,7 @@ export async function clearEvents(sub: string, what: 'reads' | 'queries'): Promi
 export async function deleteAccountData(sub: string): Promise<void> {
   const profile = await read<Profile | null>(k(sub, 'profile'), null);
   await Promise.all([
-    remove(k(sub, 'idioms')), remove(k(sub, 'reads')), remove(k(sub, 'queries')),
+    remove(k(sub, 'study')), remove(k(sub, 'idioms')), remove(k(sub, 'reads')), remove(k(sub, 'queries')),
     remove(k(sub, 'profile')), remove(k(sub, 'avatar')), remove(k(sub, 'stats')),
     remove(k(sub, 'contact')), setAnnounce(sub, false),
     profile ? remove(unameKey(profile.username)) : Promise.resolve(),
@@ -456,4 +456,22 @@ export async function recentFeedback(n: number): Promise<Feedback[]> {
   if (!kv) return devFallback() ? memFeedback.slice(0, n) : [];
   const raw = await kv.lrange<Feedback | string>(FEEDBACK, 0, n - 1);
   return raw.map((v) => (typeof v === 'string' ? (JSON.parse(v) as Feedback) : v));
+}
+
+type Study={book:import('./study-data').Book;version:string};
+export function getStudy(sub:string){
+  return read<Study>(k(sub,'study'),{book:{},version:''});
+}
+export async function saveStudy(sub:string,expected:string,next:Study) {
+  const key=k(sub,'study');
+  const kv=getKV();
+  if(!kv){
+    if(!devFallback()||((mem.get(key) as Study)?.version??'')!==expected)return false;
+    mem.set(key,next);
+    return true;
+  }
+  const updated=await kv.eval(
+    "local v=redis.call('GET',KEYS[1]); local rev=v and cjson.decode(v).version or ''; if rev~=ARGV[1] then return 0 end; redis.call('SET',KEYS[1],ARGV[2]); return 1",
+    [key],[expected,JSON.stringify(next)]);
+  return updated===1;
 }

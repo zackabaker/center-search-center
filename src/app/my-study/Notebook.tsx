@@ -1,7 +1,12 @@
 'use client';
 
 import Link from 'next/link';
+import SharePassage from '@/components/reader/SharePassage';
+import {passageId, type Citation} from '@/lib/shared-passage';
 import { useEffect, useRef, useState } from 'react';
+import { SyncSettings } from '@/components/StudySync';
+import { enabledScope } from '@/lib/study-sync';
+import { citations } from '@/lib/answer-reading';
 import { AccountInvitation } from '@/components/AccountInvitation';
 import { PassageImport } from '@/components/AccountSync';
 import ContinueStudy from '@/components/ContinueStudy';
@@ -45,6 +50,21 @@ export default function Notebook({section}:{section:string}) {
   const [account,setAccount]=useState<AccountState>();
   const [query,setQuery]=useState('');
   const [message,setMessage]=useState('');
+  const [share,setShare]=useState<{citation:Citation;content:string}>();
+  const [loading,setLoading]=useState('');
+  async function shareSaved(item:Idiom){
+    if (!item.anchor || loading) return;
+    setLoading(item.id);
+    setMessage('');
+    try {
+      const r=await fetch('/api/corpus/'+encodeURIComponent(item.slug));
+      if(!r.ok) throw Error();
+      const {title,author,date,slug,source,content}=await r.json();
+      if(!passageId(content,item.anchor,item.text))throw Error();
+      setShare({citation:{title,author,date,slug,source,text:item.text,anchor:item.anchor},content});
+    } catch { setMessage('Couldn’t verify the saved passage. Open the source and select it again.'); }
+    finally {setLoading('')}
+  }
   const [edit,setEdit]=useState<NotebookNote>();
   const [recent,setRecent]=useState(true);
   const [remove,setRemove]=useState('');
@@ -59,7 +79,7 @@ export default function Notebook({section}:{section:string}) {
     };
     refresh();
     void fetchAccount().then(setAccount);
-    const events=['storage','pageshow',IDIOMS_EVENT,IDIOMS_EVENT+'-applied',POSITIONS_EVENT,ANSWERS_CHANGED,NOTE_EVENT];
+    const events=['study-refresh','storage','pageshow',IDIOMS_EVENT,IDIOMS_EVENT+'-applied',POSITIONS_EVENT,ANSWERS_CHANGED,NOTE_EVENT];
     events.forEach(e=>window.addEventListener(e,refresh));
     return ()=>events.forEach(e=>window.removeEventListener(e,refresh));
   },[]);
@@ -110,7 +130,8 @@ export default function Notebook({section}:{section:string}) {
   const accountPanel=account?.user ? <div className={styles.account}>
     <div>
       <h2>Your account</h2>
-      <p className="edition-muted">Saved passages sync across devices. Your account records reading and search history. Notes, bookmarks and reading positions stay in this browser.</p>
+      <p className="edition-muted">Saved passages sync across devices. Your account records reading and search history. </p>
+      <SyncSettings />
     </div>
     <Link className={styles.textlink} href="/profile">Manage profile →</Link>
   </div> : account?.configured ? <AccountInvitation account={account}
@@ -142,7 +163,7 @@ export default function Notebook({section}:{section:string}) {
         {!edit && <button onClick={()=>draft()}>+ New note</button>}
       </div>
       {edit && <form ref={editor} className={styles.editor} onSubmit={e=>{e.preventDefault();write(edit);}}>
-        <p className="edition-label">Private note · This browser</p>
+        <p className="edition-label">Private note · {enabledScope()?'My account':'This browser'}</p>
         {edit.quote && <blockquote>{edit.quote}</blockquote>}
         {edit.id.startsWith('essay:') ? <p>{edit.title}</p> :
           <label>Title<input maxLength={220} value={edit.title} placeholder="Optional" onChange={e=>setEdit({...edit,title:e.target.value})}/></label>}
@@ -161,12 +182,14 @@ export default function Notebook({section}:{section:string}) {
       {(tab==='passages'||(overview&&quotes.length>0)) && <section className={styles.group}>
         {heading('passages')}
         <PassageImport />
+        {share && <SharePassage {...share} close={()=>setShare(undefined)}/>}
         {!quotes.length && <p className="edition-muted">{searching?'No matching passages.':'Select a line in an essay, then choose Save to keep it here.'}</p>}
         {quotes.map(q=><div className={styles.entry} key={q.id}>
           <blockquote>{q.text}</blockquote>
           <div className={styles.actions}>
             <Link href={sourceLink(q)} onClick={()=>rememberPassage(q.slug,q.text)}>{q.title} ↗</Link>
             <button onClick={()=>draft(q)}>Add note</button>
+            {q.anchor && <button disabled={!!loading} onClick={()=>shareSaved(q)}>{loading===q.id?'Checking…':'Share'}</button>}
             {confirmRemove('quote:'+q.id,()=>removeIdiom(q.id))}
           </div>
         </div>)}
@@ -191,8 +214,18 @@ export default function Notebook({section}:{section:string}) {
         {!questions.length && <p className="edition-muted">{searching?'No matching answers.':'Save an answer or ask a question to find it here.'}</p>}
         {questions.map(q=>{
           const saved=state.saved.some(s=>sameAnswer(s,q));
+          const sources=new Set(citations(q.content).map(c=>c.href.split(/[?#]/)[0]));
+          const related=state.quotes.filter(p=>sources.has('/post/'+p.slug));
+          const attached=notes.filter(n=>n.slug && sources.has('/post/'+n.slug));
+          const resume=progress.find(p=>sources.has('/post/'+p.slug));
           return <div className={styles.entry} key={(saved?'saved':'recent')+q.ts}>
             <h3><Link href={'/past-questions?'+(saved?'saved':'id')+'='+q.ts}>{q.question} →</Link></h3>
+            {(related.length>0||attached.length>0) && <details className="mt-3">
+              <summary className="cursor-pointer text-sm py-2">From cited essays · {related.length} saved passages · {attached.length} notes</summary>
+              {related.map(p=><Link className="block original-quote my-2" key={p.id} href={sourceLink(p)}>{p.text}</Link>)}
+              {attached.map(n=><p className="my-3" key={n.id}>{n.text}</p>)}
+            </details>}
+            {resume && <Link href={resumeHref(resume)} className="edition-link inline-block py-2">Continue {resume.title} · {resume.percent}% →</Link>}
             <div className={styles.actions}>
               <span className="edition-muted">{saved?'Saved':'Recent'} · {new Date(q.ts).toLocaleDateString()}</span>
               <button onClick={()=>{if(!toggleSavedAnswer(q)) setMessage('Cannot update saved answers in this browser.');}}>{saved?'Unsave':'Save answer'}</button>

@@ -6,6 +6,7 @@
 //
 // The reader can always switch views by hand; this only picks the first one.
 
+import titles from '../data/answer-terms.json';
 import { CS_TERMS, CONCEPT_TITLES, TERM_TO_CONCEPT_SLUG } from '@/lib/cs-terms';
 
 export type QueryShape = 'words' | 'sentence' | 'question';
@@ -64,6 +65,8 @@ export function explainAction(raw: string, slug?: string) {
 // Keep the question human-readable on Ask. Switching back to search should
 // look for the term itself, without the surrounding question.
 export function explanationHref(term: string, slug?: string): string {
+  const id = permanentConcept(term);
+  if (id && (!slug || id === slug)) return '/concepts/' + id + '/explanation';
   const question = 'What does “' + term + '” mean in Center Study?';
   return searchHref(question, 'answer') + (slug ? '&concept=' + encodeURIComponent(slug) : '');
 }
@@ -75,6 +78,8 @@ export function explanationTerm(question: string): string | undefined {
 // Only an actual title (with or without its article) can use a saved
 // explanation. A nearby term, such as "mimetic crisis", needs its own answer.
 const titleKey = (s: string) => s.toLowerCase().replace(/[-–—]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^the /, '');
+const permanentTitles = new Map(Object.entries(titles).map(([slug,title])=>[titleKey(title),slug]));
+export const permanentConcept = (name:string) => permanentTitles.get(titleKey(name));
 const conceptSlugs = new Map(Object.entries(CONCEPT_TITLES).map(([slug, title]) => [titleKey(title), slug]));
 
 export function conceptSlugForTitle(raw: string) {

@@ -1,4 +1,6 @@
 'use client';
+import { studyKey } from '@/lib/study-sync';
+
 import { useState, useEffect } from 'react';
 
 export interface SavedPost {
@@ -13,13 +15,18 @@ const KEY = 'csc-reading-list';
 
 function load(): SavedPost[] {
   if (typeof window === 'undefined') return [];
-  try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; }
+  try { return JSON.parse(localStorage.getItem(studyKey(KEY)) || '[]'); } catch { return []; }
 }
 
 export function useReadingList() {
   const [list, setList] = useState<SavedPost[]>([]);
 
-  useEffect(() => { setList(load()); }, []);
+  useEffect(() => {
+    const refresh=()=>setList(load());
+    refresh();
+    window.addEventListener('study-refresh',refresh);
+    return ()=>window.removeEventListener('study-refresh',refresh);
+  }, []);
 
   const isSaved = (slug: string) => list.some((p) => p.slug === slug);
 
@@ -28,10 +35,11 @@ export function useReadingList() {
       ? list.filter((p) => p.slug !== post.slug)
       : [{ ...post, savedAt: new Date().toISOString() }, ...list];
     setList(next);
-    localStorage.setItem(KEY, JSON.stringify(next));
+    localStorage.setItem(studyKey(KEY), JSON.stringify(next));
+    window.dispatchEvent(new Event('study-change'));
   };
 
-  const clear = () => { setList([]); localStorage.removeItem(KEY); };
+  const clear = () => { setList([]); localStorage.removeItem(studyKey(KEY)); window.dispatchEvent(new Event('study-change')); };
 
   return { list, isSaved, toggle, clear };
 }

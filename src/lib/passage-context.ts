@@ -2,7 +2,7 @@ import { splitPostParagraphs } from './post-paragraphs';
 import type { Passage } from './search-guide';
 
 export type Location = { slug: string; paragraph: number; offset: number };
-export type Reading = Location & { title: string; text: string; before?: string; after?: string; author: string };
+export type Reading = Location & { title: string; text: string; before?: string; after?: string; author: string; source?:string;date?:string|null;beforeIndex:number;afterIndex:number };
 export const keyOf = (p: Location) => [p.slug, p.paragraph, p.offset].join('~');
 export function decodePins(value: string | null): Location[] {
   const pins: Location[] = [];
@@ -15,7 +15,7 @@ export function decodePins(value: string | null): Location[] {
 const norm = (s: string) => s.replace(/\s+/g, ' ').trim();
 const clean = (s: string) => norm(s).toLowerCase().replace(/[“”]/g, '"').replace(/[’‘]/g, "'");
 
-export function locate(post: { content: string; title: string; author: string }, target: Passage | Location): Reading | null {
+export function locate(post: { content: string; title: string; author: string; source?:string;date?:string|null }, target: Passage | Location): Reading | null {
   const paras = splitPostParagraphs(post.content);
   let i: number, offset: number;
   if ('paragraph' in target) {
@@ -43,13 +43,20 @@ export function locate(post: { content: string; title: string; author: string },
   if (!paras[i]) return null;
   const para = norm(paras[i]);
   if (offset >= para.length) return null;
-  const end = para.length > 1500 ? offset + 1250 : para.length;
+  const end = para.length > 1500 ? offset + Math.max(1250, 'text' in target ? target.text.length+330 : 0) : para.length;
   const before = para.slice(0, offset) || norm(paras[i-1] || '');
   const after = para.slice(end) || norm(paras[i+1] || '');
   return {
-    slug: target.slug, paragraph: i+1, offset, author: post.author, title: post.title,
+    date:post.date, beforeIndex:offset?i+1:i,afterIndex:end<para.length?i+1:i+2,source: post.source, slug: target.slug, paragraph: i+1, offset, author: post.author, title: post.title,
     before: before.length > 650 ? '…' + before.slice(-650) : before,
     text: (offset ? '…' : '') + para.slice(offset, end) + (end < para.length ? '…' : ''),
     after: after.length > 650 ? after.slice(0, 650) + '…' : after,
   };
+}
+
+export function exactMatch(para:string,target:Passage|Location){
+  const needle = 'text' in target ? clean(target.text).replace(/^…|…$/g,'').trim() : '';
+  const start = needle && clean(para).indexOf(needle);
+  const match = typeof start==='number' && start>=0 ? para.slice(start,start+needle.length) : undefined;
+  return match;
 }

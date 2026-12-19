@@ -109,3 +109,14 @@ html[data-reader-focus] .reader-toolbar .reader-exit {
 @media print {
   [data-reader-panel], .reader-notice, .reader-selection-menu { display: none !important; }
 }
+
+.quote-dialog {
+  position:fixed; inset:0; margin:auto; padding:16px 22px 22px; background:var(--background);
+  color:var(--foreground); width:min(94vw,32rem);max-height:90dvh;overflow:auto;
+  border-radius:14px; border:1px solid var(--hairline); font:400 15px/1.45 var(--font-archivo),sans-serif;
+}
+.quote-dialog::backdrop{background:#16161655}
+.quote-dialog button{min-height:44px;cursor:pointer}
+.quote-dialog button:disabled{opacity:.6}
+.quote-dialog .original-quote{font-family:var(--font-serif)}
+[data-reader-scroll] .reader-selection-menu {max-width:calc(100vw - 16px)}
