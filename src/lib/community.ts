@@ -3,7 +3,7 @@ export type Sharing = { reading: boolean; highlights: boolean };
 export type Preferences = Sharing & { mode: 'local' | 'member' | 'sign-in' | 'disabled' };
 export type Reading = { slug: string; title: string; day: string; readers?: number };
 export type Highlighted = Required<Omit<Reading, 'day'>> & { anchor: string; text: string };
-export type Community = { readings: Reading[]; highlights: Highlighted[]; preview: boolean };
+export type Community = { asOf?: string; readings: Reading[]; highlights: Highlighted[]; preview: boolean };
 export type Contribution = { kind: 'reading'; slug: string } | {
   kind: 'highlights'; slug: string; anchor: string; sentence: number; fingerprint: string;
 };

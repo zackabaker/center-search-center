@@ -19,7 +19,7 @@ const PAGES: Item[] = [
   { label: 'Ask AI', href: '/ask', group: 'Pages' },
   { label: 'My Study', href: '/my-study', group: 'Pages' },
   { label: 'Library · Archive', href: '/browse', group: 'Pages' },
-  { label: 'New in the archive', href: '/new', group: 'Pages' },
+  { label: 'New arrivals', href: '/new', group: 'Pages' },
   { label: 'Trending', href: '/trending', group: 'Pages' },
   { label: 'Reading paths', href: '/guide/reading-paths', group: 'Pages' },
   { label: 'Lectures', href: '/lectures', group: 'Pages' },

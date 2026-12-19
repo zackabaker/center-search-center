@@ -4,9 +4,9 @@ import { parsePostDate } from '@/lib/dates';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'New in the archive',
+  title: 'New arrivals',
   description:
-    'The latest texts added to the Center Study archive — new Substack essays and additions across Adam Katz’s corpus, updated automatically.',
+    'The latest Substack essays by Dennis Bouvard.',
   alternates: { canonical: 'https://center.study/new' },
 };
 
@@ -14,24 +14,13 @@ export const metadata: Metadata = {
 // twice-weekly schedule); revalidate keeps the page honest between deploys.
 export const revalidate = 3600;
 
-const SOURCE_LABELS: Record<string, string> = {
-  substack: 'Substack', gablog: 'GABlog', book: 'Anthropomorphics', pdf: 'Essay',
-  reddit: 'Thread', twitter: 'Thread', chronicle: 'Chronicle', ap: 'Anthropoetics', lecture: 'Lecture',
-};
-const SOURCE_COLORS: Record<string, string> = {
-  substack: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-  gablog: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-  chronicle: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-  twitter: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-  ap: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-};
-
 function monthKey(d: Date): string {
   return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 }
 
 export default function NewPage() {
   const posts = getPublicPosts()
+    .filter(p => p.source === 'substack' && p.url?.startsWith('https://dennisbouvard.substack.com/p/'))
     .map((p) => ({ p, d: parsePostDate(p.date) }))
     .filter((x): x is { p: (typeof x)['p']; d: Date } => x.d !== null)
     .sort((a, b) => b.d.getTime() - a.d.getTime())
@@ -47,47 +36,23 @@ export default function NewPage() {
   }
 
   return (
-    <main className="max-w-3xl w-full mx-auto px-4 pt-6 pb-24 sm:py-12">
-      <h1 className="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white">
-        New in the archive
-      </h1>
-      <p className="text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl mb-6">
-        The latest texts, newest first.
-      </p>
-
-
-      <div className="space-y-10">
-        {groups.map(({ label, items }) => (
-          <section key={label}>
-            <h2 className="text-xs font-mono uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-4 pb-2 border-b border-gray-100 dark:border-gray-800">
-              {label}
-            </h2>
-            <div className="space-y-5">
-              {items.map(({ p }) => (
-                <Link key={p.slug} href={`/post/${p.slug}`} className="group block">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${SOURCE_COLORS[p.source] || 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400'}`}>
-                      {SOURCE_LABELS[p.source] || p.source}
-                    </span>
-                    <span className="text-xs text-gray-400 dark:text-gray-500">{p.date}</span>
-                  </div>
-                  <p className="font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
-                    {p.title}
-                  </p>
-                  {p.excerpt && (
-                    <p
-                      className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mt-1 line-clamp-2 max-w-2xl"
-                      style={{ fontFamily: 'var(--prose-font-family)' }}
-                    >
-                      &ldquo;{p.excerpt.replace(/…$|\.\.\.$/, '')}…&rdquo;
-                    </p>
-                  )}
-                </Link>
-              ))}
-            </div>
-          </section>
-        ))}
-      </div>
+    <main className="edition-page max-w-3xl">
+      <h1 className="edition-title">New arrivals</h1>
+      <Link href="/browse/substack" className="edition-link text-sm">Dennis Bouvard · Substack →</Link>
+      {groups.map(({ label, items }) => (
+        <section key={label} className="mt-10">
+          <h2 className="edition-label mb-3">{label}</h2>
+          {items.map(({p,d}) => (
+            <Link key={p.slug} prefetch={false} href={'/post/' + p.slug}
+              className="group flex items-baseline gap-4 border-t border-[var(--hairline)] py-4">
+              <time dateTime={d.toISOString().slice(0,10)} className="text-sm text-[var(--ink-2)] tabular-nums shrink-0">
+                {String(d.getDate()).padStart(2,'0')}
+              </time>
+              <span className="font-serif text-xl sm:text-2xl leading-snug group-hover:underline">{p.title}</span>
+            </Link>
+          ))}
+        </section>
+      ))}
     </main>
   );
 }

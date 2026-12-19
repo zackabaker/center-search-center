@@ -2,8 +2,6 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { useReadingHistory } from '@/hooks/useReadingHistory';
-import { latestKey } from '@/lib/commonplace';
 import { loadCommunity } from '@/lib/community-client';
 import type { Community, Highlighted, Reading } from '@/lib/community';
 
@@ -66,8 +64,6 @@ function Highlights({ entries, preview }: { entries: Highlighted[]; preview: boo
 
 export default function CommunityFeed({ compact = false, preview: previewPage = false }: { compact?: boolean; preview?: boolean }) {
   const preview = previewPage;
-  const { history } = useReadingHistory();
-  const [showLocal, setShowLocal] = useState(false);
   const [feed, setFeed] = useState<Community>();
   const [failed, setFailed] = useState(false);
   const [limit, setLimit] = useState(8);
@@ -76,9 +72,6 @@ export default function CommunityFeed({ compact = false, preview: previewPage = 
     let cancelled = false;
     const refresh = () => {
       if (document.visibilityState === 'hidden') return;
-      try {
-        setShowLocal((preview || process.env.NODE_ENV === 'development') && localStorage.getItem(latestKey) !== '1');
-      } catch { setShowLocal(false); }
       void loadCommunity(preview).then(result => {
         if (!cancelled) { setFailed(false); setFeed(result); }
       }).catch(() => { if (!cancelled) setFailed(true); });
@@ -93,18 +86,14 @@ export default function CommunityFeed({ compact = false, preview: previewPage = 
     };
   }, [attempt, preview]);
 
-  // Local examples never leave this tab or contribute to public counts.
   const data = feed?.preview === preview ? feed : null;
-  const local = showLocal && data && !data.readings.length ? history
-    .filter(h => h && /^[a-z0-9-]+$/.test(h.slug) && typeof h.title === 'string' && Number.isFinite(Date.parse(h.viewedAt)))
-    .map(h => ({ slug: h.slug, title: h.title, day: new Date(h.viewedAt).toISOString().slice(0,10) })) : [];
-  const readings = local.length ? local : data?.readings ?? [];
+  const readings = data?.readings ?? [];
   const settings = <Link className={action} href="/my-study?tab=settings">Sharing preferences</Link>;
   if (compact && !readings.length && !data?.highlights.length) return null;
   return (
     <section aria-label="What others are reading" className="text-left">
       {compact && <h2 className="font-serif text-[1.625rem] font-medium leading-tight mb-3">What others are reading</h2>}
-      {local.length > 0 && <p className={quiet + ' mb-3'}>Private preview · Recent essays from this browser</p>}
+      {data?.asOf && !compact && <p className={quiet + ' mb-3'}>Archive activity · Snapshot taken {formatDay.format(new Date(data.asOf))}</p>}
       {failed && !data ? (
         <p className={quiet} role="status">Reading activity is unavailable.{' '}
           <button type="button" className={action} onClick={() => setAttempt(i => i + 1)}>Try again</button>
@@ -113,7 +102,7 @@ export default function CommunityFeed({ compact = false, preview: previewPage = 
         <>
           {readings.length > 0 ?
             <Timeline entries={readings.slice(0, compact ? 3 : undefined)} compact={compact} preview={preview} /> :
-            !compact && <p className={quiet}>{preview ? 'Open an essay to see it here.' : 'No recent essays to show yet.'}</p>}
+            !compact && <p className={quiet}>No recent essays to show yet.</p>}
           {!compact && data.highlights.length > 0 && (
             <section className="mt-12">
               <h2 className="mb-2 font-serif text-3xl font-medium">Popular highlights</h2>
@@ -132,7 +121,7 @@ export default function CommunityFeed({ compact = false, preview: previewPage = 
             {!data?.highlights.length && <Link href="/community?preview=1" className={action}>Preview popular highlights →</Link>}
             <h2 className="mb-2 font-serif text-xl font-medium">How this works</h2>
             <p className={quiet + ' leading-relaxed'}>
-              Recent titles come from daily archive totals, with at least three reads over the past week.
+              Recent titles come from daily archive totals, with at least three reads in the last 28 complete days. Dates show the most recent read.
               Reader counts and highlights come from people who opt in. They appear in groups of at least three after a day or more.
               Names, notes and individual histories stay private.
             </p>

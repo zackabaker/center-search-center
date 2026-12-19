@@ -68,9 +68,12 @@ test('first page excerpts resolve in the archive, including multi-paragraph snip
 });
 test('a near quotation leads to its wording without presenting an invented exact quote', () => {
   const [hit] = lexicalPassages(line, 3, true);
-  assert.equal(hit.title, 'The Sentence as Metric');
-  assert.match(hit.text, /sentences as the recording or ledgering/i);
+  assert.equal(hit.title, 'Debt as Mistakenness');
+  assert.match(hit.text, /every declarative sentence is such a ledger/i);
   assert.ok(!hit.text.includes(line));
+  const [earlier] = lexicalPassages('sentences as the recording or ledgering of demands', 3, true);
+  assert.equal(earlier.title, 'The Sentence as Metric');
+  assert.match(earlier.text, /sentences as the recording or ledgering/i);
 });
 test('pin parsing rejects malformed paths, bounds and duplicates', () => {
   assert.deepEqual(decodePins('../bad~1~0,ok~0~0,ok~1~-1'), []);
@@ -122,7 +125,11 @@ test('autocomplete distinguishes partial names, explanations, titles and verbati
   assert.equal(menu('scene')[1].href, '/concepts/scene');
   assert.equal(menu('scene')[1].kind, 'Concept');
   assert.equal(menu('mimetic desire')[1].href, '/concepts/mimesis');
-  assert.equal(menu('why does succession')[0].kind, 'Question');
+  for (const prefix of ['why does succession', 'why are political']) {
+    assert.equal(menu(prefix)[0].kind, 'Question');
+    assert.equal(menu(prefix)[0].href, '/oracle/a/succession');
+  }
+  assert.equal(menu('what kind of company')[0].href, '/oracle/a/companies');
   assert.ok(menu('the first sign').some(s => s.passage));
   assert.ok(menu('originary').some(s => s.label === 'The Originary Scene'));
   for (const c of CONCEPTS) {

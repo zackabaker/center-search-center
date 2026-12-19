@@ -1,8 +1,39 @@
 [
-  {"id": "originary-hypothesis", "q": "I’m new to this. What is the originary hypothesis, and why does it matter?"},
-  {"id": "the-center", "q": "What does Center Study mean by “the center”?"},
-  {"id": "money-and-debt", "q": "What does Center Study have to say about money and debt?"},
-  {"id": "idiom", "q": "What is an idiom, and what is idiomclining?"},
-  {"id": "ai-and-writing", "q": "Apply Center Study to how AI language models are changing writing."},
-  {"id": "succession", "q": "Why does succession matter so much for judging a social order?"}
+  {
+    "id": "money-and-debt",
+    "q": "What does Center Study have to say about money and debt?"
+  },
+  {
+    "id": "companies",
+    "q": "What kind of company would Center Study build?"
+  },
+  {
+    "id": "liberalism",
+    "q": "What does liberalism make hard to see about power?"
+  },
+  {
+    "id": "succession",
+    "q": "Why are political problems also succession problems?",
+    "aliases": [
+      "Why does succession matter so much for judging a social order?"
+    ]
+  },
+  {
+    "id": "the-center",
+    "q": "Does the center deserve our loyalty simply because it’s the center?",
+    "aliases": [
+      "What does Center Study mean by “the center”?"
+    ]
+  },
+  {
+    "id": "deferral",
+    "q": "How can holding back be a creative act?"
+  },
+  {
+    "id": "originary-hypothesis",
+    "q": "What is the originary hypothesis, and why does it matter?",
+    "aliases": [
+      "I’m new to this. What is the originary hypothesis, and why does it matter?"
+    ]
+  }
 ]

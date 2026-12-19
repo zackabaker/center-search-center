@@ -38,11 +38,24 @@ let cached: { until: number; value: Promise<Community> } | undefined;
 async function combinedFeed(store?: Store): Promise<Community> {
   const now = Date.now();
   const data = publicFeed(store ? await published(store, now).catch(() => []) : []);
+  // The isolated draft reads only a sanitized owner export. The public
+  // deployment reads aggregate counters directly without this file.
+  if (store?.local) {
+    if (process.env.NODE_ENV === 'development') {
+      try {
+        const { readFile } = await import('node:fs/promises');
+        const file = await readFile(process.cwd() + '/.local-preview/recent-reading.json', 'utf8');
+        const { rows, asOf } = JSON.parse(file);
+        return { ...data, readings: recentReadings(rows), asOf };
+      } catch { /* An empty development checkout has no export. */ }
+    }
+    return data;
+  }
   const kv = getKV();
   if (!kv) return data;
   // Read only the daily counters already maintained by /api/activity.
   // Never fetch per-visitor logs. The current partial day is excluded.
-  const days = Array.from({length:7}, (_,i) => new Date(now - (i+1)*86400000).toISOString().slice(0,10));
+  const days = Array.from({length:28}, (_,i) => new Date(now - (i+1)*86400000).toISOString().slice(0,10));
   const pipe = kv.pipeline();
   for (const day of days) pipe.hgetall('activity:day:' + day);
   const totals = await pipe.exec<(Record<string,unknown> | null)[]>().catch(() => []);
@@ -57,20 +70,23 @@ async function combinedFeed(store?: Store): Promise<Community> {
 }
 
 async function snapshot(store?: Store) {
-  if (store?.local) return publicFeed(await published(store, Date.now()));
+  if (store?.local) return combinedFeed(store);
   if (!cached || cached.until < Date.now()) {
-    cached = { until: Date.now() + 600_000, value: combinedFeed(store) };
+    cached = { until: Date.now() + 3_600_000, value: combinedFeed(store) };
   }
   try { return await cached.value; } catch (error) { cached = undefined; throw error; }
 }
 
 export async function GET(req: Request) {
   const params = new URL(req.url).searchParams;
-  if (params.get('preview') === '1') return Response.json(previewFeed(), { headers: publicCache });
+
   const store = communityStore();
   if (params.has('preferences')) return Response.json(status(req, store).prefs, { headers: noStore });
   try {
-    return Response.json(await snapshot(store), { headers: publicCache });
+    const data = await snapshot(store);
+    const result = params.get('preview') === '1'
+      ? { ...data, preview: true, highlights: previewFeed().highlights } : data;
+    return Response.json(result, { headers: store?.local ? noStore : publicCache });
   } catch {
     return new Response(null, { status: 503, headers: noStore });
   }

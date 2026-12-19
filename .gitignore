@@ -61,3 +61,6 @@ geo/outreach-emails*
 
 # tutor corpus index — generated at build by scripts/build-tutor-index.ts
 tutor/index/
+
+# Local, read-only analytics preview
+/.local-preview/

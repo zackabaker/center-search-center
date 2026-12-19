@@ -64,7 +64,9 @@ export function suggestions(raw: string, guide: Guide = emptyGuide, showingResul
     if (titles[0] && rank(titles[0].label) === 0) items.push(...titles.splice(0, 1));
     items.push(...matches.slice(0, 2));
   }
-  const starter = starters.find(s => normalize(s.q).startsWith(q) && q.length >= 7);
+  const starter = q.length >= 7 && starters.find(s =>
+    [s.q, ...(s.aliases ?? [])].some(wording => normalize(wording).startsWith(q))
+  );
   if (starter) items.unshift({ kind: 'Question', label: starter.q, href: '/oracle/a/' + starter.id });
 
   // Leave ordinary Enter alone. Offer an explicit explanation even when

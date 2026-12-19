@@ -53,29 +53,28 @@
   .home-quote a {animation:quote-arrives .55s ease-out}
   @keyframes quote-arrives {from {opacity:.1}}
   .home-mark :is(.scene-ring circle,.mark-center,.mark-branches,.mark-gestures) {
-    animation-duration:28s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;
+    animation-duration:13s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;
     transform-origin:50px 50px;
   }
   .home-mark .scene-ring circle {animation-name:mark-figure}
   .home-mark .mark-branches {animation-name:mark-branches}
   .home-mark .mark-gestures {animation-name:mark-gestures}
   .home-mark .mark-center {animation-name:mark-center}
-  .home-mark:hover * {animation-play-state:paused}
   .home-mark:has(~ div:focus-within) :is(.scene-ring circle,.mark-center,.mark-branches,.mark-gestures) {animation-name:none}
   @keyframes mark-figure {
-    0%,28%,57%,85%,100% {transform:translate(0,0) scale(1)}
-    39%,47% {transform:translate(var(--dx),var(--dy)) scale(1)}
+    0%,12%,51%,93%,100% {transform:translate(0,0) scale(1)}
+    27%,37% {transform:translate(var(--dx),var(--dy)) scale(1)}
     67% {transform:translate(0,0) scale(.83)}
   }
-  @keyframes mark-branches {0%,39%,47%,100% {opacity:0} 42%,44% {opacity:.48}}
+  @keyframes mark-branches {0%,27%,37%,100% {opacity:0} 30%,34% {opacity:.48}}
   @keyframes mark-gestures {
-    0%,57%,82%,100% {opacity:0;transform:scale(1)}
+    0%,51%,91%,100% {opacity:0;transform:scale(1)}
     67% {opacity:.7;transform:scale(.83)}
     74% {opacity:.32;transform:scale(.96)}
   }
   @keyframes mark-center {
-    0%,28%,57%,85%,100% {opacity:1;transform:scale(1)}
-    36%,49% {opacity:0;transform:scale(.2)}
+    0%,12%,51%,93%,100% {opacity:1;transform:scale(1)}
+    23%,40% {opacity:0;transform:scale(.2)}
     68% {opacity:1;transform:scale(.76)}
   }
 }

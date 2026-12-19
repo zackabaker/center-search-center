@@ -4,16 +4,22 @@ import { TERM_TO_CONCEPT_SLUG } from './cs-terms';
 import titles from '../data/answer-terms.json';
 
 export function safeArchiveHref(href: string) {
-  return /^\/(?:post|concepts)\/[a-z0-9-]+(?:[?#][^\s\\]*)?$/i.test(href);
+  return /^\/intro-center-study-zack-baker#p\d{2}$/.test(href)
+    || /^\/(?:post|concepts)\/[a-z0-9-]+(?:[?#][^\s\\]*)?$/i.test(href);
 }
 
-export function citations(text: string) {
+export function citations(text: string, sources: { url: string; title: string }[] = []) {
+  const sourceTitles = new Map(sources.map(s => [s.url.split(/[?#]/)[0], s.title]));
   const out = new Map<string, { href: string; title: string }>();
-  for (const [, title, href] of text.matchAll(/\[([^\]\n]{2,200})\]\((\/post\/[a-z0-9-]+(?:[?#][^)\s\\]*)?)\)/gi)) {
+  for (const [, title, href] of text.matchAll(/\[([^\]\n]{2,200})\]\((\/post\/[a-z0-9-]+(?:[?#][^)\s\\]*)?|\/intro-center-study-zack-baker#p\d{2})\)/gi)) {
     const slug = href.split(/[?#]/)[0];
     // Prefer a paragraph over a bare essay link for the same source.
     const prior = out.get(slug);
-    if (!prior || (prior.href === slug && href !== slug)) out.set(slug, { title, href });
+    if (!prior || (prior.href === slug && href !== slug)) {
+      const label = slug === '/intro-center-study-zack-baker'
+        ? 'Introduction to Center Study' : sourceTitles.get(slug) || title;
+      out.set(slug, { title: label, href });
+    }
   }
   return Array.from(out.values());
 }

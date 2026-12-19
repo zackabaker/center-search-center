@@ -2,6 +2,8 @@ import { strict as assert } from 'node:assert';
 import test from 'node:test';
 import starters from '../tutor/starters.json';
 import prepared from '../tutor/answers.json';
+import intro from '../src/data/talk-intro.json';
+import { answerText } from '../src/lib/answer-record';
 import titles from '../src/data/answer-terms.json';
 import { answerBrief, timingFor } from '../src/lib/search-events';
 import { directory } from '../src/data/guide/concept-directory';
@@ -23,6 +25,11 @@ function checkSources(question: string, text: string) {
   // in the same essay, before the visible reading list is deduplicated.
   for (const [, url] of text.matchAll(/\]\(([^)]+)\)/g)) {
     assert.ok(safeArchiveHref(url), url);
+    if (url.startsWith('/intro-center-study-zack-baker#')) {
+      assert.ok(intro.blocks.some(p => p.kind==='p' && p.id===url.split('#')[1]), url);
+      assert.ok(answerText({ question, content:text },'https://center.study').includes('https://center.study'+url));
+      continue;
+    }
     const post = posts.get(url.slice(6).split(/[?#]/)[0]);
     assert.ok(post, url);
     const anchor = url.split('#p-')[1];
@@ -30,12 +37,27 @@ function checkSources(question: string, text: string) {
   }
 }
 
-test('the six landing-page questions have complete answers with resolvable sources', () => {
+test('suggested questions and their older wordings resolve to the same checked, instant answers', async () => {
+  assert.equal(new Set(starters.map(s=>s.id)).size,starters.length);
   for (const starter of starters) {
     const answer = prepared.find(a => a.id === starter.id);
     assert.ok(answer);
     assert.equal(answer.q, starter.q);
     checkSources(answer.q, answer.a);
+    for (const q of [starter.q,...starter.aliases ?? []]) {
+      const found = await preparedAnswer(q);
+      assert.equal(found?.kept,starter.id,q);
+      assert.equal(found?.text,answer.a,q);
+    }
+    assert.ok(answer.sources.length >= 2);
+    const originals = citations(answer.a, answer.sources);
+    for (const src of answer.sources) {
+      assert.ok(originals.some(item => item.title === src.title), src.title);
+      const [slug,n]=src.url.slice(6).split('#p-');
+      const paragraph=splitPostParagraphs(posts.get(slug)!.content)[Number(n)-1];
+      assert.ok(answer.a.includes('('+src.url+')'));
+      assert.ok(paragraph.replace(/\s+/g,' ').includes(src.snippet),src.url);
+    }
   }
 });
 

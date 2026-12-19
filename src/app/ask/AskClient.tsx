@@ -1045,7 +1045,8 @@ export default function AskClient({ initial }: { initial?: InitialAnswer }) {
 
   const concepts = useMemo(() => !isLoading && answer?.content
     ? answerConcepts(currentQuestion, answer.content) : [], [currentQuestion, isLoading, answer?.content]);
-  const citedTexts = useMemo(() => !isLoading && answer?.content ? citations(answer.content) : [], [isLoading, answer?.content]);
+  const citedTexts = useMemo(() => !isLoading && answer?.content
+    ? citations(answer.content, answer.tutor?.sources) : [], [isLoading, answer?.content, answer?.tutor?.sources]);
   const visibleThread = currentQuestion && !sessionQs.includes(currentQuestion) ? [...sessionQs, currentQuestion] : sessionQs;
   const ready = !isLoading && !error && !stopped && !signInWall && !!answer?.content;
   const found = answer?.tutor
@@ -1061,7 +1062,7 @@ export default function AskClient({ initial }: { initial?: InitialAnswer }) {
   const visibleExcerpts = expandedExcerpts ? excerpts : excerpts?.slice(0, 2);
   const passageSlugs = new Set((answer?.passages ?? []).map((p) => p.slug));
   for (const x of visibleExcerpts ?? []) passageSlugs.add(x.slug);
-  for (const x of citedTexts) passageSlugs.add(x.href.split(/[?#]/)[0].slice(6));
+  for (const x of citedTexts) if (x.href.startsWith('/post/')) passageSlugs.add(x.href.split(/[?#]/)[0].slice(6));
   const topPosts = (answer?.sources ?? []).filter((s) => !passageSlugs.has(s.slug)).slice(0, 6);
 
   const provenance = answer?.origin === 'shared' ? 'Answer shared by a reader'

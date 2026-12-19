@@ -235,9 +235,9 @@ async function edited(k: string): Promise<string | undefined> {
 
 async function P({ k, children }: { k: string; children: React.ReactNode }) {
   const text = await edited(k);
-  if (text === undefined) return <p className={P_CLASS}>{children}</p>;
+  if (text === undefined) return <p id={k} className={P_CLASS + " scroll-mt-20"}>{children}</p>;
   const links = talkBlock(k)?.links ?? [];
-  return <>{paragraphs(text).map((t, i) => <p key={i} className={P_CLASS}>{inline(t, links)}</p>)}</>;
+  return <>{paragraphs(text).map((t, i) => <p key={i} id={i === 0 ? k : undefined} className={P_CLASS + " scroll-mt-20"}>{inline(t, links)}</p>)}</>;
 }
 
 async function H2({ k, children }: { k: string; children: React.ReactNode }) {
