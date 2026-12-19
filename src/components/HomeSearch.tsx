@@ -5,7 +5,6 @@ import { readHistory, ANSWERS_CHANGED, readSavedAnswers } from '@/lib/answer-rec
 import { useRouter } from 'next/navigation';
 import { PinnedButton } from './PassageReader';
 import SearchBox from './SearchBox';
-import ContinueStudy from './ContinueStudy';
 import AnswerStarters from './AnswerStarters';
 import RollingLoader from '@/components/RollingLoader';
 
@@ -41,10 +40,9 @@ export default function HomeSearch() {
     <div className="w-full max-w-2xl mx-auto">
       <SearchBox home query={query} change={setQuery} submit={navigate} busy={isNavigating} />
       <PinnedButton />
-      {!query && !isNavigating && <div className="md:hidden"><ContinueStudy /></div>}
       <div className="mt-4 relative">
         <div className={isNavigating ? 'opacity-0 pointer-events-none' : undefined} aria-hidden={isNavigating || undefined}>
-          <AnswerStarters busy={isNavigating} history={hasHistory} />
+          <AnswerStarters compact busy={isNavigating} history={hasHistory} />
         </div>
         {isNavigating && (
           <div className="absolute inset-x-0 top-2">

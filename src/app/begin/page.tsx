@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import OriginaryScene from '@/components/OriginaryScene';
 import BeginClient from './BeginClient';
 import TermLink from '@/components/TermLink';
 
@@ -94,23 +93,15 @@ function PassageBlock({ p }: { p: Passage }) {
 
 export default function BeginPage() {
   return (
-    <main className="edition-page">
+    <main className="max-w-3xl w-full mx-auto px-4 py-10 pb-24">
       <header className="mb-8">
-        <p className="edition-label">Start · Center Study</p>
-        <h1 className="edition-title">How language begins</h1>
-        <p className="edition-deck mb-8">How could anyone say the first word if nobody knew what it meant? Eric Gans’s originary hypothesis starts with a gesture.</p>
-        <OriginaryScene />
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 mt-3">
-          <p className="edition-muted">Adapted from <Link className="edition-link" href="/intro-center-study-zack-baker">Zack Baker’s Avalon talk ↗</Link></p>
-          <Link href="/guide/reading-paths/start-here" className="edition-link text-sm py-3">Start the five readings →</Link>
-        </div>
-        <div className="mx-auto max-w-2xl mt-12">
-          <h2 id="introduction" className="edition-section scroll-mt-20">What is Center Study?</h2>
-        </div>
+        <h1 className="text-2xl sm:text-3xl font-bold mb-6 text-gray-900 dark:text-white text-center">
+          Getting Started
+        </h1>
         {/* Owner-authored intro (2026-11-11, final), woven with verbatim archive
             sentences — the quoted, linked clauses are exact corpus substrings
             (verified against posts-cache.json). Edit only on his direction. */}
-        <div className="space-y-5 font-serif text-[19px] leading-relaxed max-w-2xl mx-auto">
+        <div className="space-y-4 text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl mx-auto">
           <p>
             Center Study branches off from Rene Girard&rsquo;s{' '}
             <Link href="/lineage" className={TERM_CLASS} title="The Lineage">Mimetic Theory</Link>
@@ -174,7 +165,7 @@ export default function BeginPage() {
         </div>
       </header>
 
-      <section id="generate" className="max-w-2xl mx-auto mt-14 mb-14 pt-8 border-t border-[var(--hairline)] scroll-mt-20">
+      <section id="generate" className="mb-12 scroll-mt-20">
         <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white text-center mb-4">
           Generate a Reading Path
         </h2>
@@ -194,7 +185,7 @@ export default function BeginPage() {
         <BeginClient />
       </section>
 
-      <section className="max-w-2xl mx-auto mb-12">
+      <section className="mb-12">
         <h2 className="text-xs font-mono uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-6">
           What the originary hypothesis is
         </h2>
@@ -203,7 +194,7 @@ export default function BeginPage() {
         </div>
       </section>
 
-      <section className="max-w-2xl mx-auto mb-12">
+      <section className="mb-12">
         <h2 className="text-xs font-mono uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-6">
           What it can do
         </h2>
@@ -219,7 +210,7 @@ export default function BeginPage() {
         the curated{' '}
         <Link href="/guide/reading-paths" className="text-blue-600 dark:text-blue-400 underline decoration-1 underline-offset-2 hover:decoration-2">reading paths</Link>,{' '}
         and the{' '}
-        <Link href="/guide" className="text-blue-600 dark:text-blue-400 underline decoration-1 underline-offset-2 hover:decoration-2">Explore page</Link>.
+        <Link href="/guide" className="text-blue-600 dark:text-blue-400 underline decoration-1 underline-offset-2 hover:decoration-2">guide</Link>.
       </section>
     </main>
   );

@@ -33,7 +33,7 @@ function exportBook(text:string) {
   const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
   const a=document.createElement('a');
   a.href=url;
-  a.download='center-study-commonplace-book.txt';
+  a.download='my-study.txt';
   a.click();
   window.setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
@@ -68,7 +68,7 @@ export default function Notebook({section}:{section:string}) {
     editor.current?.scrollIntoView({block:'center'});
     editor.current?.querySelector('textarea')?.focus({preventScroll:true});
   },[editId]);
-  if (!state) return <p role="status">Opening your book…</p>;
+  if (!state) return <p role="status">Loading My Study…</p>;
 
   const postNotes=Object.entries(state.annotations).map(([slug,text])=>({
     id:'essay:'+slug, slug, text, updated:0,
@@ -113,7 +113,7 @@ export default function Notebook({section}:{section:string}) {
       <p className="edition-muted">{account.user?'Your saved passages sync across devices.':'Create a free account to sync your saved passages across devices.'}  You choose whether to import passages saved while signed out. Notes, bookmarks and history on this device may be visible to anyone who uses this browser. Signed-in accounts also keep a reading and query history.</p>
     </div>
     {account.user ? <Link className={styles.textlink} href="/profile">Manage profile →</Link> :
-      localOnly ? <p className="edition-muted">Sign-in is unavailable in this preview. You can still use the full notebook here.</p> :
+      localOnly ? <p className="edition-muted">Sign-in is unavailable in this preview. You can still save notes on this device.</p> :
       <a className={styles.primary} href={signInUrl(studyHref(tab))}>Continue with Google →</a>}
   </div>;
 
@@ -130,7 +130,6 @@ export default function Notebook({section}:{section:string}) {
         }}/>Show my latest reading and question on the homepage</label>
         <div className={styles.actions}>
           <Link href="/reading-list?tab=history">Manage reading history</Link><Link href="/past-questions">Manage past questions</Link>
-          <Link href="/daily-quote">Daily quote preview</Link>
         </div>
       </section>
       {accountPanel}
@@ -138,7 +137,7 @@ export default function Notebook({section}:{section:string}) {
       <CommunitySettings />
     </> : <>
       <div className={styles.tools}>
-        <input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={overview?'Search your book…':'Search '+tab+'…'} aria-label="Filter your book"/>
+        <input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={overview?'Search My Study…':'Search '+tab+'…'} aria-label="Filter My Study"/>
         {!edit && <button onClick={()=>draft()}>+ New note</button>}
       </div>
       {edit && <form ref={editor} className={styles.editor} onSubmit={e=>{e.preventDefault();write(edit);}}>
@@ -217,7 +216,7 @@ export default function Notebook({section}:{section:string}) {
     </>}
 
     <div className={styles.actions}>
-      <button onClick={()=>exportBook(notebookExport(notes,state.quotes,state.saved,list))}>Download my book ↓</button>
+      <button onClick={()=>exportBook(notebookExport(notes,state.quotes,state.saved,list))}>Download My Study ↓</button>
       <span className="text-sm text-[var(--ink-2)]">Includes saved items and notes. Excludes browsing history.</span>
     </div>
   </>;

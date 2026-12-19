@@ -21,6 +21,8 @@ test('the same five navigation choices cover nested desktop and phone routes', (
 test('the returning reader can follow every reading path and quote', () => {
   const posts=new Map(getPublicPosts().map(p=>[p.slug,p]));
   for (const path of READING_PATHS) for (const entry of path.posts) assert.ok(posts.has(entry.slug));
+  assert.equal(epigraphs[0].slug,'originary-hypothesis-as-mobius-strip');
+  assert.match(epigraphs[0].text,/^The originary hypothesis repels/);
   assert.equal(new Set(epigraphs.map(q=>q.text)).size,epigraphs.length);
   for (const q of epigraphs) {
     const paragraph=splitPostParagraphs(posts.get(q.slug)!.content)[Number(q.anchor.slice(2))-1];

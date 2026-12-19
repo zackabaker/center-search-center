@@ -83,7 +83,7 @@ export default function SearchBox({ query, change, submit, picked, home, busy, r
     submit(query);
   }
   return <div className="relative z-30 text-left">
-    <div className="flex items-center border-[1.5px] border-gray-400 focus-within:border-current rounded-xl bg-[var(--background)] shadow-sm">
+    <div className={(home ? "home-search " : "") + "flex items-center border-[1.5px] border-gray-400 focus-within:border-current rounded-xl bg-[var(--background)] shadow-sm"}>
       {!home && <div className="hidden sm:block ml-3"><SceneMark size={24} spin speed={query ? 7 : 1} /></div>}
       <input ref={input} type="text" role="combobox" aria-label="Search the archive" aria-autocomplete="list"
         aria-controls={shown ? id : undefined} aria-expanded={shown} aria-activedescendant={current ? id + index : undefined}

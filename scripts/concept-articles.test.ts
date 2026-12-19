@@ -21,6 +21,7 @@ test('each directory entry has its own complete set of study notes and reading c
     const cues = Object.values(conceptCues[slug]);
     assert.equal(cues.length, 2, slug);
     for (const text of [intro, example, stakes, ...cues]) {
+      assert.doesNotMatch(text, /\b(?:Katz|Bouvard|Gans|you|your|yours)\b/i, slug);
       assert.ok(text.trim().length > 20, slug);
       assert.ok(!unique.has(text), slug + ' repeats ' + text);
       assert.ok(text.split(/\s+/).length <= 55, slug);

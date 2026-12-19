@@ -1,11 +1,11 @@
 {
   "outside-option": {
-    "intro": "An outside option is someone who could replace a ruler against that ruler’s wishes. Katz borrows the term from Colin Drumm.",
+    "intro": "An outside option is a potential successor who could replace a ruler against that ruler’s wishes.",
     "example": "A king’s nobles could put his cousin on the throne. The cousin is an outside option. The king’s chosen heir, succeeding as planned, would be an inside option.",
     "stakes": "The cousin may never reign. The possibility that he could already shapes what the king dares to demand."
   },
   "rights": {
-    "intro": "Katz reads a modern right as a demand on the state to protect people from one another and to restrain its own power.",
+    "intro": "A modern right is a demand on the state to protect people from one another and to restrain its own power.",
     "example": "A group asking to hold a public meeting may need the police to keep a hostile crowd outside. The same group expects the police to leave its speakers alone.",
     "stakes": "A claim to a right contains a practical question. Who can enforce it, and what limits will that enforcement require?"
   },
@@ -20,7 +20,7 @@
     "stakes": "The originary hypothesis locates the beginnings of language and the experience of a binding prohibition in the same event."
   },
   "satire": {
-    "intro": "Satire exposes the imitation and resentment behind our efforts to occupy the center of attention. In its most searching form it catches the satirist too.",
+    "intro": "Satire exposes the imitation and resentment behind people’s efforts to occupy the center of attention. In its most searching form it catches the satirist too.",
     "example": "A columnist mocks the competition for literary prizes. Her last line thanks the jury for considering this column.",
     "stakes": "The joke changes when the audience recognizes its own desire to stand above the competitors."
   },
@@ -50,14 +50,14 @@
     "stakes": "The choice of what can count as evidence can decide a question before inquiry begins."
   },
   "semantic-primes": {
-    "intro": "Anna Wierzbicka proposes a small set of basic meanings, such as “someone,” “want,” and “know,” that can be expressed in every language and resist definition in simpler terms.",
-    "example": "Try explaining a promise to someone who lacks the word. You might begin with “I said to you that I will do something. Because I said it, you can think I will do it.”",
+    "intro": "Semantic primes are basic meanings, such as “someone,” “want” and “know,” that can be expressed in every language and resist definition in simpler terms.",
+    "example": "A child asks what a promise is. A parent answers, “I said I would do something. Because I said it, someone else thinks I will do it.”",
     "stakes": "Paraphrase forces the writer to notice which assumptions a familiar word carries across languages or periods."
   },
   "shared-attention": {
-    "intro": "Two people share attention when each knows that the other is attending to the same thing and can respond to that recognition.",
+    "intro": "Shared attention is the mutual recognition that two or more people are attending to the same thing.",
     "example": "In the middle of a duet, the pianist glances at a repeat mark in the score. The violinist follows her gaze and nods. They turn back together.",
-    "stakes": "Katz finds a basic equality here. Even people far apart in rank can direct each other’s attention and check whether they have succeeded."
+    "stakes": "Even people far apart in rank can direct each other’s attention and check whether they have succeeded."
   },
   "the-sign": {
     "intro": "In the originary hypothesis, the first sign is a reach for a desired object that stops short. Everyone recognizes the gesture and can repeat it without taking the object.",
@@ -65,7 +65,7 @@
     "stakes": "One gesture does two jobs at once. It makes the object present to everyone and delays a fight over who gets it."
   },
   "significance": {
-    "intro": "Significance is the power of a sign to hold shared attention. Katz distinguishes that power from the sacred character people may attribute to the object itself.",
+    "intro": "Significance is the power of a sign to hold shared attention. That power is distinct from the sacred character people may attribute to the object itself.",
     "example": "A line scratched into the bank of a river becomes significant when neighbors agree that water reaching it means everyone must leave.",
     "stakes": "A mark can seem trivial until we ask what a group can do together by noticing it."
   },
@@ -75,7 +75,7 @@
     "stakes": "Each use tests how much a scene can change while a sign still works."
   },
   "signing": {
-    "intro": "Signing is the act of producing a sign that someone else can recognize and repeat. Katz traces it to a moment when a reach becomes a way to show something.",
+    "intro": "Signing is the act of producing a sign that someone else can recognize and repeat. It begins when a reach becomes a way of showing something.",
     "example": "A cook starts to take a hot pan, stops, and holds her hand above it. Her apprentice notices the gesture and warns the next person the same way.",
     "stakes": "The shift can be as small as a pause in a movement. That pause gives another person time to read the act."
   },
@@ -90,33 +90,33 @@
     "stakes": "Spelling out the chain of command turns a political wish into a proposal whose consequences we can examine."
   },
   "sovereignty": {
-    "intro": "Sovereignty is the power to settle disputes between other authorities and make the settlement hold. Katz asks where that final power of judgment actually resides.",
+    "intro": "Sovereignty is the power to settle disputes between other authorities and make the settlement hold.",
     "example": "A governor orders a port closed. A court orders it reopened. The harbor master must decide whose order will stand when the next ship arrives.",
     "stakes": "Cases of conflicting commands reveal arrangements that a formal chart of offices may leave obscure."
   },
   "sparagmos": {
-    "intro": "Gans uses this Greek term for the imagined moment when the group tears apart and consumes the object it had held sacred on the originary scene.",
+    "intro": "Sparagmos is the moment in the originary hypothesis when the group tears apart and consumes the object it had held sacred.",
     "example": "Imagine hunters standing still around a carcass. Once the restraint lifts, all rush forward and tear it into shares. The object that united their gaze disappears.",
     "stakes": "The object is gone, but the sign can be repeated. The contrast helps explain how a single event could leave a lasting cultural memory."
   },
   "succession": {
     "intro": "Succession is the transfer of a central position from one occupant to the next. Its terms shape how people act long before the handover.",
     "example": "A founder names a successor and gives her control of hiring. People begin taking proposals to the successor while the founder is still at work.",
-    "stakes": "Watch who can prepare a replacement, who can resist it, and which promises survive. That tells you how an institution holds together."
+    "stakes": "The durability of an institution depends on who can prepare a replacement, who can resist it and which promises survive."
   },
   "teaching": {
-    "intro": "Katz describes teaching as a gift offered to someone whose response the teacher cannot yet know. Both enter a new scene of attention.",
+    "intro": "Teaching is the gift of a new object of attention to someone whose response the teacher cannot yet know. Both enter a new scene of attention.",
     "example": "A carpenter shows a novice how to hear when a plane is cutting cleanly. Asked to name the sound, she realizes she has never put the difference into words.",
     "stakes": "Passing on a practice can change the teacher’s understanding of what was worth passing on."
   },
   "technology": {
-    "intro": "Katz treats technology as a way of governing action. A tool carries earlier instructions into a new situation and gives its user a particular range of commands to issue.",
-    "example": "A ticket machine lets you choose a destination and pay. The designer has already decided which journeys you can ask for and when you must speak to an attendant.",
+    "intro": "Technology is a means of governing action. A tool carries earlier instructions into a new situation and gives its user a particular range of commands to issue.",
+    "example": "A ticket machine lets a passenger choose a destination and pay. Its designer has already decided which journeys are available and when a passenger must speak to an attendant.",
     "stakes": "To study a tool is also to ask who arranged the available choices and who can alter them."
   },
   "thinking": {
-    "intro": "Thinking begins, in Katz’s account, when we suspend the demand to act and let several possible instructions come before us.",
-    "example": "A message arrives marked urgent. Before replying, you hear several competing demands in your head. Call her. Check the figures. Wait until morning.",
+    "intro": "Thinking is the suspension of an immediate demand to act so that several possible instructions can be considered together.",
+    "example": "An urgent message arrives. Before replying, the recipient considers several competing demands. Call her. Check the figures. Wait until morning.",
     "stakes": "Even the pause for thought follows a command, the instruction to hold off long enough to examine the others."
   },
   "thirdness": {
@@ -130,27 +130,27 @@
     "stakes": "Lowering the threshold gives people something new to point to when it seems there is nothing left to say."
   },
   "truth": {
-    "intro": "In one of Katz’s ethical uses of the word, truth comes into focus at the point where blaming a convenient victim is most tempting and most open to challenge.",
+    "intro": "Truth in its ethical sense is the recognition of what happened at the moment when blaming a convenient victim is most tempting.",
     "example": "A committee is ready to blame one employee. Another member reads aloud the minutes showing that everyone approved the decision, including the speaker.",
     "stakes": "The record changes what the group can honestly say about itself at precisely the moment when agreement seemed easiest."
   },
   "tyranny": {
-    "intro": "Katz treats tyranny as a recurring problem of rule in societies where the pursuit of wealth and domination has broken loose from older sacred limits.",
+    "intro": "Tyranny is a recurring danger of rule where the pursuit of wealth and domination has broken loose from older sacred limits.",
     "example": "Merchants ask a ruler to curb the private armies of a few families. He disarms the families, then uses the same force to take control of the merchants’ warehouses.",
     "stakes": "The power capable of restraining a bid for domination can itself become the means of domination."
   },
   "universalism": {
-    "intro": "For Katz, a claim that the same rule should bind everyone carries an implicit picture of a world in which some authority can enforce it everywhere.",
+    "intro": "Universalism is the claim that the same rule binds everyone. It implies an authority capable of enforcing that rule everywhere.",
     "example": "Two communities claim the same right to use a river. A mediator invokes one rule for every river, and each side immediately asks who will interpret and enforce it.",
     "stakes": "A principle addressed to everyone can conceal a very particular dispute over who gets to speak for everyone."
   },
   "the-west": {
-    "intro": "Katz proposes an unusual way to identify the West. Look for societies in which the danger of tyranny keeps returning as a central political question.",
+    "intro": "The West is a historical formation in which the danger of tyranny repeatedly becomes a central political question.",
     "example": "In a debate over emergency powers, one speaker asks how to stop a crisis. Another asks who will make the executive surrender those powers afterward.",
     "stakes": "This working definition draws attention to a recurring political anxiety that can travel across geographic boundaries."
   },
   "wisdom": {
-    "intro": "Wisdom, in Katz’s formulation, means recognizing the contradictions in what people ask of one another and using that recognition to delay the sacrifice of a victim.",
+    "intro": "Wisdom is the ability to recognize contradictions in what people ask of one another and use that recognition to delay the sacrifice of a victim.",
     "example": "Two partners each demand that the other apologize first. A third asks each to write the apology he hopes to receive. Both find they have written almost the same thing.",
     "stakes": "Someone who can show the rivals how much they share may spare the group a hunt for the one person to blame."
   }

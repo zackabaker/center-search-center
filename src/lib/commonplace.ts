@@ -39,7 +39,7 @@ export function pathContinuation(path: { posts: {slug:string; title:string}[] },
 export function notebookExport(notes: NotebookNote[], quotes: Idiom[], answers: HistoryItem[], essays: SavedPost[]) {
   const link = (slug:string,anchor?:string|null)=>'https://center.study/post/'+encodeURIComponent(slug)+(anchor?'#'+anchor:'');
   return [
-    'My commonplace book · Center Study',
+    'My Study · Center Study',
     'NOTES',...notes.map(n=>[n.title,n.quote && '“'+n.quote+'”',n.text,n.slug && link(n.slug,n.anchor)].filter(Boolean).join('\n')),
     'PASSAGES',...quotes.map(q=>'“'+q.text+'”\n'+q.title+'\n'+link(q.slug,q.anchor)),
     'SAVED ANSWERS',...answers.map(a=>(a.studyNote?'Editorial note':'AI answer')+'\n'+answerText(a,'https://center.study')),

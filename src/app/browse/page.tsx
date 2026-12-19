@@ -74,9 +74,6 @@ export default function BrowsePage() {
       <header>
         <p className="edition-label">{posts.length.toLocaleString('en-US')} texts · {dateSpan(posts)}</p>
         <h1 className="edition-title">Library</h1>
-        <p className="edition-deck">
-          The writings of Adam Katz, also known as Dennis Bouvard, alongside Eric Gans’s <em>Chronicles</em>{" "}and the journal <em>Anthropoetics</em>.
-        </p>
         <nav aria-label="Find a text" className={styles.tools}>
           <Link href="/browse/all" prefetch={false} className="edition-link gap-1.5">Complete archive <span aria-hidden="true">→</span></Link>
           <Link href="/new" className="edition-link">New arrivals</Link>

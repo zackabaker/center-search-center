@@ -3,7 +3,7 @@ import test from 'node:test';
 import { splitPostParagraphs } from '../src/lib/post-paragraphs';
 import { getPublicPosts } from '../src/lib/parser';
 import { selectedSentence, fingerprint, cleanLine } from '../src/lib/community';
-import { itemId, publicFeed, previewFeed } from '../src/lib/community-archive';
+import { itemId, publicFeed, previewFeed, recentReadings } from '../src/lib/community-archive';
 import { contribute, published, localStore } from '../src/lib/community-store';
 import { GET, POST } from '../src/app/api/community/route';
 
@@ -11,15 +11,15 @@ const DAY = 86_400_000;
 const now = Date.UTC(2026, 11, 18, 22, 50);
 const slug = 'on-deferral';
 const read = { kind: 'reading', slug } as const;
-const first = previewFeed(now).highlights.find(h => h.slug === slug)!;
+const first = previewFeed().highlights.find(h => h.slug === slug)!;
 const cardId = async () => ({
   kind: 'highlights' as const, slug, anchor: first.anchor, sentence: 0, fingerprint: await fingerprint(first.text),
 });
 
 test('A preview links to real sentences in public texts and is separate from reader activity', async () => {
-  const demo = previewFeed(now);
+  const demo = previewFeed();
   assert.equal(demo.preview, true);
-  assert.equal(demo.readings.length, 6);
+  assert.equal(demo.readings.length, 0);
   assert.equal(demo.highlights.length, 6);
   for (const h of demo.highlights) {
     const post = getPublicPosts().find(p => p.slug === h.slug)!;
@@ -140,4 +140,19 @@ test('Preview requests do not affect real data, and real routes publish delayed 
   assert.equal(result.readings[0].readers, 3);
   assert.equal(JSON.stringify(result).includes('fingerprint'), false);
   assert.equal(JSON.stringify(result).includes('identity'), false);
+});
+
+test('recent activity uses only public titles from read totals, newest first, without owner visits or inferred reader counts', () => {
+  const recent = recentReadings([
+    {day:'2026-12-15', counts:{
+      'r:/post/on-deferral':'2', 'r:/post/successful-succession':6,
+      'r:/post/the-grammar-of-technology-gablog':4, 'rm:/post/the-grammar-of-technology-gablog':2,
+      'r:/post/not-a-real-post':80,'p:/post/originary-hypothesis-as-mobius-strip':32,
+      'r:/post/secret?name=private':99,'r:/ask':99
+    }},
+    {day:'2026-12-16',counts:null},
+    {day:'2026-12-17',counts:{'r:/post/on-deferral':1,'r:/post/successful-succession':1,'rm:/post/successful-succession':1}},
+  ]);
+  assert.deepEqual(recent.map(row => [row.slug, row.day]), [['on-deferral','2026-12-17'], ['successful-succession','2026-12-15']]);
+  for (const row of recent) assert.deepEqual(Object.keys(row).sort(), ['day','slug','title']);
 });

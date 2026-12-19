@@ -57,7 +57,7 @@ export function publicFeed(rows: Released[], preview = false): Community {
 
 // Real links and verbatim archive text. Sample participation is illustrative
 // only. Never insert these into the shared store or merge with the real feed.
-export function previewFeed(now: number): Community {
+export function previewFeed(): Community {
   const samples: [slug: string, anchor: string, sentence: number, readers: number][] = [
     ['originary-debt-credit-succession', 'p-8', 1, 10],
     ['on-deferral', 'p-4', 0, 5],
@@ -66,13 +66,33 @@ export function previewFeed(now: number): Community {
     ['data-as-currency-and-the-debt-to-the-center', 'p-1', 1, 3],
     ['originary-hypothesis-as-mobius-strip', 'p-1', 0, 3],
   ];
-  const day = 86_400_000;
   const rows: Released[] = [];
-  samples.forEach(([slug, anchor, index, readers], i) => {
-    const date = new Date(now - (2 + Math.floor(i / 2)) * day).toISOString().slice(0, 10);
-    rows.push({ id: slug, day: date, readers });
+  samples.forEach(([slug, anchor, index, readers]) => {
     const line = sentenceAt(slug, anchor, index);
     if (line) rows.push({ id: [slug, anchor, index, line.fingerprint].join(':'), readers });
   });
   return publicFeed(rows, true);
+}
+
+// A read event is not a distinct reader. Use it to select public titles,
+// never to estimate audience size. Keep no identifiers or raw paths.
+export function recentReadings(days: {day:string; counts?:Record<string,unknown>|null}[]): Community['readings'] {
+  const byTitle = new Map<string,{ day:string; reads:number }>();
+  for (const {day, counts} of days) {
+    if (!counts) continue;
+    for (const [field, value] of Object.entries(counts)) {
+      const slug = /^r:\/post\/([a-z0-9-]+)$/.exec(field)?.[1];
+      if (!slug) continue;
+      const reads = Number(value) - Number(counts['rm:/post/'+slug] ?? 0);
+      if (!Number.isSafeInteger(reads) || reads <= 0) continue;
+      const previous = byTitle.get(slug);
+      byTitle.set(slug,{ day: previous && previous.day > day ? previous.day : day, reads: (previous?.reads ?? 0) + reads });
+    }
+  }
+  return [...byTitle].filter(([,row]) => row.reads >= 3)
+    .sort(([,a],[,b]) => b.day.localeCompare(a.day) || b.reads-a.reads)
+    .flatMap(([slug,{day}]) => {
+      const post = essay(slug);
+      return post ? [{slug,title:post.title,day}] : [];
+    }).slice(0,40);
 }

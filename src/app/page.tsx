@@ -1,4 +1,4 @@
-import OriginaryScene from '@/components/OriginaryScene';
+import SceneMark from '@/components/SceneMark';
 import ContinueStudy from '@/components/ContinueStudy';
 import CommunityFeed from '@/components/community/CommunityFeed';
 import { PassageProvider } from '@/components/PassageReader';
@@ -92,33 +92,24 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
-      <main className="edition-home">
-        <header className="edition-lead">
-          <h1>Center Study Center</h1>
+      <main className="mx-auto w-full max-w-[720px] px-5 pb-24">
+        <header className="pt-9 sm:pt-16 text-center">
+          <h1 className="font-serif font-medium tracking-tight leading-[1.04] text-[clamp(2rem,9vw,3.75rem)]">
+            Center Study Center
+          </h1>
           <RotatingEpigraph />
-        </header>
-        <div className="edition-search">
+          <SceneMark cycle size={76} className="home-mark mx-auto mb-6 text-[var(--accent)]" />
           <PassageProvider><HomeSearch /></PassageProvider>
-        </div>
-        <div className="edition-figure">
-          <OriginaryScene compact />
-        </div>
-        <section className="edition-doors">
-          <div className="hidden md:block"><ContinueStudy /></div>
-          <h2 className="edition-section">Start here</h2>
-          <Link href="/begin" className="edition-row">
-            <div><h3>How language begins</h3><p>The originary hypothesis in five gestures.</p></div>
-          </Link>
-          <Link href="/intro-center-study-zack-baker" className="edition-row">
-            <div><h3>Introduction to Center Study</h3><p>Zack Baker’s Avalon talk, with slides.</p></div>
-          </Link>
-          <Link href="/concepts" className="edition-row">
-            <div><h3>Concepts</h3><p>Terms, examples and original passages.</p></div>
-          </Link>
-        </section>
-        <div className="edition-lower edition-columns">
-          <RandomPostButton />
+        </header>
+        <nav aria-label="Start here" className="flex flex-wrap justify-center gap-x-4 sm:gap-x-6 text-[13px] sm:text-sm mt-3 sm:mt-6 text-[var(--accent)]">
+          <Link className="py-3 hover:underline" href="/begin">Getting started</Link>
+          <Link className="py-3 hover:underline" href="/intro-center-study-zack-baker">Introduction<span className="hidden sm:inline"> to Center Study</span></Link>
+          <Link className="py-3 hover:underline" href="/concepts">Concepts</Link>
+        </nav>
+        <div className="mx-auto mt-12 max-w-xl space-y-12">
+          <ContinueStudy />
           <CommunityFeed compact />
+          <RandomPostButton />
         </div>
       </main>
     </>

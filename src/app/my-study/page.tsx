@@ -9,8 +9,7 @@ export const metadata: Metadata = {
 export default async function StudyPage({searchParams}:{searchParams:Promise<{tab?:string}>}) {
   const {tab} = await searchParams;
   return <main className="edition-page">
-    <p className="edition-label">My Study</p>
-    <h1 className="edition-title">Commonplace book</h1>
+    <h1 className="edition-title">My Study</h1>
     <Notebook key={tab} section={tab ?? 'overview'} />
   </main>;
 }

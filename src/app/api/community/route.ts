@@ -2,7 +2,8 @@ import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { getUser, publicOrigin, readCookie } from '@/lib/auth';
 import { rateLimit, clientIp } from '@/lib/rate-limit';
 import { communityStore, contribute, published } from '@/lib/community-store';
-import { itemId, publicFeed, previewFeed } from '@/lib/community-archive';
+import { getKV } from '@/lib/kv';
+import { itemId, publicFeed, previewFeed, recentReadings } from '@/lib/community-archive';
 import type { Preferences, Community } from '@/lib/community';
 
 const COOKIE = 'cs-community-v1';
@@ -34,21 +35,42 @@ function status(req: Request, store?: Store) {
 // Collapse simultaneous page requests into one aggregate read even when
 // the deployment has no CDN. Never cache browser-specific settings here.
 let cached: { until: number; value: Promise<Community> } | undefined;
-async function snapshot(store: Store) {
-  if (store.local) return publicFeed(await published(store, Date.now()));
+async function combinedFeed(store?: Store): Promise<Community> {
+  const now = Date.now();
+  const data = publicFeed(store ? await published(store, now).catch(() => []) : []);
+  const kv = getKV();
+  if (!kv) return data;
+  // Read only the daily counters already maintained by /api/activity.
+  // Never fetch per-visitor logs. The current partial day is excluded.
+  const days = Array.from({length:7}, (_,i) => new Date(now - (i+1)*86400000).toISOString().slice(0,10));
+  const pipe = kv.pipeline();
+  for (const day of days) pipe.hgetall('activity:day:' + day);
+  const totals = await pipe.exec<(Record<string,unknown> | null)[]>().catch(() => []);
+  const recent = recentReadings(days.map((day,i) => ({day, counts: totals[i]})));
+  const titles = new Map(data.readings.map(row => [row.slug, row]));
+  for (const row of recent) {
+    const other = titles.get(row.slug);
+    if (!other || other.day < row.day) titles.set(row.slug, row);
+  }
+  data.readings = [...titles.values()].sort((a,b) => b.day.localeCompare(a.day)).slice(0,40);
+  return data;
+}
+
+async function snapshot(store?: Store) {
+  if (store?.local) return publicFeed(await published(store, Date.now()));
   if (!cached || cached.until < Date.now()) {
-    cached = { until: Date.now() + 600_000, value: published(store, Date.now()).then(rows => publicFeed(rows)) };
+    cached = { until: Date.now() + 600_000, value: combinedFeed(store) };
   }
   try { return await cached.value; } catch (error) { cached = undefined; throw error; }
 }
 
 export async function GET(req: Request) {
   const params = new URL(req.url).searchParams;
-  if (params.get('preview') === '1') return Response.json(previewFeed(Date.now()), { headers: publicCache });
+  if (params.get('preview') === '1') return Response.json(previewFeed(), { headers: publicCache });
   const store = communityStore();
   if (params.has('preferences')) return Response.json(status(req, store).prefs, { headers: noStore });
   try {
-    return Response.json(store ? await snapshot(store) : publicFeed([]), { headers: publicCache });
+    return Response.json(await snapshot(store), { headers: publicCache });
   } catch {
     return new Response(null, { status: 503, headers: noStore });
   }

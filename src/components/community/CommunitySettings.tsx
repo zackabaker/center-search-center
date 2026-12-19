@@ -38,7 +38,7 @@ export default function CommunitySettings() {
       <h2 className="font-serif text-2xl font-medium">Anonymous sharing</h2>
       <p className="mt-2 text-sm leading-relaxed text-[var(--ink-2)]">
         Contribute to <Link className="text-[var(--accent)] underline underline-offset-2" href="/community">what others are reading</Link>.
-        {' '}Both options start off. Only public archive material can appear. Your name, notes and questions stay private.
+        {' '}Both options start off. Recent titles also appear based on aggregate site statistics. Your name, notes and questions stay private.
       </p>
       {prefs?.mode === 'local' && <p className="mt-3 text-sm text-[var(--accent)]">Local preview only. Contributions stay in this preview server’s memory.</p>}
       {prefs?.mode === 'disabled' && <p className="mt-3 text-sm">Sharing is unavailable on this site.</p>}

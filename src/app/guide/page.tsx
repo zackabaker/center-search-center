@@ -18,7 +18,7 @@ const shelves = [
     ['/guide/reading-paths','Reading paths','Follow a single question through a sequence of texts.'],
     ['/begin#generate','Build a reading path','Choose the problems you want to work on.'],
     ['/companies','On companies','Passages on the forms a company can take.'],
-    ['/community','What others are reading','Essays and passages that readers have chosen to share anonymously.'],
+    ['/community','What others are reading','Recently read essays and popular highlights.'],
   ]],
 ] as const;
 
@@ -31,7 +31,7 @@ const themes = [
 export default function Explore() {
   return <main className="edition-page">
     <h1 className="edition-title">Explore</h1>
-    <p className="edition-deck">New here? See <Link className="edition-link underline" href="/begin">the originary scene</Link>{" "}in five steps, or start with an idea you already know.</p>
+    <p className="edition-deck">New here? <Link className="edition-link underline" href="/begin">Getting started →</Link></p>
     <div className="edition-columns my-12">
       {shelves.map(([heading,rows])=><section key={heading}>
         <h2 className="edition-label mb-3">{heading}</h2>
@@ -46,7 +46,7 @@ export default function Explore() {
     </section>
     <details className="border-y border-[var(--hairline)] py-4">
       <summary className="font-serif text-xl cursor-pointer">Reading tools and resources</summary>
-      <p className="edition-muted mt-4">Use Aa on an essay to change type size, switch the reading theme or hide controls. Select a passage to ask a question or keep it in your commonplace book. On a keyboard, press ⌘K or Ctrl K to jump to another page.</p>
+      <p className="edition-muted mt-4">Use Aa on an essay to change type size, switch the reading theme or hide controls. Select a passage to ask a question or save it to My Study. On a keyboard, press ⌘K or Ctrl K to jump to another page.</p>
       <div className="flex flex-wrap gap-x-6 mt-3">
         {Object.entries({'/ask':'Ask AI','/browse':'Library','/lectures':'Lectures','/my-study':'My Study','/faq':'FAQ','/download':'Download','/verify':'Verify a quote'}).map(([href,name])=><Link key={href} href={href} className="edition-link py-3">{name} →</Link>)}
       </div>
