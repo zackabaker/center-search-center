@@ -9,7 +9,8 @@ import fs from 'fs';
 import path from 'path';
 import { tutorStable } from '../src/lib/tutor/context';
 import { streamTutor, tutorCost } from '../src/lib/tutor/model';
-import { buildTurn, sourcesOf } from '../src/lib/tutor/turn';
+import { starterSources } from './starter-sources';
+import { buildTurn } from '../src/lib/tutor/turn';
 import { checkAnswer } from '../src/lib/tutor/verify';
 import { embedQuery } from '../src/lib/embed';
 
@@ -25,9 +26,11 @@ async function main() {
   for (const s of starters) {
     const have = kept.find((k) => k.id === s.id);
     if (have && have.q === s.q && !all) { console.log(`have: ${s.id}`); continue; }
-    const { content, hits, whole } = buildTurn(s.q, s.q, await embedQuery(s.q));
+    const { content } = buildTurn(s.q, s.q, await embedQuery(s.q));
+    const instructions = `
+This answer will be checked against each source before publication. Use at least five substantial quotations from three texts, with a majority of the words directly quoted. Every prose paragraph must include a verbatim quote. Use straight double quotes outside, preserve the exact original punctuation inside, then cite immediately as "verbatim text" ([Exact Title](/post/slug#p-12)). Use only paragraph-numbered sources. No other links, standalone introduction or concluding exercise. Short ## headings are fine.`;
     let a = '';
-    for await (const ev of streamTutor({ stable, messages: [{ role: 'user', content }] })) {
+    for await (const ev of streamTutor({ stable, messages: [{ role: 'user', content: content + instructions }] })) {
       if (ev.type === 'text') a += ev.text;
       else spent += tutorCost(ev.model, ev.usage);
     }
@@ -36,8 +39,8 @@ async function main() {
     for (const b of c.badQuotes) console.log(`    not at ${b.href}: ${b.quote.slice(0, 80)}`);
     const row: Kept = {
       id: s.id, q: s.q, a,
-      sources: sourcesOf(hits),
-      whole: whole.map((w) => ({ title: w.title, url: `/post/${w.slug}` })),
+      sources: starterSources(a),
+      whole: [],
       keptAt: Date.now(),
     };
     const i = kept.findIndex((k) => k.id === s.id);

@@ -1,5 +1,7 @@
 import { strict as assert } from 'node:assert';
 import test from 'node:test';
+import { starterSources } from './starter-sources';
+import { canReuse, checkAnswer } from '../src/lib/tutor/verify';
 import starters from '../tutor/starters.json';
 import prepared from '../tutor/answers.json';
 import intro from '../src/data/talk-intro.json';
@@ -39,7 +41,7 @@ function checkSources(question: string, text: string) {
 
 test('suggested questions and their older wordings resolve to the same checked, instant answers', async () => {
   assert.equal(new Set(starters.map(s=>s.id)).size,starters.length);
-  for (const starter of starters) {
+  for (const starter of [...starters, { id:'after-liberalism', q:'What comes after liberalism?', aliases:['what comes after liberalism'] }]) {
     const answer = prepared.find(a => a.id === starter.id);
     assert.ok(answer);
     assert.equal(answer.q, starter.q);
@@ -49,16 +51,24 @@ test('suggested questions and their older wordings resolve to the same checked, 
       assert.equal(found?.kept,starter.id,q);
       assert.equal(found?.text,answer.a,q);
     }
-    assert.ok(answer.sources.length >= 2);
+    assert.deepEqual(starterSources(answer.a), answer.sources);
+    assert.ok(canReuse(checkAnswer(answer.a)), answer.id);
     const originals = citations(answer.a, answer.sources);
     for (const src of answer.sources) {
       assert.ok(originals.some(item => item.title === src.title), src.title);
-      const [slug,n]=src.url.slice(6).split('#p-');
-      const paragraph=splitPostParagraphs(posts.get(slug)!.content)[Number(n)-1];
-      assert.ok(answer.a.includes('('+src.url+')'));
-      assert.ok(paragraph.replace(/\s+/g,' ').includes(src.snippet),src.url);
+      assert.ok(answer.a.includes(src.snippet),src.url);
     }
   }
+});
+
+test('real links alone, changed quotes and wrong paragraph anchors cannot pass as grounded answers', () => {
+  const a = prepared.find(x => x.id === 'money-and-debt')!;
+  const first = a.sources[0];
+  assert.throws(() => starterSources(a.a.replace(first.snippet, 'A sentence that never appeared in the original.')), /Inexact quotation/);
+  assert.throws(() => starterSources(a.a.replace(first.url, first.url.replace(/#p-\d+$/, '#p-1'))), /Inexact quotation/);
+  assert.throws(() => starterSources('An unsupported summary. ['+first.title+']('+first.url+')'));
+  assert.equal(canReuse(checkAnswer('An unsupported summary. ['+first.title+']('+first.url+')')), false);
+  assert.equal(canReuse(checkAnswer(a.a.replace(first.snippet, 'A sentence that never appeared in the original.'))), false);
 });
 
 test('every concept has a grounded preview and links to its own page, with the correct provenance', async () => {

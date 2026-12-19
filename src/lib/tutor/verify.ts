@@ -62,3 +62,9 @@ export function checkAnswer(answer: string): TutorCheck {
   }
   return out;
 }
+
+// A resolvable URL alone says nothing about the answer's grounding.
+// Keep a thin or inaccurate answer out of the shared, automatic cache.
+export function canReuse(check: TutorCheck) {
+  return check.quotes >= 2 && !check.badQuotes.length && !check.badLinks.length;
+}

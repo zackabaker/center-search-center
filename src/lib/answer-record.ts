@@ -13,7 +13,7 @@ export function answerRecord(input: unknown): AnswerRecord | null {
 }
 
 export function answerText({ question, content }: AnswerRecord, origin: string) {
-  const text = content.replace(/\[([^\]]+)\]\((\/post\/[^\s)]+|\/intro-center-study-zack-baker#p\d{2})\)/g, '$1 (' + origin + '$2)');
+  const text = content.replace(/\[([^\]]+)\]\((\/post\/[^\s)]+|\/intro-center-study-zack-baker(?:#p\d{2})?)\)/g, '$1 (' + origin + '$2)');
   return question + '\n\n' + text + '\n\n— Center Study';
 }
 

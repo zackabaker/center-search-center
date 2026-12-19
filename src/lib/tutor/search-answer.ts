@@ -14,14 +14,13 @@ import { embedQuestion } from './embed-query';
 import { admitTutor, settleTutor } from './limits';
 import { streamTutor, tutorCost, TUTOR_MODEL } from './model';
 import { buildTurn } from './turn';
-import { checkAnswer } from './verify';
+import { canReuse, checkAnswer } from './verify';
 import { repairLinks } from './repair';
 
-export const BRIEF =
-  '\n\n(This question came from the site’s search box, where a short answer is wanted. Answer in three or four ' +
-  'paragraphs, about 300 words: the heart of the matter, with two or three quotations linked to their paragraphs, ' +
-  'in plain prose with no headings. End by naming one text to read next. The visitor can continue the conversation ' +
-  'with you at full length afterwards, so do not try to cover everything.)';
+export const BRIEF = `
+
+For a search answer, write three or four connected paragraphs, roughly 300 words. Answer the precise question first.
+Build every paragraph around one or two substantial quotations from the supplied archive, each immediately followed by ([Exact Title](/post/slug#p-12)). Use the source's actual slug and paragraph number. Let the authors' words carry most of the answer. Use your own words only to explain the passages and their connection. Take examples from the texts. If the sources leave a gap, say what they leave open. Do not invent an illustration to fill it. No preamble or exercise.`;
 const LABEL = 'the Center Study tutor';
 const HISTORY_BUDGET = 20_000;
 
@@ -73,7 +72,7 @@ export async function tutorSearchAnswer(opts: {
   if (kv && firstTurn && !(owner && opts.fresh)) {
     try {
       const saved = await findSearchAnswer(kv, message, vector);
-      if (saved) {
+      if (saved && canReuse(checkAnswer(saved.a))) {
         const sources = (saved.sources as { title: string; url: string; source: string; snippet: string }[])
           .map((s) => ({ slug: (/^\/post\/([^#?]+)/.exec(s.url ?? '') ?? [])[1] ?? '', title: s.title, source: s.source, snippet: s.snippet }))
           .filter((s) => s.slug);
@@ -114,7 +113,7 @@ export async function tutorSearchAnswer(opts: {
           try {
             await settleTutor(kv, cost);
             const check = checkAnswer(answer);
-            if (firstTurn && stop === 'end_turn' && answer.length > 300 && check.badLinks.length === 0) {
+            if (firstTurn && stop === 'end_turn' && answer.length > 300 && canReuse(check)) {
               await archiveAnswer(kv, { q: message, a: answer, sources: hits.slice(0, 10).map((h) => ({ title: h.title, url: h.url, source: h.source, snippet: h.text.slice(0, 200) })), whole: [], t: Date.now() }, vec, 'brief');
             }
             await kv.lpush('tutor:log', JSON.stringify({

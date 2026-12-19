@@ -6,7 +6,7 @@ import { estTokens, tutorStable } from '@/lib/tutor/context';
 import { embedQuestion } from '@/lib/tutor/embed-query';
 import { streamTutor, tutorCost, TUTOR_MODEL } from '@/lib/tutor/model';
 import { buildTurn, lookAgainTools, sourcesOf } from '@/lib/tutor/turn';
-import { checkAnswer } from '@/lib/tutor/verify';
+import { canReuse, checkAnswer } from '@/lib/tutor/verify';
 import { repairLinks } from '@/lib/tutor/repair';
 import { archiveAnswer, findArchived } from '@/lib/tutor/archive';
 import { admitTutor, settleTutor } from '@/lib/tutor/limits';
@@ -62,11 +62,12 @@ export async function POST(request: Request) {
   if (kv && firstTurn && !(owner && body.fresh === true)) {
     try {
       const saved = await findArchived(kv, message, firstVec);
-      if (saved) {
+      const check = saved && checkAnswer(saved.a);
+      if (saved && check && canReuse(check)) {
         const lines = [
           { sources: saved.sources ?? [], whole: saved.whole ?? [], archived: saved.t },
           { text: saved.a },
-          { check: checkAnswer(saved.a) },
+          { check },
         ];
         return new Response(encoder.encode(lines.map((l) => JSON.stringify(l)).join('\n') + '\n'), {
           headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
@@ -128,8 +129,8 @@ export async function POST(request: Request) {
         if (kv) {
           try {
             await settleTutor(kv, cost);
-            // Every first answer is saved for the next person who asks the same thing.
-            if (firstTurn && stop === 'end_turn' && answer.length > 400 && check.badLinks.length === 0) {
+            // Only reuse answers with checked quotations and working citations.
+            if (firstTurn && stop === 'end_turn' && answer.length > 400 && canReuse(check)) {
               await archiveAnswer(kv, {
                 q: message, a: answer, sources, whole: whole.map((w) => ({ title: w.title, url: `/post/${w.slug}` })), t: Date.now(),
               }, firstVec);

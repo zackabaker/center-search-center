@@ -2,8 +2,26 @@
  {
   "id": "money-and-debt",
   "q": "What does Center Study have to say about money and debt?",
-  "a": "Buying coffee looks like an exchange that leaves nobody in debt. The café has the money, the customer has the coffee, and both can walk away. But the café accepted the money because someone else will accept it tomorrow. **The purchase settles one obligation by drawing on a whole order of obligations that outlasts it.**\n\nThat is the puzzle Adam Katz and Zack Baker take up in [There Is No Economy but Only the Debt to the Center](/post/there-is-no-economy-pdf#p-9).\n\n## How a receipt becomes money\n\nImagine a town that requires each household to give a day’s labor each year to maintain its walls. A flood threatens, so a mason works two days in advance. The town issues her two receipts. At the annual reckoning, one receipt will discharge her obligation.\n\nNow suppose the town will accept the receipt from **any** household. A farmer can trade grain for her second receipt and use it to settle his own obligation. The mason and the farmer can now put a price on grain in units of work the town recognizes. This illustrates the account of [money’s creation](/post/there-is-no-economy-pdf#p-35) the authors draw from Christine Desan.\n\n## What remains unpaid?\n\nThe mason can settle this year’s account. No receipt can settle once and for all what the members owe to the order that keeps them a community. On the originary scene, their common restraint around a desired object made sharing possible at all. That continuing obligation is the [debt to the center](/post/there-is-no-economy-pdf#p-47).\n\nThe political question comes into view as soon as the wall needs repairing. Who can call in contributions early? Who decides what counts as a contribution? Whoever can answer those questions can direct work that has yet to be done. [Money and the center](/post/there-is-no-economy-pdf#p-36)",
+  "a": "Money begins, in Katz and Baker’s account, as a record of a debt already paid. The record can then circulate and settle someone else’s debt. \"Money records, by the center, a debt paid to the center, and that record can in turn become a way of paying debts to the center.\" ([There Is No Economy but Only the Debt to the Center: Money, Capital and the Tributary](/post/there-is-no-economy-pdf#p-36))\n\n## Why is there a debt in the first place?\n\nThe debt precedes borrowing. Katz points to sacrifice as evidence of an obligation to the center around which a community forms. \"But humans have always acknowledged a debt to the center—otherwise, what were all those sacrifices about? Exchanges with the center are intrinsically asymmetrical.\" ([Urbanomics](/post/urbanomics#p-11))\n\nA particular payment can be completed. The obligation to sustain the order that made the payment meaningful continues. \"The originary debt can never be paid back, but we can also never leave off paying our regular installments—a genuine compulsion, which is to say, imperative, is in place here\" ([Data as Currency and the Debt to the Center](/post/data-as-currency-and-the-debt-to-the-center#p-2)).\n\n## The moment a receipt becomes money\n\nKatz and Baker quote the monetary historian Christine Desan. What happens when a community calls in contributions early? \"The moment occurs when the stakeholder takes contributions from people before they are due and gives out uniform receipts in return, each token intended to document the early contribution.\" ([There Is No Economy but Only the Debt to the Center: Money, Capital and the Tributary](/post/there-is-no-economy-pdf#p-35))\n\nThe decisive question is whose hand can return the receipt. In Desan’s words, \"if the stakeholder recognizes the receipt and takes it from anyone’s hand as an item that exonerates the person holding it from making a contribution otherwise due, the receipt can travel from hand-to-hand and maintain its worth as an item that pays off the center.\" ([There Is No Economy but Only the Debt to the Center: Money, Capital and the Tributary](/post/there-is-no-economy-pdf#p-35))\n\nThe receipt now has value to someone who never made that early contribution. This is why Katz and Baker locate the center even in a transaction that looks like a private exchange. \"But this general commerce and commensuration is always created through reference, however indirect, to the center, upon which all “instantaneous” debt pay-offs depend.\" ([There Is No Economy but Only the Debt to the Center: Money, Capital and the Tributary](/post/there-is-no-economy-pdf#p-36))\n\n## Who can forgive a debt?\n\nKatz puts the political consequence plainly. \"Politics, then, involves enforcing some debts and forgiving others\" ([Debits and Credits](/post/debits-and-credits#p-18)). How to distinguish the two? One criterion is the difference between what happened to the debtor and what the debtor did. In his formulation, \"debts are to be forgiven to the extent that things making payment out of reach have happened to the debtor and enforced to the extent that the debtor’s own doing has enabled them to pay or not\" ([Idioms as Operationalized Samples](/post/idioms-as-operationalized-samples#p-7)).\n\nThat leaves a political problem even for a creditor concerned only with repayment. Can the next government be relied upon to honor the obligations of this one? \"But the ultimate source of credit is succession, and we could say that governance involves indebtedness to the governed, with the government backing the donations to the center commanded of the governed. If succession is insecure, credit is insecure\" ([On Credit and the Idiom](/post/on-credit-and-the-idiom#p-9)).",
   "sources": [
+   {
+    "title": "There Is No Economy but Only the Debt to the Center: Money, Capital and the Tributary",
+    "url": "/post/there-is-no-economy-pdf#p-36",
+    "source": "pdf",
+    "snippet": "Money records, by the center, a debt paid to the center, and that record can in turn become a way of paying debts to the center."
+   },
+   {
+    "title": "Urbanomics",
+    "url": "/post/urbanomics#p-11",
+    "source": "gablog",
+    "snippet": "But humans have always acknowledged a debt to the center—otherwise, what were all those sacrifices about? Exchanges with the center are intrinsically asymmetrical."
+   },
+   {
+    "title": "Data as Currency and the Debt to the Center",
+    "url": "/post/data-as-currency-and-the-debt-to-the-center#p-2",
+    "source": "substack",
+    "snippet": "The originary debt can never be paid back, but we can also never leave off paying our regular installments—a genuine compulsion, which is to say, imperative, is in place here"
+   },
    {
     "title": "There Is No Economy but Only the Debt to the Center: Money, Capital and the Tributary",
     "url": "/post/there-is-no-economy-pdf#p-35",
@@ -12,145 +30,412 @@
    },
    {
     "title": "There Is No Economy but Only the Debt to the Center: Money, Capital and the Tributary",
+    "url": "/post/there-is-no-economy-pdf#p-35",
+    "source": "pdf",
+    "snippet": "if the stakeholder recognizes the receipt and takes it from anyone’s hand as an item that exonerates the person holding it from making a contribution otherwise due, the receipt can travel from hand-to-hand and maintain its worth as an item that pays off the center."
+   },
+   {
+    "title": "There Is No Economy but Only the Debt to the Center: Money, Capital and the Tributary",
     "url": "/post/there-is-no-economy-pdf#p-36",
     "source": "pdf",
-    "snippet": "Money records, by the center, a debt paid to the center, and that record can in turn become a way of paying debts to the center."
+    "snippet": "But this general commerce and commensuration is always created through reference, however indirect, to the center, upon which all “instantaneous” debt pay-offs depend."
+   },
+   {
+    "title": "Debits and Credits",
+    "url": "/post/debits-and-credits#p-18",
+    "source": "substack",
+    "snippet": "Politics, then, involves enforcing some debts and forgiving others"
+   },
+   {
+    "title": "Idioms as Operationalized Samples",
+    "url": "/post/idioms-as-operationalized-samples#p-7",
+    "source": "substack",
+    "snippet": "debts are to be forgiven to the extent that things making payment out of reach have happened to the debtor and enforced to the extent that the debtor’s own doing has enabled them to pay or not"
+   },
+   {
+    "title": "On Credit and the Idiom",
+    "url": "/post/on-credit-and-the-idiom#p-9",
+    "source": "substack",
+    "snippet": "But the ultimate source of credit is succession, and we could say that governance involves indebtedness to the governed, with the government backing the donations to the center commanded of the governed. If succession is insecure, credit is insecure"
    }
   ],
   "whole": [],
-  "keptAt": 1797657201705
+  "keptAt": 1797658131529
  },
  {
   "id": "companies",
   "q": "What kind of company would Center Study build?",
-  "a": "One candidate is a company that insures promises. Its first product might be a guarantee that a factory will deliver a working machine by a certain date. Its most interesting product would emerge when the machine fails.\n\nThe builder says the machine passed inspection. The buyer says it cannot run at the promised speed. The insurer has to pay someone. Suddenly the meaning of *working* is worth a great deal of money.\n\n## What the company learns to do\n\nFor the next contract, the insurer specifies the materials for the test, who can witness it, which measurements both parties will accept and who can rule on a disputed result. It lowers the premium for factories that adopt the test. Other buyers begin asking for it even on uninsured orders.\n\nThis is an illustration of a proposal in the archive. Litigation gives insurers a reason to [keep better records](/post/promise-fraud-the-options-on-the-imperative-messiah#p-9). The company trusted to establish what happened can gradually [acquire authority](/post/deferral-and-appropriation-property-and-the-center#p-15) over how the work is done.\n\n## Why a company?\n\nConsider the maxim in Zack Baker’s [Introduction to Center Study](/intro-center-study-zack-baker#p48) about theories, companies and sovereignty. A theory of reliable judgment has to survive contact with two parties who disagree and money on the line. The company risks its own capital on the quality of its judgments. Each loss gives it a reason to revise the test.\n\nThen the question turns back on the insurer. If its test becomes the industry standard, who can overrule the insurer when the test itself is wrong? The attempt to build a better business has produced a question of sovereignty.",
+  "a": "An arbitration firm that starts as a journal. In *Thirdness*, Dennis Bouvard proposes that the first thing the company should publish is a series of judgments. \"In its original form this proposal was to be, in the first instance, a journal, which would publish essays framing events as hypothetical, potential or virtual “cases,” so as to create an ongoing layering of judgment as a civilizational exercise.\" ([Thirdness](/post/thirdness#p-6))\n\n## How a journal gets its first clients\n\nBouvard expected the readers of those essays to become potential clients. \"But this was to lay the ground for the creation of a kind of arbitration firm, as the power of the analysis demonstrated in the essays written for the journal would recommend the practitioners of this mode of inquiry as an impartial arbiter for real world disputes. This would appeal most immediately to parties with genuine, good-faith disputes, with each side believing that if only its side were fully heard, they would be vindicated.\" ([Thirdness](/post/thirdness#p-6))\n\nThe firm would have to earn the authority to decide a dispute before either party knew who would win. \"All this would depend, of course, upon the reliability of the firm’s judgments—only insofar as those judgments and the reasoning offered for them were seen to be impartial could its success as a company and metric of civilizational layering be assured. The success of the firm would in turn entrench its judgments as models to be emulated.\" ([Thirdness](/post/thirdness#p-7))\n\n## Where AI enters\n\n\"The journal/firm was to have an innovative technological component, employing specially trained large language models and data search and analysis programs so as to pose questions at scales and with precision and speed that would not have previously been possible.\" ([Thirdness](/post/thirdness#p-10)) The commercial question was still open. Who else would pay to find out what the firm would decide?\n\n## A market in judgments\n\nBouvard proposes a prediction market. \"You would really be betting less on the event itself than on the judgment rendered, which itself means that the interval between constituting the event and rendering judgment (which would be done continually, on a rolling basis), where the information gathering, analysis and thought are “input” is where the uncertainty lies.\" ([Thirdness](/post/thirdness#p-14)) The firm would have to keep publishing how it framed each case, who the parties were and what would count as a judgment. \"Thinking about this on the largest scale possible, such a company would then be constituting hundreds, maybe thousands of events continually by identifying the parties and virtual tribunal that would be rendering judgment.\" ([Thirdness](/post/thirdness#p-13))\n\n## Why a company?\n\nZack Baker gives the principle behind the proposal in his introduction. \"No theories but in companies; no companies but through sovereignty. All of the idioms need to turn into companies.\" ([Introduction to Center Study](/intro-center-study-zack-baker#p48)) The journal becomes an authority when disputants entrust real cases to it. The further question is how long the institution can take responsibility for its judgments.\n\nBouvard’s proposed time horizon reaches beyond the founders. \"Capitalism can only be transcended by forming companies which discount against expected future earnings foundationally, by charter, beyond the life span of anyone running the company\" ([Originary Debt, Credit, Succession](/post/originary-debt-credit-succession#p-24)).",
   "sources": [
    {
-    "title": "Promise, Fraud, the Options on the Imperative, Messiah",
-    "url": "/post/promise-fraud-the-options-on-the-imperative-messiah#p-9",
+    "title": "Thirdness",
+    "url": "/post/thirdness#p-6",
     "source": "substack",
-    "snippet": "insurance companies will likewise want extensive records of the doings of everyone even vaguely associated with possible cases."
+    "snippet": "In its original form this proposal was to be, in the first instance, a journal, which would publish essays framing events as hypothetical, potential or virtual “cases,” so as to create an ongoing layering of judgment as a civilizational exercise."
    },
    {
-    "title": "Deferral and Appropriation; Property and the Center",
-    "url": "/post/deferral-and-appropriation-property-and-the-center#p-15",
+    "title": "Thirdness",
+    "url": "/post/thirdness#p-6",
     "source": "substack",
-    "snippet": "The winners of this competition, those companies that supply the most reliable data security services will end up exercising new modes of authority"
+    "snippet": "But this was to lay the ground for the creation of a kind of arbitration firm, as the power of the analysis demonstrated in the essays written for the journal would recommend the practitioners of this mode of inquiry as an impartial arbiter for real world disputes. This would appeal most immediately to parties with genuine, good-faith disputes, with each side believing that if only its side were fully heard, they would be vindicated."
+   },
+   {
+    "title": "Thirdness",
+    "url": "/post/thirdness#p-7",
+    "source": "substack",
+    "snippet": "All this would depend, of course, upon the reliability of the firm’s judgments—only insofar as those judgments and the reasoning offered for them were seen to be impartial could its success as a company and metric of civilizational layering be assured. The success of the firm would in turn entrench its judgments as models to be emulated."
+   },
+   {
+    "title": "Thirdness",
+    "url": "/post/thirdness#p-10",
+    "source": "substack",
+    "snippet": "The journal/firm was to have an innovative technological component, employing specially trained large language models and data search and analysis programs so as to pose questions at scales and with precision and speed that would not have previously been possible."
+   },
+   {
+    "title": "Thirdness",
+    "url": "/post/thirdness#p-14",
+    "source": "substack",
+    "snippet": "You would really be betting less on the event itself than on the judgment rendered, which itself means that the interval between constituting the event and rendering judgment (which would be done continually, on a rolling basis), where the information gathering, analysis and thought are “input” is where the uncertainty lies."
+   },
+   {
+    "title": "Thirdness",
+    "url": "/post/thirdness#p-13",
+    "source": "substack",
+    "snippet": "Thinking about this on the largest scale possible, such a company would then be constituting hundreds, maybe thousands of events continually by identifying the parties and virtual tribunal that would be rendering judgment."
+   },
+   {
+    "title": "Introduction to Center Study",
+    "url": "/intro-center-study-zack-baker#p48",
+    "source": "introduction",
+    "snippet": "No theories but in companies; no companies but through sovereignty. All of the idioms need to turn into companies."
+   },
+   {
+    "title": "Originary Debt, Credit, Succession",
+    "url": "/post/originary-debt-credit-succession#p-24",
+    "source": "substack",
+    "snippet": "Capitalism can only be transcended by forming companies which discount against expected future earnings foundationally, by charter, beyond the life span of anyone running the company"
    }
   ],
   "whole": [],
-  "keptAt": 1797657201705
+  "keptAt": 1797658131525
  },
  {
   "id": "liberalism",
   "q": "What does liberalism make hard to see about power?",
-  "a": "**Who actually decided?** A court blocks an order. The executive says the judges made the decision. The judges say the law required it. The legislators say the constitution left them no choice. Every statement could be sincere, yet the account of how this outcome became binding is still incomplete.\n\n## Two starting points\n\nIn [After Liberalism 2](/post/after-liberalism-2#p-3), Adam Katz describes classical liberalism as starting with an individual who possesses rights prior to political society. An essential task of government is to secure those rights. He also gives those freedoms real [historical force](/post/after-liberalism-2#p-4) in struggles against inherited power.\n\nCenter Study starts one step earlier. How does a community come to recognize a particular person’s words as a judgment that everyone else must act on? Even a right held against the government needs someone with enough authority to make the government yield.\n\n## Follow the appointment\n\nIf a court can restrain a king, anyone intent on restraining the king has a new reason to care who sits on the court. That makes the selection of judges consequential, along with the schools that train them and the doctrines taught there. [The Center and Imperative Authority](/post/anthropomorphics-the-center-and-imperative-authority#p-3) follows that chain.\n\nA liberal can reasonably reply that several people sharing power is precisely the point. The sharper challenge is whether responsibility can still be traced through that arrangement. If a disastrous ruling keeps being reproduced, who has the authority to change the practice that produces the next judge?",
+  "a": "Who made the decision, and who can be held responsible for it? Katz starts with a paradox. \"We can formulate the discrepancy as follows: the more the distribution of goods and status is centralized, the more vehemently we deny the existence of any center.\" ([Power and Paradox (Adam Katz)](/post/power-and-paradox-pdf#p-10))\n\n## The power a right requires\n\n\"If rights need to be defended, they need to be defended against someone.\" ([Power and Paradox (Adam Katz)](/post/power-and-paradox-pdf#p-3)) For Katz, a demand for protection already describes a particular power someone will have to exercise. \"When we posit a right, or advocate for one, then, we are imagining a state willing and ready to act against specific people assumed to be potential violators of that right. Each new right conjures a state with more and longer tentacles.\" ([Power and Paradox (Adam Katz)](/post/power-and-paradox-pdf#p-3))\n\n## Who appoints the arbiter?\n\nSuppose a court can restrain a king. Where would someone seeking power turn next? \"If the Church or the judiciary is to be the ultimate arbiter, then if one wants to counter the king or president one seeks control of the Church or judiciary, or Church doctrine or legal theory, which, in turn, requires control over the universities, seminaries and law schools.\" ([The Center and Imperative Authority](/post/anthropomorphics-the-center-and-imperative-authority#p-3))\n\nThe fight over the king’s decision has moved into the education and selection of judges. Katz presses the argument to a deliberately sharp conclusion. \"Liberalism is the political theory justifying this state of affairs, which means that the purpose of liberalism is to ensure that no one ever knows who decides anything.\" ([The Center and Imperative Authority](/post/anthropomorphics-the-center-and-imperative-authority#p-3))\n\nElections introduce a further difficulty. What must an official do today to survive tomorrow’s change of administration? \"And the question has a very simple answer: the central authority is so disordered because its occupant is constantly changing and so all its organs must themselves be occupied with jockeying for power so as to secure their own positions in anticipation of the next shift or upheaval.\" ([Event, Origin, Center (Adam Katz)](/post/event-origin-center#p-16))\n\n## A test for an institution\n\nFollow a decision through those offices. At each one, compare what the officeholder can decide with what they have to answer for. Katz applies the test in both directions. \"It is immoral to give someone responsibility for doing something without giving them the power to do it; it is immoral to give someone power, or to exercise power, that is not embedded in responsibility; it is immoral, for that matter, to claim responsibility for that over which you have no power, or to attribute responsibility to others for that over which they exercise no power.\" ([Event, Origin, Center (Adam Katz)](/post/event-origin-center#p-61))",
   "sources": [
    {
-    "title": "After Liberalism 2",
-    "url": "/post/after-liberalism-2#p-3",
-    "source": "gablog",
-    "snippet": "the assumption that there is something pre-politically inviolable in the individual"
+    "title": "Power and Paradox (Adam Katz)",
+    "url": "/post/power-and-paradox-pdf#p-10",
+    "source": "pdf",
+    "snippet": "We can formulate the discrepancy as follows: the more the distribution of goods and status is centralized, the more vehemently we deny the existence of any center."
+   },
+   {
+    "title": "Power and Paradox (Adam Katz)",
+    "url": "/post/power-and-paradox-pdf#p-3",
+    "source": "pdf",
+    "snippet": "If rights need to be defended, they need to be defended against someone."
+   },
+   {
+    "title": "Power and Paradox (Adam Katz)",
+    "url": "/post/power-and-paradox-pdf#p-3",
+    "source": "pdf",
+    "snippet": "When we posit a right, or advocate for one, then, we are imagining a state willing and ready to act against specific people assumed to be potential violators of that right. Each new right conjures a state with more and longer tentacles."
    },
    {
     "title": "The Center and Imperative Authority",
     "url": "/post/anthropomorphics-the-center-and-imperative-authority#p-3",
     "source": "book",
-    "snippet": "If the Church or the judiciary is to be the ultimate arbiter, then if one wants to counter the king or president one seeks control of the Church or judiciary"
+    "snippet": "If the Church or the judiciary is to be the ultimate arbiter, then if one wants to counter the king or president one seeks control of the Church or judiciary, or Church doctrine or legal theory, which, in turn, requires control over the universities, seminaries and law schools."
+   },
+   {
+    "title": "The Center and Imperative Authority",
+    "url": "/post/anthropomorphics-the-center-and-imperative-authority#p-3",
+    "source": "book",
+    "snippet": "Liberalism is the political theory justifying this state of affairs, which means that the purpose of liberalism is to ensure that no one ever knows who decides anything."
+   },
+   {
+    "title": "Event, Origin, Center (Adam Katz)",
+    "url": "/post/event-origin-center#p-16",
+    "source": "pdf",
+    "snippet": "And the question has a very simple answer: the central authority is so disordered because its occupant is constantly changing and so all its organs must themselves be occupied with jockeying for power so as to secure their own positions in anticipation of the next shift or upheaval."
+   },
+   {
+    "title": "Event, Origin, Center (Adam Katz)",
+    "url": "/post/event-origin-center#p-61",
+    "source": "pdf",
+    "snippet": "It is immoral to give someone responsibility for doing something without giving them the power to do it; it is immoral to give someone power, or to exercise power, that is not embedded in responsibility; it is immoral, for that matter, to claim responsibility for that over which you have no power, or to attribute responsibility to others for that over which they exercise no power."
    }
   ],
   "whole": [],
-  "keptAt": 1797657201705
+  "keptAt": 1797658131524
  },
  {
   "id": "succession",
   "q": "Why are political problems also succession problems?",
-  "a": "A king with a credible rival has to govern differently today, even if he dies on the throne. A lender can finance the rival. A general can withhold support. An official can start serving the expected next ruler while still obeying the present one. **The possibility of succession already distributes power.**\n\nThe archive calls a potential replacement who can be used against the king an [outside option](/post/originary-debt-credit-succession#p-1). That is why a question about borrowing money can become a question about who governs.\n\n## What an election changes\n\nOne interpretation of English political history in [Originary Debt, Credit, Succession](/post/originary-debt-credit-succession#p-2) is that competition for the throne moves inside the governing order. A rival party can prepare to replace the party in office on a known date. A confrontation that might have become a civil war can take the form of a contest over whether the incumbent deserves another term.\n\n## What an election leaves open\n\nA vote may decide who gets the office. Years of appointments, apprenticeships and assignments have already helped decide who could plausibly occupy it. Each appointment also places someone in a position to train or select still more successors.\n\nThat is the reach of the claim in [Successful Succession](/post/successful-succession#p-8). To understand a leader’s priorities, look at the difficult decisions entrusted to others while there is still time to see how they handle them. Those decisions reveal what kind of judgment the leader expects to survive the handover.",
+  "a": "Katz and Baker state the problem as a paradox. The most consequential person in the order has to change while the order itself persists. \"Succession is the most basic political problem: how is the power at the center, held presently by one occupant, to be transferred to another occupant, while the social order remains the same?\" ([There Is No Economy but Only the Debt to the Center: Money, Capital and the Tributary](/post/there-is-no-economy-pdf#p-48))\n\n## The next ruler already has power\n\nThe effect of a succession begins long before the transfer. Bouvard argues that \"if you are not choosing your successor you are not actually in power, because everyone around you can hedge on various degrees of obedience and support by transferring promises of obedience and support to the more likely successors—which also means the successors they are helping to make more likely\" ([The Sufficiency of Singularized Succession in Perpetuity](/post/the-sufficiency-of-singularized-succession-in-perpetuity#p-1)).\n\nWhoever chooses the successor may also acquire power over the incumbent. \"If some other body, however wide or narrow, chooses the successor, they could presumably choose the time of succession, which is to say, that body could remove the ruler at any time\" ([Maintaining the Present of the Center](/post/anthropomorphics-maintaining-the-present-of-the-center#p-2)).\n\n## How a question of credit becomes a question of rule\n\nBouvard borrows two terms from Colin Drumm. \"The outside spread is the lender of last resort and the “outside option” is whoever within a monarchical order might be leveraged as a possible replacement to the king.\" ([Originary Debt, Credit, Succession](/post/originary-debt-credit-succession#p-1)) A creditor’s alternatives matter to the king if one of them is a rival who could occupy the throne.\n\nIn Bouvard’s reading of English history, the two alternatives move inside the government. \"The monarch is displaced from its central position by the central bank, so the outside spread is now directly funding the government, while the outside option is brought inside in the form of the rotation in power (a kind of simulation and deferral of civil war) between the parties, each of which tries to undermine credit when the other is in power.\" ([Originary Debt, Credit, Succession](/post/originary-debt-credit-succession#p-2))\n\n## The succession decisions an institution makes every day\n\nThe same question can be asked of a school, a company or a government office. Who is being made capable of taking over? \"Every decision made can be seen as aiming at solving the problem of succession—who to hire, who to promote, which rationalizations to use in justifying the institution’s priorities, internal policies, and so on. All these decisions lay the groundwork for one kind of potential successor to emerge as opposed to other kinds.\" ([Successful Succession](/post/successful-succession#p-8))\n\nThis leads Katz and Baker to a specific proposal for evaluating institutions. They suggest that \"the best bet would be on those institutions that publicly and reliably have their current chief executive name his successor or, more precisely, a ranked and continually revised set of options on succession\" ([There Is No Economy but Only the Debt to the Center: Money, Capital and the Tributary](/post/there-is-no-economy-pdf#p-94)).",
   "sources": [
+   {
+    "title": "There Is No Economy but Only the Debt to the Center: Money, Capital and the Tributary",
+    "url": "/post/there-is-no-economy-pdf#p-48",
+    "source": "pdf",
+    "snippet": "Succession is the most basic political problem: how is the power at the center, held presently by one occupant, to be transferred to another occupant, while the social order remains the same?"
+   },
+   {
+    "title": "The Sufficiency of Singularized Succession in Perpetuity",
+    "url": "/post/the-sufficiency-of-singularized-succession-in-perpetuity#p-1",
+    "source": "substack",
+    "snippet": "if you are not choosing your successor you are not actually in power, because everyone around you can hedge on various degrees of obedience and support by transferring promises of obedience and support to the more likely successors—which also means the successors they are helping to make more likely"
+   },
+   {
+    "title": "Maintaining the Present of the Center",
+    "url": "/post/anthropomorphics-maintaining-the-present-of-the-center#p-2",
+    "source": "book",
+    "snippet": "If some other body, however wide or narrow, chooses the successor, they could presumably choose the time of succession, which is to say, that body could remove the ruler at any time"
+   },
    {
     "title": "Originary Debt, Credit, Succession",
     "url": "/post/originary-debt-credit-succession#p-1",
     "source": "substack",
-    "snippet": "the “outside option” is whoever within a monarchical order might be leveraged as a possible replacement to the king."
+    "snippet": "The outside spread is the lender of last resort and the “outside option” is whoever within a monarchical order might be leveraged as a possible replacement to the king."
+   },
+   {
+    "title": "Originary Debt, Credit, Succession",
+    "url": "/post/originary-debt-credit-succession#p-2",
+    "source": "substack",
+    "snippet": "The monarch is displaced from its central position by the central bank, so the outside spread is now directly funding the government, while the outside option is brought inside in the form of the rotation in power (a kind of simulation and deferral of civil war) between the parties, each of which tries to undermine credit when the other is in power."
    },
    {
     "title": "Successful Succession",
     "url": "/post/successful-succession#p-8",
     "source": "gablog",
-    "snippet": "Every institution, needless to say, takes great care in propagating itself, which is to say ensuring a succession practice that will sustain and enhance the institution."
+    "snippet": "Every decision made can be seen as aiming at solving the problem of succession—who to hire, who to promote, which rationalizations to use in justifying the institution’s priorities, internal policies, and so on. All these decisions lay the groundwork for one kind of potential successor to emerge as opposed to other kinds."
+   },
+   {
+    "title": "There Is No Economy but Only the Debt to the Center: Money, Capital and the Tributary",
+    "url": "/post/there-is-no-economy-pdf#p-94",
+    "source": "pdf",
+    "snippet": "the best bet would be on those institutions that publicly and reliably have their current chief executive name his successor or, more precisely, a ranked and continually revised set of options on succession"
    }
   ],
   "whole": [],
-  "keptAt": 1797657201705
+  "keptAt": 1797658131530
  },
  {
   "id": "the-center",
   "q": "Does the center deserve our loyalty simply because it’s the center?",
-  "a": "No. A crowd united against a scapegoat has a center. Its unanimity tells us how completely its members are attending to the same person. It tells us very little about that person’s guilt.\n\n**The center is whatever makes a group’s attention joint.** Two people can look at the same object by accident. A shared scene begins when each can recognize the other’s attention to it and respond. A disputed piece of evidence can occupy that position just as readily as a person. [The Architecture of the Center](/post/the-architecture-of-the-center#p-3)\n\n## Where the obligation enters\n\nOn the originary scene, each participant gives up an immediate chance to seize the object. That restraint makes it possible for everyone to stay on the scene. There is a reason to preserve the conditions that made this possible. Whether the current occupant of a central position is preserving those conditions is a further question.\n\nConsider a laboratory where everyone trusts the director. A junior researcher finds a result that contradicts the director’s most celebrated finding. Keeping quiet would preserve agreement. Reporting the result could preserve the laboratory’s ability to find out what is true.\n\nIn [A Kind of Apocalyptic Politics](/post/a-kind-of-apocalyptic-politics#p-18), the test is what has to be disclosed to sustain a center beyond mere collaboration in concealment. The researcher has to submit her own methods to scrutiny, too. The most demanding act of loyalty to a shared inquiry can be making its leader answer a question everyone else has learned to avoid.",
+  "a": "No. Katz distinguishes the person who occupies the center from the *signifying center* by which that person’s commands can be judged. His condition is explicit. \"There is, in any community, a central authority, the final source of imperatives; and yet those imperatives are only worthy of being followed if the central authority is in accord with the signifying center\" ([The Center and Imperative Authority](/post/anthropomorphics-the-center-and-imperative-authority#p-1)).\n\n## What can the occupant be asked to do?\n\nKatz gives the person issuing commands a corresponding obligation. \"So, the demand we can make on the occupant of the social center is that power and responsibility be matched in that person, who really just stands at the apex of gradations of power/responsibility articulations, all of which refer back to that center.\" ([Event, Origin, Center (Adam Katz)](/post/event-origin-center#p-68)) The obligation runs both ways. \"It is immoral to give someone responsibility for doing something without giving them the power to do it; it is immoral to give someone power, or to exercise power, that is not embedded in responsibility; it is immoral, for that matter, to claim responsibility for that over which you have no power, or to attribute responsibility to others for that over which they exercise no power.\" ([Event, Origin, Center (Adam Katz)](/post/event-origin-center#p-61))\n\n## How far does obedience go?\n\nHere the answer gets uncomfortable. Katz asks how much discretion remains even in obeying a command one resents. \"Think about obeying even the worst commands of the worst president imaginable but in such a way, drawing upon the discretionary “margin” any imperative allows for, as to increase, even minimally, the likelihood that even that worst president will be in a position to choose his successor such that that successor would choose his successor, and so on.\" ([The Tokenization of Resentment](/post/the-tokenization-of-resentment#p-15))\n\nHe calls this *hyper-obedience*. The test is what becomes possible after the present occupant leaves. \"And this approach of hyper-obedience even positions you better for the replacement of the occupant of the center by a substantially better one, who could presumably see what you were doing.\" ([The Tokenization of Resentment](/post/the-tokenization-of-resentment#p-16))\n\nHe also sets a limit. \"There is no need to remove all possibility of disobedience from our thinking, since any imperative already includes that possibility; maybe we should all, for the purpose of moral hygiene, keep a brief list of commands we would refuse to obey no matter what.\" ([The Tokenization of Resentment](/post/the-tokenization-of-resentment#p-17))\n\nSo loyalty can outlast confidence in a particular leader. What happens when that confidence turns out to have been misplaced? \"You may be disappointed in your devotion, of course, but it is only through the unabashed immersion in sovereign projects that even such disappointment can become a discovery procedure, for yourself and others.\" ([The Bearer of Sovereignty](/post/the-bearer-of-sovereignty#p-20))",
   "sources": [
    {
-    "title": "The Architecture of the Center",
-    "url": "/post/the-architecture-of-the-center#p-3",
-    "source": "gablog",
-    "snippet": "There has to be a center because humanity is constituted through joint attention, and attention must be attention toward something"
+    "title": "The Center and Imperative Authority",
+    "url": "/post/anthropomorphics-the-center-and-imperative-authority#p-1",
+    "source": "book",
+    "snippet": "There is, in any community, a central authority, the final source of imperatives; and yet those imperatives are only worthy of being followed if the central authority is in accord with the signifying center"
    },
    {
-    "title": "A Kind of Apocalyptic Politics",
-    "url": "/post/a-kind-of-apocalyptic-politics#p-18",
-    "source": "gablog",
-    "snippet": "In choosing to sustain the center, you make yourself vulnerable to the process of unconcealment as well."
+    "title": "Event, Origin, Center (Adam Katz)",
+    "url": "/post/event-origin-center#p-68",
+    "source": "pdf",
+    "snippet": "So, the demand we can make on the occupant of the social center is that power and responsibility be matched in that person, who really just stands at the apex of gradations of power/responsibility articulations, all of which refer back to that center."
+   },
+   {
+    "title": "Event, Origin, Center (Adam Katz)",
+    "url": "/post/event-origin-center#p-61",
+    "source": "pdf",
+    "snippet": "It is immoral to give someone responsibility for doing something without giving them the power to do it; it is immoral to give someone power, or to exercise power, that is not embedded in responsibility; it is immoral, for that matter, to claim responsibility for that over which you have no power, or to attribute responsibility to others for that over which they exercise no power."
+   },
+   {
+    "title": "The Tokenization of Resentment",
+    "url": "/post/the-tokenization-of-resentment#p-15",
+    "source": "substack",
+    "snippet": "Think about obeying even the worst commands of the worst president imaginable but in such a way, drawing upon the discretionary “margin” any imperative allows for, as to increase, even minimally, the likelihood that even that worst president will be in a position to choose his successor such that that successor would choose his successor, and so on."
+   },
+   {
+    "title": "The Tokenization of Resentment",
+    "url": "/post/the-tokenization-of-resentment#p-16",
+    "source": "substack",
+    "snippet": "And this approach of hyper-obedience even positions you better for the replacement of the occupant of the center by a substantially better one, who could presumably see what you were doing."
+   },
+   {
+    "title": "The Tokenization of Resentment",
+    "url": "/post/the-tokenization-of-resentment#p-17",
+    "source": "substack",
+    "snippet": "There is no need to remove all possibility of disobedience from our thinking, since any imperative already includes that possibility; maybe we should all, for the purpose of moral hygiene, keep a brief list of commands we would refuse to obey no matter what."
+   },
+   {
+    "title": "The Bearer of Sovereignty",
+    "url": "/post/the-bearer-of-sovereignty#p-20",
+    "source": "substack",
+    "snippet": "You may be disappointed in your devotion, of course, but it is only through the unabashed immersion in sovereign projects that even such disappointment can become a discovery procedure, for yourself and others."
    }
   ],
   "whole": [],
-  "keptAt": 1797657201705
+  "keptAt": 1797658131525
  },
  {
   "id": "deferral",
   "q": "How can holding back be a creative act?",
-  "a": "Two people reach for the same object. One stops, and the other copies the hesitation. If the first person had simply walked away, the second could have taken it. Instead, the suspended reach remains visible. Each can repeat it, and each can recognize what the other is doing. **They have made a sign.**\n\nThis is the productive side of deferral. The action held back supplies the form of a new action. The very hand that could have seized the object can now point it out. [Origin and Hypothesis](/post/anthropomorphics-origin-and-hypothesis#p-5)\n\n## How far can the gesture reach?\n\nAn auction offers a way to see the difference between a delay and an invention. Lock the doors for ten minutes and the same rivals will be waiting outside. Give each a numbered paddle, recognize bids in order and agree on a closing signal, and the wish to take possession can be expressed repeatedly while the object stays in place.\n\nWhen bidding ends, the winner takes the object. The others can return tomorrow, and the procedure can be used to sell something entirely different.\n\nIn [On Deferral](/post/on-deferral#p-4), the question is how far an act of deferral reaches. A later essay, [The Deferral of Violence-ism](/post/the-deferral-of-violence-ism#p-2), extends it to the design of rituals and technologies. The measure of the invention is what people become able to do together in the interval it creates.",
+  "a": "An action that someone refrains from completing can give others something new to imitate. Katz puts the creative claim as simply as possible. \"Every time you don’t do something, especially the obvious and easy thing, you multiply the possibilities for doing other things, and imagining the consequences of doing them.\" ([The Generativity of Deferral](/post/the-generativity-of-deferral#p-9))\n\n## What the others imitate\n\nOn the originary scene a group is about to fight over a single object. The same impulse that made each rival reach for it now makes each imitate a hesitation. \"However, within the group, some member hesitates, presumably out of something like terror (“anxiety” would not be quite right here), is seen by others to hesitate, and is imitated by others. The gesture indicates a renunciation, perhaps momentary (but that is enough), of the desired object. This, what Gans calls “the gesture of aborted appropriation,” is the first sign.\" ([Origin and Hypothesis](/post/anthropomorphics-origin-and-hypothesis#p-5))\n\nWhat has been created? The group can now recognize itself in a common gesture toward something all its members desire. \"Deferral on the face of it is a “negative” act—something we don’t do. But it’s immediately positive and creative as well: we see and hear something new as a result of our deferral—the carcass we were about to fight over becomes a god, transforming us into a community, initiating morality, ritual and aesthetics.\" ([Aspiration](/post/aspiration#p-2))\n\n## What survives the pause\n\nIf everything simply resumed where it left off, the rivals would be in the same position. The sign can outlast the emergency. \"Our horizons, though, can be progressively extended insofar as any act of deferral leaves behind it a sign, which can be repeated by someone other than me, and provides a starting point for the next act of deferral: defend that sign.\" ([On Deferral](/post/on-deferral#p-5))\n\nBouvard takes the argument into the workshop. \"Improving or repairing a tool or innovating a new technology is deferral, because here as well one is on an inherited and carefully curated scene which one is prolonging and sustaining by practicing the kinds of gestures that make work in a workshop or laboratory possible.\" ([The Deferral of Violence-ism](/post/the-deferral-of-violence-ism#p-8))\n\nEven repairing a tool depends on a place where people have learned how to work in one another’s presence. Making such a place is itself an act of deferral. \"Deferral is a response to mimetic rivalry and imminent violence, which means it results from a study of the emergent scene and the conditions of converting grasping into gesture. This entails a kind of directorial stance, involving guiding and coordinating various actors on the scene, which is clearly constructive.\" ([The Deferral of Violence-ism](/post/the-deferral-of-violence-ism#p-2))",
   "sources": [
    {
-    "title": "On Deferral",
-    "url": "/post/on-deferral#p-4",
+    "title": "The Generativity of Deferral",
+    "url": "/post/the-generativity-of-deferral#p-9",
     "source": "gablog",
-    "snippet": "The most fundamental question for an originary social thought as well as epistemology might be, what is the horizon of any act of deferral?"
+    "snippet": "Every time you don’t do something, especially the obvious and easy thing, you multiply the possibilities for doing other things, and imagining the consequences of doing them."
+   },
+   {
+    "title": "Origin and Hypothesis",
+    "url": "/post/anthropomorphics-origin-and-hypothesis#p-5",
+    "source": "book",
+    "snippet": "However, within the group, some member hesitates, presumably out of something like terror (“anxiety” would not be quite right here), is seen by others to hesitate, and is imitated by others. The gesture indicates a renunciation, perhaps momentary (but that is enough), of the desired object. This, what Gans calls “the gesture of aborted appropriation,” is the first sign."
+   },
+   {
+    "title": "Aspiration",
+    "url": "/post/aspiration#p-2",
+    "source": "gablog",
+    "snippet": "Deferral on the face of it is a “negative” act—something we don’t do. But it’s immediately positive and creative as well: we see and hear something new as a result of our deferral—the carcass we were about to fight over becomes a god, transforming us into a community, initiating morality, ritual and aesthetics."
+   },
+   {
+    "title": "On Deferral",
+    "url": "/post/on-deferral#p-5",
+    "source": "gablog",
+    "snippet": "Our horizons, though, can be progressively extended insofar as any act of deferral leaves behind it a sign, which can be repeated by someone other than me, and provides a starting point for the next act of deferral: defend that sign."
+   },
+   {
+    "title": "The Deferral of Violence-ism",
+    "url": "/post/the-deferral-of-violence-ism#p-8",
+    "source": "substack",
+    "snippet": "Improving or repairing a tool or innovating a new technology is deferral, because here as well one is on an inherited and carefully curated scene which one is prolonging and sustaining by practicing the kinds of gestures that make work in a workshop or laboratory possible."
    },
    {
     "title": "The Deferral of Violence-ism",
     "url": "/post/the-deferral-of-violence-ism#p-2",
     "source": "substack",
-    "snippet": "Deferral is a response to mimetic rivalry and imminent violence, which means it results from a study of the emergent scene and the conditions of converting grasping into gesture."
+    "snippet": "Deferral is a response to mimetic rivalry and imminent violence, which means it results from a study of the emergent scene and the conditions of converting grasping into gesture. This entails a kind of directorial stance, involving guiding and coordinating various actors on the scene, which is clearly constructive."
    }
   ],
   "whole": [],
-  "keptAt": 1797657201705
+  "keptAt": 1797658131526
  },
  {
   "id": "originary-hypothesis",
   "q": "What is the originary hypothesis, and why does it matter?",
-  "a": "How could anyone have taught the first word? A teacher can point to an animal and say its name, but the lesson already assumes the pupil understands what pointing means. **The first sign has to become intelligible in the very act of making it.**\n\nEric Gans proposes a single event in which language, the sacred and human community begin together. It is a hypothesis about what such a beginning would require. There is no surviving record of the event.\n\n## The first sign\n\nA group gathers around a kill. Ordinarily rank determines who eats first. This time each imitates the others’ eagerness so intensely that all reach at once. The pecking order breaks down.\n\nOne hand stops short. The others imitate that movement too. The same capacity for imitation that brought the group to the brink of a fight now gives everyone a way to avoid it. The unfinished reach has become a gesture each can recognize and repeat. [Origin and Hypothesis](/post/anthropomorphics-origin-and-hypothesis#p-5)\n\nNo one has issued an order. Yet everyone experiences the same prohibition, almost as if the object itself were commanding them to stand back. That is the hypothesis’s account of the [first sacred object](/post/the-architecture-of-the-center#p-4).\n\n## Why does this matter?\n\nEconomics can begin with people who already own things and can exchange them. Politics can begin with someone already entitled to command. The first scene asks how anything could become *mine*, or anyone’s instruction become *binding*, in a group where no one can yet say either word.\n\nThere is also a surprising claim here about what one person can do for another. In reaching for the object, I make it harder for you to have it. In pointing it out, I make it easier for you to see it. Gans calls this [“the first gesture of human love”](/post/clr-411#p-22).\n\n[Zack Baker’s introduction](/intro-center-study-zack-baker#p37) follows the history of that shared attention from a sacred object to a chief, a king and eventually a state. How does a center acquire the power to organize what others do, and what keeps it from becoming the prize over which they fight?\n\nConsider the power to issue money. A receipt for work done on behalf of a community can circulate as money once others trust the center to accept it back. The power to recognize a contribution becomes a power to organize future work. [There Is No Economy but Only the Debt to the Center](/post/there-is-no-economy-pdf#p-36)\n\nThe [practical wager](/intro-center-study-zack-baker#p55) is that tracing how people already sustain a shared order can disclose ways of doing it better. The first gesture is the model. A movement toward taking something becomes, with the smallest possible change, a way of showing it to someone else.",
+  "a": "Eric Gans proposes that the first sign, the first human community and the first act of restraint that its members could recognize in one another emerged together. Zack Baker gives the hypothesis in one line. \"the originary scene is where human beings invent/discover language as the solution to their mimetic problem: language is the deferral of violence through representation.\" ([Introduction to Center Study](/intro-center-study-zack-baker#p25))\n\n## Why would the first sign mean anything?\n\nImagine the group gathered around a kill. Normally rank settles who eats first. In Katz’s reconstruction, imitation has become powerful enough to undo that order. \"But on this occasion, the mimetic rivalry induced by the object overrides the pecking order as all members of the group move toward the object at the center. Appetite becomes “desire,” that is, a social phenomenon involving one’s relation to others and not merely the object itself.\" ([Origin and Hypothesis](/post/anthropomorphics-origin-and-hypothesis#p-4))\n\nWhat could stop them without a word or an order? \"However, within the group, some member hesitates, presumably out of something like terror (“anxiety” would not be quite right here), is seen by others to hesitate, and is imitated by others. The gesture indicates a renunciation, perhaps momentary (but that is enough), of the desired object. This, what Gans calls “the gesture of aborted appropriation,” is the first sign.\" ([Origin and Hypothesis](/post/anthropomorphics-origin-and-hypothesis#p-5))\n\nGans gives that change an unexpected name. \"The founding act of humanity that consists in renouncing appetitive possession of the central object and designating it to one’s fellows by means of the sign is in essence an act of peace and self-awareness, the first gesture of human love as distinct from mere animal affection.\" ([Auschwitz and Hiroshima, Girard and GA](/post/clr-411#p-22))\n\n## Why start a discipline here?\n\nThe object each was trying to take has become the first thing they can point out to one another. Katz draws the consequence for any account of social order. \"There has to be a center because humanity is constituted through joint attention, and attention must be attention toward something, and if attention is joint that something must be at the convergence of the respective lines of vision of the attenders.\" ([The Architecture of the Center](/post/the-architecture-of-the-center#p-3))\n\nBaker takes this as a challenge to the way the disciplines divide up their subject matter. \"The minimal anthropology, or anthropomorphics, that Center Study is founded on becomes a way of refounding each of these disciplines on the terms of the originary hypothesis, so as to generate a radical new vocabulary that lets us solve the currently unsolvable questions in each discipline—and make each of them able to speak with one another.\" ([Introduction to Center Study](/intro-center-study-zack-baker#p06))\n\n## What would that change about economics?\n\nTake the apparently self-contained act of paying for something. Katz and Baker make a claim that would be hard to arrive at by starting with a buyer and a seller. \"In this essay, we are going to argue that the commercial transaction is, indeed, an extension of the originary scene.\" ([There Is No Economy but Only the Debt to the Center: Money, Capital and the Tributary](/post/there-is-no-economy-pdf#p-6))\n\nTheir account adds a third party, the center that recognizes what counts as a contribution. \"Money records, by the center, a debt paid to the center, and that record can in turn become a way of paying debts to the center.\" ([There Is No Economy but Only the Debt to the Center: Money, Capital and the Tributary](/post/there-is-no-economy-pdf#p-36)) That puts the authority to recognize a payment inside the question of what money is.\n\nThe point of tracing an institution back to the first scene is to discover where it can be changed. Baker closes the gap between an account of origins and a proposal for action. \"The goal of Center Study is to stay as close as possible to the boundary between diagnosis and prescription, on the longest timeline imaginable—to always be able to say: this is what everyone is already doing, and here’s how they might, given certain shifts in visible trajectories, do it more explicitly and accountably.\" ([Introduction to Center Study](/intro-center-study-zack-baker#p55))",
   "sources": [
+   {
+    "title": "Introduction to Center Study",
+    "url": "/intro-center-study-zack-baker#p25",
+    "source": "introduction",
+    "snippet": "the originary scene is where human beings invent/discover language as the solution to their mimetic problem: language is the deferral of violence through representation."
+   },
+   {
+    "title": "Origin and Hypothesis",
+    "url": "/post/anthropomorphics-origin-and-hypothesis#p-4",
+    "source": "book",
+    "snippet": "But on this occasion, the mimetic rivalry induced by the object overrides the pecking order as all members of the group move toward the object at the center. Appetite becomes “desire,” that is, a social phenomenon involving one’s relation to others and not merely the object itself."
+   },
    {
     "title": "Origin and Hypothesis",
     "url": "/post/anthropomorphics-origin-and-hypothesis#p-5",
     "source": "book",
-    "snippet": "The rivalrous imitation that first propels the group toward center and potentially cataclysmic violence is converted into a pacifying imitation that de-escalates the crisis"
-   },
-   {
-    "title": "The Architecture of the Center",
-    "url": "/post/the-architecture-of-the-center#p-4",
-    "source": "gablog",
-    "snippet": "precisely because there is no language within which a “negotiation” could take place, the injunction against appropriating the object can only come from the central object itself."
+    "snippet": "However, within the group, some member hesitates, presumably out of something like terror (“anxiety” would not be quite right here), is seen by others to hesitate, and is imitated by others. The gesture indicates a renunciation, perhaps momentary (but that is enough), of the desired object. This, what Gans calls “the gesture of aborted appropriation,” is the first sign."
    },
    {
     "title": "Auschwitz and Hiroshima, Girard and GA",
     "url": "/post/clr-411#p-22",
     "source": "chronicle",
     "snippet": "The founding act of humanity that consists in renouncing appetitive possession of the central object and designating it to one’s fellows by means of the sign is in essence an act of peace and self-awareness, the first gesture of human love as distinct from mere animal affection."
+   },
+   {
+    "title": "The Architecture of the Center",
+    "url": "/post/the-architecture-of-the-center#p-3",
+    "source": "gablog",
+    "snippet": "There has to be a center because humanity is constituted through joint attention, and attention must be attention toward something, and if attention is joint that something must be at the convergence of the respective lines of vision of the attenders."
+   },
+   {
+    "title": "Introduction to Center Study",
+    "url": "/intro-center-study-zack-baker#p06",
+    "source": "introduction",
+    "snippet": "The minimal anthropology, or anthropomorphics, that Center Study is founded on becomes a way of refounding each of these disciplines on the terms of the originary hypothesis, so as to generate a radical new vocabulary that lets us solve the currently unsolvable questions in each discipline—and make each of them able to speak with one another."
+   },
+   {
+    "title": "There Is No Economy but Only the Debt to the Center: Money, Capital and the Tributary",
+    "url": "/post/there-is-no-economy-pdf#p-6",
+    "source": "pdf",
+    "snippet": "In this essay, we are going to argue that the commercial transaction is, indeed, an extension of the originary scene."
+   },
+   {
+    "title": "There Is No Economy but Only the Debt to the Center: Money, Capital and the Tributary",
+    "url": "/post/there-is-no-economy-pdf#p-36",
+    "source": "pdf",
+    "snippet": "Money records, by the center, a debt paid to the center, and that record can in turn become a way of paying debts to the center."
+   },
+   {
+    "title": "Introduction to Center Study",
+    "url": "/intro-center-study-zack-baker#p55",
+    "source": "introduction",
+    "snippet": "The goal of Center Study is to stay as close as possible to the boundary between diagnosis and prescription, on the longest timeline imaginable—to always be able to say: this is what everyone is already doing, and here’s how they might, given certain shifts in visible trajectories, do it more explicitly and accountably."
    }
   ],
   "whole": [],
-  "keptAt": 1797657201705
+  "keptAt": 1797658131527
+ },
+ {
+  "id": "after-liberalism",
+  "q": "What comes after liberalism?",
+  "a": "Katz gives two answers at different scales. For someone working inside an institution, he proposes a disciplinary order. For the political order as a whole, he puts the transfer of power first. \"The solution is to gear the entire social order towards the resolution of the problem of power transfer.\" ([Power and Paradox (Adam Katz)](/post/power-and-paradox-pdf#p-60))\n\n## What happens to rights?\n\nIn *After Liberalism 2* he asks what a surgeon could reasonably demand of a hospital that refuses to let him try an untested operation. The surgeon can challenge the profession on its own ground, since \"the doctor proposing something new only has the right to complain that members of the profession fail to follow or reasonably revise their own protocols for approving new procedures.\" ([After Liberalism 2](/post/after-liberalism-2#p-16))\n\nHow could the surgeon challenge the rules themselves? The word *revise* matters. A discipline has to make discovery possible, including discoveries that might overturn its procedures. Disciplines \"make claims to knowledge and institute procedures for arbitrating and encouraging such claims\" ([After Liberalism 2](/post/after-liberalism-2#p-16)).\n\n## Who decides, and who comes next?\n\nSomeone still has to authorize the procedure. Katz takes that problem all the way up to sovereignty. \"Liberal theory not only fails but fails disingenuously precisely because it allows no one to claim sovereignty even though someone must.\" ([Absolute](/post/absolute#p-8))\n\nWhat would make the power to decide durable beyond the life of one decision maker? Katz begins with a test. He concluded that \"the most certain test that power was in fact held was that the sovereign selected his successor.\" ([Singularized Succession in Perpetuity](/post/singularized-succession-in-perpetuity#p-1)) He calls the extension of this principle across generations *singularized succession in perpetuity*. \"Singularized succession in perpetuity seems to me the most anti or non-liberal concept possible—liberalism (and democracy) cannot come to terms with it and both are exposed as serving no other purpose than to interfere with singularized succession.\" ([Singularized Succession in Perpetuity](/post/singularized-succession-in-perpetuity#p-4))\n\n## What could someone do now?\n\nKatz proposes that people demonstrate their fitness to exercise authority by designing institutions. \"Whatever organizational form post-liberal politics eventually takes, it will be predicated upon presenting hypothetical designs, large and small, as demonstrations of the capacity to embark upon transformative design practices.\" ([Design, Imitation, and the Transfer Translation](/post/design-imitation-and-the-transfer-translation#p-18))\n\nHis proposal for a journal called *Thirdness* is one such design. An essay would treat a disputed event as a case and publish a reasoned judgment. The wager was that \"this was to lay the ground for the creation of a kind of arbitration firm, as the power of the analysis demonstrated in the essays written for the journal would recommend the practitioners of this mode of inquiry as an impartial arbiter for real world disputes\" ([Thirdness](/post/thirdness#p-6)).",
+  "sources": [
+   {
+    "title": "Power and Paradox (Adam Katz)",
+    "url": "/post/power-and-paradox-pdf#p-60",
+    "source": "pdf",
+    "snippet": "The solution is to gear the entire social order towards the resolution of the problem of power transfer."
+   },
+   {
+    "title": "After Liberalism 2",
+    "url": "/post/after-liberalism-2#p-16",
+    "source": "gablog",
+    "snippet": "the doctor proposing something new only has the right to complain that members of the profession fail to follow or reasonably revise their own protocols for approving new procedures."
+   },
+   {
+    "title": "After Liberalism 2",
+    "url": "/post/after-liberalism-2#p-16",
+    "source": "gablog",
+    "snippet": "make claims to knowledge and institute procedures for arbitrating and encouraging such claims"
+   },
+   {
+    "title": "Absolute",
+    "url": "/post/absolute#p-8",
+    "source": "gablog",
+    "snippet": "Liberal theory not only fails but fails disingenuously precisely because it allows no one to claim sovereignty even though someone must."
+   },
+   {
+    "title": "Singularized Succession in Perpetuity",
+    "url": "/post/singularized-succession-in-perpetuity#p-1",
+    "source": "substack",
+    "snippet": "the most certain test that power was in fact held was that the sovereign selected his successor."
+   },
+   {
+    "title": "Singularized Succession in Perpetuity",
+    "url": "/post/singularized-succession-in-perpetuity#p-4",
+    "source": "substack",
+    "snippet": "Singularized succession in perpetuity seems to me the most anti or non-liberal concept possible—liberalism (and democracy) cannot come to terms with it and both are exposed as serving no other purpose than to interfere with singularized succession."
+   },
+   {
+    "title": "Design, Imitation, and the Transfer Translation",
+    "url": "/post/design-imitation-and-the-transfer-translation#p-18",
+    "source": "gablog",
+    "snippet": "Whatever organizational form post-liberal politics eventually takes, it will be predicated upon presenting hypothetical designs, large and small, as demonstrations of the capacity to embark upon transformative design practices."
+   },
+   {
+    "title": "Thirdness",
+    "url": "/post/thirdness#p-6",
+    "source": "substack",
+    "snippet": "this was to lay the ground for the creation of a kind of arbitration firm, as the power of the analysis demonstrated in the essays written for the journal would recommend the practitioners of this mode of inquiry as an impartial arbiter for real world disputes"
+   }
+  ],
+  "whole": [],
+  "keptAt": 1797658131523
  },
  {
   "id": "idiom",
