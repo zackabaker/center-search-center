@@ -3,7 +3,7 @@ import { explanationTerm } from '@/lib/query-shape';
 
 export type FreshSearch = {
   q: string; mode: string; mine: boolean; n?: number; sid?: string;
-  t: number; auto: boolean; input?: boolean;
+  t: number; auto: boolean; input?: boolean; agent?: string; via?: 'url' | 'submit';
 };
 
 type Visit = Pick<SessionView, 'sid' | 'kind' | 'start' | 'end' | 'human' | 'crawler' | 'mine'>;
@@ -21,7 +21,7 @@ export function classifySearches<T extends Visit>(rows: FreshSearch[], sessions:
   return rows.map(row => {
     const visit = row.sid ? byTab.get(row.sid)?.find(v => v.start <= row.t && row.t <= v.end) : undefined;
     const mine = row.mine || !!visit?.mine;
-    const automated = row.auto || !!visit?.crawler;
+    const automated = !!row.agent || row.auto || !!visit?.crawler;
     const reader = !mine && !automated && !!row.sid && !!(row.input || visit?.human);
     const term = row.mode === 'ask' ? explanationTerm(row.q) : undefined;
     return { row, visit, mine, automated, reader, term };

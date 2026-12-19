@@ -1,3 +1,4 @@
+import { automationFamily } from '@/lib/ai-agents';
 import { monday, DAY } from '@/lib/reading-cohorts';
 import { isSameOrigin, rateLimit, clientIp } from '@/lib/rate-limit';
 import { openCors } from '@/lib/cors';
@@ -34,6 +35,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: false }, { status: 429 });
   }
 
+  if (automationFamily(request.headers.get('user-agent'))) return stored(false);
   let body: Body;
   try {
     body = await request.json();
@@ -46,7 +48,7 @@ export async function POST(request: Request) {
     const current = monday(Math.floor(Date.now() / DAY));
     if (typeof week !== 'number' || !Number.isInteger(week) || monday(week) !== week ||
         week < 0 || week > current || !Array.isArray(fields) || fields.length > 5 ||
-        BOT_UA.test(request.headers.get('user-agent') ?? '') || body.mine === true) return stored(false);
+        body.mine === true) return stored(false);
     const age = (current - week) / 7;
     const kv = getKV();
     if (!kv || await isOwnerRequest(kv, request)) return stored(false);
@@ -174,10 +176,8 @@ async function depthHit(request: Request, body: Body): Promise<Response> {
 // ── 404s ─────────────────────────────────────────────────────────────────
 // Which missing URLs people actually land on — broken links in the wild.
 // fof:YYYY-MM-DD → { "<path>": n }, 90-day TTL. Paths only.
-const BOT_UA = /(?<!cu)bot|crawl|spider|slurp|headless|preview|fetch|scrape|monitor|lighthouse/i;
 
 async function missHit(request: Request, body: Body): Promise<Response> {
-  if (BOT_UA.test(request.headers.get('user-agent') ?? '')) return stored(false);
   let path =
     typeof body.path === 'string' && /^\/(?![/\\])/.test(body.path) && body.path.length <= 150
       ? body.path

@@ -1,3 +1,4 @@
+import { accessStats } from '@/app/analytics/ai/access';
 import { answerBrief } from '@/lib/search-events';
 import { readingBrief } from '@/app/analytics/dashboard/metrics';
 import { isOwner, mayRunJob } from '@/lib/analytics-auth';
@@ -41,8 +42,8 @@ export async function GET(request: Request) {
     if (!data) throw new Error('no data');
     const accounts = await accountOverview(1).catch(() => null);
 
-    const d7 = data.days.slice(0, 7);
-    const p7 = data.days.slice(7, 14);
+    const d7 = data.days.slice(1, 8);
+    const p7 = data.days.slice(8, 15);
     const sum = (rows: typeof d7, f: (r: (typeof d7)[number]) => number) => rows.reduce((a, r) => a + f(r), 0);
     const stat = (label: string, f: (r: (typeof d7)[number]) => number) => ({ label, cur: sum(d7, f), prev: sum(p7, f) });
 
@@ -58,9 +59,10 @@ export async function GET(request: Request) {
       at: Date.now(),
       stats: [
         stat('Readers', (r) => r.readers ?? 0),
-        stat('Reader searches', (r) => Math.max(0, r.searches - r.searchesMine)),
+        stat('Searches including unconfirmed visits', (r) => Math.max(0, r.searches - r.searchesMine)),
         stat('Texts read', (r) => Math.max(0, r.reads - r.readsMine)),
         stat('Follows', (r) => r.follows),
+        ...(data.access ? accessStats(data.access.daily) : []),
       ],
       lines: [...readingBrief(data.allSessions, data.generatedAt), ...answerBrief(data.activityDays.slice(1, 8)), ...buildInsights({
         movers: data.movers,

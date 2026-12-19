@@ -668,7 +668,7 @@ export default function AskClient({ initial }: { initial?: InitialAnswer }) {
           try { sessionStorage.removeItem(THREAD_KEY); sessionStorage.removeItem('csc-oracle-thread'); } catch {}
         }
         if (navigator.webdriver) { setInput(q); return; }
-        void submit(q, concept ?? undefined);
+        void submit(q, concept ?? undefined, { fromUrl: true });
       });
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -714,7 +714,7 @@ export default function AskClient({ initial }: { initial?: InitialAnswer }) {
     return () => controller.abort();
   }, [excerptQuery]);
 
-  async function submit(q: string, concept?: string, opts?: { fresh?: boolean; isRetry?: boolean; manualRetry?: boolean; started?: number }) {
+  async function submit(q: string, concept?: string, opts?: { fromUrl?: boolean; fresh?: boolean; isRetry?: boolean; manualRetry?: boolean; started?: number }) {
     if (q.trim().length < 2) return;
     const question = q.trim().slice(0, 4000);
     // A deliberate regenerate — the Regenerate button, or re-sending the exact
@@ -807,7 +807,7 @@ export default function AskClient({ initial }: { initial?: InitialAnswer }) {
       if (opts?.manualRetry) logAction('retry');
       else if (fresh) logAction('regenerate');
       else {
-        logSearch(question, 'ask');
+        logSearch(question, 'ask', undefined, opts?.fromUrl ? 'url' : 'submit');
         logAccountEvent({ type: 'query', q: question, kind: 'ask' });
         if (sentHistory.length) logAction('followup');
         if (full) logAction('in-depth');

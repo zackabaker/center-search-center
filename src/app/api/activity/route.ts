@@ -1,3 +1,4 @@
+import { automationFamily } from '@/lib/ai-agents';
 import { actionFor, activityPath, timingFor } from '@/lib/search-events';
 import { readingSteps } from '@/lib/reading-steps';
 import { isSameOrigin, rateLimit, clientIp } from '@/lib/rate-limit';
@@ -28,12 +29,6 @@ import { getKV } from '@/lib/kv';
 const LOG_KEY = 'activity:log'; // capped list of recent nav events (JSON entries)
 const LOG_CAP = 20000;
 
-// Self-identified crawlers add nothing to a log that exists to show how
-// PEOPLE move through the site — skip them at ingest (the UA itself is
-// checked and discarded, never stored).
-// (?<!cu) keeps Cubot-brand Android phones (real users) out of the match.
-const BOT_UA = /(?<!cu)bot|crawl|spider|slurp|headless|preview|fetch|scrape|monitor|lighthouse/i;
-
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) {
     return Response.json({ error: 'Forbidden' }, { status: 403 });
@@ -42,7 +37,7 @@ export async function POST(request: Request) {
   if (!rateLimit(`activity:${clientIp(request)}`, 120, 60_000).ok) {
     return Response.json({ ok: false }, { status: 429 });
   }
-  if (BOT_UA.test(request.headers.get('user-agent') ?? '')) {
+  if (automationFamily(request.headers.get('user-agent'))) {
     return Response.json({ ok: true, stored: false });
   }
 

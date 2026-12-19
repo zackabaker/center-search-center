@@ -1,3 +1,4 @@
+import { automationFamily } from '@/lib/ai-agents';
 import { isSameOrigin, rateLimit, clientIp } from '@/lib/rate-limit';
 import { getKV } from '@/lib/kv';
 
@@ -34,7 +35,7 @@ export async function POST(request: Request) {
 
   // Owner views (flag set at /mine) don't feed the view counts — /trending
   // should rank what READERS read, and the owner is the heaviest user.
-  if (body.mine === true) return Response.json({ ok: true, stored: false });
+  if (body.mine === true || automationFamily(request.headers.get('user-agent'))) return Response.json({ ok: true, stored: false });
 
   const slug = typeof body.slug === 'string' ? body.slug.trim().slice(0, 200) : '';
   // Slugs are lowercase, hyphen-separated — reject anything else.

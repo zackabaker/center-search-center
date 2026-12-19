@@ -1,3 +1,4 @@
+import { accessStats } from '../ai/access';
 import SearchActivity from '../SearchActivity';
 import Link from 'next/link';
 import type { StudyData } from '../data';
@@ -58,7 +59,7 @@ export default function Pulse({ data, fresh }: { data: StudyData; fresh: FreshSe
   const since = data.generatedAt - 7 * 86400000;
   const spent = new Map<string, { secs: number; visits: number; longest: number; longestId: string }>();
   for (const s of data.allSessions) {
-    if (s.mine || s.crawler || s.start < since || !s.times) continue;
+    if (!s.human || s.mine || s.crawler || s.start < since || !s.times) continue;
     for (const [path, t] of Object.entries(s.times)) {
       if (t.secs < 5) continue;
       const row = spent.get(path) ?? { secs: 0, visits: 0, longest: 0, longestId: '' };
@@ -90,6 +91,19 @@ export default function Pulse({ data, fresh }: { data: StudyData; fresh: FreshSe
         A reader is a visit that tapped, typed or moved. Search totals include unconfirmed visits. Days are UTC. The large number on each chart is the last seven complete days.{' '}
         <Link prefetch={false} href="/analytics/history" className="underline">All trends →</Link>
       </p>
+
+      <section className="my-7 border-y border-gray-200 py-5 dark:border-gray-800">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className={h2}>AI access · last 7 complete days</h2>
+          <Link prefetch={false} className="text-xs underline" href="/analytics/ai">Requests, clients and crawlers →</Link>
+        </div>
+        {data.access ? <div className="mt-4 grid grid-cols-2 gap-5 sm:grid-cols-3">
+          {accessStats(data.access.daily).map(s => (
+            <Stat key={s.label} label={s.label} now={s.cur} was={s.prev} wasLabel="the previous week" />
+          ))}
+        </div> : <p className="mt-2 text-sm">AI activity unavailable.</p>}
+        <p className="mt-3 text-xs text-gray-500">Only referrals with reader input count toward readership. A single question may trigger several requests.</p>
+      </section>
 
       <div className="mt-8 grid gap-x-10 gap-y-8 lg:grid-cols-2">
         <div>

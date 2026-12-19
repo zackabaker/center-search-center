@@ -97,3 +97,35 @@ export function machineClient(ua: string | null | undefined): string {
   if (/Mozilla\//.test(ua)) return 'Browser';
   return 'Unnamed program';
 }
+
+// A self-declared name, never an inference from missing input.
+export function automationFamily(ua: string | null): string | undefined {
+  if (!ua) return;
+  const named = machineClient(ua);
+  if (named !== 'Browser' && named !== 'Unnamed program') return named;
+  if (/Googlebot|GoogleOther|Google-InspectionTool/i.test(ua)) return 'Google crawler';
+  if (/bingbot|bingpreview/i.test(ua)) return 'Bing crawler';
+  if (/Applebot/i.test(ua)) return 'Applebot';
+  if (/Slackbot|Twitterbot|facebookexternalhit|LinkedInBot|Discordbot|preview/i.test(ua)) return 'Link preview';
+  if (/headless|lighthouse/i.test(ua)) return 'Browser automation';
+  if (/(?<!cu)bot|crawl|spider|slurp|fetch|scrape|monitor/i.test(ua)) return 'Other automation';
+}
+
+// The MCP server is stateless. Never correlate by network or store arbitrary
+// client names from user agents or clientInfo.
+export function mcpClient(value: unknown): string {
+  const ua = typeof value === 'string' ? value.slice(0, 512) : '';
+  if (/^mcp-live-check(?:$|[ /])/i.test(ua)) return 'mcp-live-check';
+  if (/\bclaude(?:[-_ ]?(?:ai|desktop|code))?\b/i.test(ua)) return 'Claude';
+  if (/\b(?:chatgpt|openai|codex)\b/i.test(ua)) return 'OpenAI';
+  if (/\bcursor\b/i.test(ua)) return 'Cursor';
+  if (/\b(?:vscode|visual studio code)\b/i.test(ua)) return 'VS Code';
+  if (/\bgemini\b/i.test(ua)) return 'Gemini';
+  return machineClient(ua);
+}
+
+// Only public routes go into the recent feed. No private links or queries.
+export function assistantTarget(path: string): string | undefined {
+  if (/^\/(?:concepts|post|topics|oracle\/a|api\/corpus)\/[a-z0-9-]{1,150}$/.test(path)) return path;
+  if (/^\/(?:ask|concepts|search|topics|begin|guide|browse|intro-center-study-zack-baker|about|developers|llms\.txt|api\/(?:download|corpus|grep|semantic|verify))?$/.test(path)) return path;
+}

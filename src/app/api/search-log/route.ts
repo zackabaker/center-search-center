@@ -1,4 +1,5 @@
 import { isSameOrigin, rateLimit, clientIp } from '@/lib/rate-limit';
+import { automationFamily } from '@/lib/ai-agents';
 import { maskSid } from '@/lib/sid-mask';
 import { isOwner } from '@/lib/analytics-auth';
 import { isOwnerRequest } from '@/lib/owner-mark';
@@ -87,7 +88,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: false }, { status: 429 });
   }
 
-  let body: { q?: unknown; mode?: unknown; mine?: unknown; n?: unknown; sid?: unknown; h?: unknown; op?: unknown };
+  let body: { q?: unknown; mode?: unknown; mine?: unknown; n?: unknown; sid?: unknown; h?: unknown; via?: unknown; op?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -117,7 +118,9 @@ export async function POST(request: Request) {
   if (!kv) return Response.json({ ok: true, stored: false }); // KV not configured — no-op
 
   const now = Date.now();
-  const entry = JSON.stringify({ q, mode, mine, n, sid, h: sid && body.h === 1 ? 1 : undefined, t: now });
+  const agent = automationFamily(request.headers.get('user-agent'));
+  const via = mode === 'ask' && (body.via === 'url' || body.via === 'submit') ? body.via : undefined;
+  const entry = JSON.stringify({ q, mode, mine, n, sid, agent, via, h: !agent && sid && body.h === 1 ? 1 : undefined, t: now });
   const norm = q.toLowerCase().replace(/\s+/g, ' ').trim();
   // Monitor probes must not accumulate in the terms ZSET at all — filtering
   // only on read leaves them self-reinforcing (chip clicks re-log them).
@@ -129,6 +132,15 @@ export async function POST(request: Request) {
     const pipe = kv.pipeline();
     pipe.lpush(LOG_KEY, entry);
     pipe.ltrim(LOG_KEY, 0, LOG_CAP - 1);
+    // Keep machine events in the private log only. They must never seed
+    // public suggestions, search totals or reader journeys.
+    if (agent && !mine) {
+      pipe.hincrby(dayKey, 'automation:' + agent, 1);
+      pipe.expire(dayKey, 400 * 86400);
+      await pipe.exec();
+      return Response.json({ ok: true, stored: true });
+    }
+    if (via && !mine) pipe.hincrby(dayKey, 'ask-via:' + via, 1);
     pipe.zincrby(TERMS_KEY, 1, norm);
     pipe.incr(TOTAL_KEY);
     if (mine) {

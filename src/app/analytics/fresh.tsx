@@ -24,12 +24,15 @@ export async function loadFreshSearches(limit = 1000): Promise<FreshSearch[]> {
       if (typeof e.q !== 'string' || typeof e.t !== 'number') continue;
       rows.push({
         q: e.q, t: e.t, mode: typeof e.mode === 'string' ? e.mode : 'keyword', mine: e.mine === true, input: e.h === 1,
+        agent: typeof e.agent === 'string' ? e.agent : undefined,
+        via: e.via === 'url' || e.via === 'submit' ? e.via : undefined,
         n: typeof e.n === 'number' ? e.n : undefined, sid: typeof e.sid === 'string' ? e.sid : undefined, auto: false,
       });
     } catch { /* skip a bad row */ }
   }
   const perMinute = new Map<number, Set<string>>();
   for (const r of rows) {
+    if (r.mine || r.agent) continue;
     const m = Math.floor(r.t / 60_000);
     (perMinute.get(m) ?? perMinute.set(m, new Set()).get(m)!).add(r.sid ?? `${r.t}`);
   }
@@ -76,7 +79,9 @@ export function SearchList({
                   <span className="min-w-0 break-words text-gray-800 dark:text-gray-200">“{s.q}”</span>
                   {s.n === 0 && <span className="text-xs text-rose-600 dark:text-rose-300">0 results</span>}
                   {mine && <span className="text-xs text-amber-600 dark:text-amber-300">you</span>}
-                  {!mine && !reader && <span className="text-xs text-gray-500">{automated ? 'likely automated' : 'unconfirmed'}</span>}
+                  {s.via && <span className="text-xs text-gray-500">{s.via === 'url' ? 'from URL' : 'in page'}</span>}
+                  {!mine && s.agent && <span className="text-xs text-gray-500">{s.agent} · automated</span>}
+                  {!mine && !s.agent && !reader && <span className="text-xs text-gray-500">{automated ? 'likely automated' : 'unconfirmed'}</span>}
                   {out === 'read' && <span className="text-xs font-medium text-emerald-700 dark:text-emerald-300">→ read a text</span>}
                   {out === 'opened' && <span className="text-xs text-gray-500 dark:text-gray-400">→ opened a result</span>}
                   {href && <Link href={href} className="text-xs text-gray-500 underline">visit →</Link>}

@@ -297,7 +297,7 @@ export function buildInsights(input: {
     out.push({
       text:
         `AI agents fetched ${fetched.toLocaleString('en-US')} page${fetched === 1 ? '' : 's'} this week` +
-        (live > 0 ? ` — ${live} of them live lookups, an assistant answering someone right then` : ''),
+        (live > 0 ? ` — ${live} of them from user-facing assistant clients` : ''),
       href: '/analytics/ai',
     });
   }

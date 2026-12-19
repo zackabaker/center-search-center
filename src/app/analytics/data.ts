@@ -1,3 +1,4 @@
+import { summarizeAccess } from './ai/access';
 import { type SearchAction, actionFor, actionLabel, activityPath, timingFor } from '@/lib/search-events';
 import { after } from 'next/server';
 import { getKV } from '@/lib/kv';
@@ -187,6 +188,7 @@ export type StudyData = {
   searchOutcome: SearchOutcome; // keyword searches, last 14d
   followPosts: (Ref & { n: number })[]; // texts whose readers clicked a follow link
   movers: Mover[];
+  access: ReturnType<typeof summarizeAccess>;
   crawlers: CrawlerRow[];
   machine: Machine;
   depthPosts: DepthPost[];
@@ -499,7 +501,7 @@ function buildLegacySessions(searches: RawSearch[]): SessionView[] {
 
 function parseSearchLog(raw: unknown): RawSearch[] {
   return parseRows((raw as unknown[]) ?? [])
-    .filter((e) => typeof e.q === 'string' && typeof e.t === 'number')
+    .filter((e) => (!e.agent || e.mine === true) && typeof e.q === 'string' && typeof e.t === 'number')
     .map((e) => ({
       q: e.q as string,
       mode: typeof e.mode === 'string' ? e.mode : 'keyword',
@@ -812,6 +814,9 @@ async function loadStudyData(): Promise<StudyData | null> {
     pc.hgetall(`depth:${dayKeys[i]}`);
   }
   for (let i = 0; i < FOF_DAYS; i++) pc.hgetall(`fof:${dayKeys[i]}`);
+
+  const mcpOffset = WIN * 2 + FOF_DAYS;
+  for (const day of dayKeys.slice(0, WIN)) pc.hgetall('mcp:day:' + day);
 
   const t0 = Date.now();
   let ra: unknown[];
@@ -1150,22 +1155,22 @@ async function loadStudyData(): Promise<StudyData | null> {
       const n = num(raw);
       if (field.startsWith('ref:')) {
         const host = field.slice(4);
-        const product = aiReferrer(host);
         const name = sourceName(host);
         const row = refVisits.get(name) ?? { v30: 0, v7: 0, ai: false };
         row.v30 += n;
         if (i < 7) row.v7 += n;
-        if (product) {
-          row.ai = true;
-          aiN += n;
-          aiProducts.set(product, (aiProducts.get(product) ?? 0) + n);
-        }
         refVisits.set(name, row);
       } else if (i < 14 && field.startsWith('h:/post/')) {
         const slug = field.slice(8).replace(/\/$/, '');
         const m = i < 7 ? humanCur : humanPrev;
         m.set(slug, (m.get(slug) ?? 0) + n);
       } else if (field.startsWith('hr:')) {
+        // Only a referral followed by input counts as an arriving reader.
+        const product = aiReferrer(field.slice(3));
+        if (product) {
+          aiN += n;
+          aiProducts.set(product, (aiProducts.get(product) ?? 0) + n);
+        }
         const name = sourceName(field.slice(3));
         humanArrivals.set(name, (humanArrivals.get(name) ?? 0) + n);
       } else if (field === 'dev:m') devices.m += n;
@@ -1567,6 +1572,7 @@ async function loadStudyData(): Promise<StudyData | null> {
     searchOutcome,
     followPosts,
     movers,
+    access: summarizeAccess(dayKeys.slice(0, WIN), rc.slice(0, WIN * 2).filter((_, i) => i % 2 === 0), rc.slice(mcpOffset), aiDaily),
     crawlers,
     machine,
     depthPosts: depthPosts.slice(0, 60),

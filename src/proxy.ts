@@ -3,14 +3,15 @@ import type { NextFetchEvent, NextRequest } from 'next/server';
 import redirects from '@/data/slug-redirects.json';
 import { getUser, isOwnerUser } from '@/lib/auth';
 import { createHash } from 'node:crypto';
-import { aiCrawlerFamily, machineClient } from '@/lib/ai-agents';
+import { aiAgentKind, aiCrawlerFamily, assistantTarget, machineClient } from '@/lib/ai-agents';
+import { CONCEPT_TITLES } from '@/lib/cs-terms';
 import { getKV } from '@/lib/kv';
 
-// AI crawlers and agents don't run JavaScript, so no client tracker ever sees
-// them. Count them here instead — per family per day, plus which paths each
+// AI crawlers and agents may never run the browser tracker.
+// Count their requests here — per family per day, plus which paths each
 // family fetches — for the "AI systems reading the archive" panel on
-// /analytics. Aggregates only; the user-agent is classified and discarded.
-async function countCrawler(family: string, path: string): Promise<void> {
+// /analytics. Discard raw user agents and never log query strings.
+async function countCrawler(family: string, path: string, concept?: string): Promise<void> {
   try {
     const kv = getKV();
     if (!kv) return;
@@ -19,6 +20,12 @@ async function countCrawler(family: string, path: string): Promise<void> {
     pipe.hincrby(dk, family, 1);
     pipe.expire(dk, 60 * 60 * 24 * 400);
     pipe.zincrby(`crawler:paths:${family}`, 1, path);
+    const target = aiAgentKind(family) === 'live' && assistantTarget(path);
+    if (target) {
+      pipe.lpush('assistant:recent', JSON.stringify({ t: Date.now(), family, target, concept }));
+      pipe.ltrim('assistant:recent', 0, 199);
+      pipe.expire('assistant:recent', 7 * 86400);
+    }
     await pipe.exec();
   } catch {
     /* best-effort — never affect the response */
@@ -80,6 +87,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
   // the write under the throwaway family "probe", which the console ignores).
   const ua = request.headers.get('user-agent');
   const family = aiCrawlerFamily(ua);
+  const isOwnerReq = isOwnerUser(getUser(request)) || (!!process.env.STUDY_KEY && request.cookies.get('csc-study')?.value === process.env.STUDY_KEY);
   {
     const p = request.nextUrl.pathname;
     const endpoint = MACHINE.find(([re]) => re.test(p))?.[1];
@@ -89,7 +97,6 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
     // exception: a person taking the whole corpus is what this measures.
     const ownPage = request.headers.get('sec-fetch-site') === 'same-origin';
     const scripted = !family && client !== 'Browser' && client !== 'Unnamed program';
-    const isOwnerReq = isOwnerUser(getUser(request)) || (!!process.env.STUDY_KEY && request.cookies.get('csc-study')?.value === process.env.STUDY_KEY);
     if (request.method !== 'OPTIONS' && !isOwnerReq && request.nextUrl.searchParams.get('_probe') === null) {
       const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim();
       if (endpoint && (!ownPage || endpoint === 'download')) {
@@ -109,7 +116,12 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
       return NextResponse.json({ aiAgent: family });
     }
     const isPage = p !== '/mcp' && (!/\.[a-z0-9]{2,5}$/i.test(p) || p.endsWith('.txt') || p.endsWith('.xml')); // /mcp calls have their own log
-    if (isPage) event.waitUntil(countCrawler(family, p.slice(0, 200)));
+    if (isPage && !isOwnerReq && request.method !== 'OPTIONS' &&
+        !/^\/(?:analytics|study|tutoring-notes|my-study|past-questions|ask\/shared)(?:\/|$)/.test(p)) {
+      const slug = p === '/ask' ? request.nextUrl.searchParams.get('concept') : null;
+      const concept = slug && Object.hasOwn(CONCEPT_TITLES, slug) ? CONCEPT_TITLES[slug] : undefined;
+      event.waitUntil(countCrawler(family, p.slice(0, 200), concept));
+    }
   }
 
   // /study → /analytics: the console moved (owner direction, 2026-11-16).

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { after } from 'next/server';
-import { machineClient } from '@/lib/ai-agents';
+import { isOwner } from '@/lib/analytics-auth';
+import { mcpClient } from '@/lib/ai-agents';
 import { getKV } from '@/lib/kv';
 import { getPublicPosts } from '@/lib/parser';
 import { splitPostParagraphs } from '@/lib/post-paragraphs';
@@ -248,10 +249,11 @@ async function logCall(tool: string, q: string, client: string, ok: boolean, ip:
     const ttl = 60 * 60 * 24 * 400;
     const pipe = kv.pipeline();
     pipe.hincrby(`mcp:day:${day}`, `${tool}|${client}`, 1);
+    if (!ok) pipe.hincrby(`mcp:day:${day}`, 'failed|' + client, 1);
     pipe.expire(`mcp:day:${day}`, ttl);
     pipe.lpush('mcp:log', JSON.stringify({ t: Date.now(), tool, q: q.slice(0, 300), client, ...(ok ? {} : { err: true }) }));
     pipe.ltrim('mcp:log', 0, 2999);
-    if (ip && ip !== 'unknown') {
+    if (client !== 'mcp-live-check' && ip && ip !== 'unknown') {
       pipe.pfadd(`mcp:who:${day}`, createHash('sha256').update(`${ip}|${process.env.STUDY_KEY ?? ''}`).digest('hex').slice(0, 16));
       pipe.expire(`mcp:who:${day}`, ttl);
     }
@@ -270,6 +272,19 @@ async function handle(request: Request, msg: Json): Promise<Json | null> {
   if (id === undefined || id === null) return null; // a notification: nothing to answer
 
   if (method === 'initialize') {
+    // Initialization is discovery. Count it independently from actual tool use.
+    const label = mcpClient((params.clientInfo as Json | undefined)?.name);
+    if (!isOwner(request) && label !== 'mcp-live-check' && mcpClient(request.headers.get('user-agent')) !== 'mcp-live-check'
+      && rateLimit('mcp-init:' + clientIp(request), 60, 60_000).ok) {
+      after(async () => {
+        try {
+          const kv = getKV();
+          if (!kv) return;
+          const key = 'mcp:day:' + new Date().toISOString().slice(0, 10);
+          await kv.pipeline().hincrby(key, 'initialize|' + label, 1).expire(key, 400 * 86400).exec();
+        } catch { /* optional */ }
+      });
+    }
     const asked = typeof params.protocolVersion === 'string' ? params.protocolVersion : '';
     return {
       jsonrpc: '2.0', id,
@@ -287,12 +302,8 @@ async function handle(request: Request, msg: Json): Promise<Json | null> {
     const name = str(params.name, 60);
     if (!TOOLS.some((t) => t.name === name)) return rpcError(id, -32602, `Unknown tool: ${name}`);
     const ip = clientIp(request);
-    const ua = request.headers.get('user-agent');
-    const named = machineClient(ua);
-    // Clients that are neither a known agent nor a known library usually name
-    // themselves plainly ("claude-ai/1.0", "Cursor/1.2"): keep that product token.
-    const client = named === 'Unnamed program' || named === 'Browser' ? (ua?.match(/^[A-Za-z][\w .-]{1,30}/)?.[0].trim() ?? named) : named;
-    const mine = !!process.env.STUDY_KEY && (request.headers.get('cookie') ?? '').includes(`csc-study=${process.env.STUDY_KEY}`);
+    const client = mcpClient(request.headers.get('user-agent'));
+    const mine = isOwner(request);
     const limited = rateLimit(`mcp:${ip}`, 60, 60_000);
     if (!limited.ok) {
       return { jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: `Too many requests. Try again in ${limited.retryAfterSeconds} seconds.` }], isError: true } };
@@ -303,7 +314,7 @@ async function handle(request: Request, msg: Json): Promise<Json | null> {
       return { jsonrpc: '2.0', id, result: { content: [{ type: 'text', text }], isError: false } };
     } catch (e) {
       const message = e instanceof ToolError ? e.message : 'The archive could not answer just now. Try again.';
-      after(() => logCall(name, JSON.stringify(params.arguments ?? {}).slice(0, 200), client, false, ip, mine));
+      after(() => logCall(name, 'Request failed', client, false, ip, mine));
       return { jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: message }], isError: true } };
     }
   }

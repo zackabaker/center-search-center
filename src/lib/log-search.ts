@@ -12,7 +12,7 @@ import { getSid, INPUT_KEY } from './session-id';
 
 export type SearchMode = 'keyword' | 'meaning' | 'ask';
 
-export function logSearch(q: string, mode: SearchMode, n?: number): void {
+export function logSearch(q: string, mode: SearchMode, n?: number, via?: 'url' | 'submit'): void {
   if (typeof window === 'undefined') return;
   const query = q.trim().replace(/^["'“”]+|["'“”]+$/g, '').trim();
   if (query.length < 2) return;
@@ -24,7 +24,7 @@ export function logSearch(q: string, mode: SearchMode, n?: number): void {
     fetch('/api/search-log', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ q: query, mode, mine, n, h, ...(sid ? { sid } : {}) }),
+      body: JSON.stringify({ q: query, mode, mine, n, h, via, ...(sid ? { sid } : {}) }),
       keepalive: true,
     }).catch(() => {});
   } catch {
