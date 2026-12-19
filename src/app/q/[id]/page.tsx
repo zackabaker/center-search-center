@@ -236,7 +236,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
       <p className="mt-8 text-sm text-gray-500 dark:text-gray-400">
         From Center Study &mdash; the Adam Katz / Dennis Bouvard archive ·{' '}
         <Link href="/begin" className="text-blue-600 dark:text-blue-400 underline decoration-1 underline-offset-2 hover:decoration-2">
-          Getting started →
+          Quick start →
         </Link>
       </p>
     </main>

@@ -24,6 +24,8 @@ export const searchActions = {
   'remove-answer-bookmark': 'Removed a saved answer from My Study',
   'retry': 'Retried a failed or stopped answer',
   'regenerate': 'Requested a new version',
+  'join-home': 'Started Google sign-in from Continue studying',
+  'join-study': 'Started Google sign-in from My Study',
   'blocked': 'Reached the sign-in limit',
   'failed': 'Answer failed',
   'stopped': 'Stopped generation',

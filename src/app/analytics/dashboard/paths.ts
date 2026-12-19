@@ -1,5 +1,6 @@
 import type { AskHit, StudyData, SessionView, SessionEvent } from '../data';
 import { sourceName } from '../derive';
+import { explanationTerm } from '@/lib/query-shape';
 import { DAY } from '@/lib/reading-cohorts';
 import { dayLabel, pageTitle, visible } from './report';
 
@@ -44,9 +45,10 @@ function question(e: SessionEvent, following: SessionEvent[], truncated: boolean
     if (retried) facts.push('Searched again without opening a page');
     else if (!truncated && !empty) facts.push('No open recorded');
   }
+  const concept = ask ? explanationTerm(e.label) : undefined;
   return {
-    action: ask ? 'Asked' : e.mode === 'meaning' ? 'By meaning' : 'Searched',
-    label: e.label,
+    action: concept ? 'Concept explanation' : ask ? 'Asked' : e.mode === 'meaning' ? 'By meaning' : 'Searched',
+    label: concept ?? e.label,
     query: true,
     issue: empty || (!ask && !opened && retried),
     note: facts.join(' · '),

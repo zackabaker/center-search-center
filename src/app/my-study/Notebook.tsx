@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { AccountInvitation } from '@/components/AccountInvitation';
 import { PassageImport } from '@/components/AccountSync';
 import ContinueStudy from '@/components/ContinueStudy';
 import CommunitySettings from '@/components/community/CommunitySettings';
 import { useReadingHistory } from '@/hooks/useReadingHistory';
 import { useReadingList } from '@/hooks/useReadingList';
 import { loadAnnotations, storeAnnotation } from '@/hooks/useAnnotations';
-import { fetchAccount, signInUrl, type AccountState } from '@/lib/account-client';
+import { fetchAccount, type AccountState } from '@/lib/account-client';
 import { ANSWERS_CHANGED, readHistory, readSavedAnswers, sameAnswer, toggleSavedAnswer } from '@/lib/answer-record';
 import { IDIOMS_EVENT, loadIdioms, passageHref, rememberPassage, removeIdiom, type Idiom } from '@/lib/idioms';
 import { loadPositions, POSITIONS_EVENT, resumeHref } from '@/lib/reading-position';
@@ -106,16 +107,15 @@ export default function Notebook({section}:{section:string}) {
   const searching=!!query.trim();
   const blank=!searching && !notes.length && !state.quotes.length && !questions.length && !reading.length;
   const noMatch=searching && !entries.length && !quotes.length && !questions.length && !reading.length;
-  const localOnly=!account?.configured;
-  const accountPanel=account && <div className={styles.account}>
+  const accountPanel=account?.user ? <div className={styles.account}>
     <div>
-      <h2>{account.user ? 'Your account' : 'Take your passages with you'}</h2>
-      <p className="edition-muted">{account.user?'Your saved passages sync across devices.':'Create a free account to sync your saved passages across devices.'}  You choose whether to import passages saved while signed out. Notes, bookmarks and history on this device may be visible to anyone who uses this browser. Signed-in accounts also keep a reading and query history.</p>
+      <h2>Your account</h2>
+      <p className="edition-muted">Saved passages sync across devices. Your account records reading and search history. Notes, bookmarks and reading positions stay in this browser.</p>
     </div>
-    {account.user ? <Link className={styles.textlink} href="/profile">Manage profile →</Link> :
-      localOnly ? <p className="edition-muted">Sign-in is unavailable in this preview. You can still save notes on this device.</p> :
-      <a className={styles.primary} href={signInUrl(studyHref(tab))}>Continue with Google →</a>}
-  </div>;
+    <Link className={styles.textlink} href="/profile">Manage profile →</Link>
+  </div> : account?.configured ? <AccountInvitation account={account}
+    next={state.quotes.length ? studyHref('passages') : studyHref(tab)} />
+    : tab==='settings' && account && <p className="edition-muted my-6">Sign-in is unavailable here. You can still save notes and passages on this device.</p>;
 
   return <>
     <nav className={styles.tabs} aria-label="My Study">
@@ -132,6 +132,7 @@ export default function Notebook({section}:{section:string}) {
           <Link href="/reading-list?tab=history">Manage reading history</Link><Link href="/past-questions">Manage past questions</Link>
         </div>
       </section>
+      <p className="edition-muted my-5">Anyone using this browser may see locally saved notes, bookmarks and history.</p>
       {accountPanel}
       <PassageImport />
       <CommunitySettings />
@@ -150,6 +151,7 @@ export default function Notebook({section}:{section:string}) {
           <button type="button" onClick={()=>{setEdit(undefined);setMessage('');}}>Cancel</button></div>
       </form>}
       {overview && !searching && <ContinueStudy inBook />}
+      {!account?.user && !searching && !edit && (overview || tab==='passages') && accountPanel}
       {overview && blank && !edit && <div className={styles.group}>
         <h2>Start with a line you want to remember.</h2>
         <p className="edition-deck">Select a sentence in an essay and choose Save. Bring it back here to add a thought, or keep a question alongside it.</p>
@@ -212,7 +214,7 @@ export default function Notebook({section}:{section:string}) {
         })}
         <div className={styles.actions}><Link href="/browse">Browse library →</Link><Link href="/reading-list">Reading list and EPUB</Link></div>
       </section>}
-      {(overview||tab==='passages') && accountPanel}
+      {account?.user && (overview||tab==='passages') && accountPanel}
     </>}
 
     <div className={styles.actions}>

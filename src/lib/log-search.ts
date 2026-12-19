@@ -8,7 +8,7 @@
 // flag once in the console:  localStorage.setItem('csc-mine','1')
 const MINE_FLAG = 'csc-mine';
 
-import { getSid } from './session-id';
+import { getSid, INPUT_KEY } from './session-id';
 
 export type SearchMode = 'keyword' | 'meaning' | 'ask';
 
@@ -19,10 +19,12 @@ export function logSearch(q: string, mode: SearchMode, n?: number): void {
   try {
     const mine = !!localStorage.getItem(MINE_FLAG);
     const sid = getSid();
+    // Include only the existing tab-level signal, never the input itself.
+    const h = sid && sessionStorage.getItem(INPUT_KEY) === '1' ? 1 : undefined;
     fetch('/api/search-log', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ q: query, mode, mine, n, ...(sid ? { sid } : {}) }),
+      body: JSON.stringify({ q: query, mode, mine, n, h, ...(sid ? { sid } : {}) }),
       keepalive: true,
     }).catch(() => {});
   } catch {

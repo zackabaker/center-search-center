@@ -31,7 +31,7 @@ const themes = [
 export default function Explore() {
   return <main className="edition-page">
     <h1 className="edition-title">Explore</h1>
-    <p className="edition-deck">New here? <Link className="edition-link underline" href="/begin">Getting started →</Link></p>
+    <p className="edition-deck">New here? <Link className="edition-link underline" href="/begin">Quick start →</Link></p>
     <div className="edition-columns my-12">
       {shelves.map(([heading,rows])=><section key={heading}>
         <h2 className="edition-label mb-3">{heading}</h2>

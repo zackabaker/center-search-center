@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import ReturningReaderInvitation from './AccountInvitation';
 import { latestKey, pathContinuation } from '@/lib/commonplace';
 import { READING_PATHS } from '@/data/guide/reading-paths';
 import { loadPositions, POSITIONS_EVENT, resumeHref, type ReadingPosition } from '@/lib/reading-position';
@@ -46,5 +47,6 @@ export default function ContinueStudy({inBook=false}:{inBook?:boolean}) {
     {next && <Link className="continue-item" href={'/post/'+next.slug}>
       <span>{next.title}</span><small>Reading path</small>
     </Link>}
+    {!inBook && <ReturningReaderInvitation />}
   </aside>;
 }

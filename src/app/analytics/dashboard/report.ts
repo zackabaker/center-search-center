@@ -58,7 +58,7 @@ const nicknames: Record<string, string> = {
   '/past-questions': 'Past questions',
   '/ask/shared': 'Shared answers',
   '/': 'Home',
-  '/begin': 'Getting started',
+  '/begin': 'Quick start',
   '/search': 'Search',
   '/intro-center-study-zack-baker': 'Introduction to Center Study',
   '/guide': 'Guide',

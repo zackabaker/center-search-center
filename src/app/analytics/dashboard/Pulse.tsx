@@ -87,7 +87,7 @@ export default function Pulse({ data, fresh }: { data: StudyData; fresh: FreshSe
         </div>
       )}
       <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
-        A reader is a visit that tapped, typed or moved. Days are UTC. The large number on each chart is the last seven complete days.{' '}
+        A reader is a visit that tapped, typed or moved. Search totals include unconfirmed visits. Days are UTC. The large number on each chart is the last seven complete days.{' '}
         <Link prefetch={false} href="/analytics/history" className="underline">All trends →</Link>
       </p>
 
@@ -97,6 +97,7 @@ export default function Pulse({ data, fresh }: { data: StudyData; fresh: FreshSe
             <h2 className={h2}>What people searched</h2>
             <Link prefetch={false} href="/analytics/searches" className="text-xs text-gray-500 underline">all searches →</Link>
           </div>
+          <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Only visits with recorded input. Times beside searches show the last activity that followed.</p>
           <QuietSearchList rows={fresh} data={data} cap={12} />
         </div>
         <div>

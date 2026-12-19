@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import { activityPath } from '@/lib/search-events';
 import { usePathname } from 'next/navigation';
 import { advance, DAY, monday } from '@/lib/reading-cohorts';
-import { getSid } from '@/lib/session-id';
+import { getSid, INPUT_KEY as HUMAN } from '@/lib/session-id';
 
 // Logs each page a visitor opens to /api/activity under the tab's ephemeral
 // session id, so a visit's trail of pages and searches can be read back
@@ -23,7 +23,6 @@ import { getSid } from '@/lib/session-id';
 
 const REF_SENT = 'csc-ref-sent';
 const REF_HOST = 'csc-ref-host';
-const HUMAN = 'csc-human';
 const INPUTS = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown'] as const;
 
 const isConsole = (path: string) => path.startsWith('/study') || path.startsWith('/analytics');

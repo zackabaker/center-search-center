@@ -4,8 +4,11 @@
     "q": "What does Center Study have to say about money and debt?"
   },
   {
-    "id": "companies",
-    "q": "What kind of company would Center Study build?"
+    "id": "deferral",
+    "q": "Why is deferral generative?",
+    "aliases": [
+      "How can holding back be a creative act?"
+    ]
   },
   {
     "id": "liberalism",
@@ -24,10 +27,6 @@
     "aliases": [
       "What does Center Study mean by “the center”?"
     ]
-  },
-  {
-    "id": "deferral",
-    "q": "How can holding back be a creative act?"
   },
   {
     "id": "originary-hypothesis",

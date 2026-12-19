@@ -41,7 +41,12 @@ function checkSources(question: string, text: string) {
 
 test('suggested questions and their older wordings resolve to the same checked, instant answers', async () => {
   assert.equal(new Set(starters.map(s=>s.id)).size,starters.length);
-  for (const starter of [...starters, { id:'after-liberalism', q:'What comes after liberalism?', aliases:['what comes after liberalism'] }]) {
+  assert.ok(!starters.some(s => s.id === 'companies'));
+  const others = [
+    { id:'after-liberalism', q:'What comes after liberalism?', aliases:['what comes after liberalism'] },
+    { id:'companies', q:'What kind of company would Center Study build?' },
+  ];
+  for (const starter of [...starters, ...others]) {
     const answer = prepared.find(a => a.id === starter.id);
     assert.ok(answer);
     assert.equal(answer.q, starter.q);

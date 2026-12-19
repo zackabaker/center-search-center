@@ -5,6 +5,7 @@
 // fingerprint, and nothing that survives closing the tab. '' when storage is
 // unavailable (private mode etc.) — callers just log without an id.
 const SID_KEY = 'csc-sid';
+export const INPUT_KEY = 'csc-human';
 
 export function getSid(): string {
   if (typeof window === 'undefined') return '';

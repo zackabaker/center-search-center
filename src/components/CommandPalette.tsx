@@ -11,7 +11,7 @@ import { CONCEPT_TITLES } from '@/lib/cs-terms';
 type Item = { label: string; sub?: string; href: string; group: 'Pages' | 'Concepts' | 'Texts' | 'Actions' };
 
 const PAGES: Item[] = [
-  { label: 'Getting Started', href: '/begin', group: 'Pages' },
+  { label: 'Quick start', href: '/begin', group: 'Pages' },
   { label: 'Explore', href: '/guide', group: 'Pages' },
   { label: 'Concepts', href: '/concepts', group: 'Pages' },
   { label: 'Topics', href: '/topics', group: 'Pages' },

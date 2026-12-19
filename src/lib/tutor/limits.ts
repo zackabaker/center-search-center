@@ -28,7 +28,7 @@ export type Admission =
 const dayOf = () => new Date().toISOString().slice(0, 10);
 const signIn: Admission = {
   ok: false, status: 401, code: 'signin',
-  error: 'Sign in to keep going. It is free, and it is how the tutor stays open to people and closed to bots.',
+  error: 'Create a free account or sign in to ask more questions today.',
 };
 
 function addressHash(request: Request): string {

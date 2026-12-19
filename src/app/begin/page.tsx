@@ -17,7 +17,7 @@ const TERM_CLASS =
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://center.study/begin' },
-  title: 'Getting Started',
+  title: 'Quick start',
   description:
     'An introduction to Center Study in the archive’s own words: what the originary hypothesis is, what it can do — and a personal reading path into 1,900+ texts.',
 };
@@ -96,7 +96,7 @@ export default function BeginPage() {
     <main className="max-w-3xl w-full mx-auto px-4 py-10 pb-24">
       <header className="mb-8">
         <h1 className="text-2xl sm:text-3xl font-bold mb-6 text-gray-900 dark:text-white text-center">
-          Getting Started
+          Quick start
         </h1>
         {/* Owner-authored intro (2026-11-11, final), woven with verbatim archive
             sentences — the quoted, linked clauses are exact corpus substrings

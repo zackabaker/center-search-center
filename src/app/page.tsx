@@ -102,7 +102,7 @@ export default function Home() {
           <PassageProvider><HomeSearch /></PassageProvider>
         </header>
         <nav aria-label="Start here" className="flex flex-wrap justify-center gap-x-4 sm:gap-x-6 text-[13px] sm:text-sm mt-3 sm:mt-6 text-[var(--accent)]">
-          <Link className="py-3 hover:underline" href="/begin">Getting started</Link>
+          <Link className="py-3 hover:underline" href="/begin">Quick start</Link>
           <Link className="py-3 hover:underline" href="/intro-center-study-zack-baker">Introduction<span className="hidden sm:inline"> to Center Study</span></Link>
           <Link className="py-3 hover:underline" href="/concepts">Concepts</Link>
         </nav>

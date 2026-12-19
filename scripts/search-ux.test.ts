@@ -129,7 +129,9 @@ test('autocomplete distinguishes partial names, explanations, titles and verbati
     assert.equal(menu(prefix)[0].kind, 'Question');
     assert.equal(menu(prefix)[0].href, '/oracle/a/succession');
   }
-  assert.equal(menu('what kind of company')[0].href, '/oracle/a/companies');
+  assert.ok(!menu('what kind of company').some(item => item.href === '/oracle/a/companies'));
+  assert.equal(menu('why is deferral')[0].href, '/oracle/a/deferral');
+  assert.equal(menu('how can holding back')[0].label, 'Why is deferral generative?');
   assert.ok(menu('the first sign').some(s => s.passage));
   assert.ok(menu('originary').some(s => s.label === 'The Originary Scene'));
   for (const c of CONCEPTS) {

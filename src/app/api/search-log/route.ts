@@ -87,7 +87,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: false }, { status: 429 });
   }
 
-  let body: { q?: unknown; mode?: unknown; mine?: unknown; n?: unknown; sid?: unknown; op?: unknown };
+  let body: { q?: unknown; mode?: unknown; mine?: unknown; n?: unknown; sid?: unknown; h?: unknown; op?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -117,7 +117,7 @@ export async function POST(request: Request) {
   if (!kv) return Response.json({ ok: true, stored: false }); // KV not configured — no-op
 
   const now = Date.now();
-  const entry = JSON.stringify({ q, mode, mine, n, sid, t: now });
+  const entry = JSON.stringify({ q, mode, mine, n, sid, h: sid && body.h === 1 ? 1 : undefined, t: now });
   const norm = q.toLowerCase().replace(/\s+/g, ' ').trim();
   // Monitor probes must not accumulate in the terms ZSET at all — filtering
   // only on read leaves them self-reinforcing (chip clicks re-log them).

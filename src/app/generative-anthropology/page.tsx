@@ -210,7 +210,7 @@ export default function GenerativeAnthropologyPage() {
         <p className={sectionLabel}>Explore the archive</p>
         <div className="grid sm:grid-cols-2 gap-3">
           {[
-            { href: '/begin', label: 'Getting Started', desc: 'The discipline, its lineage, and what it can do.' },
+            { href: '/begin', label: 'Quick start', desc: 'The discipline, its lineage, and what it can do.' },
             { href: '/concepts', label: 'Concepts', desc: 'Every key term, defined in the texts’ own words.' },
             { href: '/search', label: 'Search the corpus', desc: `Keyword and meaning search across ${CORPUS.toLocaleString()}+ texts.` },
             { href: '/download', label: 'Download the full corpus', desc: 'The complete archive as JSON and plain text.' },
