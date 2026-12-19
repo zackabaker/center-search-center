@@ -1,5 +1,7 @@
 import { aiAgentKind } from '@/lib/ai-agents';
 
+export const MCP_START = '2026-12-17';
+
 export type AccessDay = {
   day: string;
   assistant: number;
@@ -58,6 +60,7 @@ export function accessTotal(rows: AccessDay[], key: Exclude<keyof AccessDay, 'da
 export function accessStats(daily: AccessDay[]) {
   const stat = (label: string, key: 'assistant' | 'calls' | 'referrals') => ({
     label, cur: accessTotal(daily, key, 1), prev: accessTotal(daily, key, 8),
+    coverage: key === 'calls' && (!daily[14] || daily[14].day < MCP_START) ? 'Tracking since Dec 17' : undefined,
   });
   return [stat('Assistant fetches', 'assistant'), stat('MCP tool calls', 'calls'), stat('AI referrals with input', 'referrals')];
 }

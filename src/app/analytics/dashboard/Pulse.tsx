@@ -14,15 +14,15 @@ const short = (day: string) =>
   new Date(`${day}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 const mins = (secs: number) => (secs < 60 ? `${secs}s` : secs < 3600 ? `${Math.round(secs / 60)} min` : `${(secs / 3600).toFixed(1)} h`);
 
-function Stat({ label, now, was, wasLabel }: { label: string; now: number; was: number; wasLabel: string }) {
+function Stat({ label, now, was, wasLabel, coverage }: { coverage?: string; label: string; now: number; was: number; wasLabel: string }) {
   const diff = now - was;
   return (
     <div>
       <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{label}</p>
       <p className="mt-0.5 text-3xl font-semibold tabular-nums text-gray-900 dark:text-gray-100">{now}</p>
-      <p className={`text-xs tabular-nums ${diff > 0 ? 'text-emerald-700 dark:text-emerald-400' : diff < 0 ? 'text-red-700 dark:text-red-400' : 'text-gray-500'}`}>
+      {coverage ? <p className="text-xs text-gray-500">{coverage}</p> : <p className={`text-xs tabular-nums ${diff > 0 ? 'text-emerald-700 dark:text-emerald-400' : diff < 0 ? 'text-red-700 dark:text-red-400' : 'text-gray-500'}`}>
         {diff > 0 ? `▲ ${diff} more than ` : diff < 0 ? `▼ ${-diff} fewer than ` : 'same as '}{wasLabel}{' ('}{was}{')'}
-      </p>
+      </p>}
     </div>
   );
 }
@@ -99,7 +99,7 @@ export default function Pulse({ data, fresh }: { data: StudyData; fresh: FreshSe
         </div>
         {data.access ? <div className="mt-4 grid grid-cols-2 gap-5 sm:grid-cols-3">
           {accessStats(data.access.daily).map(s => (
-            <Stat key={s.label} label={s.label} now={s.cur} was={s.prev} wasLabel="the previous week" />
+            <Stat key={s.label} label={s.label} now={s.cur} was={s.prev} wasLabel="the previous week" coverage={s.coverage} />
           ))}
         </div> : <p className="mt-2 text-sm">AI activity unavailable.</p>}
         <p className="mt-3 text-xs text-gray-500">Only referrals with reader input count toward readership. A single question may trigger several requests.</p>

@@ -59,6 +59,11 @@ test('complete weeks exclude today, probes, checks, handshakes and duplicate err
   assert.equal(accessTotal(result.daily, 'bulk'), 200);
   assert.equal(accessTotal(result.daily, 'assistant'), 103);
   assert.deepEqual(accessStats(result.daily).map(s => [s.cur,s.prev]), [[8,7],[2,0],[1,0]]);
+  const at = (today: string) => result.daily.map((row, i) => ({
+    ...row, day: new Date(Date.parse(today) - i * 86400000).toISOString().slice(0, 10),
+  }));
+  assert.equal(accessStats(at('2026-12-19'))[1].coverage, 'Tracking since Dec 17');
+  assert.equal(accessStats(at('2026-12-31'))[1].coverage, undefined);
   assert.equal(summarizeAccess(days, [], [], []), null);
 });
 

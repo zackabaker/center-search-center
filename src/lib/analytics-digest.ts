@@ -7,7 +7,7 @@ import { getKV } from './kv';
 export type Digest = {
   week: string; // the Monday (UTC) the digest was written; it covers the 7 days before
   at: number;
-  stats: { label: string; cur: number; prev: number }[];
+  stats: { label: string; cur: number; prev: number | null }[];
   lines: string[];
 };
 

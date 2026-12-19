@@ -17,7 +17,7 @@ export async function sendDigestEmail(d: Digest): Promise<boolean> {
   if (!key || !to) return false;
   const stats = d.stats
     .map((s) => {
-      const p = s.prev > 0 ? Math.round(((s.cur - s.prev) / s.prev) * 100) : null;
+      const p = s.prev !== null && s.prev > 0 ? Math.round(((s.cur - s.prev) / s.prev) * 100) : null;
       return `${esc(s.label)} <b>${s.cur.toLocaleString('en-US')}</b>${p !== null ? ` (${p > 0 ? '+' : ''}${p}%)` : ''}`;
     })
     .join(' &nbsp;·&nbsp; ');

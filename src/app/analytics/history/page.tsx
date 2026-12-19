@@ -179,7 +179,7 @@ export default async function AnalyticsPage() {
                 <div className="text-sm font-medium text-gray-900 dark:text-gray-100">{'Week to '}{dayLabel(d.week, true)}</div>
                 <div className="mt-0.5 flex flex-wrap gap-x-4 text-xs tabular-nums text-gray-500 dark:text-gray-400">
                   {d.stats.map((st) => {
-                    const p = st.prev > 0 ? Math.round(((st.cur - st.prev) / st.prev) * 100) : null;
+                    const p = st.prev !== null && st.prev > 0 ? Math.round(((st.cur - st.prev) / st.prev) * 100) : null;
                     return (
                       <span key={st.label}>
                         {st.label}{' '}{st.cur.toLocaleString('en-US')}

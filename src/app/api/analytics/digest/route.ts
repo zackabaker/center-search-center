@@ -62,7 +62,9 @@ export async function GET(request: Request) {
         stat('Searches including unconfirmed visits', (r) => Math.max(0, r.searches - r.searchesMine)),
         stat('Texts read', (r) => Math.max(0, r.reads - r.readsMine)),
         stat('Follows', (r) => r.follows),
-        ...(data.access ? accessStats(data.access.daily) : []),
+        ...(data.access ? accessStats(data.access.daily).map(s => s.coverage
+          ? { label: s.label + ' (tracking since Dec 17)', cur: s.cur, prev: null }
+          : s) : []),
       ],
       lines: [...readingBrief(data.allSessions, data.generatedAt), ...answerBrief(data.activityDays.slice(1, 8)), ...buildInsights({
         movers: data.movers,

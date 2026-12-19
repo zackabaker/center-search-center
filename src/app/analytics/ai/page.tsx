@@ -1,4 +1,4 @@
-import { accessStats, accessTotal, type AccessDay } from './access';
+import { accessStats, accessTotal, MCP_START, type AccessDay } from './access';
 import { loadFreshSearches } from '../fresh';
 import { classifySearches } from '../search-visits';
 import Grade from './Grade';
@@ -54,12 +54,12 @@ function AccessCharts({ daily }: { daily: AccessDay[] }) {
   const keys = ['assistant', 'calls', 'referrals'] as const;
   return (
     <div className="my-6 grid gap-x-8 gap-y-6 sm:grid-cols-3">
-      {accessStats(daily).map(({ label, cur, prev }, i) => (
+      {accessStats(daily).map(({ label, cur, prev, coverage }, i) => (
         <TrendChart key={label} title={label} headline={cur.toLocaleString('en-US')}
-          points={daily.slice(1).filter(d => keys[i] !== 'calls' || d.day >= '2026-12-17').reverse().map(d => ({ label: dayLabel(d.day), value: d[keys[i]] }))}
+          points={daily.slice(1).filter(d => keys[i] !== 'calls' || d.day >= MCP_START).reverse().map(d => ({ label: dayLabel(d.day), value: d[keys[i]] }))}
           colorClass="text-[#6250d6] dark:text-[#9085e9]"
-          deltaPct={prev ? Math.round(100 * (cur - prev) / prev) : null} deltaVs="the previous week"
-          deltaFallback={keys[i] === 'calls' && daily[14].day < '2026-12-17' ? 'Tracking since Dec 17' : '0 the previous week'} />
+          deltaPct={!coverage && prev ? Math.round(100 * (cur - prev) / prev) : null} deltaVs="the previous week"
+          deltaFallback={coverage ?? '0 the previous week'} />
       ))}
     </div>
   );
